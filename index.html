@@ -1632,16 +1632,16 @@
   }
 
   .batch2-card {
-    margin-top: 10px;
-    margin-bottom: 14px;
-    padding: 12px 14px;
+    margin-top: 2px;
+    margin-bottom: 16px;
+    padding: 14px;
     border-radius: 14px;
     background: #FAF6F0;
     border: 1px solid #EAE0D5;
     border-left: 3px solid #15803D;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
   .batch2-card__top {
     display: flex;
@@ -1678,12 +1678,122 @@
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
+    border-bottom: 1px dashed #E5DBCF;
+    padding-bottom: 10px;
   }
   .batch2-card__date {
     font-size: 14px;
     font-weight: 800;
     color: #1F1A17;
     letter-spacing: -0.01em;
+  }
+  .batch2-card__time-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .batch2-card__time-left {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .batch2-card__time-left svg {
+    flex-shrink: 0;
+    color: #5C534E;
+  }
+  .batch2-card__time-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1F1A17;
+    font-variant-numeric: tabular-nums;
+  }
+  .batch2-card__time-val.is-placeholder {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #827872;
+  }
+  .batch2-card__time-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #827872;
+    white-space: nowrap;
+  }
+  .batch2-card__time-tag--custom {
+    color: #15803D;
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .batch2-time-picker {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.22s ease;
+  }
+  .batch2-time-picker.is-open {
+    grid-template-rows: 1fr;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .batch2-time-picker {
+      transition: none;
+    }
+  }
+  .batch2-time-picker__clip {
+    overflow: hidden;
+  }
+  .batch2-time-picker__body {
+    margin-top: 2px;
+    padding-top: 10px;
+    border-top: 1px dashed #E5DBCF;
+  }
+  .batch2-time-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .batch2-time-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .batch2-time-pill {
+    min-height: 38px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
+    color: #1F1A17;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .batch2-time-pill:hover {
+    border-color: #261F1B;
+  }
+  .batch2-time-pill:focus-visible {
+    outline: 2px solid #261F1B;
+    outline-offset: 2px;
+  }
+  .batch2-time-pill.is-active {
+    background: #261F1B;
+    color: #FFFFFF;
+    border-color: #261F1B;
+  }
+  .summary-sched-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-size: 12.5px;
+    line-height: 1.38;
   }
   .batch2-date-btn {
     position: relative;
@@ -4826,6 +4936,19 @@
           </div>
         </div>
 
+        <div class="form-group">
+          <label class="form-label" id="lblTimeSlot">Khung giờ nhận *</label>
+          <div class="time-pills-grid" id="timePillsGrid">
+            <button type="button" class="time-pill" data-time-slot="10:30 – 11:30">10:30 – 11:30</button>
+            <button type="button" class="time-pill" data-time-slot="11:30 – 12:30">11:30 – 12:30</button>
+            <button type="button" class="time-pill" data-time-slot="16:30 – 17:30">16:30 – 17:30</button>
+            <button type="button" class="time-pill" data-time-slot="17:30 – 18:30">17:30 – 18:30</button>
+            <button type="button" class="time-pill" data-time-slot="18:30 – 19:30">18:30 – 19:30</button>
+            <button type="button" class="time-pill" data-time-slot="19:30 – 20:30">19:30 – 20:30</button>
+          </div>
+          <input type="hidden" id="cTime" />
+        </div>
+
         <div class="batch2-card" id="trip2NoticeBox" style="display:none;">
           <div class="batch2-card__top">
             <div class="batch2-card__title">
@@ -4842,19 +4965,24 @@
               <input type="date" id="cDate2" aria-label="Đổi ngày giao đợt 2" />
             </span>
           </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Khung giờ nhận *</label>
-          <div class="time-pills-grid" id="timePillsGrid">
-            <button type="button" class="time-pill" data-time-slot="10:30 – 11:30">10:30 – 11:30</button>
-            <button type="button" class="time-pill" data-time-slot="11:30 – 12:30">11:30 – 12:30</button>
-            <button type="button" class="time-pill" data-time-slot="16:30 – 17:30">16:30 – 17:30</button>
-            <button type="button" class="time-pill" data-time-slot="17:30 – 18:30">17:30 – 18:30</button>
-            <button type="button" class="time-pill" data-time-slot="18:30 – 19:30">18:30 – 19:30</button>
-            <button type="button" class="time-pill" data-time-slot="19:30 – 20:30">19:30 – 20:30</button>
+          <div class="batch2-card__time-row">
+            <div class="batch2-card__time-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="batch2-card__time-val" id="trip2TimeText">11:30 – 12:30</span>
+              <span class="batch2-card__time-tag" id="trip2TimeTag">(Giống Đợt 1)</span>
+            </div>
+            <button type="button" class="batch2-date-btn batch2-time-btn" id="btnToggleBatch2Time" aria-expanded="false" aria-controls="batch2TimePicker">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="btnBatch2TimeLbl">Đổi giờ</span>
+            </button>
           </div>
-          <input type="hidden" id="cTime" />
+          <div class="batch2-time-picker" id="batch2TimePicker" inert>
+            <div class="batch2-time-picker__clip">
+              <div class="batch2-time-picker__body">
+                <div class="batch2-time-grid" id="batch2TimeGrid"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="form-group">
@@ -5905,20 +6033,38 @@
     return (isFinite(g) && g >= 1 && g <= 14) ? g : 3;
   }
 
+  function getEnabledDeliveryTimeSlots() {
+    var slots = (siteConfig && Array.isArray(siteConfig.timeSlots)) ? siteConfig.timeSlots : DEFAULT_SITE_CONFIG.timeSlots;
+    var enabledSlots = slots.filter(function(s) { return s && s.enabled !== false; });
+    if (!enabledSlots.length) enabledSlots = DEFAULT_SITE_CONFIG.timeSlots;
+    return enabledSlots;
+  }
+
   function applySiteConfigToCustomerUI() {
+    var enabledSlots = getEnabledDeliveryTimeSlots();
     var grid = document.getElementById("timePillsGrid");
     if (grid) {
-      var slots = (siteConfig && Array.isArray(siteConfig.timeSlots)) ? siteConfig.timeSlots : DEFAULT_SITE_CONFIG.timeSlots;
-      var enabledSlots = slots.filter(function(s) { return s.enabled !== false; });
-      if (!enabledSlots.length) enabledSlots = DEFAULT_SITE_CONFIG.timeSlots;
       if (appState && appState.time && !enabledSlots.some(function(s) { return s.label === appState.time; })) {
         appState.time = "";
+        appState.timeSlot = "";
         var tInp = document.getElementById("cTime");
         if (tInp) tInp.value = "";
       }
       grid.innerHTML = enabledSlots.map(function(s) {
         var active = (typeof appState !== "undefined" && appState.time === s.label) ? " is-active" : "";
         return '<button type="button" class="time-pill' + active + '" data-time-slot="' + s.label.replace(/"/g, "&quot;") + '">' + s.label + '</button>';
+      }).join("");
+    }
+    var b2Grid = document.getElementById("batch2TimeGrid");
+    if (b2Grid) {
+      if (appState && appState.batch2Time && !enabledSlots.some(function(s) { return s.label === appState.batch2Time; })) {
+        appState.batch2Time = appState.time || "";
+        appState.batch2TimeCustom = false;
+      }
+      var effB2 = (appState && (appState.batch2Time || appState.time)) || "";
+      b2Grid.innerHTML = enabledSlots.map(function(s) {
+        var active = (effB2 && effB2 === s.label) ? " is-active" : "";
+        return '<button type="button" class="batch2-time-pill' + active + '" data-batch2-time="' + s.label.replace(/"/g, "&quot;") + '">' + s.label + '</button>';
       }).join("");
     }
     var qaItems = document.querySelectorAll("#qaSection .qa-item");
@@ -6419,16 +6565,23 @@
       lblPhone: "Số điện thoại (Zalo) nhận hàng *",
       phPhone: "VD: 0912 345 678",
       lblDate: "Ngày nhận hàng *",
+      lblDateBatch1: "Ngày nhận hàng (Đợt 1) *",
       tomorrowWord: "Ngày mai",
       btnDateCustom: "Chọn ngày khác",
       trip2TitleText: "Giao tươi đợt 2 (2 bữa sau)",
       trip2BadgeText: "Freeship",
       btnChangeDate: "Đổi ngày",
+      btnChangeTime: "Đổi giờ",
+      btnDoneTime: "Xong",
+      batch2TimeSameTag: "(Giống Đợt 1)",
+      batch2TimeCustomTag: "(Giờ riêng)",
+      batch2TimePlaceholder: "Giống khung giờ Đợt 1",
       ariaDate1: "Chọn ngày nhận hàng",
       ariaDate2: "Đổi ngày giao đợt 2",
       trip2AutoHint: "Chọn ngày Đợt 1 ở trên để tự tính (+{gap} ngày · Freeship)",
       lblChangeDate2: "Đổi ngày",
       lblTime: "Khung giờ nhận *",
+      lblTimeBatch1: "Khung giờ nhận (Đợt 1) *",
       lblAddress: "Địa chỉ nhận hàng tại Hà Nội *",
       phAddress: "Số nhà, ngõ, phố, quận (Hà Nội)",
       btnToggleNote: "+ Thêm ghi chú cho bếp (không hành, ít cay...)",
@@ -6631,16 +6784,23 @@
       lblPhone: "Phone number (WhatsApp / Zalo) *",
       phPhone: "e.g. 0912 345 678",
       lblDate: "Delivery date *",
+      lblDateBatch1: "Delivery date (Batch 1) *",
       tomorrowWord: "Tomorrow",
       btnDateCustom: "Pick another date",
       trip2TitleText: "Batch 2 · Next 2 fresh meals",
       trip2BadgeText: "Free delivery",
       btnChangeDate: "Change date",
+      btnChangeTime: "Change time",
+      btnDoneTime: "Done",
+      batch2TimeSameTag: "(Same as Batch 1)",
+      batch2TimeCustomTag: "(Custom time)",
+      batch2TimePlaceholder: "Same as Batch 1 window",
       ariaDate1: "Choose delivery date",
       ariaDate2: "Change Batch 2 delivery date",
       trip2AutoHint: "Pick Batch 1 date above to calculate (+{gap} days · Free delivery)",
       lblChangeDate2: "Change date",
       lblTime: "Delivery time window *",
+      lblTimeBatch1: "Delivery time window (Batch 1) *",
       lblAddress: "Hanoi delivery address *",
       phAddress: "Building / house no., street, district (Hanoi)",
       btnToggleNote: "+ Add kitchen note (no spring onions, less spicy...)",
@@ -6904,8 +7064,9 @@
     if (lblPhone) lblPhone.textContent = t("lblPhone");
     var cPhone = document.getElementById("cPhone");
     if (cPhone) cPhone.placeholder = t("phPhone");
+    var isSplit4Plan = (typeof appState !== "undefined" && appState && appState.meals === 4);
     var lblDate = document.querySelector('label[for="cDate"]');
-    if (lblDate) lblDate.textContent = t("lblDate");
+    if (lblDate) lblDate.textContent = isSplit4Plan ? t("lblDateBatch1") : t("lblDate");
     var btnCustomLbl = document.getElementById("btnDateCustomLabel");
     if (btnCustomLbl) btnCustomLbl.textContent = t("btnDateCustom");
     var customDateBtnLbl = document.getElementById("customDateBtnLbl");
@@ -6920,10 +7081,18 @@
     if (cDate2BtnLbl) cDate2BtnLbl.textContent = t("btnChangeDate");
     var cDate2Aria = document.getElementById("cDate2");
     if (cDate2Aria) cDate2Aria.setAttribute("aria-label", t("ariaDate2"));
-    var timeGrp = document.getElementById("timePillsGrid");
-    if (timeGrp && timeGrp.parentElement) {
-      var lblT = timeGrp.parentElement.querySelector(".form-label");
-      if (lblT) lblT.textContent = t("lblTime");
+    var b2Picker = document.getElementById("batch2TimePicker");
+    var b2TimeBtnLbl = document.getElementById("btnBatch2TimeLbl");
+    if (b2TimeBtnLbl) b2TimeBtnLbl.textContent = (b2Picker && b2Picker.classList.contains("is-open")) ? t("btnDoneTime") : t("btnChangeTime");
+    var lblTimeEl = document.getElementById("lblTimeSlot");
+    if (lblTimeEl) {
+      lblTimeEl.textContent = isSplit4Plan ? t("lblTimeBatch1") : t("lblTime");
+    } else {
+      var timeGrp = document.getElementById("timePillsGrid");
+      if (timeGrp && timeGrp.parentElement) {
+        var lblT = timeGrp.parentElement.querySelector(".form-label");
+        if (lblT) lblT.textContent = isSplit4Plan ? t("lblTimeBatch1") : t("lblTime");
+      }
     }
     var lblAddr = document.querySelector('label[for="cAddress"]');
     if (lblAddr) lblAddr.textContent = t("lblAddress");
@@ -7055,13 +7224,14 @@
       var sDate1 = (snapRef && snapRef.date1ISO) || appState.date;
       var sDate2 = (snapRef && snapRef.date2ISO) || appState.batch2Date || appState.date2;
       var sTime = (snapRef && snapRef.time) || appState.time || "17:30 – 18:30";
+      var sTime2 = (snapRef && snapRef.batch2Time) || appState.batch2Time || sTime;
       var sMeals = (snapRef && snapRef.mealsCount) || appState.meals;
       var recL1 = document.getElementById("recScheduleLine1");
       if (recL1 && sDate1) recL1.textContent = formatSuccessDateLine(sDate1, sTime, false);
       var recL2 = document.getElementById("recScheduleLine2");
       if (recL2) {
         if (sMeals === 4 && sDate2) {
-          recL2.textContent = t("succBatch2Prefix") + formatSuccessDateLine(sDate2, sTime, true);
+          recL2.textContent = t("succBatch2Prefix") + formatSuccessDateLine(sDate2, sTime2, true);
           recL2.style.display = "block";
         } else {
           recL2.textContent = "";
@@ -7133,6 +7303,9 @@
     batch2Date: "", // Alias đồng bộ với date2
     dateMode: "tomorrow", // "tomorrow" | "dayafter" | "custom"
     time: "",
+    timeSlot: "",
+    batch2Time: "",
+    batch2TimeCustom: false,
     name: "",
     phone: "",
     address: "",
@@ -7171,7 +7344,9 @@
         name: nameEl ? nameEl.value : appState.name,
         phone: phoneEl ? phoneEl.value : appState.phone,
         address: addrEl ? addrEl.value : appState.address,
-        time: appState.time
+        time: appState.time,
+        batch2Time: appState.batch2Time,
+        batch2TimeCustom: !!appState.batch2TimeCustom
       };
       localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
     } catch (e) {}
@@ -7239,11 +7414,19 @@
       }
       if (typeof d.time === "string" && d.time) {
         appState.time = d.time;
+        appState.timeSlot = d.time;
         var tEl = document.getElementById("cTime");
         if (tEl) tEl.value = d.time;
         document.querySelectorAll(".time-pill").forEach(function(b) {
           b.classList.toggle("is-active", b.getAttribute("data-time-slot") === d.time);
         });
+      }
+      if (d.batch2TimeCustom === true && typeof d.batch2Time === "string" && d.batch2Time) {
+        appState.batch2Time = d.batch2Time;
+        appState.batch2TimeCustom = true;
+      } else {
+        appState.batch2Time = appState.time || "";
+        appState.batch2TimeCustom = false;
       }
     } catch (e) {}
   }
@@ -7947,10 +8130,23 @@
       }
     }
 
+    var isSplit4Plan = (appState.meals === 4);
+    var lblDateEl = document.querySelector('label[for="cDate"]');
+    if (lblDateEl) lblDateEl.textContent = isSplit4Plan ? t("lblDateBatch1") : t("lblDate");
+    var lblTimeSlotEl = document.getElementById("lblTimeSlot");
+    if (lblTimeSlotEl) lblTimeSlotEl.textContent = isSplit4Plan ? t("lblTimeBatch1") : t("lblTime");
+
+    if (!appState.batch2TimeCustom) {
+      appState.batch2Time = appState.time || "";
+    }
+    var effBatch2Time = (appState.batch2TimeCustom && appState.batch2Time)
+      ? appState.batch2Time
+      : (appState.time || "");
+
     var trip2Box = document.getElementById("trip2NoticeBox");
     var cDate2Inp = document.getElementById("cDate2");
     var gapDays = getBatch2GapDays();
-    if (appState.meals === 4 && appState.date) {
+    if (isSplit4Plan && appState.date) {
       var minD2 = addDaysISO(appState.date, 1);
       var candidate2 = appState.batch2Date || appState.date2;
       if (!candidate2 || candidate2 <= appState.date) {
@@ -7964,7 +8160,7 @@
       }
     }
     if (trip2Box) {
-      if (appState.meals === 4) {
+      if (isSplit4Plan) {
         trip2Box.style.display = "flex";
         var trip2Text = document.getElementById("trip2DateText");
         if (appState.date && (appState.batch2Date || appState.date2)) {
@@ -7974,25 +8170,77 @@
         } else if (trip2Text) {
           trip2Text.textContent = t("trip2AutoHint", { gap: gapDays });
         }
+
+        var t2ValEl = document.getElementById("trip2TimeText");
+        var t2TagEl = document.getElementById("trip2TimeTag");
+        if (t2ValEl) {
+          if (effBatch2Time) {
+            t2ValEl.textContent = effBatch2Time;
+            t2ValEl.classList.remove("is-placeholder");
+          } else {
+            t2ValEl.textContent = t("batch2TimePlaceholder");
+            t2ValEl.classList.add("is-placeholder");
+          }
+        }
+        if (t2TagEl) {
+          var isDiffCustom = !!(appState.batch2TimeCustom && effBatch2Time && effBatch2Time !== appState.time);
+          if (!effBatch2Time && !appState.time) {
+            t2TagEl.style.display = "none";
+          } else if (isDiffCustom) {
+            t2TagEl.style.display = "inline-block";
+            t2TagEl.textContent = t("batch2TimeCustomTag");
+            t2TagEl.className = "batch2-card__time-tag batch2-card__time-tag--custom";
+          } else {
+            t2TagEl.style.display = "inline-block";
+            t2TagEl.textContent = t("batch2TimeSameTag");
+            t2TagEl.className = "batch2-card__time-tag";
+          }
+        }
+
+        var b2Grid = document.getElementById("batch2TimeGrid");
+        if (b2Grid) {
+          var enabledSlots = getEnabledDeliveryTimeSlots();
+          b2Grid.innerHTML = enabledSlots.map(function(s) {
+            var isAct = !!(effBatch2Time && effBatch2Time === s.label);
+            return '<button type="button" class="batch2-time-pill' + (isAct ? ' is-active' : '') + '" data-batch2-time="' + s.label.replace(/"/g, "&quot;") + '">' + s.label + '</button>';
+          }).join("");
+        }
+        var b2PickerEl = document.getElementById("batch2TimePicker");
+        var b2BtnLbl = document.getElementById("btnBatch2TimeLbl");
+        if (b2BtnLbl) {
+          b2BtnLbl.textContent = (b2PickerEl && b2PickerEl.classList.contains("is-open")) ? t("btnDoneTime") : t("btnChangeTime");
+        }
       } else {
         trip2Box.style.display = "none";
+        var pickerHide = document.getElementById("batch2TimePicker");
+        if (pickerHide) {
+          pickerHide.classList.remove("is-open");
+          pickerHide.inert = true;
+        }
+        var toggleHide = document.getElementById("btnToggleBatch2Time");
+        if (toggleHide) toggleHide.setAttribute("aria-expanded", "false");
       }
     }
 
     var sumSchedVal = document.getElementById("summaryScheduleVal");
     if (sumSchedVal) {
-      var date1Str = appState.date
-        ? (appState.date === tomorrowISO ? (t("tomorrowWord") + " (" + formatDateLocalized(appState.date, currentLang, "short") + ")") : formatDateLocalized(appState.date, currentLang, "short"))
-        : t("tomorrowWord");
-      var schedTxt = date1Str;
-      if (appState.meals === 4 && (appState.batch2Date || appState.date2)) {
-        var date2Str = formatDateLocalized(appState.batch2Date || appState.date2, currentLang, "short");
-        schedTxt = t("batch1Short") + ": " + formatDateLocalized(appState.date, currentLang, "short") + " · " + t("batch2Short") + ": " + date2Str;
+      if (isSplit4Plan && (appState.batch2Date || appState.date2)) {
+        var d1Short = formatDateLocalized(appState.date, currentLang, "short");
+        var d2Short = formatDateLocalized(appState.batch2Date || appState.date2, currentLang, "short");
+        var l1 = t("batch1Short") + ": " + d1Short + (appState.time ? (" (" + appState.time + ")") : "");
+        var l2 = t("batch2Short") + ": " + d2Short + (effBatch2Time ? (" (" + effBatch2Time + ")") : "");
+        sumSchedVal.innerHTML =
+          '<span class="summary-sched-lines">' +
+            '<span>' + escHtml(l1) + '</span>' +
+            '<span>' + escHtml(l2) + '</span>' +
+          '</span>';
+      } else {
+        var date1Str = appState.date
+          ? (appState.date === tomorrowISO ? (t("tomorrowWord") + " (" + formatDateLocalized(appState.date, currentLang, "short") + ")") : formatDateLocalized(appState.date, currentLang, "short"))
+          : t("tomorrowWord");
+        var schedTxt = date1Str + (appState.time ? (" (" + appState.time + ")") : "");
+        sumSchedVal.textContent = schedTxt;
       }
-      if (appState.time) {
-        schedTxt += " (" + appState.time + ")";
-      }
-      sumSchedVal.textContent = schedTxt;
     }
   }
 
@@ -8436,6 +8684,8 @@
     appState.selectedDishes = {};
     appState.selectedOrder = [];
     appState.currentOrderId = "";
+    appState.batch2TimeCustom = false;
+    appState.batch2Time = appState.time || "";
     hasTypedStep3Name = false;
     try { clearDraft(); } catch (e) {}
     goToStep(1, false);
@@ -8518,9 +8768,14 @@
       dishesText = dishesLines.length ? dishesLines.join("\n") : "<i>(Chưa chọn món)</i>";
     }
 
-    var scheduleLines = "• <b>Đợt 1:</b> " + orderSnap.date1VN + " (" + orderSnap.time + ")";
+    var b1Time = orderSnap.time || "";
+    var b2Time = orderSnap.batch2Time || b1Time;
+    var scheduleLines = "";
     if (orderSnap.mealsCount === 4 && orderSnap.date2VN) {
-      scheduleLines += "\n• <b>Đợt 2 (2 bữa sau):</b> " + orderSnap.date2VN + " (" + orderSnap.time + ")";
+      scheduleLines = "🚚 <b>Đợt 1 (2 món đầu):</b> " + orderSnap.date1VN + " · Khung " + b1Time
+        + "\n🚚 <b>Đợt 2 (2 món sau):</b> " + orderSnap.date2VN + " · Khung " + b2Time;
+    } else {
+      scheduleLines = "• <b>Giao ngày:</b> " + orderSnap.date1VN + " · Khung " + b1Time;
     }
 
     var msg = headerText + "\n"
@@ -8612,6 +8867,7 @@
       date1ISO: appState.date,
       date2ISO: (appState.meals === 4) ? (appState.batch2Date || appState.date2 || addDaysISO(appState.date, getBatch2GapDays())) : "",
       time: appState.time,
+      batch2Time: (appState.meals === 4) ? (appState.batch2Time || appState.time) : "",
       scheduleDisplay: appState.date + " (" + appState.time + ")",
       mealsCount: appState.meals
     };
@@ -8662,8 +8918,9 @@
     var recLine2 = document.getElementById("recScheduleLine2");
     if (recLine2) {
       var b2Iso = snap.date2ISO || appState.batch2Date || appState.date2;
+      var b2TimeSucc = snap.batch2Time || appState.batch2Time || snap.time || appState.time;
       if ((snap.mealsCount || appState.meals) === 4 && b2Iso) {
-        recLine2.textContent = t("succBatch2Prefix") + formatSuccessDateLine(b2Iso, snap.time || appState.time, true);
+        recLine2.textContent = t("succBatch2Prefix") + formatSuccessDateLine(b2Iso, b2TimeSucc, true);
         recLine2.style.display = "block";
       } else {
         recLine2.textContent = "";
@@ -8886,9 +9143,10 @@
     var date1VN = formatISODateVN(appState.date, "vi") || appState.date;
     var d2ISO = (appState.meals === 4) ? (appState.batch2Date || appState.date2 || addDaysISO(appState.date, getBatch2GapDays())) : "";
     var date2VN = d2ISO ? (formatISODateVN(d2ISO, "vi") || d2ISO) : "";
+    var batch2TimeVal = (appState.meals === 4) ? (appState.batch2Time || appState.time) : "";
     var scheduleDisplay = date1VN + " (" + appState.time + ")";
     if (date2VN) {
-      scheduleDisplay += " · Đợt 2: " + date2VN + " (" + appState.time + ")";
+      scheduleDisplay += " · Đợt 2: " + date2VN + " (" + (batch2TimeVal || appState.time) + ")";
     }
 
     var orderedIndices = normalizeSelectedOrder();
@@ -8919,6 +9177,7 @@
       date1VN: date1VN,
       date2VN: date2VN,
       time: appState.time,
+      batch2Time: batch2TimeVal,
       scheduleDisplay: scheduleDisplay,
       dishesList: dishesList,
       batch1Dishes: batch1Dishes,
@@ -9080,12 +9339,13 @@
       var productsForDb;
       if (appState.meals === 4 && date2VN && batch1Dishes && batch2Dishes) {
         productsForDb = [
-          { day: date1VN + " (Đợt 1 - 2 bữa đầu)", dishes: batch1Dishes },
-          { day: date2VN + " (Đợt 2 - 2 bữa sau)", dishes: batch2Dishes }
+          { day: date1VN + " (Đợt 1 - 2 bữa đầu)", time: appState.time, dishes: batch1Dishes },
+          { day: date2VN + " (Đợt 2 - 2 bữa sau)", time: (batch2TimeVal || appState.time), dishes: batch2Dishes }
         ];
       } else {
         productsForDb = [{
           day: date1VN,
+          time: appState.time,
           dishes: dishesList
         }];
       }
@@ -9628,11 +9888,15 @@
       return;
     }
 
-    // Time pills
+    // Time pills (Batch 1)
     var timePill = target.closest(".time-pill");
     if (timePill) {
       var slot = timePill.getAttribute("data-time-slot");
       appState.time = slot;
+      appState.timeSlot = slot;
+      if (!appState.batch2TimeCustom) {
+        appState.batch2Time = slot;
+      }
       var cTimeInp = document.getElementById("cTime");
       if (cTimeInp) cTimeInp.value = slot;
       document.querySelectorAll(".time-pill").forEach(function(b) {
@@ -9642,6 +9906,53 @@
       if (timeGrid) timeGrid.classList.remove("is-error");
       saveDraft();
       renderStep3Summary();
+      return;
+    }
+
+    // Batch 2 inline time picker toggle & slot selection
+    var b2ToggleBtn = target.closest("#btnToggleBatch2Time");
+    if (b2ToggleBtn) {
+      if (window.__batch2TimeCloseTimer) {
+        clearTimeout(window.__batch2TimeCloseTimer);
+        window.__batch2TimeCloseTimer = null;
+      }
+      var b2Picker = document.getElementById("batch2TimePicker");
+      if (b2Picker) {
+        var nowOpen = b2Picker.classList.toggle("is-open");
+        b2Picker.inert = !nowOpen;
+        b2ToggleBtn.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+        var lblEl = document.getElementById("btnBatch2TimeLbl");
+        if (lblEl) lblEl.textContent = nowOpen ? t("btnDoneTime") : t("btnChangeTime");
+      }
+      return;
+    }
+
+    var b2TimePill = target.closest(".batch2-time-pill[data-batch2-time]");
+    if (b2TimePill) {
+      if (window.__batch2TimeCloseTimer) {
+        clearTimeout(window.__batch2TimeCloseTimer);
+        window.__batch2TimeCloseTimer = null;
+      }
+      var chosenB2Time = b2TimePill.getAttribute("data-batch2-time");
+      appState.batch2Time = chosenB2Time;
+      appState.batch2TimeCustom = true;
+      document.querySelectorAll(".batch2-time-pill").forEach(function(b) {
+        b.classList.toggle("is-active", b === b2TimePill);
+      });
+      saveDraft();
+      renderStep3Summary();
+      window.__batch2TimeCloseTimer = setTimeout(function() {
+        var b2PickerEl = document.getElementById("batch2TimePicker");
+        var b2Btn = document.getElementById("btnToggleBatch2Time");
+        var lbl = document.getElementById("btnBatch2TimeLbl");
+        if (b2PickerEl) {
+          b2PickerEl.classList.remove("is-open");
+          b2PickerEl.inert = true;
+        }
+        if (b2Btn) b2Btn.setAttribute("aria-expanded", "false");
+        if (lbl) lbl.textContent = t("btnChangeTime");
+        window.__batch2TimeCloseTimer = null;
+      }, 180);
       return;
     }
 
@@ -12272,7 +12583,11 @@
         servingsCount += peopleNum;
         dishes.push({ raw: dayLabel, cleanName: cleanDishTitle(dayLabel), servings: peopleNum, dayHint: dayLabel });
       }
-      return { day: dayLabel, dishes: dishes };
+      return {
+        day: dayLabel,
+        time: (entry && typeof entry.time === "string") ? entry.time.trim() : "",
+        dishes: dishes
+      };
     });
 
     if (mealsCount === 0) {
@@ -12284,6 +12599,8 @@
     var gapDays = typeof getBatch2GapDays === "function" ? getBatch2GapDays() : 3;
     var batches = [];
     var isSplit4 = hasExplicitSplit || mealsCount === 4;
+    var b2TimeFromDateMatch = String(raw.date || "").match(/Đợt\s*2[^()]*\(\s*([^)]+?)\s*\)/i);
+    var fallbackB2Time = (b2TimeFromDateMatch && b2TimeFromDateMatch[1]) ? b2TimeFromDateMatch[1].trim() : (raw.batch2Time || "");
 
     if (isSplit4 && parsedEntries.length >= 2) {
       var b1Items = [];
@@ -12308,12 +12625,14 @@
         var y2 = addDaysYmd(b1Info.ymd, gapDays);
         return { ymd: y2, label: getWeekdayLabelFromYmd(y2) };
       })();
+      var b1TimeLbl = (explicitB1[0] && explicitB1[0].time) || (parsedEntries[0] && parsedEntries[0].time) || raw.time || "11:30 – 12:30";
+      var b2TimeLbl = (explicitB2[0] && explicitB2[0].time) || (parsedEntries[1] && parsedEntries[1].time) || fallbackB2Time || raw.time || "11:30 – 12:30";
       batches.push({
         key: "batch1",
         title: "Đợt 1 (" + b1Items.length + " bữa đầu)",
         ymd: b1Info.ymd,
         dateLabel: b1Info.label,
-        timeLabel: raw.time || "11:30 – 12:30",
+        timeLabel: b1TimeLbl,
         dishes: b1Items,
         delivered: Boolean(batchStatus.batch1) || status === "done"
       });
@@ -12322,7 +12641,7 @@
         title: "Đợt 2 (" + b2Items.length + " bữa sau)",
         ymd: b2Info.ymd,
         dateLabel: b2Info.label,
-        timeLabel: raw.time || "11:30 – 12:30",
+        timeLabel: b2TimeLbl,
         dishes: b2Items,
         delivered: Boolean(batchStatus.batch2) || status === "done"
       });
@@ -12345,7 +12664,7 @@
         title: "Đợt 2 (" + (flatDishes.length - splitAt) + " bữa sau)",
         ymd: d2Ymd,
         dateLabel: getWeekdayLabelFromYmd(d2Ymd),
-        timeLabel: raw.time || "11:30 – 12:30",
+        timeLabel: fallbackB2Time || raw.time || "11:30 – 12:30",
         dishes: flatDishes.slice(splitAt),
         delivered: Boolean(batchStatus.batch2) || status === "done"
       });
