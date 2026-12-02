@@ -1631,41 +1631,132 @@
     background-color: #FEF2F2 !important;
   }
 
-  .trip2-notice {
-    background: #ECFDF3;
-    border: 1.5px solid #86EFAC;
-    border-radius: 12px;
-    padding: 12px 14px;
+  .batch2-card {
+    margin-top: 10px;
     margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    border-left: 3px solid #15803D;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .batch2-card__top {
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    flex-wrap: wrap;
   }
-  .trip2-text {
-    font-size: 13px;
-    color: #166534;
-    line-height: 1.4;
+  .batch2-card__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: clamp(11.5px, 3vw, 12.5px);
+    font-weight: 700;
+    color: #5C534E;
+  }
+  .batch2-card__title svg {
+    flex-shrink: 0;
+    color: #15803D;
+  }
+  .batch2-card__badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #15803D;
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .batch2-card__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .batch2-card__date {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1F1A17;
+    letter-spacing: -0.01em;
+  }
+  .batch2-date-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #DDD2C6;
+    color: #1F1A17;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+  }
+  .batch2-date-btn:hover {
+    border-color: #261F1B;
+    background: #FFFDFB;
+  }
+  .batch2-date-btn:has(input:focus-visible) {
+    outline: 2px solid #261F1B;
+    outline-offset: 2px;
+  }
+  .batch2-date-btn input[type="date"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
+    color-scheme: light;
+  }
+  .custom-date-card {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .custom-date-card__text {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1F1A17;
   }
 
   .btn-submit-order {
     width: 100%;
-    height: 52px;
-    padding: 0 12px;
+    min-height: 52px;
+    height: auto;
+    padding: 12px 14px;
     border-radius: 14px;
     background: linear-gradient(180deg, #E32C22 0%, #CC1E15 100%);
     color: #FFFFFF;
-    font-size: clamp(14px, 3.8vw, 16px);
+    font-size: clamp(13.5px, 3.6vw, 15.5px);
     font-weight: 800;
-    white-space: nowrap;
+    line-height: 1.28;
+    white-space: normal;
     font-variant-numeric: tabular-nums;
     border: none;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 4px;
+    text-align: center;
     box-shadow: 0 6px 18px -4px rgba(217, 38, 28, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -4196,8 +4287,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     text-align: center;
     transition: all 0.15s ease;
+  }
+  #btnDateTomorrow {
+    flex-wrap: wrap;
+    column-gap: 4px;
+    row-gap: 1px;
+  }
+  .quick-date-pill--custom .date-cal-icon {
+    color: #5C534E;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
+  .quick-date-pill--custom.is-active .date-cal-icon {
+    color: #FFFFFF;
   }
   .quick-date-pill:hover {
     border-color: var(--select-bg);
@@ -4668,6 +4773,10 @@
           <div class="summary-alert-missing" id="summaryAlertMissing">
             ⚠️ Bạn chưa chọn đủ 3 bữa (hiện có 0/3). Hãy bấm "+ Chọn món" ở Bước 2 nhé!
           </div>
+          <div class="summary-line" id="summaryScheduleRow">
+            <span id="summaryScheduleLbl">Lịch giao</span>
+            <span id="summaryScheduleVal" style="font-weight:700;color:#1E1917;text-align:right;">Ngày mai</span>
+          </div>
           <div class="summary-line">
             <span>Đơn giá</span>
             <span id="summaryUnitVal" style="font-weight:700;color:#1E1917;">54.000đ/người/bữa</span>
@@ -4688,33 +4797,50 @@
 
         <div class="form-group">
           <label class="form-label" for="cName">Họ tên của bạn <span class="req-star">*</span></label>
-          <input type="text" class="form-input" id="cName" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name" required />
+          <input type="text" class="form-input" id="cName" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" required />
         </div>
 
         <div class="form-group">
           <label class="form-label" for="cPhone">Số điện thoại (Zalo) nhận hàng *</label>
-          <input type="tel" class="form-input" id="cPhone" inputmode="tel" placeholder="Ví dụ: 0912 345 678" autocomplete="tel" required />
+          <input type="tel" class="form-input" id="cPhone" inputmode="tel" placeholder="VD: 0912 345 678" autocomplete="tel" required />
         </div>
 
         <div class="form-group">
           <label class="form-label" for="cDate">Ngày nhận hàng *</label>
           <div class="quick-date-row" id="quickDateRow">
             <button type="button" class="quick-date-pill is-active" data-quick-date="tomorrow" id="btnDateTomorrow">Ngày mai</button>
-            <button type="button" class="quick-date-pill quick-date-pill--custom" data-quick-date="custom" id="btnDateCustom">Chọn ngày khác 📅</button>
+            <button type="button" class="quick-date-pill quick-date-pill--custom" data-quick-date="custom" id="btnDateCustom">
+              <svg class="date-cal-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="btnDateCustomLabel">Chọn ngày khác</span>
+            </button>
           </div>
           <div class="custom-date-wrap" id="customDateWrap" style="display:none;">
-            <input type="date" class="form-input" id="cDate" required />
+            <div class="custom-date-card">
+              <span class="custom-date-card__text" id="customDateText">Chọn ngày giao</span>
+              <span class="batch2-date-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="customDateBtnLbl">Đổi ngày</span>
+                <input type="date" id="cDate" aria-label="Chọn ngày nhận hàng" required />
+              </span>
+            </div>
           </div>
         </div>
 
-        <div class="trip2-notice" id="trip2NoticeBox" style="display:none;">
-          <div class="trip2-text" style="flex:1;min-width:200px;">
-            <strong>📦 Đợt 2 (2 bữa sau) giao tươi vào:</strong><br />
-            <span id="trip2DateText" style="font-weight:700;color:#15803D;">Chọn ngày Đợt 1 để tự tính (+3 ngày · Freeship)</span>
+        <div class="batch2-card" id="trip2NoticeBox" style="display:none;">
+          <div class="batch2-card__top">
+            <div class="batch2-card__title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              <span id="trip2TitleText">Giao tươi đợt 2 (2 bữa sau)</span>
+            </div>
+            <span class="batch2-card__badge" id="trip2BadgeText">Freeship</span>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <label for="cDate2" style="font-size:12px;font-weight:700;color:#166534;white-space:nowrap;">Đổi ngày:</label>
-            <input type="date" class="form-input" id="cDate2" style="height:38px;width:auto;min-width:148px;font-size:14px;padding:0 10px;" />
+          <div class="batch2-card__bottom">
+            <div class="batch2-card__date" id="trip2DateText">Chủ nhật, 06/12/2026</div>
+            <span class="batch2-date-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="cDate2BtnLbl">Đổi ngày</span>
+              <input type="date" id="cDate2" aria-label="Đổi ngày giao đợt 2" />
+            </span>
           </div>
         </div>
 
@@ -4733,7 +4859,7 @@
 
         <div class="form-group">
           <label class="form-label" for="cAddress">Địa chỉ nhận hàng tại Hà Nội *</label>
-          <input type="text" class="form-input" id="cAddress" placeholder="Số nhà, ngõ/ngách, tên đường, phường/quận..." autocomplete="street-address" required />
+          <input type="text" class="form-input" id="cAddress" placeholder="Số nhà, ngõ, phố, quận (Hà Nội)" autocomplete="street-address" required />
         </div>
 
         <div class="form-group">
@@ -4747,7 +4873,7 @@
         <button type="button" class="btn-submit-order" id="btnOpenVietQR">
           Thanh toán chuyển khoản · <span id="btnSubmitPrice">324.000đ</span>
         </button>
-        <p class="micro-trust-line">🔒 Xác nhận tự động qua MB Bank · Hoàn tiền ngay nếu thiếu món hoặc chưa tươi</p>
+        <p class="micro-trust-line">🔒 Xác nhận tự động mọi ngân hàng · Hoàn tiền ngay nếu thiếu món hoặc chưa tươi</p>
         </section>
       </div>
 
@@ -6078,28 +6204,28 @@
 
   var DISH_TRANSLATIONS = {
     "thịt rang cháy cạnh & canh rau muống dầm sấu": {
-      name: "Caramelized Pork Belly & Water Spinach Soup with Sấu",
-      desc: "Savory caramelized pork belly paired with refreshing boiled water spinach soup soured with green sấu fruit."
+      name: "Caramelized Pork Belly & Water Spinach Sour Soup",
+      desc: "Savory caramelized pork belly paired with refreshing water spinach in tart green sấu broth (Thịt rang cháy cạnh)."
     },
     "thịt băm trứng rang hành & canh rau cải": {
-      name: "Minced Pork & Egg with Scallions & Mustard Green Soup",
-      desc: "Savory minced pork and eggs fragrant with scallions, served with sweet mustard green soup."
+      name: "Scallion Pork Omelet & Mustard Green Soup",
+      desc: "Golden egg pan-fried with minced pork and scallions, served with sweet mustard green soup (Thịt băm trứng rang hành)."
     },
     "thịt viên sốt mắm tỏi & canh bắp cải luộc": {
-      name: "Meatballs in Garlic Fish Sauce & Boiled Cabbage Soup",
-      desc: "Tender, aromatic meatballs glazed in garlic fish sauce, paired with light boiled cabbage soup."
+      name: "Garlic Fish-Sauce Meatballs & Cabbage Soup",
+      desc: "Juicy pork meatballs glazed in aromatic garlic fish sauce, balanced with gentle boiled cabbage soup (Thịt viên sốt mắm tỏi)."
     },
     "gà chiên mắm & canh chua thịt băm": {
-      name: "Crispy Fish-Sauce Chicken & Sour Minced Pork Soup",
-      desc: "Crispy chicken coated in savory garlic fish sauce, balanced with refreshing sour minced pork soup."
+      name: "Crispy Fish-Sauce Chicken & Tomato Pork Soup",
+      desc: "Crispy golden chicken coated in garlic fish sauce alongside comforting tomato & minced pork soup (Gà chiên mắm)."
     },
     "gà xào nấm & canh cải cúc thịt băm": {
-      name: "Stir-Fried Chicken with Mushrooms & Crown Daisy Minced Pork Soup",
-      desc: "Tender chicken thigh stir-fried with fresh mushrooms, paired with warming crown daisy & minced pork soup."
+      name: "Stir-Fried Chicken with Mushrooms & Crown Daisy Soup",
+      desc: "Tender chicken thigh stir-fried with mushrooms, paired with fragrant crown daisy & minced pork soup (Gà xào nấm)."
     },
     "gà om nấm & rau muống xào tỏi": {
-      name: "Braised Chicken with Mushrooms & Garlic Morning Glory",
-      desc: "Rich, tender mushroom-braised chicken paired with crisp garlic stir-fried water spinach in classic home-style flavor."
+      name: "Braised Chicken with Mushrooms & Garlic Water Spinach",
+      desc: "Rich, tender mushroom-braised chicken paired with crisp garlic stir-fried water spinach (Gà om nấm)."
     }
   };
 
@@ -6108,25 +6234,25 @@
       vq: "Mâm Cơm giao đồ sống hay đồ nấu sẵn?",
       va: "Nguyên liệu tươi sơ chế trong ngày: thịt đã cắt, rau đã nhặt rửa sạch kèm gói gia vị và hướng dẫn. Bạn chỉ cần bật bếp 15 phút là có bữa cơm nóng hổi.",
       q: "Does Mâm Cơm deliver raw ingredients or pre-cooked meals?",
-      a: "Fresh ingredients prepped daily: cut meat, trimmed and washed vegetables, measured seasoning packets, and step-by-step instructions. Just turn on the stove for 15 minutes for a hot home-cooked meal."
+      a: "Raw fresh prepped ingredients — not ready-to-eat: pre-cut meat, washed veggies, portioned sauces, and step-by-step English instructions anyone can follow in 15 minutes."
     },
     {
       vq: "Một bữa ăn gồm những món gì?",
       va: "Gồm 1 món mặn chính và 1 món rau & canh. Bạn chỉ cần cắm cơm.",
-      q: "What is included in one meal?",
-      a: "It includes 1 main savory dish and 1 vegetable & soup dish. All you need to do is cook rice."
+      q: "What is included in each meal kit?",
+      a: "1 main savory dish, 1 vegetable & soup dish, measured seasoning packets, and an English recipe card. All you need is steamed rice."
     },
     {
       vq: "Bảo quản trong tủ lạnh được bao lâu?",
       va: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (đều Freeship) để đồ luôn tươi.",
-      q: "How long can ingredients keep in the fridge?",
-      a: "Best enjoyed within 2–3 days in the fridge (0–4°C). For 4-meal plans, Mâm Cơm splits delivery into 2 separate drops (both free delivery) so everything stays fresh."
+      q: "How long do ingredients stay fresh in the fridge?",
+      a: "Best cooked within 2–3 days in the fridge (0–4°C). For 4-meal plans, we split delivery into 2 fresh drops (both free delivery) so nothing sits around too long."
     },
     {
       vq: "Đặt nhiều bữa có lợi gì?",
       va: "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội.",
-      q: "What are the benefits of ordering more meals?",
-      a: "3-meal and 4-meal plans get 10% off (save from 6,000đ/person/meal) plus free delivery across Hanoi."
+      q: "What are the perks of 3-meal or 4-meal plans?",
+      a: "Both 3-meal and 4-meal plans save 10% (from 6,000đ/person/meal) and come with free delivery across Hanoi."
     }
   ];
 
@@ -6177,41 +6303,41 @@
       {
         title: "1. Clean & traceable origins",
         points: [
-          "<strong>Carefully selected:</strong> All meat, fish, vegetables, and seasonings have transparent origins — Mâm Cơm only chooses clean, quality-assured ingredients.",
-          "<strong>Thoroughly prepped:</strong> Washed clean and packed separately by ingredient to preserve hygiene and prevent cross-odors."
+          "<strong>Carefully sourced:</strong> Meat, fish, greens, and pantry sauces come from verified local suppliers — selected fresh every morning.",
+          "<strong>Washed & packed separately:</strong> Trimmed, rinsed clean, and sealed in separate pouches to keep hygiene tight and flavors pure."
         ]
       },
       {
-        title: "2. Fresh every day",
+        title: "2. Prepped fresh every day",
         points: [
-          "<strong>Fresh to your hands:</strong> We promise ingredients always arrive in top condition, never bruised and free of off-odors."
+          "<strong>Peak daily freshness:</strong> Every box is packed on the morning of your delivery — zero bruising, zero stale produce."
         ]
       },
       {
-        title: "3. Complete & transparent portions",
+        title: "3. Exact portions, no surprises",
         points: [
-          "<strong>Exact portions:</strong> Meat, vegetables, and seasoning packets are measured to match the exact number of diners you chose.",
-          "<strong>No unapproved swaps:</strong> We always check with you first if any ingredient needs to be changed."
+          "<strong>Weighted to your plan:</strong> Meat, veggies, and seasoning packets are measured strictly to your selected servings.",
+          "<strong>Never swapped without asking:</strong> If an item runs low, we always message you first before making any change."
         ]
       },
       {
-        title: "4. Easy-to-cook recipes",
+        title: "4. Beginner-friendly English recipes",
         points: [
-          "<strong>Anyone can cook it:</strong> Clear, simple step-by-step instructions so cooking feels relaxed and effortless."
+          "<strong>Anyone can cook it:</strong> Every kit includes clear step-by-step English instructions with exact timing — zero guesswork required."
         ]
       },
       {
-        title: "5. On-time delivery, freshness locked in",
+        title: "5. Chilled transit, right on time",
         points: [
-          "<strong>Chilled throughout transit:</strong> Carefully insulated packaging protects your ingredients from the weather on the road.",
-          "<strong>Right on time:</strong> Delivered within the time window you chose so every ingredient arrives at peak freshness."
+          "<strong>Cold-packed to your door:</strong> Insulated bags protect ingredients from Hanoi traffic and weather.",
+          "<strong>Arrives within your window:</strong> Scheduled to land right when you want it, ready for dinner."
         ]
       },
       {
-        title: "6. We listen & compensate immediately",
+        title: "6. Instant refund or replacement",
         points: [
-          "<strong>Replacement or refund:</strong> If anything is missing, incorrect, or not fresh, Mâm Cơm will refund or send a replacement right away.",
-          "<strong>Here while you cook:</strong> Our team is always on chat to help immediately if you have any questions while cooking."
+          "<strong>Zero hassle if anything is off:</strong> Missing an item or unhappy with freshness? Message us and we refund or replace immediately.",
+          "<strong>Live English cooking help:</strong> Need quick kitchen guidance? Our team is available on WhatsApp, Zalo & Instagram while you cook."
         ]
       }
     ]
@@ -6246,6 +6372,7 @@
       freeship: "Freeship",
       freeship2x: "Freeship 2 lần",
       discountPrefix: "Giảm",
+      pctOffText: "Giảm {pct}%",
       upsellOffer: "💡 Chọn 3 bữa để giảm {pct}% (Tiết kiệm <strong class=\"upsell-save\">{save}</strong>)",
       upsellGeneric: "💡 Chọn 3 bữa để nhận ưu đãi",
       upsellBtn: "Chọn 3 bữa",
@@ -6279,29 +6406,36 @@
       servingPlural: "suất",
       noDishesYet: "Chưa chọn món nào",
       alertMissingDishes: "⚠️ Bạn chưa chọn đủ {max} bữa (hiện có {sel}/{max}). Hãy chọn thêm ở Bước 2!",
+      sumScheduleLbl: "Lịch giao",
+      batch1Short: "Đợt 1",
+      batch2Short: "Đợt 2",
       sumUnit: "Đơn giá",
       sumSave: "Tiết kiệm",
       sumShip: "Phí vận chuyển",
       sumShipFree: "0đ (Miễn phí)",
       sumTotal: "Tổng thanh toán",
       lblName: "Họ tên của bạn <span class=\"req-star\">*</span>",
-      phName: "Ví dụ: Nguyễn Văn A",
+      phName: "VD: Nguyễn Minh Anh",
       lblPhone: "Số điện thoại (Zalo) nhận hàng *",
-      phPhone: "Ví dụ: 0912 345 678",
+      phPhone: "VD: 0912 345 678",
       lblDate: "Ngày nhận hàng *",
       tomorrowWord: "Ngày mai",
-      btnDateCustom: "Chọn ngày khác 📅",
-      trip2Strong: "📦 Đợt 2 (2 bữa sau) giao tươi vào:",
+      btnDateCustom: "Chọn ngày khác",
+      trip2TitleText: "Giao tươi đợt 2 (2 bữa sau)",
+      trip2BadgeText: "Freeship",
+      btnChangeDate: "Đổi ngày",
+      ariaDate1: "Chọn ngày nhận hàng",
+      ariaDate2: "Đổi ngày giao đợt 2",
       trip2AutoHint: "Chọn ngày Đợt 1 ở trên để tự tính (+{gap} ngày · Freeship)",
-      lblChangeDate2: "Đổi ngày:",
+      lblChangeDate2: "Đổi ngày",
       lblTime: "Khung giờ nhận *",
       lblAddress: "Địa chỉ nhận hàng tại Hà Nội *",
-      phAddress: "Số nhà, ngõ/ngách, tên đường, phường/quận...",
+      phAddress: "Số nhà, ngõ, phố, quận (Hà Nội)",
       btnToggleNote: "+ Thêm ghi chú cho bếp (không hành, ít cay...)",
       lblNote: "Ghi chú thêm (nếu có)",
       phNote: "Ví dụ: Không ăn hành, bớt cay, giao lên tầng 3...",
       btnPayPrefix: "Thanh toán chuyển khoản · ",
-      step3MicroTrust: "🔒 Xác nhận tự động qua MB Bank · Hoàn tiền ngay nếu thiếu món hoặc chưa tươi",
+      step3MicroTrust: "🔒 Xác nhận tự động mọi ngân hàng · Hoàn tiền ngay nếu thiếu món hoặc chưa tươi",
       commitTitle: "Cam kết từ Mâm Cơm",
       commitSigAlt: "Chữ ký Nguyễn Quang Hiển",
       faqTitle: "Câu hỏi thường gặp",
@@ -6345,6 +6479,7 @@
       qrFallbackSentBtn: "✓ Đã gửi thông báo đến Mâm Cơm...",
       qrFallbackToast: "✓ Đã báo bếp kiểm tra giao dịch! Bạn có thể nhắn Zalo 0965 942 185 để xác nhận ngay.",
       qrManualToggle: "Không quét được QR? Sao chép thông tin chuyển khoản",
+      qrBankFullName: "MB Bank (Quân Đội)",
       bankLblBank: "Ngân hàng:",
       bankLblStk: "Số tài khoản:",
       bankLblAcc: "Chủ tài khoản:",
@@ -6422,46 +6557,47 @@
       slotPrefixText: "khung "
     },
     en: {
-      pageTitle: "Mâm Cơm — Fresh pre-prepped meal kits, home-cooked in 15 minutes",
-      heroH1: "Home-cooked meals, ready in 15 minutes.",
-      heroDesc: "Fresh ingredients washed, prepped, and portioned with sauces and recipes.<br class=\"hero-break-desktop\"> Just turn on the stove.",
+      pageTitle: "Mâm Cơm — Fresh Vietnamese meal kits in Hanoi, cooked in 15 mins",
+      heroH1: "Cook Vietnamese home dinners in 15 mins.",
+      heroDesc: "Fresh prepped ingredients, portioned sauces, and clear English recipes.<br class=\"hero-break-desktop\"> Just turn on the stove.",
       prepLabel: "Mâm Cơm preps",
       cookedLabel: "You cook",
       prepAria: "View full photo: Mâm Cơm preps",
       cookedAria: "View full photo: You cook",
-      trustSuffix: "families trust Mâm Cơm",
+      trustSuffix: "Hanoi households trust Mâm Cơm",
       wizStep1: "Plan",
       wizStep2: "Meals",
       wizStep3: "Delivery",
       step1Tag: "Step 1",
-      step1Title: "Choose your weekly plan",
-      qPeople: "1. How many people are eating?",
+      step1Title: "Choose your plan this week",
+      qPeople: "1. How many people?",
       personSingular: "person",
       personPlural: "people",
-      qMeals: "2. How many meals would you like?",
+      qMeals: "2. How many meals this week?",
       mealWord: "meal",
       mealsWord: "meals",
-      badgeFamily: "Best for families",
-      badgePopular: "Popular",
+      badgeFamily: "Great for families",
+      badgePopular: "Most popular",
       unitSolo: "/meal",
       unitGroup: "/person/meal",
       totalLabel: "Total:",
       freeship: "Free delivery",
-      freeship2x: "2× free delivery",
+      freeship2x: "2× Free delivery",
       discountPrefix: "Save",
+      pctOffText: "{pct}% off",
       upsellOffer: "💡 Pick 3 meals for {pct}% off (Save <strong class=\"upsell-save\">{save}</strong>)",
       upsellGeneric: "💡 Pick 3 meals to unlock savings",
       upsellBtn: "Pick 3 meals",
       unlockedPrefix: "✓ {pct}% off applied — Save <strong>{save}</strong> · ",
       unlockedSimple: "✓ ",
-      btnStep1Next: "Pick meals now →",
+      btnStep1Next: "Pick your dishes →",
       btnStep2Back: "← Change plan",
       btnAutoMix: "Random mix",
       step2Title: "Choose {n} meals",
       step2Subbadge: "{count} dishes · Same price",
       slotTitleDefault: "Dish",
       slotRemoveTitle: "Remove 1 meal",
-      slotsReady: "✓ All {n}/{n} meals selected! Ready for delivery",
+      slotsReady: "✓ All {n}/{n} meals picked! Ready for delivery",
       slotsContinue: "Continue: Delivery →",
       slotsNeedMore: "Pick {n} more",
       dishSelectBtn: "+ Select",
@@ -6476,35 +6612,42 @@
       btnStep3Back: "← Change meals",
       step3Tag: "Step 3",
       step3Title: "Delivery & Payment",
-      step3Sub: "Mâm Cơm preps fresh daily and delivers to your door on time.",
+      step3Sub: "Freshly prepped daily and delivered on schedule in Hanoi.",
       pkgSummaryTitle: "{meals}-meal plan for {people} {pLabel} ({servings} {sLabel})",
       servingSingular: "serving",
       servingPlural: "servings",
       noDishesYet: "No meals selected yet",
-      alertMissingDishes: "⚠️ You have only selected {sel}/{max} meals. Please add more in Step 2!",
+      alertMissingDishes: "⚠️ You have only picked {sel}/{max} meals. Please add more in Step 2!",
+      sumScheduleLbl: "Delivery",
+      batch1Short: "Batch 1",
+      batch2Short: "Batch 2",
       sumUnit: "Unit price",
-      sumSave: "Savings",
+      sumSave: "You save",
       sumShip: "Delivery fee",
-      sumShipFree: "0đ (Free)",
-      sumTotal: "Total payment",
-      lblName: "Your full name <span class=\"req-star\">*</span>",
-      phName: "e.g., Alex Nguyen",
-      lblPhone: "Phone number (Zalo) for delivery *",
-      phPhone: "e.g., 0912 345 678",
+      sumShipFree: "Free",
+      sumTotal: "Total",
+      lblName: "Your name <span class=\"req-star\">*</span>",
+      phName: "e.g. Alex Nguyen",
+      lblPhone: "Phone number (WhatsApp / Zalo) *",
+      phPhone: "e.g. 0912 345 678",
       lblDate: "Delivery date *",
       tomorrowWord: "Tomorrow",
-      btnDateCustom: "Pick another date 📅",
-      trip2Strong: "📦 Batch 2 (next 2 meals) delivered fresh on:",
-      trip2AutoHint: "Pick Batch 1 date above to auto-calculate (+{gap} days · Free delivery)",
-      lblChangeDate2: "Change date:",
+      btnDateCustom: "Pick another date",
+      trip2TitleText: "Batch 2 · Next 2 fresh meals",
+      trip2BadgeText: "Free delivery",
+      btnChangeDate: "Change date",
+      ariaDate1: "Choose delivery date",
+      ariaDate2: "Change Batch 2 delivery date",
+      trip2AutoHint: "Pick Batch 1 date above to calculate (+{gap} days · Free delivery)",
+      lblChangeDate2: "Change date",
       lblTime: "Delivery time window *",
       lblAddress: "Hanoi delivery address *",
-      phAddress: "House/apt no., alley, street, ward, district...",
-      btnToggleNote: "+ Add kitchen note (no scallions, less spicy...)",
-      lblNote: "Additional notes (optional)",
-      phNote: "e.g., No scallions, less spicy, deliver to 3rd floor...",
-      btnPayPrefix: "Pay by bank transfer · ",
-      step3MicroTrust: "🔒 Auto-confirmed via MB Bank · Instant refund if anything is missing or not fresh",
+      phAddress: "Building / house no., street, district (Hanoi)",
+      btnToggleNote: "+ Add kitchen note (no spring onions, less spicy...)",
+      lblNote: "Kitchen note (optional)",
+      phNote: "e.g. No spring onions, less spicy, leave with reception...",
+      btnPayPrefix: "Pay via VietQR / Bank transfer · ",
+      step3MicroTrust: "🔒 Auto-confirmed for any VN bank · Instant refund if anything is missing or not fresh",
       commitTitle: "Commitment from Mâm Cơm",
       commitSigAlt: "Signature of Nguyen Quang Hien",
       faqTitle: "Frequently Asked Questions",
@@ -6515,7 +6658,7 @@
       revWriteBtn: "✍️ Write a review",
       revFormTitle: "Share your review:",
       revNamePh: "Your name (optional)",
-      revTextPh: "Share your thoughts on ingredient freshness, seasoning, and cooking time...",
+      revTextPh: "Share your thoughts on freshness, flavors, and how easy it was to cook...",
       revPhotoLbl: "📷 Attach photo",
       revSubmitBtn: "Submit review",
       revSendingBtn: "Sending...",
@@ -6527,70 +6670,71 @@
       revPhotoErr: "Could not upload your photo. Please try a smaller image or try again.",
       revErrPrefix: "Could not submit review: ",
       revErrRetry: "Please try again shortly!",
-      footTagline: "MÂM CƠM — Fresh pre-prepped meal kits",
-      footIgHtml: "Message us on <a href=\"https://instagram.com/mamcomvn\" target=\"_blank\" rel=\"noopener\">Instagram</a> for the fastest support",
+      footTagline: "MÂM CƠM — Fresh Vietnamese meal kits",
+      footIgHtml: "Message us on <a href=\"https://instagram.com/mamcomvn\" target=\"_blank\" rel=\"noopener\">Instagram</a> for fast English support",
       footAdminBtn: "Owner Admin (PIN)",
       dateModalTitle: "Choose delivery date",
-      timeModalTitle: "Choose delivery time slot",
+      timeModalTitle: "Choose delivery time window",
       closeAria: "Close",
-      qrTitleScan: "Bank Transfer Payment",
-      qrTitleSuccess: "Order Confirmed",
-      qrSubAuto: "Mâm Cơm VN · Auto-confirmation",
-      qrSubManual: "Mâm Cơm VN · Bank transfer to MB Bank",
-      qrSubDone: "Mâm Cơm VN · Your order is confirmed",
+      qrTitleScan: "Bank transfer (VietQR)",
+      qrTitleSuccess: "Order confirmed",
+      qrSubAuto: "Mâm Cơm VN · Auto-confirmed",
+      qrSubManual: "Mâm Cơm VN · Bank transfer (MB Bank)",
+      qrSubDone: "Mâm Cơm VN · Order confirmed",
       qrAmtLabel: "Amount:",
       qrOrderLabel: "Order:",
       qrLoading: "Generating VietQR code...",
-      qrSaveBtn: "📥 Save QR image to device",
-      qrAutoStatus: "Waiting for payment... Confirmed automatically as soon as your transfer arrives.",
-      qrFallbackHtml: "<div><strong>PayOS auto-gateway is temporarily busy.</strong> You can still transfer normally to MB Bank <strong>2258228668</strong> (<strong>NGUYEN QUANG HIEN</strong>) with memo <strong id=\"qrFallbackOrderId\">{id}</strong>, then tap below so our kitchen confirms right away:</div><button type=\"button\" class=\"btn-vietqr-confirm\" id=\"btnManualConfirmNotify\">I have transferred · Notify kitchen now</button><div style=\"margin-top:8px;font-size:11.5px;\">Quick support: Call/Zalo <a href=\"tel:0965942185\" style=\"color:#DA241C;font-weight:700;\">0965 942 185</a> (<a href=\"https://zalo.me/0965942185\" target=\"_blank\" rel=\"noopener\" style=\"color:#DA241C;font-weight:700;\">Open Zalo</a>) · <a href=\"https://instagram.com/mamcomvn\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#DA241C;font-weight:700;\">Instagram</a></div>",
+      qrSaveBtn: "Save VietQR image",
+      qrAutoStatus: "Waiting for transfer... Your order confirms automatically once paid.",
+      qrFallbackHtml: "<div><strong>PayOS auto-gateway is temporarily busy.</strong> You can still transfer normally via any VN bank app to MB Bank <strong>2258228668</strong> (<strong>NGUYEN QUANG HIEN</strong>) with transfer note <strong id=\"qrFallbackOrderId\">{id}</strong>, then tap below so our kitchen confirms right away:</div><button type=\"button\" class=\"btn-vietqr-confirm\" id=\"btnManualConfirmNotify\">I have transferred · Notify kitchen now</button><div style=\"margin-top:8px;font-size:11.5px;\">Quick English support: Call / WhatsApp / Zalo <a href=\"tel:0965942185\" style=\"color:#DA241C;font-weight:700;\">0965 942 185</a> (<a href=\"https://zalo.me/0965942185\" target=\"_blank\" rel=\"noopener\" style=\"color:#DA241C;font-weight:700;\">Open Zalo</a>) · <a href=\"https://instagram.com/mamcomvn\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#DA241C;font-weight:700;\">Instagram</a></div>",
       qrFallbackBtn: "I have transferred · Notify kitchen now",
       qrFallbackSentBtn: "✓ Notification sent to Mâm Cơm...",
-      qrFallbackToast: "✓ Kitchen notified to verify your transfer! You can also message Zalo 0965 942 185.",
-      qrManualToggle: "Can't scan QR? Copy bank transfer details",
+      qrFallbackToast: "✓ Kitchen notified to verify your transfer! You can also message WhatsApp/Zalo 0965 942 185.",
+      qrManualToggle: "Can't scan QR? Copy bank details",
+      qrBankFullName: "MB Bank (Military Bank)",
       bankLblBank: "Bank:",
       bankLblStk: "Account number:",
       bankLblAcc: "Account holder:",
       bankLblAmt: "Amount:",
-      bankLblMemo: "Transfer memo:",
+      bankLblMemo: "Transfer note:",
       copyBtn: "Copy",
       copiedBtn: "Copied ✓",
-      vaReassureHtml: "<strong>Note:</strong> An account number containing both letters and digits is a dedicated MB Bank virtual account issued exclusively for this order. Simply select <strong>MB Bank</strong> and paste the full code — <strong>NGUYEN QUANG HIEN</strong> will appear automatically for verification before you transfer.",
+      vaReassureHtml: "<strong>Note:</strong> This alphanumeric number is an official MB Bank virtual account generated for your order. Select <strong>MB Bank</strong> in any Vietnamese banking app and paste it — <strong>NGUYEN QUANG HIEN</strong> will automatically appear for you to verify before paying.",
       copyStkVaToast: "✓ Account number copied! Select MB Bank and paste — NGUYEN QUANG HIEN will appear automatically.",
       copyStkToast: "✓ Account number copied!",
-      succTitle: "Payment successful!",
-      succSubHtml: "Thank you for ordering from Mâm Cơm. Order <strong id=\"recOrderId\">{id}</strong> has been automatically confirmed. Fresh ingredients will be prepared and delivered to you soon.",
-      succSchedLbl: "- Delivery schedule:",
+      succTitle: "Payment confirmed!",
+      succSubHtml: "Thank you for ordering from Mâm Cơm. Order <strong id=\"recOrderId\">{id}</strong> is automatically confirmed. We'll prep your fresh ingredients and deliver on schedule.",
+      succSchedLbl: "- Delivery:",
       succBatch2Prefix: "Batch 2 (next 2 meals): ",
-      succStorageHtml: "<strong>- Storage:</strong> Refrigerate your ingredients immediately upon arrival if you are not cooking right away.",
-      succHelpHtml: "<strong>- Need special notes or support? Message Mâm Cơm on Instagram anytime!</strong>",
+      succStorageHtml: "<strong>- Storage:</strong> Pop the ingredients into the fridge right away if you're not cooking immediately.",
+      succHelpHtml: "<strong>- Need adjustments or cooking help? Message us anytime on Instagram!</strong>",
       succIgBtn: "📷 Message Mâm Cơm on Instagram",
       succHomeBtn: "Back to home",
-      succToast: "🎉 Payment successful! Order #{code} has been confirmed.",
+      succToast: "🎉 Payment confirmed! Order #{code} is locked in.",
       creatingDot: "Creating...",
       guardPayTitle: "Your order is ready!",
-      guardPayBody: "The QR code for your {meals}-meal order ({amt}) is ready. Scanning takes just 10 seconds so Mâm Cơm can prep fresh ingredients for {date}.",
+      guardPayBody: "The VietQR code for your {meals}-meal order ({amt}) is ready. Scanning takes 10 seconds so we can prep your fresh delivery for {date}.",
       guardPayStay: "Continue payment",
       guardPayLeave: "Leave for now, pay later",
-      guardStep3Title: "Only 1 step left to complete!",
-      guardStep3Body: "The delivery details you entered are saved temporarily. Stay to complete your order or go back to edit?",
+      guardStep3Title: "Almost done — 1 step left!",
+      guardStep3Body: "The delivery details you entered are temporarily saved. Stay to finish or go back to edit?",
       guardStep3Stay: "Stay & finish order",
       guardStep3Leave: "Go back & edit",
-      lbBoxContents: "<strong>Included in the box:</strong> Prepped &amp; portioned meat/fish · Washed vegetables · Pre-measured seasoning packets · 15-min recipe card",
+      lbBoxContents: "<strong>What's in each meal kit:</strong> 1 main dish · 1 veggie / soup · Pre-portioned sauces · Step-by-step English recipe",
       lbBtnFull: "All {meals} meals picked · Close",
       lbBtnAddMore: "+ Add 1 more meal (×{qty} selected)",
       lbBtnAddNew: "+ Add this meal to menu",
-      lbRevPhotoAlt: "Customer review photo",
+      lbRevPhotoAlt: "Customer meal kit photo",
       nutriPrefix: "1 main · 1 soup · ",
       nutriProteinUnit: "g protein",
-      nutriDefaultDesc: "1 main · 1 soup · Authentic Northern taste",
+      nutriDefaultDesc: "1 main · 1 soup · Classic Northern flavor",
       macroCalLbl: "Calories",
       macroProteinLbl: "Protein",
       macroCarbsLbl: "Carbs",
       macroFatLbl: "Fat",
       macroFiberLbl: "Fiber",
       macroNotePrefix: "*Values per {note}*",
-      defaultServingNote: "1 serving · Excl. white rice",
+      defaultServingNote: "Per serving · Excl. white rice",
       dishRevTitle: "Dish Reviews",
       dishRevNone: "No reviews yet",
       dishRevSummaryOne: "{avg} / 5 · 1 review",
@@ -6731,10 +6875,12 @@
     var s3Sub = document.querySelector("#orderForm .step-sub");
     if (s3Sub) s3Sub.textContent = t("step3Sub");
 
-    var sumLines = document.querySelectorAll("#orderSummaryBox .summary-line");
-    if (sumLines[0]) {
-      var sp0 = sumLines[0].querySelector("span:first-child");
-      if (sp0) sp0.textContent = t("sumUnit");
+    var schedLbl = document.getElementById("summaryScheduleLbl");
+    if (schedLbl) schedLbl.textContent = t("sumScheduleLbl");
+    var unitElSum = document.getElementById("summaryUnitVal");
+    if (unitElSum && unitElSum.parentElement) {
+      var ul = unitElSum.parentElement.querySelector("span:first-child");
+      if (ul) ul.textContent = t("sumUnit");
     }
     var saveLbl = document.querySelector("#summarySaveRow span:first-child");
     if (saveLbl) saveLbl.textContent = t("sumSave");
@@ -6760,12 +6906,20 @@
     if (cPhone) cPhone.placeholder = t("phPhone");
     var lblDate = document.querySelector('label[for="cDate"]');
     if (lblDate) lblDate.textContent = t("lblDate");
-    var btnCustomD = document.getElementById("btnDateCustom");
-    if (btnCustomD) btnCustomD.textContent = t("btnDateCustom");
-    var trip2Strong = document.querySelector("#trip2NoticeBox strong");
-    if (trip2Strong) trip2Strong.textContent = t("trip2Strong");
-    var lblDate2 = document.querySelector('label[for="cDate2"]');
-    if (lblDate2) lblDate2.textContent = t("lblChangeDate2");
+    var btnCustomLbl = document.getElementById("btnDateCustomLabel");
+    if (btnCustomLbl) btnCustomLbl.textContent = t("btnDateCustom");
+    var customDateBtnLbl = document.getElementById("customDateBtnLbl");
+    if (customDateBtnLbl) customDateBtnLbl.textContent = t("btnChangeDate");
+    var cDateAria = document.getElementById("cDate");
+    if (cDateAria) cDateAria.setAttribute("aria-label", t("ariaDate1"));
+    var trip2Title = document.getElementById("trip2TitleText");
+    if (trip2Title) trip2Title.textContent = t("trip2TitleText");
+    var trip2Badge = document.getElementById("trip2BadgeText");
+    if (trip2Badge) trip2Badge.textContent = t("trip2BadgeText");
+    var cDate2BtnLbl = document.getElementById("cDate2BtnLbl");
+    if (cDate2BtnLbl) cDate2BtnLbl.textContent = t("btnChangeDate");
+    var cDate2Aria = document.getElementById("cDate2");
+    if (cDate2Aria) cDate2Aria.setAttribute("aria-label", t("ariaDate2"));
     var timeGrp = document.getElementById("timePillsGrid");
     if (timeGrp && timeGrp.parentElement) {
       var lblT = timeGrp.parentElement.querySelector(".form-label");
@@ -6869,6 +7023,8 @@
     }
     var manToggleSpan = document.querySelector("#btnToggleManualTransfer span");
     if (manToggleSpan) manToggleSpan.textContent = t("qrManualToggle");
+    var bankNameVal = document.getElementById("qrBankName");
+    if (bankNameVal) bankNameVal.textContent = t("qrBankFullName");
     var bankRows = document.querySelectorAll("#manualTransferBox .bank-detail-row .bank-detail-label");
     if (bankRows[0]) bankRows[0].textContent = t("bankLblBank");
     if (bankRows[1]) bankRows[1].textContent = t("bankLblStk");
@@ -6893,6 +7049,25 @@
     if (recRows[0]) {
       var recSt = recRows[0].querySelector("strong");
       if (recSt) recSt.textContent = t("succSchedLbl");
+    }
+    if (typeof formatSuccessDateLine === "function" && typeof appState !== "undefined") {
+      var snapRef = (typeof activeOrderSnapshot !== "undefined" && activeOrderSnapshot) ? activeOrderSnapshot : null;
+      var sDate1 = (snapRef && snapRef.date1ISO) || appState.date;
+      var sDate2 = (snapRef && snapRef.date2ISO) || appState.batch2Date || appState.date2;
+      var sTime = (snapRef && snapRef.time) || appState.time || "17:30 – 18:30";
+      var sMeals = (snapRef && snapRef.mealsCount) || appState.meals;
+      var recL1 = document.getElementById("recScheduleLine1");
+      if (recL1 && sDate1) recL1.textContent = formatSuccessDateLine(sDate1, sTime, false);
+      var recL2 = document.getElementById("recScheduleLine2");
+      if (recL2) {
+        if (sMeals === 4 && sDate2) {
+          recL2.textContent = t("succBatch2Prefix") + formatSuccessDateLine(sDate2, sTime, true);
+          recL2.style.display = "block";
+        } else {
+          recL2.textContent = "";
+          recL2.style.display = "none";
+        }
+      }
     }
     if (recRows[1]) recRows[1].innerHTML = t("succStorageHtml");
     if (recRows[2]) recRows[2].innerHTML = t("succHelpHtml");
@@ -6934,6 +7109,10 @@
     if (lbEl && lbEl.classList.contains("is-open") && activeLightboxDishIndex >= 0 && typeof renderLightboxDishDetails === "function") {
       renderLightboxDishDetails(activeLightboxDishIndex);
     }
+    var exitDlg = document.getElementById("exitGuardDialog");
+    if (exitDlg && exitDlg.open && typeof openExitGuard === "function") {
+      openExitGuard(isPaymentPendingScan() ? "payment" : "step3", exitGuardCallback);
+    }
   }
   var activeLightboxDishIndex = -1;
   var allDishReviews = [];
@@ -6951,6 +7130,7 @@
     selectedOrder: [],  // Thứ tự chọn từng bữa [dishIndex, ...]
     date: "",  // YYYY-MM-DD (mặc định Ngày mai)
     date2: "", // YYYY-MM-DD
+    batch2Date: "", // Alias đồng bộ với date2
     dateMode: "tomorrow", // "tomorrow" | "dayafter" | "custom"
     time: "",
     name: "",
@@ -6985,7 +7165,8 @@
         selectedDishes: appState.selectedDishes,
         selectedOrder: appState.selectedOrder,
         date: appState.date,
-        date2: appState.date2,
+        date2: appState.batch2Date || appState.date2,
+        batch2Date: appState.batch2Date || appState.date2,
         dateMode: appState.dateMode,
         name: nameEl ? nameEl.value : appState.name,
         phone: phoneEl ? phoneEl.value : appState.phone,
@@ -7012,13 +7193,16 @@
       if (typeof d.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && d.date >= tomorrowISO) {
         appState.date = d.date;
         appState.dateMode = (d.dateMode === "custom" && d.date > tomorrowISO) ? "custom" : "tomorrow";
-        if (typeof d.date2 === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date2) && d.date2 > d.date) {
-          appState.date2 = d.date2;
+        var candidate2D = d.batch2Date || d.date2;
+        if (typeof candidate2D === "string" && /^\d{4}-\d{2}-\d{2}$/.test(candidate2D) && candidate2D > d.date) {
+          appState.date2 = candidate2D;
+          appState.batch2Date = candidate2D;
         }
       } else {
         appState.date = tomorrowISO;
         appState.dateMode = "tomorrow";
         appState.date2 = "";
+        appState.batch2Date = "";
       }
       if (d.selectedDishes && typeof d.selectedDishes === "object") {
         var cleanMap = {};
@@ -7144,16 +7328,80 @@
     }
   }
 
+  function resolvePlainCalendarDate(dateInput) {
+    if (dateInput === null || dateInput === undefined || dateInput === "") return null;
+    if (typeof dateInput === "string") {
+      var trimmed = dateInput.trim();
+      var isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        var y = parseInt(isoMatch[1], 10);
+        var m = parseInt(isoMatch[2], 10);
+        var d = parseInt(isoMatch[3], 10);
+        // Use local noon so browser timezone / DST never shifts calendar day
+        var dtLocal = new Date(y, m - 1, d, 12, 0, 0);
+        if (isNaN(dtLocal.getTime())) return null;
+        return { y: y, m: m, d: d, dow: dtLocal.getDay(), dt: dtLocal };
+      }
+    }
+    var rawDt = (dateInput instanceof Date)
+      ? dateInput
+      : (typeof dateInput === "number" ? new Date(dateInput > 1e11 ? dateInput : dateInput * 1000) : new Date(dateInput));
+    if (isNaN(rawDt.getTime())) return null;
+    try {
+      var fmt = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+      var ymdStr = fmt.format(rawDt);
+      var mParts = ymdStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (mParts) {
+        var yr = parseInt(mParts[1], 10);
+        var mo = parseInt(mParts[2], 10);
+        var dy = parseInt(mParts[3], 10);
+        var dtVn = new Date(yr, mo - 1, dy, 12, 0, 0);
+        return { y: yr, m: mo, d: dy, dow: dtVn.getDay(), dt: dtVn };
+      }
+    } catch (e) {}
+    return {
+      y: rawDt.getFullYear(),
+      m: rawDt.getMonth() + 1,
+      d: rawDt.getDate(),
+      dow: rawDt.getDay(),
+      dt: rawDt
+    };
+  }
+
+  function formatDateLocalized(dateInput, lang, style) {
+    var cal = resolvePlainCalendarDate(dateInput);
+    if (!cal) return typeof dateInput === "string" ? dateInput : "";
+    var useLang = (lang === "en") ? "en" : "vi";
+    var mode = style || "short";
+    var dd2 = (cal.d < 10 ? "0" : "") + cal.d;
+    var mm2 = (cal.m < 10 ? "0" : "") + cal.m;
+
+    if (useLang === "en") {
+      var enWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      var enMonth = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var monthDay = enMonth[cal.m - 1] + " " + cal.d;
+      if (mode === "compact") return monthDay;
+      if (mode === "medium") return monthDay + ", " + cal.y;
+      if (mode === "full") return enWeek[cal.dow] + ", " + monthDay + ", " + cal.y;
+      return enWeek[cal.dow] + ", " + monthDay;
+    }
+
+    var viShortWeek = ["CN", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+    var viFullWeek = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+    var ddmm = dd2 + "/" + mm2;
+    if (mode === "compact") return ddmm;
+    if (mode === "medium") return ddmm + "/" + cal.y;
+    if (mode === "full") return viFullWeek[cal.dow] + ", " + ddmm + "/" + cal.y;
+    return viShortWeek[cal.dow] + ", " + ddmm;
+  }
+
   function formatShortDayDDMM(isoStr) {
-    if (!isoStr) return "";
-    var parts = isoStr.split("-");
-    if (parts.length !== 3) return isoStr;
-    var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-    if (isNaN(dt.getTime())) return isoStr;
-    var shortDays = currentLang === "en"
-      ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-      : ["CN", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-    return shortDays[dt.getDay()] + ", " + parts[2] + "/" + parts[1];
+    return formatDateLocalized(isoStr, currentLang, "short");
   }
 
   appState.date = getTomorrowISO();
@@ -7243,6 +7491,10 @@
   }
 
   function getTomorrowISO() {
+    var cal = resolvePlainCalendarDate(Date.now() + 86400000);
+    if (cal) {
+      return cal.y + "-" + String(cal.m).padStart(2, "0") + "-" + String(cal.d).padStart(2, "0");
+    }
     var dt = new Date();
     dt.setDate(dt.getDate() + 1);
     return toLocalISODate(dt);
@@ -7252,7 +7504,7 @@
     if (!isoStr) return "";
     var parts = isoStr.split("-");
     if (parts.length !== 3) return "";
-    var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0);
     dt.setDate(dt.getDate() + days);
     return toLocalISODate(dt);
   }
@@ -7403,9 +7655,9 @@
       if (m === 2) {
         footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier1">' + t("freeship") + '</span>';
       } else if (m === 3) {
-        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier2">' + t("freeship") + (p.discountPct > 0 ? (' · ' + t("discountPrefix") + ' ' + p.discountPct + '%') : '') + '</span>';
+        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier2">' + t("freeship") + (p.discountPct > 0 ? (' · ' + t("pctOffText", { pct: p.discountPct })) : '') + '</span>';
       } else {
-        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier3">' + t("freeship2x") + (p.discountPct > 0 ? (' · ' + t("discountPrefix") + ' ' + p.discountPct + '%') : '') + '</span>';
+        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier3">' + t("freeship2x") + (p.discountPct > 0 ? (' · ' + t("pctOffText", { pct: p.discountPct })) : '') + '</span>';
       }
 
       html += '<div class="pkg-card ' + (isActive ? 'is-active is-selected' : '') + '" data-meals="' + m + '">';
@@ -7667,7 +7919,7 @@
     var btnTomorrow = document.getElementById("btnDateTomorrow");
     var btnCustom = document.getElementById("btnDateCustom");
     if (btnTomorrow) {
-      btnTomorrow.textContent = t("tomorrowWord") + " (" + formatShortDayDDMM(tomorrowISO) + ")";
+      btnTomorrow.innerHTML = escHtml(t("tomorrowWord")) + ' <span style="white-space:nowrap;">(' + escHtml(formatDateLocalized(tomorrowISO, currentLang, "short")) + ')</span>';
       btnTomorrow.classList.toggle("is-active", appState.dateMode === "tomorrow");
     }
     if (btnCustom) {
@@ -7682,6 +7934,10 @@
     if (customDateWrap) {
       customDateWrap.style.display = (appState.dateMode === "custom") ? "block" : "none";
     }
+    var customDateText = document.getElementById("customDateText");
+    if (customDateText) {
+      customDateText.textContent = appState.date ? formatDateLocalized(appState.date, currentLang, "full") : t("btnDateCustom");
+    }
 
     var cDateInp = document.getElementById("cDate");
     if (cDateInp) {
@@ -7694,32 +7950,49 @@
     var trip2Box = document.getElementById("trip2NoticeBox");
     var cDate2Inp = document.getElementById("cDate2");
     var gapDays = getBatch2GapDays();
+    if (appState.meals === 4 && appState.date) {
+      var minD2 = addDaysISO(appState.date, 1);
+      var candidate2 = appState.batch2Date || appState.date2;
+      if (!candidate2 || candidate2 <= appState.date) {
+        candidate2 = addDaysISO(appState.date, gapDays);
+      }
+      appState.date2 = candidate2;
+      appState.batch2Date = candidate2;
+      if (cDate2Inp) {
+        cDate2Inp.min = minD2;
+        cDate2Inp.value = candidate2;
+      }
+    }
     if (trip2Box) {
       if (appState.meals === 4) {
         trip2Box.style.display = "flex";
         var trip2Text = document.getElementById("trip2DateText");
-        if (appState.date) {
-          var minD2 = addDaysISO(appState.date, 1);
-          if (cDate2Inp) {
-            cDate2Inp.style.display = "inline-block";
-            cDate2Inp.min = minD2;
-            if (!appState.date2 || appState.date2 <= appState.date) {
-              appState.date2 = addDaysISO(appState.date, gapDays);
-            }
-            cDate2Inp.value = appState.date2;
-          }
+        if (appState.date && (appState.batch2Date || appState.date2)) {
           if (trip2Text) {
-            trip2Text.textContent = formatISODateVN(appState.date2) + " (" + t("freeship") + ")";
+            trip2Text.textContent = formatDateLocalized(appState.batch2Date || appState.date2, currentLang, "full");
           }
-        } else {
-          if (cDate2Inp) cDate2Inp.style.display = "none";
-          if (trip2Text) {
-            trip2Text.textContent = t("trip2AutoHint", { gap: gapDays });
-          }
+        } else if (trip2Text) {
+          trip2Text.textContent = t("trip2AutoHint", { gap: gapDays });
         }
       } else {
         trip2Box.style.display = "none";
       }
+    }
+
+    var sumSchedVal = document.getElementById("summaryScheduleVal");
+    if (sumSchedVal) {
+      var date1Str = appState.date
+        ? (appState.date === tomorrowISO ? (t("tomorrowWord") + " (" + formatDateLocalized(appState.date, currentLang, "short") + ")") : formatDateLocalized(appState.date, currentLang, "short"))
+        : t("tomorrowWord");
+      var schedTxt = date1Str;
+      if (appState.meals === 4 && (appState.batch2Date || appState.date2)) {
+        var date2Str = formatDateLocalized(appState.batch2Date || appState.date2, currentLang, "short");
+        schedTxt = t("batch1Short") + ": " + formatDateLocalized(appState.date, currentLang, "short") + " · " + t("batch2Short") + ": " + date2Str;
+      }
+      if (appState.time) {
+        schedTxt += " (" + appState.time + ")";
+      }
+      sumSchedVal.textContent = schedTxt;
     }
   }
 
@@ -7997,6 +8270,9 @@
       }).join("");
       var subHtml = (fiberHtml || tagsHtml) ? ('<div class="macro-subline">' + fiberHtml + tagsHtml + '</div>') : "";
       var servingNote = getLocalizedServingNote(meta);
+      var noteFormatted = (currentLang === "en" && servingNote === t("defaultServingNote"))
+        ? ("*" + servingNote + "*")
+        : t("macroNotePrefix", { note: servingNote });
 
       macroWrap.innerHTML =
         '<div class="macro-grid">' +
@@ -8006,7 +8282,7 @@
           '<div class="macro-cell"><div class="macro-val">' + escHtml(formatMacroNum(meta.fat, "g")) + '</div><div class="macro-lbl">' + escHtml(t("macroFatLbl")) + '</div></div>' +
         '</div>' +
         subHtml +
-        '<div class="macro-serving-note">' + escHtml(t("macroNotePrefix", { note: servingNote })) + '</div>';
+        '<div class="macro-serving-note">' + escHtml(noteFormatted) + '</div>';
       macroWrap.style.display = "block";
     }
 
@@ -8300,18 +8576,22 @@
   function formatSuccessDateLine(isoStr, timeSlot, forceWeekday) {
     var slot = String(timeSlot || "11:30 – 12:30").trim();
     if (!isoStr || String(isoStr).indexOf("-") === -1) {
-      return String(isoStr || t("tomorrowWord")) + ", " + t("slotPrefixText") + slot;
+      return String(isoStr || t("tomorrowWord")) + (currentLang === "en" ? (", " + slot) : (", " + t("slotPrefixText") + slot));
     }
-    var parts = String(isoStr).split("-");
-    var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-    var ddmm = parts[2] + "/" + parts[1];
     if (!forceWeekday && isoStr === getTomorrowISO()) {
-      return t("tomorrowWord") + " (" + ddmm + "), " + t("slotPrefixText") + slot;
+      var compactDate = formatDateLocalized(isoStr, currentLang, "compact");
+      return currentLang === "en"
+        ? (t("tomorrowWord") + " (" + compactDate + "), " + slot)
+        : (t("tomorrowWord") + " (" + compactDate + "), " + t("slotPrefixText") + slot);
     }
-    var daysName = currentLang === "en"
-      ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-      : ["Chủ Nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-    var wd = !isNaN(dt.getTime()) ? daysName[dt.getDay()] : "";
+    if (currentLang === "en") {
+      return formatDateLocalized(isoStr, "en", "short") + ", " + slot;
+    }
+    var viParts = String(isoStr).split("-");
+    var cal = resolvePlainCalendarDate(isoStr);
+    var viFullDays = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+    var ddmm = viParts.length === 3 ? (viParts[2] + "/" + viParts[1]) : isoStr;
+    var wd = cal ? viFullDays[cal.dow] : "";
     return (wd ? (wd + " (" + ddmm + ")") : ddmm) + ", " + t("slotPrefixText") + slot;
   }
 
@@ -8330,7 +8610,7 @@
       phone: appState.phone,
       address: appState.address,
       date1ISO: appState.date,
-      date2ISO: (appState.meals === 4) ? (appState.date2 || addDaysISO(appState.date, getBatch2GapDays())) : "",
+      date2ISO: (appState.meals === 4) ? (appState.batch2Date || appState.date2 || addDaysISO(appState.date, getBatch2GapDays())) : "",
       time: appState.time,
       scheduleDisplay: appState.date + " (" + appState.time + ")",
       mealsCount: appState.meals
@@ -8381,8 +8661,9 @@
     }
     var recLine2 = document.getElementById("recScheduleLine2");
     if (recLine2) {
-      if ((snap.mealsCount || appState.meals) === 4 && (snap.date2ISO || appState.date2)) {
-        recLine2.textContent = t("succBatch2Prefix") + formatSuccessDateLine(snap.date2ISO || appState.date2, snap.time || appState.time, true);
+      var b2Iso = snap.date2ISO || appState.batch2Date || appState.date2;
+      if ((snap.mealsCount || appState.meals) === 4 && b2Iso) {
+        recLine2.textContent = t("succBatch2Prefix") + formatSuccessDateLine(b2Iso, snap.time || appState.time, true);
         recLine2.style.display = "block";
       } else {
         recLine2.textContent = "";
@@ -8603,7 +8884,7 @@
     stopPaymentWatchers();
 
     var date1VN = formatISODateVN(appState.date, "vi") || appState.date;
-    var d2ISO = (appState.meals === 4) ? (appState.date2 || addDaysISO(appState.date, getBatch2GapDays())) : "";
+    var d2ISO = (appState.meals === 4) ? (appState.batch2Date || appState.date2 || addDaysISO(appState.date, getBatch2GapDays())) : "";
     var date2VN = d2ISO ? (formatISODateVN(d2ISO, "vi") || d2ISO) : "";
     var scheduleDisplay = date1VN + " (" + appState.time + ")";
     if (date2VN) {
@@ -8924,7 +9205,9 @@
       appState.date = chosen;
       cDateEl.classList.remove("is-error", "is-shake");
       if (appState.meals === 4 && appState.date) {
-        appState.date2 = addDaysISO(appState.date, getBatch2GapDays());
+        var nextB2 = addDaysISO(appState.date, getBatch2GapDays());
+        appState.date2 = nextB2;
+        appState.batch2Date = nextB2;
       }
       saveDraft();
       renderStep3Summary();
@@ -8934,11 +9217,16 @@
   var cDate2El = document.getElementById("cDate2");
   if (cDate2El) {
     cDate2El.addEventListener("change", function() {
-      appState.date2 = cDate2El.value;
-      var trip2Text = document.getElementById("trip2DateText");
-      if (trip2Text && appState.date2) {
-        trip2Text.textContent = formatISODateVN(appState.date2) + " (" + t("freeship") + ")";
+      var minD2 = appState.date ? addDaysISO(appState.date, 1) : addDaysISO(getTomorrowISO(), 1);
+      var chosen2 = cDate2El.value || minD2;
+      if (chosen2 < minD2) {
+        chosen2 = minD2;
+        cDate2El.value = minD2;
       }
+      appState.date2 = chosen2;
+      appState.batch2Date = chosen2;
+      saveDraft();
+      renderStep3Summary();
     });
   }
 
@@ -9202,7 +9490,9 @@
         appState.date = getTomorrowISO();
       }
       if (appState.meals === 4 && appState.date) {
-        appState.date2 = addDaysISO(appState.date, getBatch2GapDays());
+        var autoB2 = addDaysISO(appState.date, getBatch2GapDays());
+        appState.date2 = autoB2;
+        appState.batch2Date = autoB2;
       }
       renderStep3Summary();
       if (mode === "custom") {
@@ -9351,6 +9641,7 @@
       var timeGrid = document.getElementById("timePillsGrid");
       if (timeGrid) timeGrid.classList.remove("is-error");
       saveDraft();
+      renderStep3Summary();
       return;
     }
 
@@ -9702,8 +9993,7 @@
     var timeStr = "";
     if (c.ts) {
       try {
-        var dt = new Date(c.ts > 1e11 ? c.ts : c.ts * 1000);
-        timeStr = dt.toLocaleDateString(currentLang === "en" ? "en-GB" : "vi-VN");
+        timeStr = formatDateLocalized(c.ts, currentLang, "medium");
       } catch(e) {}
     }
 
