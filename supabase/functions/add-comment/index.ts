@@ -17,7 +17,7 @@ const RATE_LIMIT_SECONDS = 60;
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+    "authorization, x-client-info, apikey, content-type, x-visitor-id, x-supabase-api-version",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
   const visitorId = String(body.visitorId || "anon");
   const text = String(body.text || "").trim().slice(0, 500);
   const name = String(body.name || "").trim().slice(0, 60); // optional
-  const img = body.img ? String(body.img).trim().slice(0, 500) : null; // optional photo URL
+  const img = body.img ? String(body.img).trim().slice(0, 1000) : null; // optional photo URL
   let rating = parseInt(body.rating, 10);
   if (!(rating >= 1 && rating <= 5)) rating = 5;
 

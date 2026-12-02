@@ -29,7 +29,7 @@ export default async function handler(req, res) {
       });
       if (stRes.ok) {
         const curSt = await stRes.json();
-        if (curSt === "confirmed" || curSt === "done") alreadyConfirmed = true;
+        if (curSt === "confirmed" || curSt === "preparing" || curSt === "done") alreadyConfirmed = true;
       }
     } catch (e) {}
 
@@ -50,8 +50,11 @@ export default async function handler(req, res) {
         return res.status(500).send(`Lỗi cập nhật đơn: ${errText}`);
       }
 
-      // 2. Gửi tin nhắn xác nhận qua Telegram nếu đã cấu hình Token
-      if (TELEGRAM_BOT_TOKEN) {
+      const confData = await confRes.json().catch(() => null);
+      const shouldNotify = !(confData && confData.newly_confirmed === false);
+
+      // 2. Gửi tin nhắn xác nhận qua Telegram nếu đã cấu hình Token (tránh gửi trùng)
+      if (TELEGRAM_BOT_TOKEN && shouldNotify) {
         try {
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST",

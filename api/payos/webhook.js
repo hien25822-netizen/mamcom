@@ -114,14 +114,14 @@ export default async function handler(req, res) {
         });
         if (stRes.ok) {
           const curStatus = await stRes.json();
-          if (curStatus === "confirmed" || curStatus === "done") {
+          if (curStatus === "confirmed" || curStatus === "preparing" || curStatus === "done") {
             alreadyConfirmed = true;
           }
         }
       } catch (e) {}
 
       if (!alreadyConfirmed) {
-        await fetch(`${SUPABASE_URL}/rest/v1/rpc/confirm_order_payment`, {
+        const confRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/confirm_order_payment`, {
           method: "POST",
           headers: {
             "apikey": SUPABASE_KEY,
@@ -130,8 +130,10 @@ export default async function handler(req, res) {
           },
           body: JSON.stringify({ p_order_id: orderId })
         });
+        const confData = confRes.ok ? await confRes.json().catch(() => null) : null;
+        const shouldNotify = !confRes.ok ? false : !(confData && confData.newly_confirmed === false);
 
-        if (TELEGRAM_BOT_TOKEN) {
+        if (TELEGRAM_BOT_TOKEN && shouldNotify) {
           try {
             await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
               method: "POST",

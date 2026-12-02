@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       });
       if (stRes.ok) {
         curStatus = await stRes.json();
-        if (curStatus === "confirmed" || curStatus === "done") {
+        if (curStatus === "confirmed" || curStatus === "preparing" || curStatus === "done") {
           return res.status(200).json({ success: true, orderId: cleanOrderId, status: "confirmed", source: "supabase" });
         }
       }
@@ -70,7 +70,7 @@ export default async function handler(req, res) {
 
     if (pStatus === "PAID") {
       const paidAmount = Number(pData.data.amountPaid || pData.data.amount || 0);
-      await fetch(`${SUPABASE_URL}/rest/v1/rpc/confirm_order_payment`, {
+      const confRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/confirm_order_payment`, {
         method: "POST",
         headers: {
           "apikey": SUPABASE_KEY,
@@ -79,8 +79,10 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({ p_order_id: cleanOrderId })
       });
+      const confData = confRes.ok ? await confRes.json().catch(() => null) : null;
+      const shouldNotify = confRes.ok && !(confData && confData.newly_confirmed === false);
 
-      if (TELEGRAM_BOT_TOKEN) {
+      if (TELEGRAM_BOT_TOKEN && shouldNotify) {
         try {
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST",
