@@ -1,5 +1,5 @@
 // Vercel Serverless Function: Backend PIN verification for Mâm Cơm (timingSafeEqual + rate-limit)
-import { parseJsonBody, verifyAdminPinServer } from "./_shared.js";
+import { parseJsonBody, verifyAdminPinServer } from "../_shared.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

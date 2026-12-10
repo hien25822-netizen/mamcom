@@ -5,7 +5,7 @@ import {
   parseJsonBody,
   extractAdminPin,
   verifyAdminPinServer
-} from "../../_shared.js";
+} from "../_shared.js";
 
 const ALLOWED_STATUSES = new Set(["pending", "confirmed", "preparing", "done", "cancelled"]);
 

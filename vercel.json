@@ -4,6 +4,14 @@
   "outputDirectory": ".",
   "framework": null,
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/admin/analytics", "destination": "/api/admin?action=analytics" },
+    { "source": "/api/admin/site-config", "destination": "/api/admin?action=site-config" },
+    { "source": "/api/admin/orders/status", "destination": "/api/admin?action=orders-status" },
+    { "source": "/api/verify-pin", "destination": "/api/admin?action=verify-pin" },
+    { "source": "/api/admin/verify-pin", "destination": "/api/admin?action=verify-pin" },
+    { "source": "/api/change-pin", "destination": "/api/admin?action=change-pin" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
