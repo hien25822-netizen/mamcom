@@ -1,38 +1,23 @@
-// Vercel Serverless Function: Per-dish reviews API for Mâm Cơm
-// Uses publishable key + RLS-safe PostgreSQL SECURITY DEFINER RPCs (PIN-verified for DELETE)
-
-const DEFAULT_SUPABASE_URL = "https://sdlpldhldyyytkbpujdk.supabase.co";
-const DEFAULT_SUPABASE_KEY = "sb_publishable_9-Z47h5jf1Dtj2ZJ-RslwA_RjL1rz9_";
-
-function sbHeaders(key, extra = {}) {
-  return {
-    apikey: key,
-    Authorization: `Bearer ${key}`,
-    "Content-Type": "application/json",
-    ...extra,
-  };
-}
-
-function parseBody(req) {
-  if (!req.body) return {};
-  if (typeof req.body === "string") {
-    try { return JSON.parse(req.body); } catch { return {}; }
-  }
-  return req.body;
-}
+// Vercel Serverless Function: Per-dish reviews API for Mâm Cơm (server-verified PIN on DELETE + rate-limited POST)
+import {
+  getSupabaseConfig,
+  sbHeaders,
+  parseJsonBody,
+  extractAdminPin,
+  verifyAdminPinServer
+} from "./_shared.js";
 
 export default async function handler(req, res) {
-  const SUPABASE_URL = process.env.SUPABASE_URL || DEFAULT_SUPABASE_URL;
-  const SUPABASE_KEY = process.env.SUPABASE_KEY || DEFAULT_SUPABASE_KEY;
+  const sb = getSupabaseConfig();
 
   try {
     if (req.method === "GET") {
       const dishKey = typeof req.query?.dish_key === "string" ? req.query.dish_key.trim() : "";
-      let url = `${SUPABASE_URL}/rest/v1/dish_reviews?select=id,dish_key,dish_name,rating,text,name,ts&is_deleted=eq.false&order=ts.desc,id.desc&limit=300`;
+      let url = `${sb.url}/rest/v1/dish_reviews?select=id,dish_key,dish_name,rating,text,name,ts&is_deleted=eq.false&order=ts.desc,id.desc&limit=300`;
       if (dishKey) {
         url += `&dish_key=eq.${encodeURIComponent(dishKey)}`;
       }
-      const r = await fetch(url, { headers: sbHeaders(SUPABASE_KEY) });
+      const r = await fetch(url, { headers: sbHeaders(sb.key) });
       if (!r.ok) {
         const errTxt = await r.text();
         if (errTxt.includes("PGRST205") || errTxt.includes("does not exist")) {
@@ -45,7 +30,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "POST") {
-      const body = parseBody(req);
+      const body = parseJsonBody(req);
       const dishKey = String(body.dishKey || body.dish_key || "").trim().slice(0, 120);
       const dishName = String(body.dishName || body.dish_name || "").trim().slice(0, 120);
       const text = String(body.text || "").trim().slice(0, 500);
@@ -61,17 +46,17 @@ export default async function handler(req, res) {
         return res.status(400).json({ ok: false, error: "Cảm nhận phải có ít nhất 2 ký tự." });
       }
 
-      const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/add_dish_review`, {
+      const rpcRes = await fetch(`${sb.url}/rest/v1/rpc/add_dish_review`, {
         method: "POST",
-        headers: sbHeaders(SUPABASE_KEY),
+        headers: sbHeaders(sb.key),
         body: JSON.stringify({
           p_dish_key: dishKey,
           p_dish_name: dishName,
           p_rating: rating,
           p_text: text,
           p_name: name,
-          p_visitor_id: visitorId,
-        }),
+          p_visitor_id: visitorId
+        })
       });
 
       const payload = await rpcRes.json().catch(() => ({}));
@@ -86,26 +71,42 @@ export default async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         review: payload.review || null,
-        reviews: Array.isArray(payload.reviews) ? payload.reviews : [],
+        reviews: Array.isArray(payload.reviews) ? payload.reviews : []
       });
     }
 
     if (req.method === "DELETE") {
-      const body = parseBody(req);
+      const body = parseJsonBody(req);
       const id = parseInt(body.id || req.query?.id, 10);
-      const pin = String(body.pin || req.headers["x-admin-pin"] || "").trim();
+      const pin = extractAdminPin(req);
 
       if (!Number.isFinite(id) || id <= 0) {
         return res.status(400).json({ ok: false, error: "ID đánh giá không hợp lệ." });
       }
-      if (!pin) {
-        return res.status(401).json({ ok: false, error: "Cần mã PIN quản trị." });
+      const auth = await verifyAdminPinServer(pin, req);
+      if (!auth.ok) {
+        return res.status(auth.status || 401).json({ ok: false, error: auth.error });
       }
 
-      const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/admin_delete_dish_review`, {
+      if (sb.hasServiceKey && process.env.ADMIN_PIN) {
+        // Direct Service Role soft-delete when ADMIN_PIN env differs from DB bCrypt PIN
+        await fetch(`${sb.url}/rest/v1/dish_reviews?id=eq.${id}`, {
+          method: "PATCH",
+          headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" }),
+          body: JSON.stringify({ is_deleted: true, deleted_at: new Date().toISOString() })
+        });
+        const listRes = await fetch(
+          `${sb.url}/rest/v1/dish_reviews?select=id,dish_key,dish_name,rating,text,name,ts&is_deleted=eq.false&order=ts.desc,id.desc&limit=300`,
+          { headers: sbHeaders(sb.serviceKey) }
+        );
+        const rows = listRes.ok ? await listRes.json().catch(() => []) : [];
+        return res.status(200).json({ ok: true, reviews: Array.isArray(rows) ? rows : [] });
+      }
+
+      const rpcRes = await fetch(`${sb.url}/rest/v1/rpc/admin_delete_dish_review`, {
         method: "POST",
-        headers: sbHeaders(SUPABASE_KEY),
-        body: JSON.stringify({ p_pin: pin, p_id: id }),
+        headers: sbHeaders(sb.key),
+        body: JSON.stringify({ p_pin: pin, p_id: id })
       });
 
       const payload = await rpcRes.json().catch(() => ({}));
@@ -122,7 +123,7 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         ok: true,
-        reviews: Array.isArray(payload) ? payload : [],
+        reviews: Array.isArray(payload) ? payload : []
       });
     }
 
@@ -130,7 +131,7 @@ export default async function handler(req, res) {
   } catch (err) {
     return res.status(500).json({
       ok: false,
-      error: "Lỗi máy chủ: " + ((err && err.message) || String(err)),
+      error: "Lỗi máy chủ: " + ((err && err.message) || String(err))
     });
   }
 }

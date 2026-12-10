@@ -1,59 +1,64 @@
-// Vercel Serverless Function: Xác nhận đơn hàng đã nhận tiền
+// Vercel Serverless Function: Xác nhận đơn hàng đã nhận tiền (Telegram 1-click button)
+import { getSupabaseConfig, sbHeaders } from "./_shared.js";
+
+const CONFIRMED_STATUSES = new Set(["confirmed", "preparing", "prepping", "done", "completed"]);
+
+function escapeHtmlBasic(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export default async function handler(req, res) {
-  const { id } = req.query;
+  const { id } = req.query || {};
 
   if (!id) {
     return res.status(400).send("Thiếu mã đơn hàng (id)");
   }
 
   const cleanId = String(id).trim().toUpperCase();
-  const SUPABASE_URL = process.env.SUPABASE_URL || "https://sdlpldhldyyytkbpujdk.supabase.co";
-  const SUPABASE_KEY = process.env.SUPABASE_KEY || "sb_publishable_9-Z47h5jf1Dtj2ZJ-RslwA_RjL1rz9_";
-  
-  // Đọc Bot Token và Chat ID từ Biến Môi Trường Vercel
+  if (!/^MC\d{4,12}$/.test(cleanId)) {
+    return res.status(400).send("Mã đơn hàng không hợp lệ");
+  }
+
+  const sb = getSupabaseConfig();
   const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
   const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || "5756916605";
 
   try {
-    // 0. Kiểm tra trạng thái hiện tại để tránh cộng dồn số mâm nếu bấm xác nhận lặp lại
     let alreadyConfirmed = false;
     try {
-      const stRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_order_status`, {
+      const stRes = await fetch(`${sb.url}/rest/v1/rpc/get_order_status`, {
         method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json"
-        },
+        headers: sbHeaders(sb.key),
         body: JSON.stringify({ p_order_id: cleanId })
       });
       if (stRes.ok) {
         const curSt = await stRes.json();
-        if (curSt === "confirmed" || curSt === "preparing" || curSt === "done") alreadyConfirmed = true;
+        if (CONFIRMED_STATUSES.has(String(curSt || "").toLowerCase())) {
+          alreadyConfirmed = true;
+        }
       }
-    } catch (e) {}
+    } catch {}
 
     if (!alreadyConfirmed) {
-      // 1. Gọi RPC confirm_order_payment trong Supabase (Atomic & Security Definer)
-      const confRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/confirm_order_payment`, {
+      const confRes = await fetch(`${sb.url}/rest/v1/rpc/confirm_order_payment`, {
         method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json"
-        },
+        headers: sbHeaders(sb.key),
         body: JSON.stringify({ p_order_id: cleanId })
       });
 
       if (!confRes.ok) {
         const errText = await confRes.text();
-        return res.status(500).send(`Lỗi cập nhật đơn: ${errText}`);
+        return res.status(500).send(`Lỗi cập nhật đơn: ${escapeHtmlBasic(errText)}`);
       }
 
       const confData = await confRes.json().catch(() => null);
       const shouldNotify = !(confData && confData.newly_confirmed === false);
 
-      // 2. Gửi tin nhắn xác nhận qua Telegram nếu đã cấu hình Token (tránh gửi trùng)
       if (TELEGRAM_BOT_TOKEN && shouldNotify) {
         try {
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -65,11 +70,10 @@ export default async function handler(req, res) {
               parse_mode: "HTML"
             })
           });
-        } catch(e) {}
+        } catch {}
       }
     }
 
-    // 3. Trả về trang thông báo xác nhận thành công cho chủ quán
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     return res.status(200).send(`
       <!DOCTYPE html>
@@ -92,7 +96,7 @@ export default async function handler(req, res) {
         <div class="card">
           <div class="icon">✓</div>
           <h2>Đã xác nhận đơn hàng!</h2>
-          <div class="badge">${cleanId}</div>
+          <div class="badge">${escapeHtmlBasic(cleanId)}</div>
           <p>Màn hình của khách hàng trên trang web đã được <b>tự động chuyển sang "Thanh toán thành công"</b> và số mâm đã được cộng vào hệ thống.</p>
           <div class="footer">Mâm Cơm VN • Bếp Sơ Chế Mealkit</div>
         </div>
@@ -100,6 +104,6 @@ export default async function handler(req, res) {
       </html>
     `);
   } catch (err) {
-    return res.status(500).send(`Lỗi hệ thống: ${err.message}`);
+    return res.status(500).send(`Lỗi hệ thống: ${escapeHtmlBasic(err.message)}`);
   }
 }

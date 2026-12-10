@@ -994,7 +994,7 @@
   }
   .pkg-total-line {
     font-size: clamp(10.5px, 2.8vw, 12px);
-    color: #3F3834;
+    color: #5C534E;
     margin: 6px 0 8px;
     padding-top: 6px;
     border-top: 1px dashed #ECE4DC;
@@ -1004,8 +1004,8 @@
     font-variant-numeric: tabular-nums;
   }
   .pkg-total-line strong {
-    font-weight: 800;
-    color: #1E1917;
+    font-weight: 700;
+    color: #3F3834;
   }
   @media (max-width: 400px) {
     .pkg-total-line {
@@ -1844,6 +1844,22 @@
     font-size: 13.5px;
     font-weight: 700;
     color: #1F1A17;
+  }
+  .cutoff-reassurance {
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    color: #5C534E;
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .cutoff-reassurance.is-past {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #78350F;
   }
 
   .btn-submit-order {
@@ -4045,12 +4061,98 @@
     border-color: #16A34A;
     color: #15803D;
   }
+  .adm-cutoff-box {
+    margin-top: 12px;
+    padding: 12px;
+    background: #FAF6F0;
+    border: 1px solid #EAE1D8;
+    border-radius: 12px;
+    display: grid;
+    gap: 10px;
+  }
+  .adm-blocked-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .adm-blocked-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .adm-blocked-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFF5F5;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .adm-blocked-chip button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+  }
 
-  /* Tab 4: KPIs, Funnel, Accordions */
+  /* Tab 4: KPIs, Funnel, Diagnosis & Breakdown Tables */
+  .adm-analytics-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .adm-analytics-filters .adm-select {
+    flex: 1;
+    min-width: 140px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+  .adm-guard-strip {
+    margin-top: 10px;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .adm-guard-strip.is-testing {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+  }
+  .adm-guard-toggle-btn {
+    border: 1px solid currentColor;
+    background: #FFFFFF;
+    color: inherit;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
   .set__stat-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    margin-top: 12px;
   }
   @media (min-width: 600px) { .set__stat-grid { grid-template-columns: repeat(4, 1fr); } }
   .set__stat-card {
@@ -4063,12 +4165,101 @@
   .set__stat-lbl { font-size: 10px; font-weight: 800; color: #78716C; text-transform: uppercase; letter-spacing: 0.04em; }
   .set__stat-num { font-size: 18px; font-weight: 900; color: #1E1917; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .set__stat-card--highlight .set__stat-num { color: #DA241C; }
+  .set__stat-sub { font-size: 11px; color: #5C534E; font-weight: 600; margin-top: 3px; font-variant-numeric: tabular-nums; }
 
-  .funnel-list { display: grid; gap: 8px; margin-top: 8px; }
-  .funnel-row { display: grid; gap: 4px; }
-  .funnel-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #292524; }
-  .funnel-bar-track { height: 8px; background: #EFE7DF; border-radius: 999px; overflow: hidden; }
+  .funnel-list { display: grid; gap: 9px; margin-top: 8px; }
+  .funnel-row { display: grid; gap: 3px; padding: 6px 8px; border-radius: 10px; background: #FAF6F0; border: 1px solid #EFE7DF; }
+  .funnel-row.is-worst-drop { background: #FFF5F5; border-color: #FECACA; }
+  .funnel-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #292524; flex-wrap: wrap; }
+  .funnel-meta-left { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .funnel-meta-right { font-variant-numeric: tabular-nums; font-weight: 800; color: #1F1A17; }
+  .funnel-badge-worst {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    background: #DC2626;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .funnel-step-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #6B625C;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .funnel-bar-track { height: 7px; background: #EAE0D5; border-radius: 999px; overflow: hidden; }
   .funnel-bar-fill { height: 100%; background: #DA241C; border-radius: 999px; transition: width 0.3s ease; }
+
+  .analytics-diagnosis-card {
+    margin-top: 12px;
+    padding: 12px 13px;
+    border-radius: 13px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    border-left: 4px solid #261F1B;
+    display: grid;
+    gap: 4px;
+  }
+  .analytics-diagnosis-card.is-good { background: #ECFDF3; border-color: #BBF7D0; border-left-color: #15803D; color: #166534; }
+  .analytics-diagnosis-card.is-warn { background: #FFFBEB; border-color: #FDE68A; border-left-color: #D97706; color: #78350F; }
+  .analytics-diagnosis-card.is-critical { background: #FFF5F5; border-color: #FECACA; border-left-color: #D9261C; color: #991B1B; }
+  .analytics-diagnosis-card.is-insufficient { background: #F5F0EA; border-color: #DFD5C9; border-left-color: #78716C; color: #44403C; }
+  .analytics-diagnosis-title { font-size: 12.5px; font-weight: 800; }
+  .analytics-diagnosis-detail { font-size: 12px; line-height: 1.45; opacity: 0.94; }
+
+  .adm-breakdown-card {
+    margin-top: 12px;
+    border: 1px solid #EAE1D8;
+    border-radius: 13px;
+    background: #FFFFFF;
+    padding: 10px 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .adm-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .adm-analytics-table {
+    width: 100%;
+    min-width: 390px;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .adm-analytics-table th,
+  .adm-analytics-table td {
+    padding: 6px 6px;
+    border-bottom: 1px solid #F1EAE2;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .adm-analytics-table th:first-child,
+  .adm-analytics-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+    color: #1F1A17;
+  }
+  .adm-analytics-table th {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #78716C;
+    text-transform: uppercase;
+  }
+  .adm-analytics-table tr:last-child td { border-bottom: 0; }
+  .adm-cvr-pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #ECFDF3;
+    color: #15803D;
+    font-weight: 800;
+    font-size: 11px;
+  }
 
   .mix-bars { display: grid; gap: 10px; margin-top: 10px; }
   .mix-stack { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #EFE7DF; }
@@ -4889,7 +5080,7 @@
           </div>
           <div class="summary-line">
             <span>Đơn giá</span>
-            <span id="summaryUnitVal" style="font-weight:700;color:#1E1917;">54.000đ/người/bữa</span>
+            <span id="summaryUnitVal" style="font-weight:700;color:#1E1917;">53.000đ/người/bữa</span>
           </div>
           <div class="summary-line" id="summarySaveRow">
             <span>Tiết kiệm</span>
@@ -4901,7 +5092,7 @@
           </div>
           <div class="summary-line is-total">
             <span>Tổng thanh toán</span>
-            <span class="summary-total-val" id="summaryTotalVal">324.000đ</span>
+            <span class="summary-total-val" id="summaryTotalVal">318.000đ</span>
           </div>
         </div>
 
@@ -4934,6 +5125,7 @@
               </span>
             </div>
           </div>
+          <div class="cutoff-reassurance" id="cutoffReassuranceBox" hidden></div>
         </div>
 
         <div class="form-group">
@@ -4999,7 +5191,7 @@
         </div>
 
         <button type="button" class="btn-submit-order" id="btnOpenVietQR">
-          Thanh toán chuyển khoản · <span id="btnSubmitPrice">324.000đ</span>
+          Thanh toán chuyển khoản · <span id="btnSubmitPrice">318.000đ</span>
         </button>
         <p class="micro-trust-line">🔒 Xác nhận tự động mọi ngân hàng · Hoàn tiền ngay nếu thiếu món hoặc chưa tươi</p>
         </section>
@@ -5205,7 +5397,7 @@
   <div class="sticky-meta">
     <div class="sticky-meta-sub" id="stickyMetaSub">2 người · Đã chọn 0/3 bữa</div>
     <div class="sticky-meta-price-row">
-      <span class="sticky-meta-price" id="stickyMetaPrice">324.000đ</span>
+      <span class="sticky-meta-price" id="stickyMetaPrice">318.000đ</span>
       <span class="sticky-freeship-pill">Freeship</span>
     </div>
   </div>
@@ -5637,11 +5829,11 @@
               <div class="adm-price-box-title">👨‍👩‍👧 Từ 2 người trở lên (2–4 người)</div>
               <div>
                 <label class="set__label" for="cfgPriceGroup2">Đơn giá 2 bữa (đ/người/bữa)</label>
-                <input type="number" class="adm-input" id="cfgPriceGroup2" min="1000" step="1000" value="60000" />
+                <input type="number" class="adm-input" id="cfgPriceGroup2" min="1000" step="1000" value="59000" />
               </div>
               <div>
                 <label class="set__label" for="cfgPriceGroup34">Đơn giá 3 &amp; 4 bữa (đ/người/bữa)</label>
-                <input type="number" class="adm-input" id="cfgPriceGroup34" min="1000" step="1000" value="54000" />
+                <input type="number" class="adm-input" id="cfgPriceGroup34" min="1000" step="1000" value="53000" />
               </div>
             </div>
           </div>
@@ -5693,11 +5885,47 @@
         </div>
 
         <div class="set__sec">
-          <span class="set__label">Khối C — Cấu hình Khung giờ &amp; Giao 2 đợt</span>
+          <span class="set__label">Khối C — Khung giờ, Giờ chốt đơn &amp; Ngày nghỉ</span>
           <div class="adm-slots-grid" id="cfgTimeSlotsGrid"></div>
           <div style="max-width:280px;">
             <label class="set__label" for="cfgBatch2GapDays">Khoảng cách giao Đợt 2 cho gói 4 bữa (ngày)</label>
             <input type="number" class="adm-input" id="cfgBatch2GapDays" min="1" max="14" value="3" />
+          </div>
+
+          <div class="adm-cutoff-box">
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">
+              <span style="font-size:12.5px;font-weight:800;color:#1E1917;">🕒 Bật giờ chốt đơn nhập nguyên liệu tươi (UTC+7)</span>
+              <input type="checkbox" switch class="adm-switch" id="cfgCutoffEnabled" checked />
+            </label>
+            <div class="adm-field-grid2">
+              <div>
+                <label class="set__label" for="cfgCutoffHour">Giờ chốt nhận đơn cho ngày mai</label>
+                <select class="adm-select" id="cfgCutoffHour">
+                  <option value="18">18:00</option>
+                  <option value="19">19:00</option>
+                  <option value="20">20:00</option>
+                  <option value="21">21:00</option>
+                  <option value="22" selected>22:00</option>
+                  <option value="23">23:00</option>
+                </select>
+              </div>
+              <div>
+                <label class="set__label" for="cfgMinDeliveryDate">Mở bán từ ngày (tùy chọn)</label>
+                <input type="date" class="adm-input" id="cfgMinDeliveryDate" />
+              </div>
+            </div>
+            <div>
+              <label class="set__label" for="cfgBlockedDateInput">Khóa ngày nghỉ cụ thể (blockedDates)</label>
+              <div class="adm-blocked-row">
+                <input type="date" class="adm-input" id="cfgBlockedDateInput" style="flex:1;min-width:150px;" />
+                <button type="button" class="adm-icon-btn" id="btnAddBlockedDate" style="padding:8px 14px;border-radius:10px;font-weight:700;">+ Khóa ngày</button>
+              </div>
+              <div class="adm-blocked-chips" id="cfgBlockedDatesList" style="margin-top:8px;"></div>
+            </div>
+            <div>
+              <label class="set__label" for="cfgHolidayNotice">Thông báo nghỉ bếp (tùy chọn, hiện khi có ngày bị khóa)</label>
+              <input type="text" class="adm-input" id="cfgHolidayNotice" maxlength="200" placeholder="VD: Bếp nghỉ Tết dương lịch 01/01, nhận đơn giao lại từ 02/01" />
+            </div>
           </div>
         </div>
 
@@ -5707,13 +5935,14 @@
         <div id="cfgPricingStatus" class="set__hint" style="text-align:center;font-weight:700;min-height:18px;"></div>
       </div>
 
-      <!-- TAB 4: HIỆU QUẢ & HỆ THỐNG -->
+      <!-- TAB 4: HIỆU QUẢ & PHỄU CHUYỂN ĐỔI -->
       <div class="set__pane" id="setPaneStats" role="tabpanel" aria-labelledby="tabBtnStats" hidden>
         <div class="set__sec">
           <div class="adm-toolbar">
             <div class="adm-segmented" role="group" aria-label="Khoảng thời gian báo cáo">
-              <button type="button" class="adm-seg-btn" data-stat-range="7d">7 ngày qua</button>
-              <button type="button" class="adm-seg-btn" data-stat-range="30d">30 ngày qua</button>
+              <button type="button" class="adm-seg-btn" data-stat-range="today">Hôm nay</button>
+              <button type="button" class="adm-seg-btn" data-stat-range="7d">7 ngày</button>
+              <button type="button" class="adm-seg-btn" data-stat-range="30d">30 ngày</button>
               <button type="button" class="adm-seg-btn is-active" data-stat-range="all">Tất cả</button>
             </div>
             <button class="set__refresh-btn" type="button" id="setRefreshStats">
@@ -5722,33 +5951,76 @@
             </button>
           </div>
 
+          <div class="adm-analytics-filters" id="analyticsFiltersBar">
+            <select class="adm-select" id="statFilterSource" aria-label="Lọc theo nguồn traffic">
+              <option value="all">Kênh: Tất cả</option>
+              <option value="tiktok">Kênh: TikTok</option>
+              <option value="instagram">Kênh: Instagram</option>
+              <option value="threads">Kênh: Threads</option>
+              <option value="facebook">Kênh: Facebook</option>
+              <option value="zalo">Kênh: Zalo</option>
+              <option value="google">Kênh: Google</option>
+              <option value="direct">Kênh: Direct</option>
+            </select>
+            <select class="adm-select" id="statFilterLang" aria-label="Lọc theo ngôn ngữ">
+              <option value="all">Ngôn ngữ: Tất cả</option>
+              <option value="vi">Tiếng Việt (VI)</option>
+              <option value="en">English (EN)</option>
+            </select>
+          </div>
+
+          <div class="adm-guard-strip" id="ownerTrackGuardBar">
+            <span id="ownerTrackGuardText">🛡️ Đang ẩn lượt truy cập của máy Chủ Bếp</span>
+            <button type="button" class="adm-guard-toggle-btn" id="btnToggleOwnerTracking">Bật test thử</button>
+          </div>
+
           <div class="set__stat-grid">
+            <div class="set__stat-card">
+              <div class="set__stat-lbl">Khách vào (Phiên thật)</div>
+              <div class="set__stat-num" id="statRealVisitors">0</div>
+              <div class="set__stat-sub">Quay lại: <span id="statReturningPct">0%</span></div>
+            </div>
+            <div class="set__stat-card">
+              <div class="set__stat-lbl">Tỷ lệ chốt đơn (CVR)</div>
+              <div class="set__stat-num" id="statOverallCvr">0%</div>
+              <div class="set__stat-sub"><span id="statPaidOrdersCount">0</span> đơn đã TT</div>
+            </div>
+            <div class="set__stat-card">
+              <div class="set__stat-lbl">Chuyển khoản từ mở QR</div>
+              <div class="set__stat-num" id="statQrToPaidCvr">0%</div>
+              <div class="set__stat-sub"><span id="statQrOpenedSub">0</span> phiên mở QR</div>
+            </div>
             <div class="set__stat-card set__stat-card--highlight">
-              <div class="set__stat-lbl">Doanh thu đã XN</div>
+              <div class="set__stat-lbl">Doanh thu XN &amp; AOV</div>
               <div class="set__stat-num" id="statRevenueConfirmed">0đ</div>
-            </div>
-            <div class="set__stat-card">
-              <div class="set__stat-lbl">Đơn đã thanh toán</div>
-              <div class="set__stat-num" id="statPaidOrdersCount">0</div>
-            </div>
-            <div class="set__stat-card">
-              <div class="set__stat-lbl">Giá trị đơn TB</div>
-              <div class="set__stat-num" id="statAOV">0đ</div>
-            </div>
-            <div class="set__stat-card">
-              <div class="set__stat-lbl">Mâm đã phục vụ</div>
-              <div class="set__stat-num" id="statMealsCount">0</div>
+              <div class="set__stat-sub">TB: <span id="statAOV">0đ</span> · <span id="statMealsCount">0</span> mâm</div>
             </div>
           </div>
 
           <div style="margin-top:14px;">
-            <span class="set__label">Phễu chuyển đổi 3 Ải (dữ liệu tích lũy)</span>
+            <span class="set__label">Phễu chuyển đổi 9 nấc (Phiên duy nhất · Chống nhiễu Admin)</span>
             <div class="funnel-list" id="statFunnelList"></div>
           </div>
 
-          <div style="margin-top:14px;">
-            <span class="set__label">Tỷ trọng gói được chọn (từ đơn thật)</span>
+          <div class="analytics-diagnosis-card is-insufficient" id="statDiagnosisCard">
+            <div class="analytics-diagnosis-title" id="statDiagnosisTitle">Đang phân tích phễu...</div>
+            <div class="analytics-diagnosis-detail" id="statDiagnosisDetail">Đang tổng hợp dữ liệu khách hàng thực tế.</div>
+          </div>
+
+          <div class="adm-breakdown-card">
+            <span class="set__label" style="margin:0;">1. Hiệu quả theo Kênh Marketing</span>
+            <div class="adm-table-wrap" id="statChannelTable"></div>
+          </div>
+
+          <div class="adm-breakdown-card">
+            <span class="set__label" style="margin:0;">2. Nhu cầu Gói (Quan tâm B1 vs Thực sự trả tiền)</span>
+            <div class="adm-table-wrap" id="statPackageDemandTable"></div>
             <div class="mix-bars" id="statPackageMix"></div>
+          </div>
+
+          <div class="adm-breakdown-card">
+            <span class="set__label" style="margin:0;">3. Thiết bị &amp; Ngôn ngữ</span>
+            <div class="adm-table-wrap" id="statDeviceLangTable"></div>
           </div>
         </div>
 
@@ -5926,14 +6198,15 @@
 
   var DISHES = DEFAULT_DISHES.slice();
 
-  /* ================= SITE CONFIG (PRICING MATRIX, TIME SLOTS, FAQ, CONTACT) ================= */
+  /* ================= SITE CONFIG (PRICING MATRIX, TIME SLOTS, CUTOFF, BLOCKED DATES, FAQ, CONTACT) ================= */
   var SITE_CONFIG_KEY = "mamcom_site_config_v1";
   var DEFAULT_SITE_CONFIG = {
+    pricingV2: true,
     pricing: {
       solo2: 69000,
       solo34: 62000,
-      group2: 60000,
-      group34: 54000
+      group2: 59000,
+      group34: 53000
     },
     recommendedMeals: {
       p1: 2,
@@ -5949,6 +6222,13 @@
       { label: "19:30 – 20:30", enabled: true }
     ],
     batch2GapDays: 3,
+    deliverySchedule: {
+      blockedDates: [],
+      minDeliveryDate: "",
+      holidayNotice: "",
+      cutoffEnabled: true,
+      cutoffHour: 22
+    },
     contact: {
       address: "Minh Khai, Bạch Mai, Hà Nội",
       phone: "0965 942 185"
@@ -5973,14 +6253,36 @@
     ]
   };
 
+  function isIsoDateFormat(s) {
+    if (typeof s !== "string") return false;
+    var m = s.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return false;
+    var y = parseInt(m[1], 10);
+    var mo = parseInt(m[2], 10);
+    var d = parseInt(m[3], 10);
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === (mo - 1) && dt.getUTCDate() === d;
+  }
+
   function normalizeSiteConfig(raw) {
     var base = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
     if (!raw || typeof raw !== "object") return base;
     if (raw.pricing && typeof raw.pricing === "object") {
       ["solo2", "solo34", "group2", "group34"].forEach(function(k) {
         var v = parseInt(raw.pricing[k], 10);
-        if (isFinite(v) && v >= 1000 && v <= 5000000) base.pricing[k] = v;
+        if (isFinite(v) && v >= 10000 && v <= 5000000) base.pricing[k] = v;
       });
+      // Auto-upgrade untouched old default matrix (69k/62k + 60k/54k -> 69k/62k + 59k/53k)
+      if (
+        !raw.pricingV2 &&
+        base.pricing.solo2 === 69000 &&
+        base.pricing.solo34 === 62000 &&
+        base.pricing.group2 === 60000 &&
+        base.pricing.group34 === 54000
+      ) {
+        base.pricing.group2 = 59000;
+        base.pricing.group34 = 53000;
+      }
     }
     if (raw.recommendedMeals && typeof raw.recommendedMeals === "object") {
       ["p1", "p2", "p34"].forEach(function(k) {
@@ -5996,6 +6298,43 @@
     }
     var gap = parseInt(raw.batch2GapDays, 10);
     if (isFinite(gap) && gap >= 1 && gap <= 14) base.batch2GapDays = gap;
+
+    var rawSched = (raw.deliverySchedule && typeof raw.deliverySchedule === "object")
+      ? raw.deliverySchedule
+      : {
+          blockedDates: raw.blockedDates,
+          minDeliveryDate: raw.minDeliveryDate,
+          holidayNotice: raw.holidayNotice,
+          cutoffEnabled: raw.cutoffEnabled,
+          cutoffHour: raw.cutoffHour
+        };
+    if (rawSched && typeof rawSched === "object") {
+      if (Array.isArray(rawSched.blockedDates)) {
+        var seenDates = {};
+        base.deliverySchedule.blockedDates = rawSched.blockedDates
+          .map(function(d) { return String(d || "").trim(); })
+          .filter(function(d) {
+            if (!isIsoDateFormat(d) || seenDates[d]) return false;
+            seenDates[d] = true;
+            return true;
+          })
+          .sort();
+      }
+      if (typeof rawSched.minDeliveryDate === "string" && isIsoDateFormat(rawSched.minDeliveryDate.trim())) {
+        base.deliverySchedule.minDeliveryDate = rawSched.minDeliveryDate.trim();
+      }
+      if (typeof rawSched.holidayNotice === "string") {
+        base.deliverySchedule.holidayNotice = rawSched.holidayNotice.trim().slice(0, 240);
+      }
+      if (typeof rawSched.cutoffEnabled === "boolean") {
+        base.deliverySchedule.cutoffEnabled = rawSched.cutoffEnabled;
+      }
+      var ch = parseInt(rawSched.cutoffHour, 10);
+      if (isFinite(ch) && ch >= 18 && ch <= 23) {
+        base.deliverySchedule.cutoffHour = ch;
+      }
+    }
+
     if (raw.contact && typeof raw.contact === "object") {
       if (raw.contact.address) base.contact.address = String(raw.contact.address).trim();
       if (raw.contact.phone) base.contact.phone = String(raw.contact.phone).trim();
@@ -6052,7 +6391,7 @@
       }
       grid.innerHTML = enabledSlots.map(function(s) {
         var active = (typeof appState !== "undefined" && appState.time === s.label) ? " is-active" : "";
-        return '<button type="button" class="time-pill' + active + '" data-time-slot="' + s.label.replace(/"/g, "&quot;") + '">' + s.label + '</button>';
+        return '<button type="button" class="time-pill' + active + '" data-time-slot="' + escAttr(s.label) + '">' + escHtml(s.label) + '</button>';
       }).join("");
     }
     var b2Grid = document.getElementById("batch2TimeGrid");
@@ -6064,7 +6403,7 @@
       var effB2 = (appState && (appState.batch2Time || appState.time)) || "";
       b2Grid.innerHTML = enabledSlots.map(function(s) {
         var active = (effB2 && effB2 === s.label) ? " is-active" : "";
-        return '<button type="button" class="batch2-time-pill' + active + '" data-batch2-time="' + s.label.replace(/"/g, "&quot;") + '">' + s.label + '</button>';
+        return '<button type="button" class="batch2-time-pill' + active + '" data-batch2-time="' + escAttr(s.label) + '">' + escHtml(s.label) + '</button>';
       }).join("");
     }
     var qaItems = document.querySelectorAll("#qaSection .qa-item");
@@ -6296,42 +6635,62 @@
     return parseInt(rec.p34, 10) || 4;
   }
 
-  function computePricing(people, meals, customPrices) {
-    var n = parseInt(people, 10) || 2;
-    var m = parseInt(meals, 10) || 3;
-    var pr = customPrices || (siteConfig && siteConfig.pricing) || DEFAULT_SITE_CONFIG.pricing;
-    var solo2 = parseInt(pr.solo2, 10) || 69000;
-    var solo34 = parseInt(pr.solo34, 10) || 62000;
-    var group2 = parseInt(pr.group2, 10) || 60000;
-    var group34 = parseInt(pr.group34, 10) || 54000;
+  function calcPackageMetrics(people, meals, pricing) {
+    var n = Math.min(4, Math.max(1, parseInt(people, 10) || 2));
+    var m = (meals === 2 || meals === 3 || meals === 4) ? meals : (parseInt(meals, 10) || 3);
+    if (m !== 2 && m !== 3 && m !== 4) m = 3;
+    var pr = pricing || (siteConfig && siteConfig.pricing) || DEFAULT_SITE_CONFIG.pricing;
+    var solo2 = parseInt(pr.solo2, 10) || DEFAULT_SITE_CONFIG.pricing.solo2;
+    var solo34 = parseInt(pr.solo34, 10) || DEFAULT_SITE_CONFIG.pricing.solo34;
+    var group2 = parseInt(pr.group2, 10) || DEFAULT_SITE_CONFIG.pricing.group2;
+    var group34 = parseInt(pr.group34, 10) || DEFAULT_SITE_CONFIG.pricing.group34;
 
     if (n === 1) {
       var unit1 = (m === 2) ? solo2 : solo34;
-      var save1 = (m === 2) ? 0 : Math.max(0, (solo2 - solo34) * m);
-      var pct1 = (m === 2 || solo2 <= solo34) ? 0 : Math.round(((solo2 - solo34) / solo2) * 100);
+      var servings1 = m;
+      var total1 = unit1 * servings1;
+      var save1 = (m === 2) ? 0 : Math.max(0, (solo2 - unit1) * servings1);
+      var pct1 = (m === 2 || solo2 <= unit1) ? 0 : Math.round(((solo2 - unit1) / solo2) * 100);
       return {
-        total: unit1 * m,
-        perMeal: unit1,
-        perPerson: unit1,
-        save: save1,
+        unitPrice: unit1,
+        baseUnitPrice: solo2,
+        totalPrice: total1,
+        savings: save1,
         discountPct: pct1,
-        servings: m,
-        badge: "",
-        freeshipLabel: m === 4 ? "Freeship 2 lần" : "Freeship"
+        servings: servings1
       };
     }
 
     var unitG = (m === 2) ? group2 : group34;
-    var servings = n * m;
-    var saveG = (m === 2) ? 0 : Math.max(0, (group2 - group34) * servings);
-    var pctG = (m === 2 || group2 <= group34) ? 0 : Math.round(((group2 - group34) / group2) * 100);
+    var servingsG = n * m;
+    var totalG = unitG * servingsG;
+    var saveG = (m === 2) ? 0 : Math.max(0, (group2 - unitG) * servingsG);
+    var pctG = (m === 2 || group2 <= unitG) ? 0 : Math.round(((group2 - unitG) / group2) * 100);
     return {
-      total: unitG * servings,
-      perMeal: unitG * n,
-      perPerson: unitG,
-      save: saveG,
+      unitPrice: unitG,
+      baseUnitPrice: group2,
+      totalPrice: totalG,
+      savings: saveG,
       discountPct: pctG,
-      servings: servings,
+      servings: servingsG
+    };
+  }
+
+  function computePricing(people, meals, customPrices) {
+    var n = parseInt(people, 10) || 2;
+    var m = parseInt(meals, 10) || 3;
+    var metrics = calcPackageMetrics(n, m, customPrices);
+    return {
+      total: metrics.totalPrice,
+      totalPrice: metrics.totalPrice,
+      perMeal: metrics.unitPrice * n,
+      perPerson: metrics.unitPrice,
+      unitPrice: metrics.unitPrice,
+      baseUnitPrice: metrics.baseUnitPrice,
+      save: metrics.savings,
+      savings: metrics.savings,
+      discountPct: metrics.discountPct,
+      servings: metrics.servings,
       badge: "",
       freeshipLabel: m === 4 ? "Freeship 2 lần" : "Freeship"
     };
@@ -6519,10 +6878,10 @@
       freeship2x: "Freeship 2 lần",
       discountPrefix: "Giảm",
       pctOffText: "Giảm {pct}%",
-      upsellOffer: "💡 Chọn 3 bữa để giảm {pct}% (Tiết kiệm <strong class=\"upsell-save\">{save}</strong>)",
+      upsellOffer: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%)",
       upsellGeneric: "💡 Chọn 3 bữa để nhận ưu đãi",
       upsellBtn: "Chọn 3 bữa",
-      unlockedPrefix: "✓ Đã giảm {pct}% — Tiết kiệm <strong>{save}</strong> · ",
+      unlockedPrefix: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%) · ",
       unlockedSimple: "✓ ",
       btnStep1Next: "Chọn món ngay →",
       btnStep2Back: "← Đổi gói",
@@ -6567,6 +6926,11 @@
       lblDate: "Ngày nhận hàng *",
       lblDateBatch1: "Ngày nhận hàng (Đợt 1) *",
       tomorrowWord: "Ngày mai",
+      earliestWord: "Sớm nhất",
+      cutoffBefore: "🕒 Đặt trước {hour}:00 hôm nay (còn {h}g {m}p) để bếp kịp chọn nguyên liệu tươi giao ngày mai.",
+      cutoffAfter: "🕒 Đã qua {hour}:00 chốt đồ tươi cho ngày mai — đơn mới sẽ được sơ chế tươi giao từ {date}.",
+      toastDateBlocked: "Ngày này bếp nghỉ hoặc đã qua giờ chốt, đã chuyển sang ngày giao hợp lệ sớm nhất!",
+      toastPriceMismatchReload: "Giá đơn hàng hoặc lịch giao vừa được cập nhật, vui lòng kiểm tra lại nhé!",
       btnDateCustom: "Chọn ngày khác",
       trip2TitleText: "Giao tươi đợt 2 (2 bữa sau)",
       trip2BadgeText: "Freeship",
@@ -6738,10 +7102,10 @@
       freeship2x: "2× Free delivery",
       discountPrefix: "Save",
       pctOffText: "{pct}% off",
-      upsellOffer: "💡 Pick 3 meals for {pct}% off (Save <strong class=\"upsell-save\">{save}</strong>)",
+      upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off)",
       upsellGeneric: "💡 Pick 3 meals to unlock savings",
       upsellBtn: "Pick 3 meals",
-      unlockedPrefix: "✓ {pct}% off applied — Save <strong>{save}</strong> · ",
+      unlockedPrefix: "✓ Save <strong>{save}</strong> ({pct}% off) · ",
       unlockedSimple: "✓ ",
       btnStep1Next: "Pick your dishes →",
       btnStep2Back: "← Change plan",
@@ -6786,6 +7150,11 @@
       lblDate: "Delivery date *",
       lblDateBatch1: "Delivery date (Batch 1) *",
       tomorrowWord: "Tomorrow",
+      earliestWord: "Earliest",
+      cutoffBefore: "🕒 Order before {hour}:00 today ({h}h {m}m left) for fresh delivery tomorrow.",
+      cutoffAfter: "🕒 Past {hour}:00 cutoff for tomorrow — new orders are prepped fresh starting {date}.",
+      toastDateBlocked: "This date is blocked or past cutoff — switched to the earliest available delivery date!",
+      toastPriceMismatchReload: "Pricing or delivery availability was just updated — please review before paying!",
       btnDateCustom: "Pick another date",
       trip2TitleText: "Batch 2 · Next 2 fresh meals",
       trip2BadgeText: "Free delivery",
@@ -6958,6 +7327,24 @@
 
   function getLocalizedFaq(entry, idx) {
     if (!entry) return { q: "", a: "" };
+    if (idx === 3) {
+      var m1 = calcPackageMetrics(2, 3, siteConfig && siteConfig.pricing);
+      var m34 = m1.baseUnitPrice > m1.unitPrice ? (m1.baseUnitPrice - m1.unitPrice) : 6000;
+      var defVi = DEFAULT_SITE_CONFIG.faq[3];
+      var isDef = (String(entry.q || "").trim() === defVi.q && String(entry.a || "").trim() === defVi.a);
+      if (isDef) {
+        if (currentLang === "en") {
+          return {
+            q: "What are the perks of 3-meal or 4-meal plans?",
+            a: "Both 3-meal and 4-meal plans save " + m1.discountPct + "% (from " + m34.toLocaleString("en-US") + "đ/person/meal) and come with free delivery across Hanoi."
+          };
+        }
+        return {
+          q: defVi.q,
+          a: "Gói 3 hoặc 4 bữa được giảm " + m1.discountPct + "% (tiết kiệm từ " + m34.toLocaleString("vi-VN") + "đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội."
+        };
+      }
+    }
     if (currentLang !== "en") return entry;
     var tr = FAQ_TRANSLATIONS[idx];
     if (tr && (String(entry.q || "").trim() === tr.vq || String(entry.a || "").trim() === tr.va)) {
@@ -7108,7 +7495,7 @@
     if (btnPay) {
       var priceSpan = document.getElementById("btnSubmitPrice");
       var priceTxt = priceSpan ? priceSpan.textContent : "";
-      btnPay.innerHTML = t("btnPayPrefix") + '<span id="btnSubmitPrice">' + priceTxt + '</span>';
+      btnPay.innerHTML = t("btnPayPrefix") + '<span id="btnSubmitPrice">' + escHtml(priceTxt) + '</span>';
     }
     var mTrust = document.querySelector(".micro-trust-line");
     if (mTrust) mTrust.textContent = t("step3MicroTrust");
@@ -7292,6 +7679,19 @@
   var lastInstantPollTs = 0;
   var lastMixedSignature = "";
 
+  var _sessionIsReturning = (function() {
+    try {
+      var sVal = sessionStorage.getItem("mc_funnel_ret_v1");
+      if (sVal === "1") return true;
+      if (sVal === "0") return false;
+      var hadPrior = Boolean(localStorage.getItem("mamcom.visitor.v1") || localStorage.getItem("mamcom.returning.v1"));
+      sessionStorage.setItem("mc_funnel_ret_v1", hadPrior ? "1" : "0");
+      return hadPrior;
+    } catch (e) {
+      return false;
+    }
+  })();
+
   var appState = {
     currentStep: 1,
     people: 2,
@@ -7364,17 +7764,17 @@
       if ([2, 3, 4].indexOf(parseInt(d.meals, 10)) !== -1) {
         appState.meals = parseInt(d.meals, 10);
       }
-      var tomorrowISO = getTomorrowISO();
-      if (typeof d.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && d.date >= tomorrowISO) {
+      var earliestISO = getEarliestAvailableDate();
+      if (typeof d.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && d.date >= earliestISO && !isDateBlockedClient(d.date)) {
         appState.date = d.date;
-        appState.dateMode = (d.dateMode === "custom" && d.date > tomorrowISO) ? "custom" : "tomorrow";
+        appState.dateMode = (d.dateMode === "custom" && d.date > earliestISO) ? "custom" : "tomorrow";
         var candidate2D = d.batch2Date || d.date2;
-        if (typeof candidate2D === "string" && /^\d{4}-\d{2}-\d{2}$/.test(candidate2D) && candidate2D > d.date) {
+        if (typeof candidate2D === "string" && /^\d{4}-\d{2}-\d{2}$/.test(candidate2D) && candidate2D > d.date && !isDateBlockedClient(candidate2D)) {
           appState.date2 = candidate2D;
           appState.batch2Date = candidate2D;
         }
       } else {
-        appState.date = tomorrowISO;
+        appState.date = earliestISO;
         appState.dateMode = "tomorrow";
         appState.date2 = "";
         appState.batch2Date = "";
@@ -7587,7 +7987,7 @@
     return formatDateLocalized(isoStr, currentLang, "short");
   }
 
-  appState.date = getTomorrowISO();
+  appState.date = getEarliestAvailableDate();
 
   var lastPricingKey = "";
   var prevSlotsCount = 0;
@@ -7673,14 +8073,94 @@
     return y + "-" + m + "-" + d;
   }
 
+  function getVietnamNowParts() {
+    try {
+      var now = new Date();
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+      var map = {};
+      parts.forEach(function(p) { map[p.type] = p.value; });
+      if (map.year && map.month && map.day) {
+        var hr = parseInt(map.hour || "0", 10);
+        if (hr === 24) hr = 0;
+        return {
+          ymd: map.year + "-" + map.month + "-" + map.day,
+          hour: isNaN(hr) ? 0 : hr,
+          minute: parseInt(map.minute || "0", 10) || 0
+        };
+      }
+    } catch (e) {}
+    var vnDt = new Date(Date.now() + 7 * 3600 * 1000);
+    return {
+      ymd: vnDt.getUTCFullYear() + "-" + String(vnDt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(vnDt.getUTCDate()).padStart(2, "0"),
+      hour: vnDt.getUTCHours(),
+      minute: vnDt.getUTCMinutes()
+    };
+  }
+
   function getTomorrowISO() {
-    var cal = resolvePlainCalendarDate(Date.now() + 86400000);
-    if (cal) {
-      return cal.y + "-" + String(cal.m).padStart(2, "0") + "-" + String(cal.d).padStart(2, "0");
+    var vn = getVietnamNowParts();
+    return addDaysISO(vn.ymd, 1);
+  }
+
+  function getDeliveryScheduleConfig() {
+    var ds = (siteConfig && siteConfig.deliverySchedule) || DEFAULT_SITE_CONFIG.deliverySchedule;
+    return {
+      blockedDates: Array.isArray(ds.blockedDates) ? ds.blockedDates : [],
+      minDeliveryDate: (typeof ds.minDeliveryDate === "string") ? ds.minDeliveryDate.trim() : "",
+      holidayNotice: (typeof ds.holidayNotice === "string") ? ds.holidayNotice.trim() : "",
+      cutoffEnabled: ds.cutoffEnabled !== false,
+      cutoffHour: (function() {
+        var h = parseInt(ds.cutoffHour, 10);
+        return (isFinite(h) && h >= 18 && h <= 23) ? h : 22;
+      })()
+    };
+  }
+
+  function getEarliestAvailableDate() {
+    var vn = getVietnamNowParts();
+    var sched = getDeliveryScheduleConfig();
+    var offsetDays = (sched.cutoffEnabled && vn.hour >= sched.cutoffHour) ? 2 : 1;
+    var candidate = addDaysISO(vn.ymd, offsetDays);
+    if (sched.minDeliveryDate && isIsoDateFormat(sched.minDeliveryDate) && sched.minDeliveryDate > candidate) {
+      candidate = sched.minDeliveryDate;
     }
-    var dt = new Date();
-    dt.setDate(dt.getDate() + 1);
-    return toLocalISODate(dt);
+    var blockedSet = {};
+    sched.blockedDates.forEach(function(d) { blockedSet[d] = true; });
+    for (var i = 0; i < 90; i++) {
+      if (!blockedSet[candidate]) return candidate;
+      candidate = addDaysISO(candidate, 1);
+    }
+    return candidate;
+  }
+
+  function isDateBlockedClient(isoStr) {
+    if (!isIsoDateFormat(isoStr)) return true;
+    if (isoStr < getEarliestAvailableDate()) return true;
+    var sched = getDeliveryScheduleConfig();
+    return sched.blockedDates.indexOf(isoStr) !== -1;
+  }
+
+  function resolveNextValidDate(isoStr, floorISO) {
+    var earliest = getEarliestAvailableDate();
+    var candidate = (isoStr && isIsoDateFormat(isoStr)) ? isoStr : earliest;
+    if (candidate < earliest) candidate = earliest;
+    if (floorISO && isIsoDateFormat(floorISO) && candidate < floorISO) candidate = floorISO;
+    var sched = getDeliveryScheduleConfig();
+    var blockedSet = {};
+    sched.blockedDates.forEach(function(d) { blockedSet[d] = true; });
+    for (var i = 0; i < 90; i++) {
+      if (!blockedSet[candidate]) return candidate;
+      candidate = addDaysISO(candidate, 1);
+    }
+    return candidate;
   }
 
   function addDaysISO(isoStr, days) {
@@ -7899,12 +8379,13 @@
         var locDish = getLocalizedDish(dish);
         var dishName = locDish.name || t("slotTitleDefault");
         slotsHtml += '<div class="meal-slot is-filled' + (isNewSlot ? ' is-popping' : '') + '">';
-        if (dish && dish.img) {
-          slotsHtml += '  <span class="meal-slot-thumb"><img src="' + dish.img + '" alt="' + dishName.replace(/"/g, "&quot;") + '" /></span>';
+        var safeSlotImg = safeMediaUrl(dish && dish.img);
+        if (safeSlotImg) {
+          slotsHtml += '  <span class="meal-slot-thumb"><img src="' + escAttr(safeSlotImg) + '" alt="' + escAttr(dishName) + '" /></span>';
         } else {
-          slotsHtml += '  <span>' + ((dish && dish.emoji) || "🍱") + '</span>';
+          slotsHtml += '  <span>' + escHtml((dish && dish.emoji) || "🍱") + '</span>';
         }
-        slotsHtml += '  <button type="button" class="meal-slot-remove" data-slot-remove="' + dishIdx + '" title="' + t("slotRemoveTitle") + '">×</button>';
+        slotsHtml += '  <button type="button" class="meal-slot-remove" data-slot-remove="' + dishIdx + '" title="' + escAttr(t("slotRemoveTitle")) + '">×</button>';
         slotsHtml += '</div>';
       } else {
         slotsHtml += '<div class="meal-slot">' + (s + 1) + '</div>';
@@ -7964,12 +8445,13 @@
       var mixClass = (mixRank >= 0) ? " is-just-mixed" : "";
       var mixStyle = (mixRank >= 0) ? (' style="animation-delay:' + (mixRank * 50) + 'ms;"') : "";
 
+      var safeCardImg = safeMediaUrl(imgSrc);
       html += '<div class="dish-card ' + (isSelected ? 'is-selected' : '') + mixClass + '"' + mixStyle + ' data-dish-index="' + i + '">';
       html += '  <div class="dish-img-box tile__media">';
-      if (imgSrc) {
-        html += '    <img class="dish-img" src="' + imgSrc + '" alt="' + dishDisplayName.replace(/"/g, "&quot;") + '" loading="lazy" />';
+      if (safeCardImg) {
+        html += '    <img class="dish-img" src="' + escAttr(safeCardImg) + '" alt="' + escAttr(dishDisplayName) + '" loading="lazy" />';
       } else {
-        html += '    <div style="font-size:52px;display:flex;align-items:center;justify-content:center;height:100%;">' + (dish.emoji || '🍽️') + '</div>';
+        html += '    <div style="font-size:52px;display:flex;align-items:center;justify-content:center;height:100%;">' + escHtml(dish.emoji || '🍽️') + '</div>';
       }
       if (isSelected) {
         html += '    <span class="dish-qty-badge">×' + count + '</span>';
@@ -8049,10 +8531,10 @@
     if (chipsBox) {
       var dishesNames = getSelectedDishesNames(currentLang === "en");
       if (dishesNames.length === 0) {
-        chipsBox.innerHTML = '<span style="font-size:12px;color:#78716C;font-style:italic;">' + t("noDishesYet") + '</span>';
+        chipsBox.innerHTML = '<span style="font-size:12px;color:#78716C;font-style:italic;">' + escHtml(t("noDishesYet")) + '</span>';
       } else {
         chipsBox.innerHTML = dishesNames.map(function(n) {
-          return '<span class="summary-dish-chip">🍱 ' + n + '</span>';
+          return '<span class="summary-dish-chip">🍱 ' + escHtml(n) + '</span>';
         }).join("");
       }
     }
@@ -8094,23 +8576,25 @@
       if (shouldPopPriceThisRender) triggerPopAnim(btnSubmitPrice, "is-price-pop");
     }
 
-    // Quick Date Pills & Native Date Input Sync
+    // Quick Date Pills & Cutoff / Blocked Dates Sync
     if (appState.dateMode !== "tomorrow" && appState.dateMode !== "custom") {
       appState.dateMode = "tomorrow";
     }
     var tomorrowISO = getTomorrowISO();
+    var earliestISO = getEarliestAvailableDate();
     var btnTomorrow = document.getElementById("btnDateTomorrow");
     var btnCustom = document.getElementById("btnDateCustom");
     if (btnTomorrow) {
-      btnTomorrow.innerHTML = escHtml(t("tomorrowWord")) + ' <span style="white-space:nowrap;">(' + escHtml(formatDateLocalized(tomorrowISO, currentLang, "short")) + ')</span>';
+      var pillWord = (earliestISO === tomorrowISO) ? t("tomorrowWord") : t("earliestWord");
+      btnTomorrow.innerHTML = escHtml(pillWord) + ' <span style="white-space:nowrap;">(' + escHtml(formatDateLocalized(earliestISO, currentLang, "short")) + ')</span>';
       btnTomorrow.classList.toggle("is-active", appState.dateMode === "tomorrow");
     }
     if (btnCustom) {
       btnCustom.classList.toggle("is-active", appState.dateMode === "custom");
     }
 
-    if (appState.dateMode === "tomorrow") {
-      appState.date = tomorrowISO;
+    if (appState.dateMode === "tomorrow" || !appState.date || isDateBlockedClient(appState.date)) {
+      appState.date = earliestISO;
     }
 
     var customDateWrap = document.getElementById("customDateWrap");
@@ -8124,9 +8608,44 @@
 
     var cDateInp = document.getElementById("cDate");
     if (cDateInp) {
-      cDateInp.min = tomorrowISO;
+      cDateInp.min = earliestISO;
       if (appState.date && cDateInp.value !== appState.date) {
         cDateInp.value = appState.date;
+      }
+    }
+
+    var cutoffBox = document.getElementById("cutoffReassuranceBox");
+    if (cutoffBox) {
+      var schedCfg = getDeliveryScheduleConfig();
+      var vnNow = getVietnamNowParts();
+      var hasHolidayBlock = Boolean(
+        schedCfg.holidayNotice &&
+        ((schedCfg.minDeliveryDate && schedCfg.minDeliveryDate > tomorrowISO) || schedCfg.blockedDates.indexOf(tomorrowISO) !== -1)
+      );
+      if (hasHolidayBlock) {
+        cutoffBox.className = "cutoff-reassurance is-past";
+        cutoffBox.textContent = "📅 " + schedCfg.holidayNotice;
+        cutoffBox.hidden = false;
+      } else if (schedCfg.cutoffEnabled) {
+        if (vnNow.hour < schedCfg.cutoffHour && earliestISO === tomorrowISO) {
+          var minsLeft = Math.max(1, (schedCfg.cutoffHour * 60) - (vnNow.hour * 60 + vnNow.minute));
+          var hrsLeft = Math.floor(minsLeft / 60);
+          var remMins = minsLeft % 60;
+          cutoffBox.className = "cutoff-reassurance";
+          cutoffBox.textContent = t("cutoffBefore", { hour: schedCfg.cutoffHour, h: hrsLeft, m: remMins });
+          cutoffBox.hidden = false;
+        } else if (vnNow.hour >= schedCfg.cutoffHour) {
+          cutoffBox.className = "cutoff-reassurance is-past";
+          cutoffBox.textContent = t("cutoffAfter", {
+            hour: schedCfg.cutoffHour,
+            date: formatDateLocalized(earliestISO, currentLang, "short")
+          });
+          cutoffBox.hidden = false;
+        } else {
+          cutoffBox.hidden = true;
+        }
+      } else {
+        cutoffBox.hidden = true;
       }
     }
 
@@ -8147,10 +8666,10 @@
     var cDate2Inp = document.getElementById("cDate2");
     var gapDays = getBatch2GapDays();
     if (isSplit4Plan && appState.date) {
-      var minD2 = addDaysISO(appState.date, 1);
+      var minD2 = resolveNextValidDate(addDaysISO(appState.date, 1), addDaysISO(appState.date, 1));
       var candidate2 = appState.batch2Date || appState.date2;
-      if (!candidate2 || candidate2 <= appState.date) {
-        candidate2 = addDaysISO(appState.date, gapDays);
+      if (!candidate2 || candidate2 <= appState.date || isDateBlockedClient(candidate2)) {
+        candidate2 = resolveNextValidDate(addDaysISO(appState.date, gapDays), minD2);
       }
       appState.date2 = candidate2;
       appState.batch2Date = candidate2;
@@ -8258,7 +8777,7 @@
         dishListEl.innerHTML = '<div style="font-size:12.5px;color:#78716C;font-style:italic;">Chưa chọn món nào</div>';
       } else {
         dishListEl.innerHTML = dishesNames.map(function(n) {
-          return '<div class="sidebar-dish-item"><span>🍱 ' + n + '</span></div>';
+          return '<div class="sidebar-dish-item"><span>🍱 ' + escHtml(n) + '</span></div>';
         }).join("");
       }
     }
@@ -8933,6 +9452,11 @@
     if (stepScan) stepScan.style.display = "none";
     if (stepSuccess) stepSuccess.style.display = "block";
 
+    trackWizardFunnel("paid", {
+      amount: Number(snap.total) || currentPayAmount || 0,
+      meta: { order_id: cleanOrderCode }
+    });
+
     showToast(t("succToast", { code: cleanOrderCode }));
   }
 
@@ -8952,7 +9476,7 @@
         sb.rpc("get_order_status", { p_order_id: orderId })
           .then(function(res) {
             var st = res && res.data;
-            if (st === "confirmed" || st === "done") {
+            if (st === "confirmed" || st === "preparing" || st === "prepping" || st === "done" || st === "completed") {
               triggerSuccessPayment();
             }
           })
@@ -8960,7 +9484,7 @@
             sb.from("orders").select("status").eq("id", orderId).maybeSingle()
               .then(function(r) {
                 var st2 = r && r.data && r.data.status;
-                if (st2 === "confirmed" || st2 === "done") {
+                if (st2 === "confirmed" || st2 === "preparing" || st2 === "prepping" || st2 === "done" || st2 === "completed") {
                   triggerSuccessPayment();
                 }
               }).catch(function(){});
@@ -8970,7 +9494,7 @@
         fetch(statusApiBase + "?orderId=" + encodeURIComponent(orderId))
           .then(function(r) { return r.ok ? r.json() : null; })
           .then(function(d) {
-            if (d && (d.status === "confirmed" || d.status === "done" || d.payosStatus === "PAID")) {
+            if (d && (d.status === "confirmed" || d.status === "preparing" || d.status === "prepping" || d.status === "done" || d.status === "completed" || d.payosStatus === "PAID")) {
               triggerSuccessPayment();
             }
           })
@@ -8994,7 +9518,7 @@
             filter: "id=eq." + orderId
           }, function(payload) {
             var st = payload && payload.new && payload.new.status;
-            if ((st === "confirmed" || st === "done") && isPaymentModalActive && !isPaymentSuccessTriggered) {
+            if ((st === "confirmed" || st === "preparing" || st === "prepping" || st === "done" || st === "completed") && isPaymentModalActive && !isPaymentSuccessTriggered) {
               triggerSuccessPayment();
             }
           })
@@ -9078,12 +9602,19 @@
 
     var cDateInp = document.getElementById("cDate");
     var dateVal = (appState.dateMode === "custom" && cDateInp) ? cDateInp.value.trim() : (appState.date || (cDateInp ? cDateInp.value.trim() : ""));
-    var minD = getTomorrowISO();
-    if (!dateVal || dateVal < minD) {
+    var minD = getEarliestAvailableDate();
+    if (!dateVal || dateVal < minD || isDateBlockedClient(dateVal)) {
+      var nextValid = resolveNextValidDate(dateVal || minD, minD);
       appState.dateMode = "custom";
+      appState.date = nextValid;
+      if (cDateInp) {
+        cDateInp.min = minD;
+        cDateInp.value = nextValid;
+      }
       var cw = document.getElementById("customDateWrap");
       if (cw) cw.style.display = "block";
-      flagInputError(cDateInp, t("toastErrDate"));
+      flagInputError(cDateInp, t("toastDateBlocked"));
+      renderStep3Summary();
       return;
     } else if (cDateInp) {
       cDateInp.classList.remove("is-error", "is-shake");
@@ -9117,7 +9648,6 @@
     var noteInput = document.getElementById("cNote");
     appState.note = noteInput ? noteInput.value.trim() : "";
     saveDraft();
-    trackWizardFunnel("qr_opened");
     isCreatingPayment = true;
     isSubmittingOrder = true;
     var openBtn = document.getElementById("btnOpenVietQR");
@@ -9378,6 +9908,7 @@
 
       sendTelegramOrder(activeOrderSnapshot, false);
       startPaymentStatusWatchers(finalOrderId);
+      trackWizardFunnel("qr_opened", { meta: { order_id: finalOrderId } });
     }
 
     var payosEndpoint = (window.location && window.location.origin && window.location.origin.indexOf("http") === 0 && window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost")
@@ -9390,10 +9921,22 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           orderId: initialOrderCode,
+          people: appState.people,
+          meals: appState.meals,
           amount: exactTotalAmount,
-          description: initialOrderCode
+          description: initialOrderCode,
+          deliveryDate: appState.date,
+          deliveryDate2: d2ISO || undefined
         })
       }).then(function(res) {
+        if (res.status === 400) {
+          return res.json().catch(function() { return {}; }).then(function(errBody) {
+            var e = new Error((errBody && errBody.error) || "PayOS HTTP 400");
+            e.isValidationReject = true;
+            e.code = errBody && errBody.code;
+            throw e;
+          });
+        }
         if (!res.ok) throw new Error("PayOS HTTP " + res.status);
         return res.json();
       }).then(function(data) {
@@ -9402,9 +9945,10 @@
       });
     }
 
-    // Tự động thử gọi lại 1 lần nếu PayOS lỗi; nếu vẫn lỗi mới chuyển sang hướng dẫn MB 2258228668 minh bạch
+    // Tự động thử gọi lại 1 lần nếu PayOS lỗi; nếu server từ chối giá/ngày (HTTP 400) thì dừng mở QR & cập nhật lại trang
     requestPayosCreateOnce()
       .catch(function(firstErr) {
+        if (firstErr && firstErr.isValidationReject) throw firstErr;
         console.warn("PayOS create-payment attempt 1 failed, retrying once:", firstErr);
         return requestPayosCreateOnce();
       })
@@ -9424,6 +9968,23 @@
         );
       })
       .catch(function(err) {
+        if (err && err.isValidationReject) {
+          isCreatingPayment = false;
+          isSubmittingOrder = false;
+          if (openBtn) openBtn.disabled = false;
+          closeVietQRModal();
+          showToast(err.message || t("toastPriceMismatchReload"), 4200, true);
+          if (typeof sharedStore !== "undefined" && typeof sharedStore.getSiteConfig === "function") {
+            sharedStore.getSiteConfig().then(function(remoteCfg) {
+              if (remoteCfg) {
+                saveSiteConfigLocal(remoteCfg);
+                applySiteConfigToCustomerUI();
+                syncUI();
+              }
+            }).catch(function() {});
+          }
+          return;
+        }
         console.warn("PayOS create-payment fallback after retry:", err);
         if (!isPaymentModalActive) {
           isCreatingPayment = false;
@@ -9443,6 +10004,9 @@
       if (inpId === "cName") {
         hasTypedStep3Name = inp.value.trim().length > 0;
       }
+      if (inp.value.trim().length > 0) {
+        trackWizardFunnel("step3_form_start");
+      }
       appState[inpId === "cName" ? "name" : inpId === "cPhone" ? "phone" : inpId === "cAddress" ? "address" : "note"] = inp.value;
       inp.classList.remove("is-error", "is-shake");
       if (inpId !== "cNote") saveDraft();
@@ -9451,21 +10015,23 @@
 
   var cDateEl = document.getElementById("cDate");
   if (cDateEl) {
-    cDateEl.min = getTomorrowISO();
-    cDateEl.value = appState.date || getTomorrowISO();
+    cDateEl.min = getEarliestAvailableDate();
+    cDateEl.value = appState.date || getEarliestAvailableDate();
     cDateEl.addEventListener("change", function() {
-      var minIso = getTomorrowISO();
+      trackWizardFunnel("step3_form_start");
+      var minIso = getEarliestAvailableDate();
       var chosen = cDateEl.value || minIso;
-      if (chosen < minIso) {
-        chosen = minIso;
-        cDateEl.value = minIso;
-        showToast(t("toastDateMin"));
+      if (chosen < minIso || isDateBlockedClient(chosen)) {
+        chosen = resolveNextValidDate(chosen, minIso);
+        cDateEl.value = chosen;
+        showToast(chosen < minIso ? t("toastDateMin") : t("toastDateBlocked"));
       }
       appState.dateMode = "custom";
       appState.date = chosen;
       cDateEl.classList.remove("is-error", "is-shake");
       if (appState.meals === 4 && appState.date) {
-        var nextB2 = addDaysISO(appState.date, getBatch2GapDays());
+        var minAfter1 = resolveNextValidDate(addDaysISO(appState.date, 1), addDaysISO(appState.date, 1));
+        var nextB2 = resolveNextValidDate(addDaysISO(appState.date, getBatch2GapDays()), minAfter1);
         appState.date2 = nextB2;
         appState.batch2Date = nextB2;
       }
@@ -9477,11 +10043,14 @@
   var cDate2El = document.getElementById("cDate2");
   if (cDate2El) {
     cDate2El.addEventListener("change", function() {
-      var minD2 = appState.date ? addDaysISO(appState.date, 1) : addDaysISO(getTomorrowISO(), 1);
+      trackWizardFunnel("step3_form_start");
+      var baseFloor = appState.date ? addDaysISO(appState.date, 1) : addDaysISO(getEarliestAvailableDate(), 1);
+      var minD2 = resolveNextValidDate(baseFloor, baseFloor);
       var chosen2 = cDate2El.value || minD2;
-      if (chosen2 < minD2) {
-        chosen2 = minD2;
-        cDate2El.value = minD2;
+      if (chosen2 < minD2 || isDateBlockedClient(chosen2)) {
+        chosen2 = resolveNextValidDate(chosen2, minD2);
+        cDate2El.value = chosen2;
+        showToast(t("toastDateBlocked"));
       }
       appState.date2 = chosen2;
       appState.batch2Date = chosen2;
@@ -9490,13 +10059,121 @@
     });
   }
 
-  function trackWizardFunnel(evtName) {
+  function getFunnelSessionId() {
+    var key = "mc_funnel_sid_v1";
     try {
+      var existing = sessionStorage.getItem(key);
+      if (existing && /^[A-Za-z0-9_.:-]{8,120}$/.test(existing)) return existing;
+      var gen = (typeof crypto !== "undefined" && crypto && typeof crypto.randomUUID === "function")
+        ? crypto.randomUUID()
+        : ("mc-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10));
+      sessionStorage.setItem(key, gen);
+      return gen;
+    } catch (e) {
+      return "mc-" + Date.now().toString(36);
+    }
+  }
+
+  function detectTrafficSource() {
+    var cacheKey = "mc_funnel_src_v1";
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var utm = (params.get("utm_source") || "").trim().toLowerCase();
+      if (utm) {
+        var normUtm = "direct";
+        if (utm.indexOf("tiktok") !== -1 || utm === "tt") normUtm = "tiktok";
+        else if (utm.indexOf("instagram") !== -1 || utm === "ig") normUtm = "instagram";
+        else if (utm.indexOf("thread") !== -1) normUtm = "threads";
+        else if (utm.indexOf("facebook") !== -1 || utm === "fb") normUtm = "facebook";
+        else if (utm.indexOf("zalo") !== -1) normUtm = "zalo";
+        else if (utm.indexOf("google") !== -1 || utm === "gg") normUtm = "google";
+        sessionStorage.setItem(cacheKey, normUtm);
+        return normUtm;
+      }
+      if (params.get("fbclid")) {
+        sessionStorage.setItem(cacheKey, "facebook");
+        return "facebook";
+      }
+      var stored = sessionStorage.getItem(cacheKey);
+      if (stored) return stored;
+    } catch (e) {}
+
+    var refUa = ((document.referrer || "") + " " + (navigator.userAgent || "")).toLowerCase();
+    var detected = "direct";
+    if (/tiktok|bytedance|musical_ly/.test(refUa)) detected = "tiktok";
+    else if (/instagram|l\.instagram/.test(refUa)) detected = "instagram";
+    else if (/threads\.net|barcelona/.test(refUa)) detected = "threads";
+    else if (/facebook|fbclid|fban|fbav|m\.facebook/.test(refUa)) detected = "facebook";
+    else if (/zalo/.test(refUa)) detected = "zalo";
+    else if (/google\./.test(document.referrer ? document.referrer.toLowerCase() : "")) detected = "google";
+    try { sessionStorage.setItem(cacheKey, detected); } catch (e) {}
+    return detected;
+  }
+
+  function detectDeviceType() {
+    var ua = String((navigator && navigator.userAgent) || "").toLowerCase();
+    if (/ipad|tablet/.test(ua)) return "tablet";
+    if (window.innerWidth <= 767 || /android|iphone|ipod|mobile/.test(ua)) return "mobile";
+    return "desktop";
+  }
+
+  function shouldExcludeAnalytics() {
+    try {
+      if (typeof isOwner === "function" && isOwner()) return true;
+      if (localStorage.getItem("mc_owner_exclude_analytics") === "1") return true;
+      var q = new URLSearchParams(window.location.search || "");
+      if (q.get("notrack") === "1") return true;
+      var hn = String((window.location && window.location.hostname) || "").toLowerCase();
+      if (!hn || hn === "localhost" || hn === "127.0.0.1" || hn === "0.0.0.0") return true;
+      var ua = String((navigator && navigator.userAgent) || "");
+      if (/bot|crawl|spider|headless|lighthouse|pingdom|preview/i.test(ua)) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  var _sentFunnelEvents = new Set();
+
+  function trackWizardFunnel(evtName, extra) {
+    try {
+      if (!evtName || shouldExcludeAnalytics()) return;
       var sKey = "mamcom.funnel." + evtName;
-      if (sessionStorage.getItem(sKey)) return;
+      if (_sentFunnelEvents.has(evtName) || sessionStorage.getItem(sKey) === "1") return;
+      _sentFunnelEvents.add(evtName);
       sessionStorage.setItem(sKey, "1");
-      if (typeof sharedStore !== "undefined" && typeof sharedStore.trackEvent === "function") {
-        sharedStore.trackEvent(evtName);
+
+      var curPricing = computePricing(appState.people, appState.meals);
+      var ex = (extra && typeof extra === "object") ? extra : {};
+      var payload = {
+        session_id: getFunnelSessionId(),
+        visitor_id: (typeof visitorId === "function") ? visitorId() : "anon",
+        event_name: evtName,
+        source: detectTrafficSource(),
+        device: detectDeviceType(),
+        lang: (typeof currentLang === "string" && currentLang === "en") ? "en" : "vi",
+        is_returning: Boolean(_sessionIsReturning),
+        people: (ex.people !== undefined) ? ex.people : appState.people,
+        meals: (ex.meals !== undefined) ? ex.meals : appState.meals,
+        amount: (ex.amount !== undefined) ? ex.amount : (Number(curPricing && curPricing.total) || 0),
+        meta: (ex.meta && typeof ex.meta === "object") ? ex.meta : {}
+      };
+      var jsonStr = JSON.stringify(payload);
+      var trackUrl = (window.location && window.location.origin && window.location.origin.indexOf("http") === 0)
+        ? (window.location.origin + "/api/track")
+        : "/api/track";
+
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+        try {
+          var blob = new Blob([jsonStr], { type: "application/json" });
+          if (navigator.sendBeacon(trackUrl, blob)) return;
+        } catch (be) {}
+      }
+      if (typeof fetch === "function") {
+        fetch(trackUrl, {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body: jsonStr
+        }).catch(function() {});
       }
     } catch (e) {}
   }
@@ -9635,6 +10312,7 @@
         var changed = (p !== appState.people || recM !== appState.meals);
         appState.people = p;
         appState.meals = recM;
+        trackWizardFunnel("step1_interact", { people: p, meals: recM });
         if (trimSelectionsToMealLimit(recM)) {
           showToast(t("toastTrimKept", { m: recM }));
         }
@@ -9649,6 +10327,9 @@
     var pkgCard = target.closest(".pkg-card");
     if (pkgCard) {
       var m = parseInt(pkgCard.getAttribute("data-meals"), 10);
+      if (m) {
+        trackWizardFunnel("step1_interact", { people: appState.people, meals: m });
+      }
       if (m && m !== appState.meals) {
         appState.meals = m;
         if (trimSelectionsToMealLimit(m)) {
@@ -9661,6 +10342,7 @@
     }
 
     if (target.closest("#btnUpgradeTo3")) {
+      trackWizardFunnel("step1_interact", { people: appState.people, meals: 3 });
       if (appState.meals !== 3) {
         appState.meals = 3;
         saveDraft();
@@ -9711,6 +10393,7 @@
     }
 
     if (target.closest("#btnAutoMix")) {
+      trackWizardFunnel("step2_interact", { meta: { action: "random" } });
       autoMixDishes();
       return;
     }
@@ -9744,13 +10427,15 @@
 
     var quickDateBtn = target.closest("[data-quick-date]");
     if (quickDateBtn) {
+      trackWizardFunnel("step3_form_start");
       var mode = quickDateBtn.getAttribute("data-quick-date") === "custom" ? "custom" : "tomorrow";
       appState.dateMode = mode;
       if (mode === "tomorrow") {
-        appState.date = getTomorrowISO();
+        appState.date = getEarliestAvailableDate();
       }
       if (appState.meals === 4 && appState.date) {
-        var autoB2 = addDaysISO(appState.date, getBatch2GapDays());
+        var minAfterB1 = resolveNextValidDate(addDaysISO(appState.date, 1), addDaysISO(appState.date, 1));
+        var autoB2 = resolveNextValidDate(addDaysISO(appState.date, getBatch2GapDays()), minAfterB1);
         appState.date2 = autoB2;
         appState.batch2Date = autoB2;
       }
@@ -9820,7 +10505,10 @@
       e.stopPropagation();
       var idx = parseInt(zoomBtn.getAttribute("data-dish-zoom"), 10);
       var d = DISHES[idx];
-      if (d) showLightbox(d.img, d.name, d.description, idx);
+      if (d) {
+        trackWizardFunnel("step2_interact", { meta: { action: "lightbox" } });
+        showLightbox(d.img, d.name, d.description, idx);
+      }
       return;
     }
 
@@ -9838,7 +10526,10 @@
       if (dishCard) {
         var dIdx = parseInt(dishCard.getAttribute("data-dish-index"), 10);
         var dObj = DISHES[dIdx];
-        if (dObj) showLightbox(dObj.img, dObj.name, dObj.description, dIdx);
+        if (dObj) {
+          trackWizardFunnel("step2_interact", { meta: { action: "lightbox" } });
+          showLightbox(dObj.img, dObj.name, dObj.description, dIdx);
+        }
       }
       return;
     }
@@ -9846,6 +10537,7 @@
     var selectBtn = target.closest("[data-dish-select]");
     if (selectBtn) {
       var idx = parseInt(selectBtn.getAttribute("data-dish-select"), 10);
+      trackWizardFunnel("step2_interact", { meta: { action: "pick" } });
       var curTotal = getSelectedCount();
       if (curTotal >= appState.meals) {
         showToast(t("toastFullSwap", { meals: appState.meals }));
@@ -9861,6 +10553,7 @@
     var plusBtn = target.closest("[data-dish-plus]");
     if (plusBtn) {
       var idx = parseInt(plusBtn.getAttribute("data-dish-plus"), 10);
+      trackWizardFunnel("step2_interact", { meta: { action: "pick" } });
       var curTotal = getSelectedCount();
       if (curTotal >= appState.meals) {
         showToast(t("toastFullExact", { meals: appState.meals }));
@@ -9891,6 +10584,7 @@
     // Time pills (Batch 1)
     var timePill = target.closest(".time-pill");
     if (timePill) {
+      trackWizardFunnel("step3_form_start");
       var slot = timePill.getAttribute("data-time-slot");
       appState.time = slot;
       appState.timeSlot = slot;
@@ -9929,6 +10623,7 @@
 
     var b2TimePill = target.closest(".batch2-time-pill[data-batch2-time]");
     if (b2TimePill) {
+      trackWizardFunnel("step3_form_start");
       if (window.__batch2TimeCloseTimer) {
         clearTimeout(window.__batch2TimeCloseTimer);
         window.__batch2TimeCloseTimer = null;
@@ -10011,6 +10706,12 @@
     }
 
     if (target.closest("#btnVietQRSavedPhoto")) {
+      trackWizardFunnel("qr_action", {
+        meta: {
+          action: "save_qr",
+          order_id: (appState.currentOrderId || currentPayDescription || "").trim()
+        }
+      });
       var qrImg = document.getElementById("vietqrImg");
       var safeCode = String(currentPayDescription || appState.currentOrderId || "donhang").replace(/[^A-Za-z0-9_-]/g, "");
       var filename = "VietQR_MamCom_" + safeCode + ".jpg";
@@ -10109,6 +10810,12 @@
 
     var copyBtn = target.closest("[data-copy-target]");
     if (copyBtn) {
+      trackWizardFunnel("qr_action", {
+        meta: {
+          action: "copy_bank",
+          order_id: (appState.currentOrderId || currentPayDescription || "").trim()
+        }
+      });
       var targetId = copyBtn.getAttribute("data-copy-target");
       var textEl = document.getElementById(targetId);
       if (textEl) {
@@ -10317,8 +11024,9 @@
     h += '    <span class="rev-card-stars">' + starsStr + '</span>';
     h += '  </div>';
     h += '  <div class="rev-card-text">' + escHtml(c.text) + '</div>';
-    if (showPhoto && c.img) {
-      h += '  <img src="' + escAttr(c.img) + '" class="rev-card-img" alt="' + escAttr(t("lbRevPhotoAlt")) + '" />';
+    var safeReviewImg = (showPhoto && c.img) ? safeMediaUrl(c.img) : "";
+    if (safeReviewImg) {
+      h += '  <img src="' + escAttr(safeReviewImg) + '" class="rev-card-img" alt="' + escAttr(t("lbRevPhotoAlt")) + '" />';
     }
     if (timeStr) {
       h += '  <div class="rev-card-time">' + escHtml(timeStr) + '</div>';
@@ -10587,8 +11295,15 @@
       });
     }
 
-    if (typeof sharedStore.trackEvent === "function") {
-      try { sharedStore.trackEvent("page_view"); } catch(e) {}
+    trackWizardFunnel("page_view");
+
+    // Cập nhật bộ đếm giờ chốt đơn tươi mỗi 60 giây khi đang ở Bước 3
+    if (!window.__mamcomCutoffInterval) {
+      window.__mamcomCutoffInterval = setInterval(function() {
+        if (typeof appState !== "undefined" && appState.currentStep === 3 && typeof renderStep3Summary === "function") {
+          renderStep3Summary();
+        }
+      }, 60000);
     }
 
     // Luôn mặc định ẩn thanh Quản trị viên với khách mới vào trang (chỉ mở sau khi nhập PIN)
@@ -10941,12 +11656,19 @@
     });
   } catch(e){}
 
+  function safeMediaUrl(url) {
+    var u = String(url || "").trim();
+    if (!u) return "";
+    if (/^(https?:\/\/|\/|\.\/)/i.test(u)) return u;
+    if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(u)) return u;
+    return "";
+  }
   function escHtml(str){
-    if(!str) return "";
-    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    if(str === null || str === undefined || str === "") return "";
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
   function escAttr(str){
-    if(!str) return "";
+    if(str === null || str === undefined || str === "") return "";
     return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
@@ -10973,6 +11695,7 @@
     }
     try {
       sessionStorage.setItem("mamcom.owner_authed", "1");
+      localStorage.setItem("mc_owner_exclude_analytics", "1");
       document.querySelectorAll('a[href^="/prep"]').forEach(function(a){
         a.setAttribute("href", "/prep");
       });
@@ -11462,6 +12185,26 @@
       }).catch(fallbackObj);
     },
 
+    getSessionAnalytics: function(opts){
+      var pin = getOwnerPin();
+      if(!pin) return Promise.resolve(null);
+      var o = opts || {};
+      var qs = "range=" + encodeURIComponent(o.range || "all") +
+               "&source=" + encodeURIComponent(o.source || "all") +
+               "&lang=" + encodeURIComponent(o.lang || "all");
+      return fetch("/api/admin/analytics?" + qs, {
+        method: "GET",
+        headers: { "x-admin-pin": pin }
+      }).then(function(r){
+        if(!r.ok) return null;
+        return r.json();
+      }).then(function(d){
+        return (d && d.ok) ? d : null;
+      }).catch(function(){
+        return null;
+      });
+    },
+
     // ---- owner PIN authentication & security ----
     hasPin: function(){
       if(USE_SUPABASE){
@@ -11665,42 +12408,58 @@
     },
 
     saveSiteConfig: function(cfg){
-      var norm = normalizeSiteConfig(cfg);
+      var nextInput = Object.assign({}, cfg || {}, { pricingV2: true });
+      var norm = normalizeSiteConfig(nextInput);
       saveSiteConfigLocal(norm);
       applySiteConfigToCustomerUI();
       if(typeof syncUI === "function") syncUI();
 
+      var pin = getOwnerPin();
+      var tryApiSave = function(){
+        if(!pin) return Promise.resolve(null);
+        return fetch("/api/admin/site-config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-pin": pin },
+          body: JSON.stringify({ config: norm })
+        }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+      };
+
       if(USE_SUPABASE){
-        var pin = getOwnerPin();
         if(!pin) return Promise.resolve({ ok:true, localOnly:true, config:norm });
         return SUPABASE.rpc("admin_save_site_config", {
           p_pin: pin,
           p_config: JSON.stringify(norm)
         }).then(function(res){
           if(res.error) throw res.error;
+          tryApiSave();
           return { ok:true, config:norm };
         }).catch(function(err){
-          // Pre-migration fallback: persist contact + base price via existing RPCs
-          var jobs = [];
-          if(norm.contact){
-            jobs.push(SUPABASE.rpc("admin_save_contact_info", {
-              p_pin: pin,
-              p_address: norm.contact.address || "",
-              p_phone: norm.contact.phone || ""
-            }).catch(function(){ return null; }));
-          }
-          if(norm.pricing && norm.pricing.group34){
-            jobs.push(SUPABASE.rpc("admin_set_price", {
-              p_pin: pin,
-              p_price: Math.round(norm.pricing.group34 / 1000)
-            }).catch(function(){ return null; }));
-          }
-          return Promise.all(jobs).then(function(){
-            return { ok:true, localOnly:true, rpcMissing:true, error:err, config:norm };
+          return tryApiSave().then(function(apiRes){
+            if(apiRes && apiRes.ok) return { ok:true, config:norm };
+            // Pre-migration fallback: persist contact + base price via existing RPCs
+            var jobs = [];
+            if(norm.contact){
+              jobs.push(SUPABASE.rpc("admin_save_contact_info", {
+                p_pin: pin,
+                p_address: norm.contact.address || "",
+                p_phone: norm.contact.phone || ""
+              }).catch(function(){ return null; }));
+            }
+            if(norm.pricing && norm.pricing.group34){
+              jobs.push(SUPABASE.rpc("admin_set_price", {
+                p_pin: pin,
+                p_price: Math.round(norm.pricing.group34 / 1000)
+              }).catch(function(){ return null; }));
+            }
+            return Promise.all(jobs).then(function(){
+              return { ok:true, localOnly:true, rpcMissing:true, error:err, config:norm };
+            });
           });
         });
       }
-      return Promise.resolve({ ok:true, config:norm });
+      return tryApiSave().then(function(apiRes){
+        return { ok:true, localOnly:!(apiRes && apiRes.ok), config:norm };
+      });
     },
 
     // ---- category config (global order & styles) ----
@@ -12307,16 +13066,39 @@
   var cfgRecP34           = document.getElementById("cfgRecP34");
   var cfgTimeSlotsGrid    = document.getElementById("cfgTimeSlotsGrid");
   var cfgBatch2GapDays    = document.getElementById("cfgBatch2GapDays");
+  var cfgCutoffEnabled    = document.getElementById("cfgCutoffEnabled");
+  var cfgCutoffHour       = document.getElementById("cfgCutoffHour");
+  var cfgMinDeliveryDate  = document.getElementById("cfgMinDeliveryDate");
+  var cfgBlockedDateInput = document.getElementById("cfgBlockedDateInput");
+  var btnAddBlockedDate   = document.getElementById("btnAddBlockedDate");
+  var cfgBlockedDatesList = document.getElementById("cfgBlockedDatesList");
+  var cfgHolidayNotice    = document.getElementById("cfgHolidayNotice");
   var btnSavePricingConfig = document.getElementById("btnSavePricingConfig");
   var cfgPricingStatus    = document.getElementById("cfgPricingStatus");
 
   var setRefreshStats     = document.getElementById("setRefreshStats");
+  var statFilterSource    = document.getElementById("statFilterSource");
+  var statFilterLang      = document.getElementById("statFilterLang");
+  var ownerTrackGuardBar  = document.getElementById("ownerTrackGuardBar");
+  var ownerTrackGuardText = document.getElementById("ownerTrackGuardText");
+  var btnToggleOwnerTracking = document.getElementById("btnToggleOwnerTracking");
+  var statRealVisitors    = document.getElementById("statRealVisitors");
+  var statReturningPct    = document.getElementById("statReturningPct");
+  var statOverallCvr      = document.getElementById("statOverallCvr");
+  var statQrToPaidCvr     = document.getElementById("statQrToPaidCvr");
+  var statQrOpenedSub     = document.getElementById("statQrOpenedSub");
   var statRevenueConfirmed = document.getElementById("statRevenueConfirmed");
   var statPaidOrdersCount = document.getElementById("statPaidOrdersCount");
   var statAOV             = document.getElementById("statAOV");
   var statMealsCount      = document.getElementById("statMealsCount");
   var statFunnelList      = document.getElementById("statFunnelList");
+  var statDiagnosisCard   = document.getElementById("statDiagnosisCard");
+  var statDiagnosisTitle  = document.getElementById("statDiagnosisTitle");
+  var statDiagnosisDetail = document.getElementById("statDiagnosisDetail");
+  var statChannelTable    = document.getElementById("statChannelTable");
+  var statPackageDemandTable = document.getElementById("statPackageDemandTable");
   var statPackageMix      = document.getElementById("statPackageMix");
+  var statDeviceLangTable = document.getElementById("statDeviceLangTable");
   var cfgContactAddress   = document.getElementById("cfgContactAddress");
   var cfgContactPhone     = document.getElementById("cfgContactPhone");
   var cfgFaqFields        = document.getElementById("cfgFaqFields");
@@ -12337,8 +13119,12 @@
   var currentOrderFilter  = "confirmed";
   var currentOrderView    = "list";
   var currentStatRange    = "all";
+  var currentStatSource   = "all";
+  var currentStatLang     = "all";
   var cachedOwnerOrders   = [];
   var cachedAnalyticsData = null;
+  var cachedSessionAnalytics = null;
+  var draftBlockedDates   = [];
   var editingDishIndex    = -1;
   var draftDishImgDataUrl = "";
   var lastFocusedBeforeAdminModal = null;
@@ -13182,8 +13968,9 @@
       if (m.carbs !== null) calText.push("C " + m.carbs + "g");
       if (m.fat !== null) calText.push("F " + m.fat + "g");
       if (m.fiber !== null) calText.push("Xơ " + m.fiber + "g");
-      var thumbHtml = d.img
-        ? '<img src="' + escapeAdminHtml(d.img) + '" alt="' + escapeAdminHtml(d.name) + '" />'
+      var safeThumbUrl = safeMediaUrl(d.img);
+      var thumbHtml = safeThumbUrl
+        ? '<img src="' + escapeAdminHtml(safeThumbUrl) + '" alt="' + escapeAdminHtml(d.name) + '" />'
         : '<span>' + escapeAdminHtml(d.emoji || "🍲") + '</span>';
       return '' +
         '<div class="adm-dish-row' + (isOn ? '' : ' is-hidden-dish') + '" data-dish-idx="' + idx + '">' +
@@ -13271,20 +14058,51 @@
       group34: parseInt(cfgPriceGroup34 && cfgPriceGroup34.value, 10) || DEFAULT_SITE_CONFIG.pricing.group34
     };
     var rows = [
-      { p: 1, m: 2, labelP: "1 người", labelM: "2 bữa (Freeship)" },
-      { p: 1, m: 3, labelP: "1 người", labelM: "3 bữa (Giảm 10%)" },
-      { p: 1, m: 4, labelP: "1 người", labelM: "4 bữa (2 đợt)" },
-      { p: 2, m: 2, labelP: "2 người", labelM: "2 bữa (Freeship)" },
-      { p: 2, m: 3, labelP: "2 người", labelM: "3 bữa (Giảm 10%)" },
-      { p: 2, m: 4, labelP: "2 người", labelM: "4 bữa (2 đợt)" }
+      { p: 1, m: 2, labelP: "1 người" },
+      { p: 1, m: 3, labelP: "1 người" },
+      { p: 1, m: 4, labelP: "1 người" },
+      { p: 2, m: 2, labelP: "2 người" },
+      { p: 2, m: 3, labelP: "2 người" },
+      { p: 2, m: 4, labelP: "2 người" }
     ];
     admPricePreviewBody.innerHTML = rows.map(function(r) {
       var res = computePricing(r.p, r.m, draftPrices);
+      var pctLbl = res.discountPct > 0 ? ("Giảm " + res.discountPct + "%") : "Freeship";
+      var labelM = r.m + " bữa (" + (r.m === 4 ? ("2 đợt" + (res.discountPct > 0 ? " · " + pctLbl : "")) : pctLbl) + ")";
       var saveHtml = res.save > 0
-        ? ('<span style="color:#15803D;font-weight:800;">-' + fmtVnd(res.save) + ' (-' + res.discountPct + '%)</span>')
+        ? ('<span style="color:#15803D;font-weight:800;">-' + escapeAdminHtml(fmtVnd(res.save)) + ' (-' + res.discountPct + '%)</span>')
         : '<span style="color:#78716C;">Giá gốc</span>';
-      return '<tr><td>' + r.labelP + '</td><td>' + r.labelM + '</td><td><strong>' + fmtVnd(res.total) + '</strong></td><td>' + saveHtml + '</td></tr>';
+      return '<tr><td>' + escapeAdminHtml(r.labelP) + '</td><td>' + escapeAdminHtml(labelM) + '</td><td><strong>' + escapeAdminHtml(fmtVnd(res.total)) + '</strong></td><td>' + saveHtml + '</td></tr>';
     }).join("");
+  }
+
+  function renderBlockedDatesChips() {
+    if (!cfgBlockedDatesList) return;
+    draftBlockedDates = Array.from(new Set(
+      (draftBlockedDates || []).map(function(s){ return String(s || "").trim(); }).filter(function(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s); })
+    )).sort();
+
+    if (!draftBlockedDates.length) {
+      cfgBlockedDatesList.innerHTML = '<span style="font-size:11.5px;color:#827872;font-weight:600;">Chưa có ngày nghỉ nào bị khóa.</span>';
+      return;
+    }
+
+    cfgBlockedDatesList.innerHTML = draftBlockedDates.map(function(iso) {
+      var parts = iso.split("-");
+      var dmy = parts[2] + "/" + parts[1] + "/" + parts[0];
+      return '<span class="adm-blocked-chip">' +
+        '<span>' + escapeAdminHtml(dmy) + '</span>' +
+        '<button type="button" data-del-blocked="' + escapeAdminHtml(iso) + '" aria-label="Bỏ khóa ngày ' + escapeAdminHtml(dmy) + '">×</button>' +
+      '</span>';
+    }).join("");
+
+    cfgBlockedDatesList.querySelectorAll("[data-del-blocked]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var targetIso = btn.getAttribute("data-del-blocked");
+        draftBlockedDates = draftBlockedDates.filter(function(d) { return d !== targetIso; });
+        renderBlockedDatesChips();
+      });
+    });
   }
 
   function renderPricingTabForm() {
@@ -13297,6 +14115,16 @@
     if (cfgRecP2) cfgRecP2.value = String(cfg.recommendedMeals.p2);
     if (cfgRecP34) cfgRecP34.value = String(cfg.recommendedMeals.p34);
     if (cfgBatch2GapDays) cfgBatch2GapDays.value = String(cfg.batch2GapDays);
+
+    var sched = cfg.deliverySchedule || DEFAULT_SITE_CONFIG.deliverySchedule;
+    if (cfgCutoffEnabled) cfgCutoffEnabled.checked = sched.cutoffEnabled !== false;
+    if (cfgCutoffHour) cfgCutoffHour.value = String(sched.cutoffHour != null ? sched.cutoffHour : 22);
+    if (cfgMinDeliveryDate) cfgMinDeliveryDate.value = sched.minDeliveryDate || "";
+    if (cfgBlockedDateInput) cfgBlockedDateInput.value = "";
+    if (cfgHolidayNotice) cfgHolidayNotice.value = sched.holidayNotice || "";
+    draftBlockedDates = Array.isArray(sched.blockedDates) ? sched.blockedDates.slice() : [];
+    renderBlockedDatesChips();
+
     if (cfgPricingStatus) cfgPricingStatus.textContent = "";
 
     if (cfgTimeSlotsGrid) {
@@ -13321,59 +14149,219 @@
     renderPricingPreviewTable();
   }
 
-  // ---- TAB 4: STATS, FUNNEL, CONTACT/FAQ, REVIEWS, BACKUP, PIN ----
+  // ---- TAB 4: STATS, 9-STEP FUNNEL, DIAGNOSIS, BREAKDOWNS, CONTACT/FAQ, REVIEWS, BACKUP, PIN ----
+  function renderOwnerTrackGuard() {
+    var excluded = true;
+    try { excluded = localStorage.getItem("mc_owner_exclude_analytics") !== "0"; } catch (e) {}
+    if (ownerTrackGuardBar) ownerTrackGuardBar.classList.toggle("is-testing", !excluded);
+    if (ownerTrackGuardText) {
+      ownerTrackGuardText.textContent = excluded
+        ? "🛡️ Đang ẩn lượt truy cập của máy Chủ Bếp"
+        : "⚠️ Đang ghi nhận lượt test từ máy Chủ Bếp vào phễu";
+    }
+    if (btnToggleOwnerTracking) {
+      btnToggleOwnerTracking.textContent = excluded ? "Bật test thử" : "Tắt để ẩn máy chủ";
+    }
+  }
+
   function renderStatsTab() {
+    renderOwnerTrackGuard();
+    document.querySelectorAll("[data-stat-range]").forEach(function(b) {
+      b.classList.toggle("is-active", (b.getAttribute("data-stat-range") || "") === currentStatRange);
+    });
+    if (statFilterSource && statFilterSource.value !== currentStatSource) statFilterSource.value = currentStatSource;
+    if (statFilterLang && statFilterLang.value !== currentStatLang) statFilterLang.value = currentStatLang;
+
     var deleted = getDeletedOrderIds();
     var allVms = cachedOwnerOrders
       .filter(function(o) { return o && o.id && !deleted.has(String(o.id)); })
       .map(normalizeOrderVM);
 
     var nowMs = Date.now();
-    var rangeDays = currentStatRange === "7d" ? 7 : (currentStatRange === "30d" ? 30 : 0);
-    var cutoff = rangeDays ? (nowMs - rangeDays * 86400000) : 0;
+    var cutoff = 0;
+    if (currentStatRange === "today") {
+      var vnNow = new Date(nowMs + 7 * 3600000);
+      cutoff = Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate()) - 7 * 3600000;
+    } else if (currentStatRange === "7d") {
+      cutoff = nowMs - 7 * 86400000;
+    } else if (currentStatRange === "30d") {
+      cutoff = nowMs - 30 * 86400000;
+    }
+
     var rangedVms = allVms.filter(function(vm) {
-      if (!cutoff) return true;
-      return vm.createdTs >= cutoff;
+      if (cutoff && vm.createdTs < cutoff) return false;
+      if (currentStatLang !== "all" && vm.lang !== currentStatLang) return false;
+      return true;
     });
 
     var paidVms = rangedVms.filter(function(vm) {
       return vm.status === "confirmed" || vm.status === "preparing" || vm.status === "done";
     });
-    var revenue = paidVms.reduce(function(sum, vm) { return sum + (vm.total || 0); }, 0);
-    var aov = paidVms.length ? Math.round(revenue / paidVms.length) : 0;
-    var mealsServed = paidVms.reduce(function(sum, vm) { return sum + (vm.mealsCount || 0); }, 0);
-    if (currentStatRange === "all" && cachedAnalyticsData && typeof cachedAnalyticsData.meals === "number") {
+    var localRevenue = paidVms.reduce(function(sum, vm) { return sum + (vm.total || 0); }, 0);
+    var localAov = paidVms.length ? Math.round(localRevenue / paidVms.length) : 0;
+    var localMealsServed = paidVms.reduce(function(sum, vm) { return sum + (vm.mealsCount || 0); }, 0);
+
+    var sa = (cachedSessionAnalytics &&
+              cachedSessionAnalytics.ok &&
+              cachedSessionAnalytics.range === currentStatRange &&
+              cachedSessionAnalytics.filters &&
+              cachedSessionAnalytics.filters.source === currentStatSource &&
+              cachedSessionAnalytics.filters.lang === currentStatLang)
+      ? cachedSessionAnalytics
+      : null;
+
+    var kpis = sa && sa.kpis ? sa.kpis : null;
+    var realVisitors = kpis ? (Number(kpis.realVisitors) || 0)
+      : ((currentStatRange === "all" && currentStatSource === "all" && currentStatLang === "all" && cachedAnalyticsData && Number(cachedAnalyticsData.page_views)) || 0);
+    var returningPct = kpis ? (Number(kpis.returningPct) || 0) : 0;
+    var paidOrdersCount = kpis
+      ? ((kpis.dbPaidOrdersCount > 0 || kpis.paidOrdersCount > 0 || currentStatSource !== "all") ? (Number(kpis.paidOrdersCount) || 0) : paidVms.length)
+      : paidVms.length;
+    var qrOpenedCount = kpis ? (Number(kpis.qrOpenedCount) || 0)
+      : ((currentStatRange === "all" && currentStatSource === "all" && currentStatLang === "all" && cachedAnalyticsData && Number(cachedAnalyticsData.qr_opened)) || 0);
+    var overallCvr = kpis && (kpis.realVisitors > 0 || currentStatSource !== "all" || kpis.paidOrdersCount === paidOrdersCount)
+      ? (Number(kpis.overallCvrPct) || 0)
+      : (realVisitors > 0 ? Math.round((paidOrdersCount / realVisitors) * 1000) / 10 : 0);
+    var qrToPaidCvr = kpis && (kpis.qrOpenedCount > 0 || kpis.paidOrdersCount === paidOrdersCount)
+      ? (Number(kpis.qrToPaidCvrPct) || 0)
+      : (qrOpenedCount > 0 ? Math.round((paidOrdersCount / qrOpenedCount) * 1000) / 10 : 0);
+    var revenueConfirmed = (kpis && (kpis.dbPaidOrdersCount > 0 || currentStatSource !== "all"))
+      ? (Number(kpis.revenueConfirmed) || 0)
+      : localRevenue;
+    var aovVal = (kpis && (kpis.dbPaidOrdersCount > 0 || currentStatSource !== "all"))
+      ? (Number(kpis.aov) || 0)
+      : localAov;
+    var mealsServed = localMealsServed;
+    if (currentStatRange === "all" && currentStatSource === "all" && currentStatLang === "all" && cachedAnalyticsData && typeof cachedAnalyticsData.meals === "number") {
       mealsServed = Math.max(mealsServed, cachedAnalyticsData.meals);
     }
 
-    if (statRevenueConfirmed) statRevenueConfirmed.textContent = fmtVnd(revenue);
-    if (statPaidOrdersCount) statPaidOrdersCount.textContent = paidVms.length.toLocaleString("vi-VN");
-    if (statAOV) statAOV.textContent = fmtVnd(aov);
+    if (statRealVisitors) statRealVisitors.textContent = realVisitors.toLocaleString("vi-VN");
+    if (statReturningPct) statReturningPct.textContent = returningPct + "%";
+    if (statOverallCvr) statOverallCvr.textContent = overallCvr + "%";
+    if (statPaidOrdersCount) statPaidOrdersCount.textContent = paidOrdersCount.toLocaleString("vi-VN");
+    if (statQrToPaidCvr) statQrToPaidCvr.textContent = qrToPaidCvr + "%";
+    if (statQrOpenedSub) statQrOpenedSub.textContent = qrOpenedCount.toLocaleString("vi-VN");
+    if (statRevenueConfirmed) statRevenueConfirmed.textContent = fmtVnd(revenueConfirmed);
+    if (statAOV) statAOV.textContent = fmtVnd(aovVal);
     if (statMealsCount) statMealsCount.textContent = mealsServed.toLocaleString("vi-VN");
 
-    document.querySelectorAll("[data-stat-range]").forEach(function(b) {
-      b.classList.toggle("is-active", (b.getAttribute("data-stat-range") || "") === currentStatRange);
-    });
-
+    // 9-Step Waterfall
     if (statFunnelList) {
-      var a = cachedAnalyticsData || { page_views: 0, step1_done: 0, step2_done: 0, qr_opened: 0 };
-      var paidAll = allVms.filter(function(v) { return v.status === "confirmed" || v.status === "preparing" || v.status === "done"; }).length;
-      var steps = [
-        { label: "1. Truy cập trang", val: Number(a.page_views) || 0, color: "#1E1917" },
-        { label: "2. Xong Ải 1 (Chọn gói)", val: Number(a.step1_done) || 0, color: "#EA580C" },
-        { label: "3. Xong Ải 2 (Chọn món)", val: Number(a.step2_done) || 0, color: "#D97706" },
-        { label: "4. Mở mã VietQR", val: Number(a.qr_opened) || 0, color: "#7C3AED" },
-        { label: "5. Chuyển khoản thành công", val: paidAll, color: "#15803D" }
-      ];
-      var maxVal = Math.max.apply(null, steps.map(function(s) { return s.val; }).concat([1]));
-      statFunnelList.innerHTML = steps.map(function(s) {
-        var w = Math.max(s.val > 0 ? 4 : 0, Math.round((s.val / maxVal) * 100));
+      var waterfallRows = (sa && Array.isArray(sa.waterfall) && sa.waterfall.length) ? sa.waterfall : null;
+      if (!waterfallRows) {
+        var leg = cachedAnalyticsData || { page_views: 0, step1_done: 0, step2_done: 0, qr_opened: 0 };
+        var legPv = Number(leg.page_views) || 0;
+        var legS1 = Number(leg.step1_done) || 0;
+        var legS2 = Number(leg.step2_done) || 0;
+        var legQr = Number(leg.qr_opened) || 0;
+        var legList = [
+          { label: "1. Vào trang", count: legPv, color: "#1F1A17" },
+          { label: "2. Tương tác Bước 1", count: legS1, color: "#78350F" },
+          { label: "3. Qua Bước 1 (Chọn gói)", count: legS1, color: "#B45309" },
+          { label: "4. Tương tác Thực đơn", count: legS2, color: "#D97706" },
+          { label: "5. Qua Bước 2 (Chọn món)", count: legS2, color: "#EA580C" },
+          { label: "6. Điền Form Bước 3", count: legQr, color: "#7C3AED" },
+          { label: "7. Mở mã VietQR", count: legQr, color: "#4F46E5" },
+          { label: "8. Lưu QR / Chép STK", count: 0, color: "#0284C7" },
+          { label: "9. Thanh toán thành công", count: paidOrdersCount, color: "#15803D" }
+        ];
+        waterfallRows = legList.map(function(st, idx) {
+          var prev = idx === 0 ? st.count : legList[idx - 1].count;
+          var dropCnt = idx === 0 ? 0 : Math.max(0, prev - st.count);
+          return {
+            label: st.label,
+            color: st.color,
+            count: st.count,
+            prevCount: prev,
+            stepCvrPct: idx === 0 ? 100 : (prev > 0 ? Math.round((st.count / prev) * 1000) / 10 : 0),
+            dropCount: dropCnt,
+            dropPct: idx === 0 ? 0 : (prev > 0 ? Math.round((dropCnt / prev) * 1000) / 10 : 0),
+            isWorstDrop: false
+          };
+        });
+      }
+      var maxWf = Math.max.apply(null, waterfallRows.map(function(r) { return Number(r.count) || 0; }).concat([1]));
+      statFunnelList.innerHTML = waterfallRows.map(function(st, idx) {
+        var cnt = Number(st.count) || 0;
+        var w = Math.max(cnt > 0 ? 4 : 0, Math.round((cnt / maxWf) * 100));
+        var worstHtml = st.isWorstDrop ? '<span class="funnel-badge-worst">⚠️ Rớt nặng nhất</span>' : '';
+        var subHtml = idx === 0
+          ? '<span>100% đầu vào</span><span>Phiên truy cập thật</span>'
+          : ('<span>Đi tiếp từ bước trước: ' + (Number(st.stepCvrPct) || 0) + '%</span><span>Rớt: -' + (Number(st.dropPct) || 0) + '% (-' + (Number(st.dropCount) || 0).toLocaleString("vi-VN") + ')</span>');
         return '' +
-          '<div class="funnel-row">' +
-            '<div class="funnel-meta"><span>' + escapeAdminHtml(s.label) + '</span><span>' + s.val.toLocaleString("vi-VN") + '</span></div>' +
-            '<div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:' + w + '%;background:' + s.color + ';"></div></div>' +
+          '<div class="funnel-row' + (st.isWorstDrop ? ' is-worst-drop' : '') + '">' +
+            '<div class="funnel-meta">' +
+              '<span class="funnel-meta-left"><span>' + escapeAdminHtml(st.label) + '</span>' + worstHtml + '</span>' +
+              '<span class="funnel-meta-right">' + cnt.toLocaleString("vi-VN") + '</span>' +
+            '</div>' +
+            '<div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:' + w + '%;background:' + escapeAdminHtml(st.color || "#D9261C") + ';"></div></div>' +
+            '<div class="funnel-step-sub">' + subHtml + '</div>' +
           '</div>';
       }).join("");
+    }
+
+    // Rule-Based Diagnosis Card
+    if (statDiagnosisCard && statDiagnosisTitle && statDiagnosisDetail) {
+      statDiagnosisCard.classList.remove("is-good", "is-warn", "is-critical", "is-insufficient");
+      if (sa && sa.diagnosis) {
+        var sev = ["good", "warn", "critical", "insufficient"].indexOf(sa.diagnosis.severity) >= 0 ? sa.diagnosis.severity : "insufficient";
+        statDiagnosisCard.classList.add("is-" + sev);
+        statDiagnosisTitle.textContent = sa.diagnosis.headline || "Phân tích phễu";
+        var extraNote = (!sa.funnelAvailable && sa.missingReason) ? (" (" + sa.missingReason + ")") : "";
+        statDiagnosisDetail.textContent = (sa.diagnosis.detail || "") + extraNote;
+      } else {
+        statDiagnosisCard.classList.add("is-insufficient");
+        statDiagnosisTitle.textContent = "Chưa đủ mẫu thống kê (" + realVisitors + "/30 phiên)";
+        statDiagnosisDetail.textContent = "Cần kết nối dữ liệu funnel_events (và cấu hình SUPABASE_SERVICE_ROLE_KEY trên Vercel) để chẩn đoán điểm rớt theo phiên thực tế.";
+      }
+    }
+
+    // Breakdown Table 1: Channel Effectiveness
+    if (statChannelTable) {
+      var chRows = (sa && Array.isArray(sa.byChannel)) ? sa.byChannel : [];
+      if (!chRows.length) {
+        statChannelTable.innerHTML = '<div style="font-size:12px;color:#827872;padding:6px 0;">Chưa có dữ liệu nguồn truy cập trong khoảng lọc này.</div>';
+      } else {
+        statChannelTable.innerHTML = '' +
+          '<table class="adm-analytics-table">' +
+            '<thead><tr><th>Kênh</th><th>Vào trang</th><th>Qua B1</th><th>Mở QR</th><th>Đã TT</th><th>CVR %</th></tr></thead>' +
+            '<tbody>' + chRows.map(function(c) {
+              return '<tr>' +
+                '<td><strong>' + escapeAdminHtml(c.label || c.source) + '</strong></td>' +
+                '<td>' + (Number(c.page_view) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td>' + (Number(c.step1_done) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td>' + (Number(c.qr_opened) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td style="font-weight:800;color:#15803D;">' + (Number(c.paid) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td><strong>' + (Number(c.cvrPct) || 0) + '%</strong></td>' +
+              '</tr>';
+            }).join("") + '</tbody>' +
+          '</table>';
+      }
+    }
+
+    // Breakdown Table 2: Package Demand (Intent B1 vs Paid)
+    if (statPackageDemandTable) {
+      var pd = (sa && sa.packageDemand) ? sa.packageDemand : null;
+      var pplRows = (pd && Array.isArray(pd.people)) ? pd.people : [];
+      var mlRows = (pd && Array.isArray(pd.meals)) ? pd.meals : [];
+      if (!pplRows.length && !mlRows.length) {
+        statPackageDemandTable.innerHTML = '<div style="font-size:12px;color:#827872;padding:6px 0;">Chưa có đủ dữ liệu chọn gói ở Bước 1.</div>';
+      } else {
+        var combinedDemand = pplRows.concat(mlRows);
+        statPackageDemandTable.innerHTML = '' +
+          '<table class="adm-analytics-table">' +
+            '<thead><tr><th>Nhóm / Gói</th><th>Chọn ở B1</th><th>Đã trả tiền</th><th>Tỷ lệ chốt</th></tr></thead>' +
+            '<tbody>' + combinedDemand.map(function(row) {
+              return '<tr>' +
+                '<td><strong>' + escapeAdminHtml(row.label) + '</strong></td>' +
+                '<td>' + (Number(row.step1_done) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td style="font-weight:800;color:#15803D;">' + (Number(row.paid) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td>' + (Number(row.cvrPct) || 0) + '%</td>' +
+              '</tr>';
+            }).join("") + '</tbody>' +
+          '</table>';
+      }
     }
 
     if (statPackageMix) {
@@ -13391,7 +14379,7 @@
       };
       statPackageMix.innerHTML = '' +
         '<div>' +
-          '<div style="font-size:12px;font-weight:800;color:#292524;margin-bottom:4px;">Gói bữa ăn (' + nonCancelled.length + ' đơn hợp lệ)</div>' +
+          '<div style="font-size:12px;font-weight:800;color:#292524;margin-bottom:4px;">Cơ cấu đơn đặt (' + nonCancelled.length + ' đơn hợp lệ)</div>' +
           '<div class="mix-stack">' + seg(pkgCount["2"], "#3B82F6") + seg(pkgCount["3"], "#DA241C") + seg(pkgCount["4"], "#15803D") + seg(pkgCount["other"], "#94A3B8") + '</div>' +
           '<div class="mix-legend"><span>🔵 2 bữa: ' + pkgCount["2"] + '</span><span>🔴 3 bữa: ' + pkgCount["3"] + '</span><span>🟢 4 bữa: ' + pkgCount["4"] + '</span>' + (pkgCount["other"] ? ('<span>⚪ Khác/Cũ: ' + pkgCount["other"] + '</span>') : '') + '</div>' +
         '</div>' +
@@ -13400,6 +14388,30 @@
           '<div class="mix-stack">' + seg(pplCount["1"], "#F59E0B") + seg(pplCount["2"], "#EA580C") + seg(pplCount["34"], "#7C3AED") + '</div>' +
           '<div class="mix-legend"><span>🟡 1 người: ' + pplCount["1"] + '</span><span>🟠 2 người: ' + pplCount["2"] + '</span><span>🟣 3–4 người: ' + pplCount["34"] + '</span></div>' +
         '</div>';
+    }
+
+    // Breakdown Table 3: Device & Language
+    if (statDeviceLangTable) {
+      var devRows = (sa && Array.isArray(sa.byDevice)) ? sa.byDevice : [];
+      var langRows = (sa && Array.isArray(sa.byLang)) ? sa.byLang : [];
+      var dlRows = devRows.concat(langRows);
+      if (!dlRows.length) {
+        statDeviceLangTable.innerHTML = '<div style="font-size:12px;color:#827872;padding:6px 0;">Chưa có dữ liệu thiết bị & ngôn ngữ.</div>';
+      } else {
+        statDeviceLangTable.innerHTML = '' +
+          '<table class="adm-analytics-table">' +
+            '<thead><tr><th>Phân khúc</th><th>Vào trang</th><th>Mở QR</th><th>Đã TT</th><th>CVR %</th></tr></thead>' +
+            '<tbody>' + dlRows.map(function(row) {
+              return '<tr>' +
+                '<td><strong>' + escapeAdminHtml(row.label) + '</strong></td>' +
+                '<td>' + (Number(row.page_view) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td>' + (Number(row.qr_opened) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td style="font-weight:800;color:#15803D;">' + (Number(row.paid) || 0).toLocaleString("vi-VN") + '</td>' +
+                '<td>' + (Number(row.cvrPct) || 0) + '%</td>' +
+              '</tr>';
+            }).join("") + '</tbody>' +
+          '</table>';
+      }
     }
   }
 
@@ -13519,6 +14531,13 @@
 
   function renderOwnerAnalytics() {
     if (setRefreshStats) setRefreshStats.classList.add("is-loading");
+    var sessionJob = (sharedStore && typeof sharedStore.getSessionAnalytics === "function")
+      ? sharedStore.getSessionAnalytics({
+          range: currentStatRange,
+          source: currentStatSource,
+          lang: currentStatLang
+        }).catch(function() { return null; })
+      : Promise.resolve(null);
     var statsJob = (sharedStore && typeof sharedStore.getAnalytics === "function")
       ? sharedStore.getAnalytics().catch(function() { return null; })
       : Promise.resolve(null);
@@ -13529,10 +14548,11 @@
       ? sharedStore.loadDishReviews().catch(function() { return allDishReviews; })
       : Promise.resolve(allDishReviews);
 
-    Promise.all([statsJob, ordersJob, dishRevJob]).then(function(res) {
-      if (res[0]) cachedAnalyticsData = res[0];
-      if (Array.isArray(res[1]) && !cachedOwnerOrders.length) cachedOwnerOrders = res[1];
-      if (Array.isArray(res[2])) allDishReviews = res[2];
+    Promise.all([sessionJob, statsJob, ordersJob, dishRevJob]).then(function(res) {
+      cachedSessionAnalytics = res[0] || null;
+      if (res[1]) cachedAnalyticsData = res[1];
+      if (Array.isArray(res[2]) && !cachedOwnerOrders.length) cachedOwnerOrders = res[2];
+      if (Array.isArray(res[3])) allDishReviews = res[3];
       renderStatsTab();
       renderContactFaqForm();
       renderSettingsComments();
@@ -13640,8 +14660,51 @@
     btn.addEventListener("click", function() {
       currentStatRange = btn.getAttribute("data-stat-range") || "all";
       renderStatsTab();
+      renderOwnerAnalytics();
     });
   });
+
+  if (statFilterSource) {
+    statFilterSource.addEventListener("change", function() {
+      currentStatSource = statFilterSource.value || "all";
+      renderOwnerAnalytics();
+    });
+  }
+  if (statFilterLang) {
+    statFilterLang.addEventListener("change", function() {
+      currentStatLang = statFilterLang.value || "all";
+      renderStatsTab();
+      renderOwnerAnalytics();
+    });
+  }
+  if (btnToggleOwnerTracking) {
+    btnToggleOwnerTracking.addEventListener("click", function() {
+      var curExcluded = true;
+      try { curExcluded = localStorage.getItem("mc_owner_exclude_analytics") !== "0"; } catch (e) {}
+      var nextVal = curExcluded ? "0" : "1";
+      try { localStorage.setItem("mc_owner_exclude_analytics", nextVal); } catch (e) {}
+      renderOwnerTrackGuard();
+      showToast(nextVal === "0"
+        ? "⚠️ Đã bật ghi nhận lượt test từ máy này"
+        : "🛡️ Đã ẩn lượt truy cập từ máy Chủ Bếp");
+    });
+  }
+  if (btnAddBlockedDate) {
+    btnAddBlockedDate.addEventListener("click", function() {
+      var val = cfgBlockedDateInput ? String(cfgBlockedDateInput.value || "").trim() : "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        showToast("⚠️ Vui lòng chọn một ngày hợp lệ để khóa.");
+        return;
+      }
+      if (draftBlockedDates.indexOf(val) >= 0) {
+        showToast("Ngày này đã có trong danh sách khóa.");
+        return;
+      }
+      draftBlockedDates.push(val);
+      if (cfgBlockedDateInput) cfgBlockedDateInput.value = "";
+      renderBlockedDatesChips();
+    });
+  }
 
   // Tab 2 Menu form listeners
   if (btnAdminAddDish) btnAdminAddDish.addEventListener("click", function() { openDishForm(-1); });
@@ -13822,7 +14885,14 @@
       });
       if (!slots.some(function(s) { return s.enabled; })) slots[0].enabled = true;
 
+      var nextMinDate = (cfgMinDeliveryDate && /^\d{4}-\d{2}-\d{2}$/.test(cfgMinDeliveryDate.value))
+        ? cfgMinDeliveryDate.value
+        : "";
+      var nextCutoffHour = cfgCutoffHour ? parseInt(cfgCutoffHour.value, 10) : 22;
+      if (!isFinite(nextCutoffHour) || nextCutoffHour < 0 || nextCutoffHour > 23) nextCutoffHour = 22;
+
       var nextCfg = Object.assign({}, cur, {
+        pricingV2: true,
         pricing: { solo2: pSolo2, solo34: pSolo34, group2: pGroup2, group34: pGroup34 },
         recommendedMeals: {
           p1: parseInt(cfgRecP1 && cfgRecP1.value, 10) || 2,
@@ -13830,13 +14900,21 @@
           p34: parseInt(cfgRecP34 && cfgRecP34.value, 10) || 4
         },
         timeSlots: slots,
-        batch2GapDays: Math.min(14, Math.max(1, parseInt(cfgBatch2GapDays && cfgBatch2GapDays.value, 10) || 3))
+        batch2GapDays: Math.min(14, Math.max(1, parseInt(cfgBatch2GapDays && cfgBatch2GapDays.value, 10) || 3)),
+        deliverySchedule: {
+          cutoffEnabled: cfgCutoffEnabled ? !!cfgCutoffEnabled.checked : true,
+          cutoffHour: nextCutoffHour,
+          minDeliveryDate: nextMinDate,
+          blockedDates: draftBlockedDates.slice(),
+          holidayNotice: (cfgHolidayNotice && cfgHolidayNotice.value.trim()) ? cfgHolidayNotice.value.trim().slice(0, 200) : ""
+        }
       });
 
       if (cfgPricingStatus) {
         cfgPricingStatus.style.color = "#78716C";
         cfgPricingStatus.textContent = "Đang lưu cấu hình...";
       }
+      btnSavePricingConfig.disabled = true;
       sharedStore.saveSiteConfig(nextCfg).then(function(res) {
         if (cfgPricingStatus) {
           cfgPricingStatus.style.color = "#15803D";
@@ -13845,6 +14923,8 @@
             : "✓ Đã lưu bảng giá & vận hành lên Supabase!";
         }
         showToast("✓ Đã cập nhật Bảng giá & Vận hành");
+      }).finally(function() {
+        btnSavePricingConfig.disabled = false;
       });
     });
   }

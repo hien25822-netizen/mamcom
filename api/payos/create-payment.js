@@ -1,5 +1,11 @@
-// Vercel Serverless Function: Tạo yêu cầu thanh toán VietQR PRO qua PayOS
+// Vercel Serverless Function: Tạo yêu cầu thanh toán VietQR PRO qua PayOS (Xác thực giá & ngày giao phía server)
 import crypto from "crypto";
+import {
+  fetchActiveSiteConfigServer,
+  calcPackageMetrics,
+  isDateBlockedServer,
+  parseJsonBody
+} from "../_shared.js";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -23,12 +29,50 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { orderId, amount, description } = req.body || {};
+    const body = parseJsonBody(req);
+    const { orderId, people, meals, amount, description, deliveryDate, deliveryDate2 } = body;
 
-    const cleanAmount = Math.round(Number(amount)) || 0;
-    if (!cleanAmount || cleanAmount < 1000) {
-      return res.status(400).json({ error: "Số tiền thanh toán không hợp lệ" });
+    // 1. Tải cấu hình bảng giá & lịch giao thật đang hiệu lực từ Supabase (fallback về chuẩn 69k/62k & 59k/53k)
+    const activeCfg = await fetchActiveSiteConfigServer();
+
+    // 2. Xác thực số người (1..4) & số bữa (2..4) và tự tính lại expectedAmount ở server
+    const metrics = calcPackageMetrics(people, meals, activeCfg.pricing);
+    if (!metrics) {
+      return res.status(400).json({
+        code: "INVALID_PLAN",
+        error: "Số người (1–4) hoặc số bữa (2–4) không hợp lệ."
+      });
     }
+
+    const clientAmount = Math.round(Number(amount)) || 0;
+    if (clientAmount !== metrics.totalPrice) {
+      return res.status(400).json({
+        code: "PRICE_MISMATCH",
+        expectedAmount: metrics.totalPrice,
+        error: "Giá đơn hàng vừa được cập nhật, vui lòng tải lại trang."
+      });
+    }
+
+    // 3. Xác thực ngày giao hợp lệ (!isDateBlocked & qua cutoff 22:00 UTC+7)
+    const cleanDate1 = String(deliveryDate || "").trim();
+    if (!cleanDate1 || isDateBlockedServer(cleanDate1, activeCfg.deliverySchedule)) {
+      return res.status(400).json({
+        code: "DATE_BLOCKED",
+        error: "Ngày giao hàng đã qua giờ chốt đơn hoặc nằm trong ngày nghỉ, vui lòng chọn ngày khác."
+      });
+    }
+    if (metrics.meals === 4 && deliveryDate2) {
+      const cleanDate2 = String(deliveryDate2).trim();
+      if (isDateBlockedServer(cleanDate2, activeCfg.deliverySchedule) || cleanDate2 <= cleanDate1) {
+        return res.status(400).json({
+          code: "DATE_BLOCKED",
+          error: "Ngày giao Đợt 2 không hợp lệ hoặc trùng ngày nghỉ, vui lòng chọn lại."
+        });
+      }
+    }
+
+    const cleanAmount = metrics.totalPrice;
+
     // Lấy mã số đơn hàng (dạng số nguyên)
     let numericOrderCode = Number(String(orderId || "").replace(/\D/g, ""));
     if (!numericOrderCode || numericOrderCode <= 0) {
@@ -98,7 +142,7 @@ export default async function handler(req, res) {
     }
 
     if (data.code !== "00" && data.code !== 0) {
-      return res.status(400).json({ error: data.desc || "Lỗi tạo link thanh toán PayOS", details: data });
+      return res.status(502).json({ error: data.desc || "Lỗi tạo link thanh toán PayOS", details: data });
     }
 
     return res.status(200).json({

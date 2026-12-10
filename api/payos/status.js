@@ -1,4 +1,8 @@
 // Vercel Serverless Function: Kiểm tra trạng thái đơn trực tiếp từ PayOS API & đồng bộ Supabase (chống treo đơn nếu webhook trễ)
+import { getSupabaseConfig, sbHeaders } from "../_shared.js";
+
+const CONFIRMED_STATUSES = new Set(["confirmed", "preparing", "prepping", "done", "completed"]);
+
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
@@ -20,8 +24,7 @@ export default async function handler(req, res) {
   }
 
   const cleanOrderId = "MC" + numericOrderCode;
-  const SUPABASE_URL = process.env.SUPABASE_URL || "https://sdlpldhldyyytkbpujdk.supabase.co";
-  const SUPABASE_KEY = process.env.SUPABASE_KEY || "sb_publishable_9-Z47h5jf1Dtj2ZJ-RslwA_RjL1rz9_";
+  const sb = getSupabaseConfig();
   const PAYOS_CLIENT_ID = process.env.PAYOS_CLIENT_ID;
   const PAYOS_API_KEY = process.env.PAYOS_API_KEY;
   const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -31,22 +34,18 @@ export default async function handler(req, res) {
     // 1. Kiểm tra Supabase trước (nhanh nhất)
     let curStatus = null;
     try {
-      const stRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_order_status`, {
+      const stRes = await fetch(`${sb.url}/rest/v1/rpc/get_order_status`, {
         method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json"
-        },
+        headers: sbHeaders(sb.key),
         body: JSON.stringify({ p_order_id: cleanOrderId })
       });
       if (stRes.ok) {
         curStatus = await stRes.json();
-        if (curStatus === "confirmed" || curStatus === "preparing" || curStatus === "done") {
+        if (CONFIRMED_STATUSES.has(String(curStatus || "").toLowerCase())) {
           return res.status(200).json({ success: true, orderId: cleanOrderId, status: "confirmed", source: "supabase" });
         }
       }
-    } catch (e) {}
+    } catch {}
 
     if (!PAYOS_CLIENT_ID || !PAYOS_API_KEY) {
       return res.status(200).json({ success: true, orderId: cleanOrderId, status: curStatus || "pending", source: "supabase_only" });
@@ -70,13 +69,34 @@ export default async function handler(req, res) {
 
     if (pStatus === "PAID") {
       const paidAmount = Number(pData.data.amountPaid || pData.data.amount || 0);
-      const confRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/confirm_order_payment`, {
+
+      // Xác minh số tiền đã trả >= order.total trên Supabase trước khi xác nhận
+      try {
+        const ordRes = await fetch(
+          `${sb.url}/rest/v1/orders?select=id,status,total&id=eq.${encodeURIComponent(cleanOrderId)}&limit=1`,
+          { headers: sbHeaders(sb.key, { "x-order-id": cleanOrderId }) }
+        );
+        if (ordRes.ok) {
+          const rows = await ordRes.json().catch(() => []);
+          const ord = Array.isArray(rows) ? rows[0] : null;
+          if (ord && CONFIRMED_STATUSES.has(String(ord.status || "").toLowerCase())) {
+            return res.status(200).json({ success: true, orderId: cleanOrderId, status: "confirmed", source: "supabase" });
+          }
+          if (ord && Number(ord.total) > 0 && paidAmount < Number(ord.total)) {
+            return res.status(200).json({
+              success: true,
+              orderId: cleanOrderId,
+              status: "pending",
+              underpaid: true,
+              source: "payos_api"
+            });
+          }
+        }
+      } catch {}
+
+      const confRes = await fetch(`${sb.url}/rest/v1/rpc/confirm_order_payment`, {
         method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json"
-        },
+        headers: sbHeaders(sb.key),
         body: JSON.stringify({ p_order_id: cleanOrderId })
       });
       const confData = confRes.ok ? await confRes.json().catch(() => null) : null;
@@ -93,7 +113,7 @@ export default async function handler(req, res) {
               parse_mode: "HTML"
             })
           });
-        } catch (e) {}
+        } catch {}
       }
 
       return res.status(200).json({
