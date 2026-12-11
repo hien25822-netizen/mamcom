@@ -1,5 +1,5 @@
 // Vercel Serverless Function: Xác nhận đơn hàng đã nhận tiền (Telegram 1-click button)
-import { getSupabaseConfig, sbHeaders } from "./_shared.js";
+import { getSupabaseConfig, sbHeaders, buildPaidTelegramText } from "./_shared.js";
 
 const CONFIRMED_STATUSES = new Set(["confirmed", "preparing", "prepping", "done", "completed"]);
 
@@ -60,13 +60,31 @@ export default async function handler(req, res) {
       const shouldNotify = !(confData && confData.newly_confirmed === false);
 
       if (TELEGRAM_BOT_TOKEN && shouldNotify) {
+        let ordRow = null;
         try {
+          const or = await fetch(
+            `${sb.url}/rest/v1/orders?select=id,status,total,phone,address,note,people,district,ship_zone,ship_fee,traffic_source&id=eq.${encodeURIComponent(cleanId)}&limit=1`,
+            { headers: sbHeaders(sb.key, { "x-order-id": cleanId }) }
+          );
+          if (or.ok) {
+            const arr = await or.json().catch(() => []);
+            if (Array.isArray(arr) && arr[0]) ordRow = arr[0];
+          }
+        } catch {}
+        try {
+          const paidMsg = buildPaidTelegramText({
+            orderId: cleanId,
+            transferAmount: ordRow ? ordRow.total : 0,
+            orderRow: ordRow,
+            gatewayLabel: "Xác nhận thủ công bởi Chủ Bếp",
+            subNote: "⚡ Màn hình khách hàng đã tự động chuyển sang Thanh toán thành công."
+          });
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               chat_id: TELEGRAM_CHAT_ID,
-              text: `🎉 <b>CHỦ QUÁN ĐÃ XÁC NHẬN NHẬN TIỀN THÀNH CÔNG!</b>\n━━━━━━━━━━━━━━━━━━━━━\n🆔 <b>Mã đơn:</b> <code>${cleanId}</code>\n⚡ Màn hình của khách đã tự động hoàn tất và số mâm đã được cộng vào hệ thống.`,
+              text: paidMsg,
               parse_mode: "HTML"
             })
           });

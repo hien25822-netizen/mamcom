@@ -104,7 +104,7 @@ export default async function handler(req, res) {
       amount = a;
     }
 
-    // Zero-PII strict meta allowlist
+    // Zero-PII strict meta allowlist (behavioral timings & scroll depth only)
     const safeMeta = {};
     if (body.meta && typeof body.meta === "object" && !Array.isArray(body.meta)) {
       if (typeof body.meta.action === "string") {
@@ -114,6 +114,18 @@ export default async function handler(req, res) {
       if (typeof body.meta.order_id === "string") {
         const oid = body.meta.order_id.trim().toUpperCase();
         if (/^MC\d{4,12}$/.test(oid)) safeMeta.order_id = oid;
+      }
+      if (body.meta.sec_from_load !== undefined && body.meta.sec_from_load !== null) {
+        const sec = Math.round(Number(body.meta.sec_from_load));
+        if (Number.isFinite(sec) && sec >= 0 && sec <= 86400) safeMeta.sec_from_load = sec;
+      }
+      if (body.meta.max_scroll_pct !== undefined && body.meta.max_scroll_pct !== null) {
+        const sp = Math.round(Number(body.meta.max_scroll_pct));
+        if (Number.isFinite(sp) && sp >= 0 && sp <= 100) safeMeta.max_scroll_pct = sp;
+      }
+      if (body.meta.district_zone !== undefined && body.meta.district_zone !== null && body.meta.district_zone !== "") {
+        const dz = parseInt(body.meta.district_zone, 10);
+        if (dz === 1 || dz === 2) safeMeta.district_zone = dz;
       }
     }
 

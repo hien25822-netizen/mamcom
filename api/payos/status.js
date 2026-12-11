@@ -1,5 +1,5 @@
 // Vercel Serverless Function: Kiểm tra trạng thái đơn trực tiếp từ PayOS API & đồng bộ Supabase (chống treo đơn nếu webhook trễ)
-import { getSupabaseConfig, sbHeaders } from "../_shared.js";
+import { getSupabaseConfig, sbHeaders, buildPaidTelegramText } from "../_shared.js";
 
 const CONFIRMED_STATUSES = new Set(["confirmed", "preparing", "prepping", "done", "completed"]);
 
@@ -71,14 +71,16 @@ export default async function handler(req, res) {
       const paidAmount = Number(pData.data.amountPaid || pData.data.amount || 0);
 
       // Xác minh số tiền đã trả >= order.total trên Supabase trước khi xác nhận
+      let matchedOrderRow = null;
       try {
         const ordRes = await fetch(
-          `${sb.url}/rest/v1/orders?select=id,status,total&id=eq.${encodeURIComponent(cleanOrderId)}&limit=1`,
+          `${sb.url}/rest/v1/orders?select=id,status,total,phone,address,note,people,district,ship_zone,ship_fee,traffic_source&id=eq.${encodeURIComponent(cleanOrderId)}&limit=1`,
           { headers: sbHeaders(sb.key, { "x-order-id": cleanOrderId }) }
         );
         if (ordRes.ok) {
           const rows = await ordRes.json().catch(() => []);
           const ord = Array.isArray(rows) ? rows[0] : null;
+          matchedOrderRow = ord;
           if (ord && CONFIRMED_STATUSES.has(String(ord.status || "").toLowerCase())) {
             return res.status(200).json({ success: true, orderId: cleanOrderId, status: "confirmed", source: "supabase" });
           }
@@ -104,12 +106,19 @@ export default async function handler(req, res) {
 
       if (TELEGRAM_BOT_TOKEN && shouldNotify) {
         try {
+          const paidMsg = buildPaidTelegramText({
+            orderId: cleanOrderId,
+            transferAmount: paidAmount,
+            orderRow: matchedOrderRow,
+            gatewayLabel: "MB Bank (VietQR PRO · PayOS)",
+            subNote: "⚡ Hệ thống tự động đối soát trực tiếp từ PayOS và đã cập nhật đơn."
+          });
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               chat_id: TELEGRAM_CHAT_ID,
-              text: `🎉 <b>KHÁCH HÀNG ĐÃ THANH TOÁN THÀNH CÔNG!</b>\n━━━━━━━━━━━━━━━━━━━━━\n🆔 <b>Mã đơn:</b> <code>${cleanOrderId}</code>\n💰 <b>Số tiền:</b> ${paidAmount ? paidAmount.toLocaleString("vi-VN") + " ₫" : "Đã đối soát khớp"}\n🏦 <b>Ngân hàng:</b> MB Bank (VietQR PRO - PayOS)\n⚡ Hệ thống tự động đối soát trực tiếp từ PayOS và đã cập nhật đơn.`,
+              text: paidMsg,
               parse_mode: "HTML"
             })
           });

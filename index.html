@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>MÂM CƠM — Nguyên liệu tươi sơ chế sẵn, 15 phút nấu trọn cơm nhà</title>
-  <meta name="description" content="Mâm Cơm giao nguyên liệu tươi sơ chế sẵn, chia đủ phần kèm gói nước sốt vị Bắc và công thức. Tối về chỉ cần 15 phút bật bếp. Freeship mọi gói tại Hà Nội." />
+  <meta name="description" content="Mâm Cơm giao nguyên liệu tươi sơ chế sẵn, chia đủ phần kèm gói nước sốt vị Bắc và công thức. Tối về chỉ cần 15 phút bật bếp. Freeship nội thành từ 300k, trợ ship xa chỉ từ 20k tại Hà Nội." />
   <meta name="theme-color" content="#FAF6F0" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍱</text></svg>" />
 
@@ -1629,6 +1629,120 @@
   .form-input.is-error {
     border-color: #EF4444 !important;
     background-color: #FEF2F2 !important;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .form-select {
+    height: 46px;
+    border-radius: 10px;
+    border: 1.5px solid #DDD4C9;
+    background-color: #FFFFFF;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235C534E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px 16px;
+    padding: 0 38px 0 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1E1917;
+    width: 100%;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .form-select:focus {
+    border-color: #DA241C;
+    box-shadow: 0 0 0 3px rgba(218, 36, 28, 0.10);
+  }
+  .form-select:has(option[value=""]:checked) {
+    color: #827872;
+    font-weight: 500;
+  }
+  .form-select.is-error,
+  .form-select:user-invalid {
+    border-color: #EF4444 !important;
+    background-color: #FEF2F2 !important;
+  }
+  .form-field-err {
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #DC2626;
+  }
+  .ship-anchor-strike {
+    text-decoration: line-through;
+    color: #827872;
+    font-weight: 600;
+    font-size: 12px;
+    margin-right: 4px;
+  }
+  .ship-subsidy-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .batch2-card__badge.is-paid {
+    color: #92400E;
+    background: #FEF3C7;
+    border-color: #FDE68A;
+  }
+  .adm-utm-card,
+  .adm-clarity-card {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .adm-utm-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .adm-utm-btn {
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #DDD2C6;
+    color: #1F1A17;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .adm-utm-btn:hover {
+    border-color: #261F1B;
+    background: #FFFDFB;
+  }
+  .adm-utm-btn.is-copied {
+    background: #ECFDF3;
+    border-color: #86EFAC;
+    color: #15803D;
   }
 
   .batch2-card {
@@ -5177,6 +5291,34 @@
           </div>
         </div>
 
+        <div class="form-group" id="districtGroup">
+          <label class="form-label" for="cDistrict" id="lblDistrict">Quận / Huyện nhận hàng tại Hà Nội <span class="req-star">*</span></label>
+          <select class="form-select" id="cDistrict" required aria-describedby="cDistrictError cDistrictLive">
+            <option value="" disabled selected>— Chọn quận / huyện nhận hàng —</option>
+            <optgroup id="districtOptZone1" label="Vùng 1 — Nội thành gần bếp (Hai Bà Trưng, Hoàn Kiếm... · Freeship từ 300k)">
+              <option value="Hai Bà Trưng">Hai Bà Trưng</option>
+              <option value="Hoàn Kiếm">Hoàn Kiếm</option>
+              <option value="Đống Đa">Đống Đa</option>
+              <option value="Hoàng Mai">Hoàng Mai</option>
+              <option value="Ba Đình">Ba Đình</option>
+            </optgroup>
+            <optgroup id="districtOptZone2" label="Vùng 2 — Các quận/huyện khác (Trợ ship từ 25k · Freeship từ 600k)">
+              <option value="Thanh Xuân">Thanh Xuân</option>
+              <option value="Cầu Giấy">Cầu Giấy</option>
+              <option value="Tây Hồ">Tây Hồ</option>
+              <option value="Long Biên">Long Biên</option>
+              <option value="Hà Đông">Hà Đông</option>
+              <option value="Nam Từ Liêm">Nam Từ Liêm</option>
+              <option value="Bắc Từ Liêm">Bắc Từ Liêm</option>
+              <option value="Gia Lâm">Gia Lâm</option>
+              <option value="Thanh Trì">Thanh Trì</option>
+              <option value="Khác (Hà Nội)">Quận / huyện khác (Hà Nội)</option>
+            </optgroup>
+          </select>
+          <div class="form-field-err" id="cDistrictError" hidden></div>
+          <span class="visually-hidden" id="cDistrictLive" aria-live="polite"></span>
+        </div>
+
         <div class="form-group">
           <label class="form-label" for="cAddress">Địa chỉ nhận hàng tại Hà Nội *</label>
           <input type="text" class="form-input" id="cAddress" placeholder="Số nhà, ngõ, phố, quận (Hà Nội)" autocomplete="street-address" required />
@@ -5307,7 +5449,7 @@
               <span class="qa-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
             </button>
             <div class="qa-body">
-              Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (đều Freeship) để đồ luôn tươi.
+              Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (ưu đãi Freeship nội thành hoặc trợ ship xa chỉ từ 20k/chuyến) để đồ luôn tươi.
             </div>
           </div>
           <div class="qa-item">
@@ -5316,7 +5458,7 @@
               <span class="qa-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
             </button>
             <div class="qa-body">
-              Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội.
+              Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa), đồng thời mở khóa Freeship nội thành từ 300.000đ và Freeship toàn Hà Nội từ 600.000đ (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship).
             </div>
           </div>
         </div>
@@ -5929,6 +6071,50 @@
           </div>
         </div>
 
+        <div class="set__sec">
+          <span class="set__label">Khối D — Chính sách Giao hàng &amp; Trợ giá 2 Vùng (Hà Nội)</span>
+          <div class="adm-field-grid2">
+            <div>
+              <label class="set__label" for="cfgShipFreeNear">Ngưỡng Freeship Vùng 1 gần bếp (đ)</label>
+              <input type="number" class="adm-input" id="cfgShipFreeNear" min="0" step="1000" value="300000" />
+            </div>
+            <div>
+              <label class="set__label" for="cfgShipFreeAll">Ngưỡng Freeship Toàn Hà Nội (đ)</label>
+              <input type="number" class="adm-input" id="cfgShipFreeAll" min="0" step="1000" value="600000" />
+            </div>
+            <div>
+              <label class="set__label" for="cfgShipNearFee">Phí Vùng 1 dưới ngưỡng / đợt 2 (đ/chuyến)</label>
+              <input type="number" class="adm-input" id="cfgShipNearFee" min="0" step="1000" value="20000" />
+            </div>
+            <div>
+              <label class="set__label" for="cfgShipFarUnder">Phí Vùng 2 khi đơn &lt; 300k (đ/chuyến)</label>
+              <input type="number" class="adm-input" id="cfgShipFarUnder" min="0" step="1000" value="30000" />
+            </div>
+            <div>
+              <label class="set__label" for="cfgShipFarOver">Phí Vùng 2 khi đơn 300k–599k (đ/chuyến)</label>
+              <input type="number" class="adm-input" id="cfgShipFarOver" min="0" step="1000" value="25000" />
+            </div>
+            <div>
+              <label class="set__label" for="cfgShipNearAnchor">Giá gốc mỏ neo Vùng 1 (đ/chuyến)</label>
+              <input type="number" class="adm-input" id="cfgShipNearAnchor" min="0" step="1000" value="30000" />
+            </div>
+          </div>
+          <div class="adm-field-grid2" style="margin-top:8px;">
+            <div>
+              <label class="set__label" for="cfgShipFarAnchor">Giá gốc mỏ neo Vùng 2 (đ/chuyến)</label>
+              <input type="number" class="adm-input" id="cfgShipFarAnchor" min="0" step="1000" value="55000" />
+            </div>
+            <div>
+              <label class="set__label" for="cfgShipZone1List">Quận Vùng 1 (cách nhau dấu phẩy)</label>
+              <input type="text" class="adm-input" id="cfgShipZone1List" placeholder="Hai Bà Trưng, Hoàn Kiếm, Đống Đa, Hoàng Mai, Ba Đình" />
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label class="set__label" for="cfgShipZone2List">Quận/Huyện Vùng 2 (cách nhau dấu phẩy)</label>
+            <input type="text" class="adm-input" id="cfgShipZone2List" placeholder="Thanh Xuân, Cầu Giấy, Tây Hồ, Long Biên, Hà Đông, Nam Từ Liêm, Bắc Từ Liêm, Gia Lâm, Thanh Trì" />
+          </div>
+        </div>
+
         <button type="button" class="btn-adm-primary" id="btnSavePricingConfig" style="width:100%;padding:12px;">
           💾 Lưu cấu hình Bảng giá &amp; Giao hàng
         </button>
@@ -6021,6 +6207,33 @@
           <div class="adm-breakdown-card">
             <span class="set__label" style="margin:0;">3. Thiết bị &amp; Ngôn ngữ</span>
             <div class="adm-table-wrap" id="statDeviceLangTable"></div>
+          </div>
+
+          <div class="adm-utm-card">
+            <span class="set__label" style="margin:0;">🔗 Copy Link Theo Dõi Từng Kênh (Dán Bio &amp; Bài Đăng)</span>
+            <div style="font-size:11.5px;color:#5C534E;line-height:1.45;">
+              App mạng xã hội thường ẩn nguồn gốc truy cập. Hãy copy đúng link UTM dưới đây dán vào Bio / bài đăng để báo cáo Kênh &amp; Telegram hiện chính xác khách đến từ đâu:
+            </div>
+            <div class="adm-utm-grid" id="utmCopyButtonsBar">
+              <button type="button" class="adm-utm-btn" data-copy-utm="instagram">📸 Instagram</button>
+              <button type="button" class="adm-utm-btn" data-copy-utm="threads">🧵 Threads</button>
+              <button type="button" class="adm-utm-btn" data-copy-utm="tiktok">🎵 TikTok</button>
+              <button type="button" class="adm-utm-btn" data-copy-utm="facebook">📘 Facebook</button>
+              <button type="button" class="adm-utm-btn" data-copy-utm="zalo">💬 Zalo</button>
+            </div>
+          </div>
+
+          <div class="adm-clarity-card">
+            <span class="set__label" style="margin:0;">🎥 Microsoft Clarity (Quay video thao tác &amp; Heatmap)</span>
+            <div style="font-size:11.5px;color:#5C534E;line-height:1.45;">
+              1. Tạo project miễn phí tại <strong>clarity.microsoft.com</strong> (dán link <code>https://mamcomvn.vercel.app</code>).<br />
+              2. Copy <strong>Project ID</strong> dán vào ô dưới rồi bấm Lưu (tự động tắt trên máy Chủ Bếp để không quay nhầm).
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="text" class="adm-input" id="cfgClarityId" placeholder="VD: qx8k2abc99" maxlength="40" style="flex:1;min-width:170px;" />
+              <button type="button" class="btn-adm-primary" id="btnSaveAnalyticsConfig" style="white-space:nowrap;">💾 Lưu Clarity ID</button>
+            </div>
+            <div id="cfgAnalyticsStatus" class="set__hint" style="font-weight:700;min-height:16px;"></div>
           </div>
         </div>
 
@@ -6233,6 +6446,20 @@
       address: "Minh Khai, Bạch Mai, Hà Nội",
       phone: "0965 942 185"
     },
+    shipping: {
+      freeNearThreshold: 300000,
+      freeAllThreshold: 600000,
+      nearTripFee: 20000,
+      farTripFeeUnder: 30000,
+      farTripFeeOver: 25000,
+      nearAnchorFee: 30000,
+      farAnchorFee: 55000,
+      zone1Districts: ["Hai Bà Trưng", "Hoàn Kiếm", "Đống Đa", "Hoàng Mai", "Ba Đình"],
+      zone2Districts: ["Thanh Xuân", "Cầu Giấy", "Tây Hồ", "Long Biên", "Hà Đông", "Nam Từ Liêm", "Bắc Từ Liêm", "Gia Lâm", "Thanh Trì"]
+    },
+    analytics: {
+      clarityId: ""
+    },
     faq: [
       {
         q: "Mâm Cơm giao đồ sống hay đồ nấu sẵn?",
@@ -6244,11 +6471,11 @@
       },
       {
         q: "Bảo quản trong tủ lạnh được bao lâu?",
-        a: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (đều Freeship) để đồ luôn tươi."
+        a: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (ưu đãi Freeship nội thành hoặc trợ ship xa chỉ từ 20k/chuyến) để đồ luôn tươi."
       },
       {
         q: "Đặt nhiều bữa có lợi gì?",
-        a: "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội."
+        a: "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa), đồng thời mở khóa Freeship nội thành từ 300.000đ và Freeship toàn Hà Nội từ 600.000đ (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship)."
       }
     ]
   };
@@ -6339,16 +6566,198 @@
       if (raw.contact.address) base.contact.address = String(raw.contact.address).trim();
       if (raw.contact.phone) base.contact.phone = String(raw.contact.phone).trim();
     }
+    if (raw.shipping && typeof raw.shipping === "object") {
+      var rs = raw.shipping;
+      var shipNums = [
+        ["freeNearThreshold", 0, 5000000],
+        ["freeAllThreshold", 0, 10000000],
+        ["nearTripFee", 0, 500000],
+        ["farTripFeeUnder", 0, 500000],
+        ["farTripFeeOver", 0, 500000],
+        ["nearAnchorFee", 0, 500000],
+        ["farAnchorFee", 0, 500000]
+      ];
+      shipNums.forEach(function(spec) {
+        var val = parseInt(rs[spec[0]], 10);
+        if (isFinite(val) && val >= spec[1] && val <= spec[2]) {
+          base.shipping[spec[0]] = val;
+        }
+      });
+      if (base.shipping.freeAllThreshold < base.shipping.freeNearThreshold) {
+        base.shipping.freeAllThreshold = base.shipping.freeNearThreshold;
+      }
+      if (Array.isArray(rs.zone1Districts)) {
+        var z1Clean = rs.zone1Districts.map(function(x) { return String(x || "").trim(); }).filter(Boolean);
+        if (z1Clean.length) base.shipping.zone1Districts = z1Clean;
+      }
+      if (Array.isArray(rs.zone2Districts)) {
+        var z2Clean = rs.zone2Districts.map(function(x) { return String(x || "").trim(); }).filter(Boolean);
+        if (z2Clean.length) base.shipping.zone2Districts = z2Clean;
+      }
+    }
+    if (raw.analytics && typeof raw.analytics === "object") {
+      var cid = String(raw.analytics.clarityId || "").trim();
+      if (/^[a-z0-9_-]{4,40}$/i.test(cid)) base.analytics.clarityId = cid;
+    }
+    var legacyFaq3A = "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (đều Freeship) để đồ luôn tươi.";
+    var legacyFaq4A = "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội.";
     if (Array.isArray(raw.faq) && raw.faq.length >= 1) {
       base.faq = base.faq.map(function(defItem, idx) {
         var r = raw.faq[idx];
-        return {
-          q: (r && typeof r.q === "string" && r.q.trim()) ? r.q.trim() : defItem.q,
-          a: (r && typeof r.a === "string" && r.a.trim()) ? r.a.trim() : defItem.a
-        };
+        var rq = (r && typeof r.q === "string" && r.q.trim()) ? r.q.trim() : defItem.q;
+        var ra = (r && typeof r.a === "string" && r.a.trim()) ? r.a.trim() : defItem.a;
+        if (idx === 2 && ra === legacyFaq3A) ra = defItem.a;
+        if (idx === 3 && ra === legacyFaq4A) ra = defItem.a;
+        return { q: rq, a: ra };
       });
     }
     return base;
+  }
+
+  function getShippingConfig() {
+    return (siteConfig && siteConfig.shipping) ? siteConfig.shipping : DEFAULT_SITE_CONFIG.shipping;
+  }
+
+  function stripVnDiacritics(str) {
+    return String(str || "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "d")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function resolveDistrictZone(districtName, cfgShip) {
+    var sCfg = cfgShip || getShippingConfig();
+    var norm = stripVnDiacritics(districtName);
+    if (!norm) return 0;
+    var z1 = Array.isArray(sCfg.zone1Districts) ? sCfg.zone1Districts : DEFAULT_SITE_CONFIG.shipping.zone1Districts;
+    for (var i = 0; i < z1.length; i++) {
+      var target = stripVnDiacritics(z1[i]);
+      if (target && (norm === target || norm.indexOf(target) !== -1 || target.indexOf(norm) !== -1)) {
+        return 1;
+      }
+    }
+    return 2;
+  }
+
+  function detectDistrictFromAddress(addressText, cfgShip) {
+    var normAddr = stripVnDiacritics(addressText);
+    if (!normAddr || normAddr.length < 4) return "";
+    var sCfg = cfgShip || getShippingConfig();
+    var allDist = (sCfg.zone1Districts || []).concat(sCfg.zone2Districts || []);
+    for (var i = 0; i < allDist.length; i++) {
+      var dName = String(allDist[i] || "").trim();
+      var dNorm = stripVnDiacritics(dName);
+      if (!dNorm) continue;
+      if (normAddr.indexOf(dNorm) !== -1) return dName;
+    }
+    if (normAddr.indexOf("hbt") !== -1) return "Hai Bà Trưng";
+    return "";
+  }
+
+  function calcShippingMetrics(subtotal, mealsCount, districtName, cfgShip) {
+    var sub = Math.max(0, Math.round(Number(subtotal) || 0));
+    var meals = parseInt(mealsCount, 10) || 3;
+    var trips = meals === 4 ? 2 : 1;
+    var sCfg = cfgShip || getShippingConfig();
+
+    var distTrim = String(districtName || "").trim();
+    var zone = distTrim ? resolveDistrictZone(distTrim, sCfg) : 0;
+
+    var nearAnchor = Math.max(0, parseInt(sCfg.nearAnchorFee, 10) || 0);
+    var farAnchor = Math.max(0, parseInt(sCfg.farAnchorFee, 10) || 0);
+    var freeNear = Math.max(0, parseInt(sCfg.freeNearThreshold, 10) || 0);
+    var freeAll = Math.max(freeNear, parseInt(sCfg.freeAllThreshold, 10) || 0);
+    var nearFee = Math.max(0, parseInt(sCfg.nearTripFee, 10) || 0);
+    var farUnder = Math.max(0, parseInt(sCfg.farTripFeeUnder, 10) || 0);
+    var farOver = Math.max(0, parseInt(sCfg.farTripFeeOver, 10) || 0);
+
+    var perTripFee1 = 0;
+    var perTripFee2 = 0;
+    if (zone === 1) {
+      if (sub >= freeAll) {
+        perTripFee1 = 0; perTripFee2 = 0;
+      } else if (sub >= freeNear) {
+        perTripFee1 = 0; perTripFee2 = nearFee;
+      } else {
+        perTripFee1 = nearFee; perTripFee2 = nearFee;
+      }
+    } else if (zone === 2) {
+      if (sub >= freeAll) {
+        perTripFee1 = 0; perTripFee2 = 0;
+      } else if (sub >= freeNear) {
+        perTripFee1 = farOver; perTripFee2 = farOver;
+      } else {
+        perTripFee1 = farUnder; perTripFee2 = farUnder;
+      }
+    }
+
+    var shipFee = zone ? (trips === 2 ? (perTripFee1 + perTripFee2) : perTripFee1) : 0;
+    var anchorUnit = zone === 1 ? nearAnchor : (zone === 2 ? farAnchor : 0);
+    var anchorFee = zone ? (anchorUnit * trips) : 0;
+    var subsidy = zone ? Math.max(0, anchorFee - shipFee) : 0;
+
+    return {
+      district: distTrim,
+      districtSelected: Boolean(distTrim),
+      zone: zone,
+      trips: trips,
+      subtotal: sub,
+      shipFee: shipFee,
+      perTripFee1: perTripFee1,
+      perTripFee2: trips === 2 ? perTripFee2 : 0,
+      anchorFee: anchorFee,
+      subsidy: subsidy,
+      grandTotal: sub + shipFee,
+      unlockedFreeNear: sub >= freeNear,
+      unlockedFreeAll: sub >= freeAll
+    };
+  }
+
+  function populateDistrictSelectOptions() {
+    var sel = document.getElementById("cDistrict");
+    if (!sel) return;
+    var sCfg = getShippingConfig();
+    var z1 = Array.isArray(sCfg.zone1Districts) && sCfg.zone1Districts.length ? sCfg.zone1Districts : DEFAULT_SITE_CONFIG.shipping.zone1Districts;
+    var z2 = Array.isArray(sCfg.zone2Districts) && sCfg.zone2Districts.length ? sCfg.zone2Districts : DEFAULT_SITE_CONFIG.shipping.zone2Districts;
+    var currentVal = (typeof appState !== "undefined" && appState.district) ? appState.district : sel.value;
+
+    var freeNearK = Math.round((sCfg.freeNearThreshold || 300000) / 1000) + "k";
+    var freeAllK = Math.round((sCfg.freeAllThreshold || 600000) / 1000) + "k";
+    var farOverK = Math.round((sCfg.farTripFeeOver || 25000) / 1000) + "k";
+    var z1Lbl = (currentLang === "en")
+      ? ("Zone 1 — Central Hanoi near kitchen (Free ship from " + freeNearK + ")")
+      : ("Vùng 1 — Nội thành gần bếp (Hai Bà Trưng, Hoàn Kiếm... · Freeship từ " + freeNearK + ")");
+    var z2Lbl = (currentLang === "en")
+      ? ("Zone 2 — Outer Hanoi districts (Subsidized from " + farOverK + " · Free from " + freeAllK + ")")
+      : ("Vùng 2 — Các quận/huyện khác (Trợ ship từ " + farOverK + " · Freeship từ " + freeAllK + ")");
+    var phOptText = (currentLang === "en") ? "— Choose your Hanoi district —" : "— Chọn quận / huyện nhận hàng —";
+    var otherVal = "Khác (Hà Nội)";
+    var otherLbl = (currentLang === "en") ? "Other district in Hanoi" : "Quận / huyện khác (Hà Nội)";
+
+    var html = '<option value="" disabled' + (!currentVal ? " selected" : "") + '>' + escHtml(phOptText) + "</option>";
+    html += '<optgroup id="districtOptZone1" label="' + escAttr(z1Lbl) + '">';
+    z1.forEach(function(d) {
+      html += '<option value="' + escAttr(d) + '">' + escHtml(d) + "</option>";
+    });
+    html += "</optgroup>";
+    html += '<optgroup id="districtOptZone2" label="' + escAttr(z2Lbl) + '">';
+    z2.forEach(function(d) {
+      html += '<option value="' + escAttr(d) + '">' + escHtml(d) + "</option>";
+    });
+    html += '<option value="' + escAttr(otherVal) + '">' + escHtml(otherLbl) + "</option>";
+    html += "</optgroup>";
+    sel.innerHTML = html;
+    if (currentVal) {
+      var found = Array.prototype.some.call(sel.options, function(o) { return o.value === currentVal; });
+      sel.value = found ? currentVal : "";
+      if (!found && typeof appState !== "undefined") appState.district = "";
+    } else {
+      sel.value = "";
+    }
   }
 
   function loadSiteConfigLocal() {
@@ -6405,6 +6814,12 @@
         var active = (effB2 && effB2 === s.label) ? " is-active" : "";
         return '<button type="button" class="batch2-time-pill' + active + '" data-batch2-time="' + escAttr(s.label) + '">' + escHtml(s.label) + '</button>';
       }).join("");
+    }
+    if (typeof populateDistrictSelectOptions === "function") {
+      populateDistrictSelectOptions();
+    }
+    if (typeof maybeInitClarity === "function") {
+      maybeInitClarity();
     }
     var qaItems = document.querySelectorAll("#qaSection .qa-item");
     if (qaItems && qaItems.length && siteConfig && Array.isArray(siteConfig.faq)) {
@@ -6749,15 +7164,15 @@
     },
     {
       vq: "Bảo quản trong tủ lạnh được bao lâu?",
-      va: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (đều Freeship) để đồ luôn tươi.",
+      va: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (ưu đãi Freeship nội thành hoặc trợ ship xa chỉ từ 20k/chuyến) để đồ luôn tươi.",
       q: "How long do ingredients stay fresh in the fridge?",
-      a: "Best cooked within 2–3 days in the fridge (0–4°C). For 4-meal plans, we split delivery into 2 fresh drops (both free delivery) so nothing sits around too long."
+      a: "Best cooked within 2–3 days in the fridge (0–4°C). For 4-meal plans, we split delivery into 2 fresh drops (free central delivery or subsidized outer-district delivery from 20k/trip) so everything stays crisp."
     },
     {
       vq: "Đặt nhiều bữa có lợi gì?",
-      va: "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội.",
+      va: "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa), đồng thời mở khóa Freeship nội thành từ 300.000đ và Freeship toàn Hà Nội từ 600.000đ (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship).",
       q: "What are the perks of 3-meal or 4-meal plans?",
-      a: "Both 3-meal and 4-meal plans save 10% (from 6,000đ/person/meal) and come with free delivery across Hanoi."
+      a: "Both 3-meal and 4-meal plans save 10% (from 6,000đ/person/meal), unlock central Hanoi free delivery from 300,000đ and Hanoi-wide free delivery from 600,000đ (smaller orders still get 50%–70% shipping subsidy)."
     }
   ];
 
@@ -6876,9 +7291,27 @@
       totalLabel: "Tổng:",
       freeship: "Freeship",
       freeship2x: "Freeship 2 lần",
+      freeshipAll: "Freeship toàn HN",
+      freeshipNear: "Freeship nội thành",
+      freeshipB1: "Freeship đợt 1",
+      freeship2xAll: "2× Freeship toàn HN",
+      shipSubsidyFrom: "Trợ ship từ {fee}",
+      shipTierRewardAll: "Freeship toàn Hà Nội · 2 đợt",
+      shipTierRewardNear: "Freeship nội thành · Trợ 30k ship xa",
+      shipTierRewardSmall: "Trợ ship từ {fee}",
+      upsellUnlockNear: " & mở khóa Freeship nội thành",
+      upsellUnlockAll: " & mở khóa Freeship toàn Hà Nội",
+      badgeShipThresholdNear: "Freeship nội thành từ 300k",
+      badgeShipSubsidized: "Trợ ship 50%–70%",
+      badgeShipSaved: "Mâm Cơm trợ {amt}",
+      sumShipSelectHint: "Chọn quận bên dưới (từ 0đ)",
+      sumShipSubsidyPill: "Trợ giá {amt}",
+      lblDistrict: "Quận / Huyện nhận hàng tại Hà Nội <span class=\"req-star\">*</span>",
+      toastErrDistrict: "Vui lòng chọn quận/huyện giao hàng tại Hà Nội!",
+      trip2SubBadge: "Trợ ship 50%",
       discountPrefix: "Giảm",
       pctOffText: "Giảm {pct}%",
-      upsellOffer: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%)",
+      upsellOffer: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%){extra}",
       upsellGeneric: "💡 Chọn 3 bữa để nhận ưu đãi",
       upsellBtn: "Chọn 3 bữa",
       unlockedPrefix: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%) · ",
@@ -7100,9 +7533,27 @@
       totalLabel: "Total:",
       freeship: "Free delivery",
       freeship2x: "2× Free delivery",
+      freeshipAll: "Free ship all Hanoi",
+      freeshipNear: "Central free ship",
+      freeshipB1: "Drop 1 free ship",
+      freeship2xAll: "2× Free all Hanoi",
+      shipSubsidyFrom: "Delivery from {fee}",
+      shipTierRewardAll: "Free delivery Hanoi-wide · 2 drops",
+      shipTierRewardNear: "Central free delivery · 30k off far districts",
+      shipTierRewardSmall: "Subsidized delivery from {fee}",
+      upsellUnlockNear: " & unlock central free delivery",
+      upsellUnlockAll: " & unlock Hanoi-wide free delivery",
+      badgeShipThresholdNear: "Central free from 300k",
+      badgeShipSubsidized: "50%–70% ship subsidy",
+      badgeShipSaved: "Mâm Cơm covers {amt}",
+      sumShipSelectHint: "Choose district below (from 0đ)",
+      sumShipSubsidyPill: "{amt} off",
+      lblDistrict: "Hanoi delivery district <span class=\"req-star\">*</span>",
+      toastErrDistrict: "Please choose your delivery district in Hanoi!",
+      trip2SubBadge: "50% off ship",
       discountPrefix: "Save",
       pctOffText: "{pct}% off",
-      upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off)",
+      upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off){extra}",
       upsellGeneric: "💡 Pick 3 meals to unlock savings",
       upsellBtn: "Pick 3 meals",
       unlockedPrefix: "✓ Save <strong>{save}</strong> ({pct}% off) · ",
@@ -7327,21 +7778,29 @@
 
   function getLocalizedFaq(entry, idx) {
     if (!entry) return { q: "", a: "" };
+    var defItem = DEFAULT_SITE_CONFIG.faq[idx];
+    if (idx === 2 && defItem && String(entry.a || "").trim() === defItem.a && String(entry.q || "").trim() === defItem.q) {
+      if (currentLang === "en") return { q: FAQ_TRANSLATIONS[2].q, a: FAQ_TRANSLATIONS[2].a };
+      return defItem;
+    }
     if (idx === 3) {
       var m1 = calcPackageMetrics(2, 3, siteConfig && siteConfig.pricing);
       var m34 = m1.baseUnitPrice > m1.unitPrice ? (m1.baseUnitPrice - m1.unitPrice) : 6000;
       var defVi = DEFAULT_SITE_CONFIG.faq[3];
+      var sCfgFaq = getShippingConfig();
+      var nK = Math.round((sCfgFaq.freeNearThreshold || 300000) / 1000) + ".000đ";
+      var aK = Math.round((sCfgFaq.freeAllThreshold || 600000) / 1000) + ".000đ";
       var isDef = (String(entry.q || "").trim() === defVi.q && String(entry.a || "").trim() === defVi.a);
       if (isDef) {
         if (currentLang === "en") {
           return {
             q: "What are the perks of 3-meal or 4-meal plans?",
-            a: "Both 3-meal and 4-meal plans save " + m1.discountPct + "% (from " + m34.toLocaleString("en-US") + "đ/person/meal) and come with free delivery across Hanoi."
+            a: "Both 3-meal and 4-meal plans save " + m1.discountPct + "% (from " + m34.toLocaleString("en-US") + "đ/person/meal), unlock central Hanoi free delivery from " + nK + " and Hanoi-wide free delivery from " + aK + " (smaller orders still get 50%–70% shipping subsidy)."
           };
         }
         return {
           q: defVi.q,
-          a: "Gói 3 hoặc 4 bữa được giảm " + m1.discountPct + "% (tiết kiệm từ " + m34.toLocaleString("vi-VN") + "đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội."
+          a: "Gói 3 hoặc 4 bữa được giảm " + m1.discountPct + "% (tiết kiệm từ " + m34.toLocaleString("vi-VN") + "đ/người/bữa), đồng thời mở khóa Freeship nội thành từ " + nK + " và Freeship toàn Hà Nội từ " + aK + " (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship)."
         };
       }
     }
@@ -7435,8 +7894,12 @@
     if (shipEl && shipEl.parentElement) {
       var sl = shipEl.parentElement.querySelector("span:first-child");
       if (sl) sl.textContent = t("sumShip");
-      shipEl.textContent = t("sumShipFree");
     }
+    var lblDistrictEl = document.getElementById("lblDistrict");
+    if (lblDistrictEl) lblDistrictEl.innerHTML = t("lblDistrict");
+    if (typeof populateDistrictSelectOptions === "function") populateDistrictSelectOptions();
+    var distErrEl = document.getElementById("cDistrictError");
+    if (distErrEl && !distErrEl.hidden) distErrEl.textContent = t("toastErrDistrict");
     var totalEl = document.getElementById("summaryTotalVal");
     if (totalEl && totalEl.parentElement) {
       var tl = totalEl.parentElement.querySelector("span:first-child");
@@ -7708,6 +8171,8 @@
     batch2TimeCustom: false,
     name: "",
     phone: "",
+    district: "",
+    districtManual: false,
     address: "",
     note: "",
     currentOrderId: ""
@@ -7731,6 +8196,7 @@
     try {
       var nameEl = document.getElementById("cName");
       var phoneEl = document.getElementById("cPhone");
+      var distEl = document.getElementById("cDistrict");
       var addrEl = document.getElementById("cAddress");
       var draft = {
         people: appState.people,
@@ -7743,6 +8209,8 @@
         dateMode: appState.dateMode,
         name: nameEl ? nameEl.value : appState.name,
         phone: phoneEl ? phoneEl.value : appState.phone,
+        district: distEl ? distEl.value : appState.district,
+        districtManual: !!appState.districtManual,
         address: addrEl ? addrEl.value : appState.address,
         time: appState.time,
         batch2Time: appState.batch2Time,
@@ -7806,6 +8274,13 @@
         appState.phone = d.phone;
         var pEl = document.getElementById("cPhone");
         if (pEl) pEl.value = d.phone;
+      }
+      if (typeof d.district === "string" && d.district) {
+        appState.district = d.district;
+        appState.districtManual = !!d.districtManual;
+        if (typeof populateDistrictSelectOptions === "function") populateDistrictSelectOptions();
+        var distSel = document.getElementById("cDistrict");
+        if (distSel) distSel.value = d.district;
       }
       if (typeof d.address === "string") {
         appState.address = d.address;
@@ -7901,6 +8376,7 @@
 
     syncUI();
     updateWizardProgress(false);
+    if (typeof syncClarityTags === "function") syncClarityTags();
 
     if (changed) {
       try {
@@ -8296,6 +8772,11 @@
     shouldPopPriceThisRender = (lastPricingKey !== "" && lastPricingKey !== pricingKey);
     lastPricingKey = pricingKey;
 
+    var sCfg = getShippingConfig();
+    var freeNearT = sCfg.freeNearThreshold || 300000;
+    var freeAllT = sCfg.freeAllThreshold || 600000;
+    var nearFeeK = Math.round((sCfg.nearTripFee || 20000) / 1000) + "k";
+
     var recMeals = getRecommendedMeals(appState.people);
     var pkgGrid = document.getElementById("pkgGrid");
     if (!pkgGrid) return;
@@ -8314,13 +8795,22 @@
 
       var unitHtml = (appState.people === 1) ? t("unitSolo") : t("unitGroup");
 
+      var shipBadgeLabel = "";
+      if (m === 4) {
+        shipBadgeLabel = (p.total >= freeAllT) ? t("freeship2xAll")
+          : (p.total >= freeNearT ? t("freeshipB1") : t("shipSubsidyFrom", { fee: nearFeeK }));
+      } else {
+        shipBadgeLabel = (p.total >= freeAllT) ? t("freeshipAll")
+          : (p.total >= freeNearT ? t("freeshipNear") : t("shipSubsidyFrom", { fee: nearFeeK }));
+      }
+
       var footPill = "";
       if (m === 2) {
-        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier1">' + t("freeship") + '</span>';
+        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier1">' + escHtml(shipBadgeLabel) + '</span>';
       } else if (m === 3) {
-        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier2">' + t("freeship") + (p.discountPct > 0 ? (' · ' + t("pctOffText", { pct: p.discountPct })) : '') + '</span>';
+        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier2">' + escHtml(shipBadgeLabel) + (p.discountPct > 0 ? (' · ' + escHtml(t("pctOffText", { pct: p.discountPct }))) : '') + '</span>';
       } else {
-        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier3">' + t("freeship2x") + (p.discountPct > 0 ? (' · ' + t("pctOffText", { pct: p.discountPct })) : '') + '</span>';
+        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier3">' + escHtml(shipBadgeLabel) + (p.discountPct > 0 ? (' · ' + escHtml(t("pctOffText", { pct: p.discountPct }))) : '') + '</span>';
       }
 
       html += '<div class="pkg-card ' + (isActive ? 'is-active is-selected' : '') + '" data-meals="' + m + '">';
@@ -8336,19 +8826,25 @@
     pkgGrid.innerHTML = html;
 
     var curPricing = computePricing(appState.people, appState.meals);
-    var curFreeshipText = (appState.meals === 4) ? t("freeship2x") : t("freeship");
+    var curShipRewardText = (curPricing.total >= freeAllT)
+      ? t("shipTierRewardAll")
+      : (curPricing.total >= freeNearT ? t("shipTierRewardNear") : t("shipTierRewardSmall", { fee: nearFeeK }));
     var rewardBanner = document.getElementById("pkgRewardBanner");
     if (rewardBanner) {
       if (appState.meals === 2) {
+        var p2 = computePricing(appState.people, 2);
         var p3 = computePricing(appState.people, 3);
+        var extraShip = "";
+        if (p3.total >= freeAllT && p2.total < freeAllT) extraShip = t("upsellUnlockAll");
+        else if (p3.total >= freeNearT && p2.total < freeNearT) extraShip = t("upsellUnlockNear");
         rewardBanner.className = "upsell-banner is-nudge";
         rewardBanner.innerHTML =
-          '<span class="upsell-text">' + (p3.discountPct > 0 ? t("upsellOffer", { pct: p3.discountPct, save: formatVND(p3.save) }) : t("upsellGeneric")) + '</span>' +
+          '<span class="upsell-text">' + (p3.discountPct > 0 ? t("upsellOffer", { pct: p3.discountPct, save: formatVND(p3.save), extra: extraShip }) : t("upsellGeneric")) + '</span>' +
           '<button type="button" class="btn-upgrade-3meals" id="btnUpgradeTo3">' + t("upsellBtn") + '</button>';
       } else {
         rewardBanner.className = "upsell-banner pkg-reward-banner is-unlocked";
         rewardBanner.innerHTML =
-          '<span>' + (curPricing.discountPct > 0 ? t("unlockedPrefix", { pct: curPricing.discountPct, save: formatVND(curPricing.save) }) : t("unlockedSimple")) + curFreeshipText + '</span>';
+          '<span>' + (curPricing.discountPct > 0 ? t("unlockedPrefix", { pct: curPricing.discountPct, save: formatVND(curPricing.save) }) : t("unlockedSimple")) + escHtml(curShipRewardText) + '</span>';
       }
       if (shouldPopPriceThisRender) {
         triggerPopAnim(rewardBanner, "is-pop");
@@ -8562,17 +9058,61 @@
     }
 
     var fsBadgeEl = document.getElementById("summaryFreeshipBadge");
-    if (fsBadgeEl) fsBadgeEl.textContent = (appState.meals === 4) ? t("freeship2x") : t("freeship");
+    var shipInfo = calcShippingMetrics(pricing.total, appState.meals, appState.district);
+    if (fsBadgeEl) {
+      if (!shipInfo.districtSelected) {
+        fsBadgeEl.textContent = shipInfo.unlockedFreeAll
+          ? t("freeshipAll")
+          : (shipInfo.unlockedFreeNear ? t("badgeShipThresholdNear") : t("badgeShipSubsidized"));
+      } else if (shipInfo.shipFee === 0) {
+        fsBadgeEl.textContent = (appState.meals === 4) ? t("freeship2x") : t("freeship");
+      } else {
+        fsBadgeEl.textContent = t("badgeShipSaved", { amt: formatVND(shipInfo.subsidy) });
+      }
+    }
+
+    var shipValEl = document.getElementById("summaryShipVal");
+    if (shipValEl) {
+      if (!shipInfo.districtSelected) {
+        shipValEl.innerHTML = '<span style="color:#5C534E;font-weight:700;">' + escHtml(t("sumShipSelectHint")) + '</span>';
+      } else if (shipInfo.shipFee === 0) {
+        shipValEl.innerHTML = '<span style="color:#15803D;font-weight:800;">' +
+          (shipInfo.anchorFee > 0 ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '') +
+          escHtml(t("sumShipFree")) + '</span>';
+      } else {
+        var subShortK = Math.round(shipInfo.subsidy / 1000) + "k";
+        shipValEl.innerHTML =
+          (shipInfo.anchorFee > 0 ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '') +
+          '<strong style="color:#1F1A17;font-weight:800;">' + escHtml(formatVND(shipInfo.shipFee)) + '</strong>' +
+          (shipInfo.subsidy > 0 ? ('<span class="ship-subsidy-pill">' + escHtml(t("sumShipSubsidyPill", { amt: subShortK })) + '</span>') : '');
+      }
+    }
+
+    var trip2BadgeEl = document.getElementById("trip2BadgeText");
+    if (trip2BadgeEl && appState.meals === 4) {
+      if (!shipInfo.districtSelected) {
+        trip2BadgeEl.classList.remove("is-paid");
+        trip2BadgeEl.textContent = shipInfo.unlockedFreeAll
+          ? t("freeship")
+          : (shipInfo.unlockedFreeNear ? (currentLang === "en" ? "0đ central / 25k far" : "0đ nội thành / 25k xa") : t("trip2SubBadge"));
+      } else if (shipInfo.perTripFee2 === 0) {
+        trip2BadgeEl.classList.remove("is-paid");
+        trip2BadgeEl.textContent = t("freeship");
+      } else {
+        trip2BadgeEl.classList.add("is-paid");
+        trip2BadgeEl.textContent = formatVND(shipInfo.perTripFee2);
+      }
+    }
 
     var totalValEl = document.getElementById("summaryTotalVal");
     if (totalValEl) {
-      totalValEl.textContent = formatVND(pricing.total);
+      totalValEl.textContent = formatVND(shipInfo.grandTotal);
       if (shouldPopPriceThisRender) triggerPopAnim(totalValEl, "is-price-pop");
     }
 
     var btnSubmitPrice = document.getElementById("btnSubmitPrice");
     if (btnSubmitPrice) {
-      btnSubmitPrice.textContent = formatVND(pricing.total);
+      btnSubmitPrice.textContent = formatVND(shipInfo.grandTotal);
       if (shouldPopPriceThisRender) triggerPopAnim(btnSubmitPrice, "is-price-pop");
     }
 
@@ -8816,7 +9356,17 @@
     }
     var stickyFsPill = document.querySelector("#floatingStickyBar .sticky-freeship-pill");
     if (stickyFsPill) {
-      stickyFsPill.textContent = (appState.meals === 4) ? t("freeship2x") : t("freeship");
+      var sCfgSticky = getShippingConfig();
+      var nearFeeStickyK = Math.round((sCfgSticky.nearTripFee || 20000) / 1000) + "k";
+      if (appState.meals === 4) {
+        stickyFsPill.textContent = pricing.total >= (sCfgSticky.freeAllThreshold || 600000)
+          ? t("freeship2xAll")
+          : (pricing.total >= (sCfgSticky.freeNearThreshold || 300000) ? t("freeshipB1") : t("shipSubsidyFrom", { fee: nearFeeStickyK }));
+      } else {
+        stickyFsPill.textContent = pricing.total >= (sCfgSticky.freeAllThreshold || 600000)
+          ? t("freeshipAll")
+          : (pricing.total >= (sCfgSticky.freeNearThreshold || 300000) ? t("freeshipNear") : t("shipSubsidyFrom", { fee: nearFeeStickyK }));
+      }
     }
     var btnSticky = document.getElementById("btnStickyAction");
     if (btnSticky) {
@@ -9264,10 +9814,32 @@
     });
   }
 
+  function formatSourceDisplay(src) {
+    var s = String(src || "direct").toLowerCase();
+    var map = {
+      instagram: "Instagram",
+      threads: "Threads",
+      tiktok: "TikTok",
+      facebook: "Facebook",
+      zalo: "Zalo",
+      google: "Google",
+      direct: "Direct"
+    };
+    return map[s] || (s ? (s.charAt(0).toUpperCase() + s.slice(1)) : "Direct");
+  }
+
   function sendTelegramOrder(orderSnap, isConfirmed) {
     if (!orderSnap) return;
-    var orderId = orderSnap.id;
+    var orderId = String(orderSnap.id || "");
     var totalAmount = Number(orderSnap.total) || 0;
+    var shipFeeNum = Math.max(0, Number(orderSnap.shipFee) || 0);
+    var subtotalNum = (typeof orderSnap.subtotal === "number" && isFinite(orderSnap.subtotal))
+      ? orderSnap.subtotal
+      : Math.max(0, totalAmount - shipFeeNum);
+    var distStr = String(orderSnap.district || "").trim();
+    var shipZoneNum = Number(orderSnap.shipZone) || (distStr ? resolveDistrictZone(distStr) : 0);
+    var zoneTag = shipZoneNum === 1 ? "Vùng 1 - Gần" : (shipZoneNum === 2 ? "Vùng 2 - Xa" : "");
+    var shipText = shipFeeNum > 0 ? (shipFeeNum.toLocaleString("vi-VN") + "đ") : "0đ (Freeship)";
     var pkgLabel = "Gói " + orderSnap.mealsCount + " bữa cho " + orderSnap.peopleCount + " người (" + orderSnap.servings + " suất)";
 
     var headerText = isConfirmed
@@ -9276,43 +9848,47 @@
 
     var dishesText = "";
     if (orderSnap.mealsCount === 4 && Array.isArray(orderSnap.batch1Dishes) && Array.isArray(orderSnap.batch2Dishes)) {
-      var b1 = orderSnap.batch1Dishes.map(function(d) { return "  • " + d; }).join("\n");
-      var b2 = orderSnap.batch2Dishes.map(function(d) { return "  • " + d; }).join("\n");
+      var b1 = orderSnap.batch1Dishes.map(function(d) { return "  • " + escHtml(d); }).join("\n");
+      var b2 = orderSnap.batch2Dishes.map(function(d) { return "  • " + escHtml(d); }).join("\n");
       dishesText = "📦 <b>Đợt 1 (2 bữa đầu):</b>\n" + (b1 || "  <i>(Chưa có món)</i>")
         + "\n📦 <b>Đợt 2 (2 bữa sau):</b>\n" + (b2 || "  <i>(Chưa có món)</i>");
     } else {
       var dishesLines = (orderSnap.dishesList || []).map(function(d) {
-        return "• " + d;
+        return "• " + escHtml(d);
       });
       dishesText = dishesLines.length ? dishesLines.join("\n") : "<i>(Chưa chọn món)</i>";
     }
 
-    var b1Time = orderSnap.time || "";
-    var b2Time = orderSnap.batch2Time || b1Time;
+    var b1Time = escHtml(orderSnap.time || "");
+    var b2Time = escHtml(orderSnap.batch2Time || orderSnap.time || "");
     var scheduleLines = "";
     if (orderSnap.mealsCount === 4 && orderSnap.date2VN) {
-      scheduleLines = "🚚 <b>Đợt 1 (2 món đầu):</b> " + orderSnap.date1VN + " · Khung " + b1Time
-        + "\n🚚 <b>Đợt 2 (2 món sau):</b> " + orderSnap.date2VN + " · Khung " + b2Time;
+      scheduleLines = "🚚 <b>Đợt 1 (2 món đầu):</b> " + escHtml(orderSnap.date1VN) + " · Khung " + b1Time
+        + "\n🚚 <b>Đợt 2 (2 món sau):</b> " + escHtml(orderSnap.date2VN) + " · Khung " + b2Time;
     } else {
-      scheduleLines = "• <b>Giao ngày:</b> " + orderSnap.date1VN + " · Khung " + b1Time;
+      scheduleLines = "• <b>Giao ngày:</b> " + escHtml(orderSnap.date1VN) + " · Khung " + b1Time;
     }
 
+    var srcDisplay = formatSourceDisplay(orderSnap.trafficSource || (typeof detectTrafficSource === "function" ? detectTrafficSource() : "direct"));
     var msg = headerText + "\n"
       + "━━━━━━━━━━━━━━━━━━━━━\n"
-      + "🆔 <b>Mã đơn:</b> <code>" + orderId + "</code>\n"
-      + "💰 <b>Số tiền:</b> <b>" + totalAmount.toLocaleString("vi-VN") + " ₫</b>\n"
-      + "📦 <b>Gói đặt:</b> " + pkgLabel + "\n"
+      + "🆔 <b>Mã đơn:</b> <code>" + escHtml(orderId) + "</code>\n"
+      + "💰 <b>Tiền hàng:</b> " + subtotalNum.toLocaleString("vi-VN") + "đ · 🚚 <b>Phí ship" + (distStr ? (" (" + escHtml(distStr) + ")") : "") + ":</b> " + shipText + "\n"
+      + "💳 <b>Tổng thanh toán:</b> <b>" + totalAmount.toLocaleString("vi-VN") + "đ</b>\n"
+      + "📣 <b>Nguồn khách:</b> " + escHtml(srcDisplay) + "\n"
+      + "📦 <b>Gói đặt:</b> " + escHtml(pkgLabel) + "\n"
       + "━━━━━━━━━━━━━━━━━━━━━\n"
-      + (orderSnap.name ? ("👤 <b>Khách hàng:</b> " + orderSnap.name + "\n") : "")
-      + "📞 <b>Điện thoại:</b> <code>" + orderSnap.phone + "</code>\n"
-      + "📍 <b>Địa chỉ:</b> " + orderSnap.address + "\n"
-      + "⏰ <b>Lịch giao:</b>\n" + scheduleLines + "\n"
-      + "📝 <b>Ghi chú:</b> " + (orderSnap.note || "Không có") + "\n"
+      + (orderSnap.name ? ("👤 <b>Khách hàng:</b> <code>" + escHtml(orderSnap.name) + "</code>\n") : "")
+      + "📞 <b>Điện thoại:</b> <code>" + escHtml(orderSnap.phone || "") + "</code>\n"
+      + (distStr ? ("📍 <b>Quận/Huyện:</b> " + escHtml(distStr) + (zoneTag ? (" (" + escHtml(zoneTag) + ")") : "") + "\n") : "")
+      + "🏠 <b>Địa chỉ:</b> <code>" + escHtml(orderSnap.address || "") + "</code>\n"
+      + "🕒 <b>Lịch giao:</b>\n" + scheduleLines + "\n"
+      + "📝 <b>Ghi chú:</b> " + escHtml(orderSnap.note || "Không có") + "\n"
       + "━━━━━━━━━━━━━━━━━━━━━\n"
       + "🍽️ <b>THỰC ĐƠN ĐÃ CHỌN (" + orderSnap.mealsCount + " bữa):</b>\n"
       + dishesText + "\n"
       + "━━━━━━━━━━━━━━━━━━━━━\n"
-      + "🏦 <b>Tài khoản nhận:</b> MB Bank <code>" + (orderSnap.accountNumber || PAY_ACCOUNT_NO) + "</code> (" + (orderSnap.accountName || PAY_ACCOUNT_NAME) + ")";
+      + "🏦 <b>Tài khoản nhận:</b> MB Bank <code>" + escHtml(orderSnap.accountNumber || PAY_ACCOUNT_NO) + "</code> (" + escHtml(orderSnap.accountName || PAY_ACCOUNT_NAME) + ")";
 
     var reqBody = {
       text: msg,
@@ -9633,6 +10209,34 @@
       appState.time = timeVal;
     }
 
+    var distSelectEl = document.getElementById("cDistrict");
+    var distErrEl = document.getElementById("cDistrictError");
+    var distLiveEl = document.getElementById("cDistrictLive");
+    var distVal = (distSelectEl ? distSelectEl.value.trim() : "") || String(appState.district || "").trim();
+    if (!distVal) {
+      var guessedDist = detectDistrictFromAddress(document.getElementById("cAddress") ? document.getElementById("cAddress").value : "");
+      if (guessedDist && distSelectEl) {
+        distSelectEl.value = guessedDist;
+        distVal = guessedDist;
+        appState.district = guessedDist;
+        renderStep3Summary();
+      }
+    }
+    if (!distVal) {
+      if (distErrEl) {
+        distErrEl.textContent = t("toastErrDistrict");
+        distErrEl.hidden = false;
+      }
+      if (distLiveEl) distLiveEl.textContent = t("toastErrDistrict");
+      flagInputError(distSelectEl, t("toastErrDistrict"));
+      return;
+    } else if (distSelectEl) {
+      distSelectEl.classList.remove("is-error", "is-shake");
+      if (distErrEl) distErrEl.hidden = true;
+      if (distLiveEl) distLiveEl.textContent = "";
+      appState.district = distVal;
+    }
+
     var addrInput = document.getElementById("cAddress");
     var addr = addrInput ? addrInput.value.trim() : "";
     if (!addr || addr.length < 5) {
@@ -9645,6 +10249,7 @@
     appState.phone = phone;
     appState.address = addr;
     appState.name = customerName;
+    appState.district = distVal;
     var noteInput = document.getElementById("cNote");
     appState.note = noteInput ? noteInput.value.trim() : "";
     saveDraft();
@@ -9653,9 +10258,11 @@
     var openBtn = document.getElementById("btnOpenVietQR");
     if (openBtn) openBtn.disabled = true;
 
-    // MỘT BIẾN DUY NHẤT cho số tiền thanh toán (đơn vị VNĐ đầy đủ)
+    // MỘT BIẾN DUY NHẤT cho số tiền thanh toán = Tiền hàng + Phí ship theo quận (đơn vị VNĐ đầy đủ)
     var pricing = computePricing(appState.people, appState.meals);
-    var exactTotalAmount = Number(pricing.total) || 0;
+    var shipInfo = calcShippingMetrics(pricing.total, appState.meals, appState.district);
+    var exactTotalAmount = Number(shipInfo.grandTotal) || 0;
+    var trafficSourceVal = detectTrafficSource();
     appState.totalPrice = exactTotalAmount;
     currentPayAmount = exactTotalAmount;
 
@@ -9695,6 +10302,13 @@
     activeOrderSnapshot = {
       id: initialOrderCode,
       total: exactTotalAmount,
+      subtotal: pricing.total,
+      shipFee: shipInfo.shipFee,
+      district: shipInfo.district,
+      shipZone: shipInfo.zone,
+      anchorFee: shipInfo.anchorFee,
+      subsidy: shipInfo.subsidy,
+      trafficSource: trafficSourceVal,
       peopleCount: appState.people,
       mealsCount: appState.meals,
       servings: pricing.servings,
@@ -9886,6 +10500,10 @@
         status: "pending",
         people: appState.people + " người",
         phone: appState.phone,
+        district: shipInfo.district,
+        ship_zone: shipInfo.zone || null,
+        ship_fee: shipInfo.shipFee,
+        traffic_source: trafficSourceVal,
         address: appState.address,
         note: (function(){ var _n = (appState.name ? ("Khách: " + appState.name + (appState.note ? " · " + appState.note : "")) : (appState.note || "")); return currentLang === "en" ? (_n ? (_n + " [EN]") : "[EN]") : _n; })(),
         date: scheduleDisplay,
@@ -9908,7 +10526,13 @@
 
       sendTelegramOrder(activeOrderSnapshot, false);
       startPaymentStatusWatchers(finalOrderId);
-      trackWizardFunnel("qr_opened", { meta: { order_id: finalOrderId } });
+      trackWizardFunnel("qr_opened", {
+        amount: exactTotalAmount,
+        meta: {
+          order_id: finalOrderId,
+          district_zone: shipInfo.zone ? String(shipInfo.zone) : undefined
+        }
+      });
     }
 
     var payosEndpoint = (window.location && window.location.origin && window.location.origin.indexOf("http") === 0 && window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost")
@@ -9923,6 +10547,7 @@
           orderId: initialOrderCode,
           people: appState.people,
           meals: appState.meals,
+          district: shipInfo.district,
           amount: exactTotalAmount,
           description: initialOrderCode,
           deliveryDate: appState.date,
@@ -10009,9 +10634,54 @@
       }
       appState[inpId === "cName" ? "name" : inpId === "cPhone" ? "phone" : inpId === "cAddress" ? "address" : "note"] = inp.value;
       inp.classList.remove("is-error", "is-shake");
+      if (inpId === "cAddress" && (!appState.districtManual || !appState.district)) {
+        var matchedDist = detectDistrictFromAddress(inp.value);
+        if (matchedDist) {
+          var distEl = document.getElementById("cDistrict");
+          if (distEl) {
+            distEl.value = matchedDist;
+            distEl.classList.remove("is-error", "is-shake");
+          }
+          var dErr = document.getElementById("cDistrictError");
+          if (dErr) dErr.hidden = true;
+          var dLive = document.getElementById("cDistrictLive");
+          if (dLive) dLive.textContent = "";
+          if (appState.district !== matchedDist) {
+            appState.district = matchedDist;
+            renderStep3Summary();
+            syncClarityTags();
+          }
+        }
+      }
       if (inpId !== "cNote") saveDraft();
     });
   });
+
+  var cDistrictEl = document.getElementById("cDistrict");
+  if (cDistrictEl) {
+    cDistrictEl.addEventListener("change", function() {
+      var val = String(cDistrictEl.value || "").trim();
+      appState.district = val;
+      appState.districtManual = Boolean(val);
+      cDistrictEl.classList.remove("is-error", "is-shake");
+      var dErr = document.getElementById("cDistrictError");
+      if (dErr) dErr.hidden = true;
+      var dLive = document.getElementById("cDistrictLive");
+      if (dLive) dLive.textContent = "";
+      if (val) {
+        var z = resolveDistrictZone(val);
+        trackWizardFunnel("step3_form_start", { meta: { district_zone: z ? String(z) : undefined } });
+      }
+      saveDraft();
+      renderStep3Summary();
+      syncClarityTags();
+    });
+    cDistrictEl.addEventListener("invalid", function() {
+      if (!String(cDistrictEl.value || "").trim()) {
+        cDistrictEl.classList.add("is-error");
+      }
+    });
+  }
 
   var cDateEl = document.getElementById("cDate");
   if (cDateEl) {
@@ -10074,24 +10744,85 @@
     }
   }
 
+  var _mcPageLoadTs = Date.now();
+  var _mcMaxScrollPct = 0;
+
+  function measureScrollDepthPct() {
+    try {
+      var doc = document.documentElement;
+      var body = document.body;
+      var scrollTop = window.pageYOffset || (doc && doc.scrollTop) || (body && body.scrollTop) || 0;
+      var viewH = window.innerHeight || (doc && doc.clientHeight) || 0;
+      var totalH = Math.max((doc && doc.scrollHeight) || 0, (body && body.scrollHeight) || 0, viewH, 1);
+      var pct = Math.min(100, Math.max(0, Math.round(((scrollTop + viewH) / totalH) * 100)));
+      if (pct > _mcMaxScrollPct) _mcMaxScrollPct = pct;
+    } catch (e) {}
+    return _mcMaxScrollPct;
+  }
+
+  (function wireScrollDepthTracker() {
+    var scrollFallbackTimer = null;
+    if ("onscrollend" in window) {
+      window.addEventListener("scrollend", measureScrollDepthPct, { passive: true });
+    } else {
+      window.addEventListener("scroll", function() {
+        if (scrollFallbackTimer) clearTimeout(scrollFallbackTimer);
+        scrollFallbackTimer = setTimeout(measureScrollDepthPct, 120);
+      }, { passive: true });
+    }
+    setTimeout(measureScrollDepthPct, 250);
+  })();
+
+  function normalizeTrafficToken(raw) {
+    var s = String(raw || "").trim().toLowerCase();
+    if (!s) return "";
+    if (s.indexOf("tiktok") !== -1 || s === "tt") return "tiktok";
+    if (s.indexOf("instagram") !== -1 || s === "ig") return "instagram";
+    if (s.indexOf("thread") !== -1) return "threads";
+    if (s.indexOf("facebook") !== -1 || s === "fb") return "facebook";
+    if (s.indexOf("zalo") !== -1) return "zalo";
+    if (s.indexOf("google") !== -1 || s === "gg") return "google";
+    return "";
+  }
+
+  function persistTouchAttribution(src, isExplicitCampaign) {
+    if (!src) return;
+    try {
+      var now = Date.now();
+      var expMs = 30 * 86400000;
+      if (!localStorage.getItem("mc_first_touch_src")) {
+        localStorage.setItem("mc_first_touch_src", src);
+      }
+      if (isExplicitCampaign || src !== "direct") {
+        localStorage.setItem("mc_last_touch_src", JSON.stringify({ src: src, ts: now, exp: now + expMs }));
+      }
+    } catch (e) {}
+  }
+
+  function getStoredLastTouch() {
+    try {
+      var raw = localStorage.getItem("mc_last_touch_src");
+      if (!raw) return "";
+      var obj = JSON.parse(raw);
+      if (obj && obj.src && (!obj.exp || obj.exp > Date.now())) return String(obj.src);
+    } catch (e) {}
+    return "";
+  }
+
   function detectTrafficSource() {
     var cacheKey = "mc_funnel_src_v1";
     try {
       var params = new URLSearchParams(window.location.search || "");
       var utm = (params.get("utm_source") || "").trim().toLowerCase();
       if (utm) {
-        var normUtm = "direct";
-        if (utm.indexOf("tiktok") !== -1 || utm === "tt") normUtm = "tiktok";
-        else if (utm.indexOf("instagram") !== -1 || utm === "ig") normUtm = "instagram";
-        else if (utm.indexOf("thread") !== -1) normUtm = "threads";
-        else if (utm.indexOf("facebook") !== -1 || utm === "fb") normUtm = "facebook";
-        else if (utm.indexOf("zalo") !== -1) normUtm = "zalo";
-        else if (utm.indexOf("google") !== -1 || utm === "gg") normUtm = "google";
+        var normUtm = normalizeTrafficToken(utm) || "direct";
         sessionStorage.setItem(cacheKey, normUtm);
+        persistTouchAttribution(normUtm, true);
         return normUtm;
       }
       if (params.get("fbclid")) {
         sessionStorage.setItem(cacheKey, "facebook");
+        persistTouchAttribution("facebook", true);
         return "facebook";
       }
       var stored = sessionStorage.getItem(cacheKey);
@@ -10106,6 +10837,12 @@
     else if (/facebook|fbclid|fban|fbav|m\.facebook/.test(refUa)) detected = "facebook";
     else if (/zalo/.test(refUa)) detected = "zalo";
     else if (/google\./.test(document.referrer ? document.referrer.toLowerCase() : "")) detected = "google";
+    if (detected === "direct") {
+      var lastTouch = getStoredLastTouch();
+      if (lastTouch) detected = lastTouch;
+    } else {
+      persistTouchAttribution(detected, false);
+    }
     try { sessionStorage.setItem(cacheKey, detected); } catch (e) {}
     return detected;
   }
@@ -10131,10 +10868,52 @@
     return false;
   }
 
+  function syncClarityTags() {
+    try {
+      if (shouldExcludeAnalytics()) return;
+      if (typeof window.clarity !== "function") return;
+      window.clarity("set", "source", detectTrafficSource());
+      window.clarity("set", "lang", currentLang === "en" ? "en" : "vi");
+      if (typeof appState !== "undefined" && appState) {
+        window.clarity("set", "people", String(appState.people || 2));
+        window.clarity("set", "meals", String(appState.meals || 3));
+        window.clarity("set", "step", String(appState.currentStep || 1));
+        if (appState.district) {
+          var z = resolveDistrictZone(appState.district);
+          if (z) window.clarity("set", "district_zone", String(z));
+        }
+      }
+    } catch (e) {}
+  }
+
+  function maybeInitClarity() {
+    try {
+      if (shouldExcludeAnalytics()) return;
+      var cfg = (typeof siteConfig !== "undefined" && siteConfig && siteConfig.analytics) ? siteConfig.analytics : null;
+      var cid = String((cfg && cfg.clarityId) || "").trim();
+      if (!/^[a-z0-9]{6,32}$/i.test(cid)) return;
+      if (window.__mcClarityLoadedId === cid) {
+        syncClarityTags();
+        return;
+      }
+      if (window.__mcClarityLoadedId) return;
+      window.__mcClarityLoadedId = cid;
+      (function(c, l, a, r, i, t, y) {
+        c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + encodeURIComponent(i);
+        y = l.getElementsByTagName(r)[0];
+        if (y && y.parentNode) y.parentNode.insertBefore(t, y);
+        else if (l.head) l.head.appendChild(t);
+      })(window, document, "clarity", "script", cid);
+      syncClarityTags();
+    } catch (e) {}
+  }
+
   var _sentFunnelEvents = new Set();
 
   function trackWizardFunnel(evtName, extra) {
     try {
+      syncClarityTags();
       if (!evtName || shouldExcludeAnalytics()) return;
       var sKey = "mamcom.funnel." + evtName;
       if (_sentFunnelEvents.has(evtName) || sessionStorage.getItem(sKey) === "1") return;
@@ -10142,7 +10921,18 @@
       sessionStorage.setItem(sKey, "1");
 
       var curPricing = computePricing(appState.people, appState.meals);
+      var shipM = appState.district ? calcShippingMetrics(curPricing.total, appState.meals, appState.district) : null;
       var ex = (extra && typeof extra === "object") ? extra : {};
+      var mergedMeta = Object.assign({}, (ex.meta && typeof ex.meta === "object") ? ex.meta : {});
+      mergedMeta.sec_from_load = Math.max(0, Math.round((Date.now() - _mcPageLoadTs) / 1000));
+      mergedMeta.max_scroll_pct = measureScrollDepthPct();
+      if (!mergedMeta.district_zone && shipM && shipM.zone) {
+        mergedMeta.district_zone = String(shipM.zone);
+      }
+      var firstTouch = "";
+      try { firstTouch = localStorage.getItem("mc_first_touch_src") || ""; } catch (e) {}
+      if (firstTouch) mergedMeta.first_touch = firstTouch;
+
       var payload = {
         session_id: getFunnelSessionId(),
         visitor_id: (typeof visitorId === "function") ? visitorId() : "anon",
@@ -10153,8 +10943,8 @@
         is_returning: Boolean(_sessionIsReturning),
         people: (ex.people !== undefined) ? ex.people : appState.people,
         meals: (ex.meals !== undefined) ? ex.meals : appState.meals,
-        amount: (ex.amount !== undefined) ? ex.amount : (Number(curPricing && curPricing.total) || 0),
-        meta: (ex.meta && typeof ex.meta === "object") ? ex.meta : {}
+        amount: (ex.amount !== undefined) ? ex.amount : (Number(shipM ? shipM.grandTotal : (curPricing && curPricing.total)) || 0),
+        meta: mergedMeta
       };
       var jsonStr = JSON.stringify(payload);
       var trackUrl = (window.location && window.location.origin && window.location.origin.indexOf("http") === 0)
@@ -11722,6 +12512,7 @@
     currentOwnerPin = "";
     try {
       sessionStorage.removeItem("mamcom.owner_authed");
+      sessionStorage.removeItem("mamcom.admin_token");
       localStorage.removeItem("mamcom.ownerPin.session");
     } catch(e){}
     var ownerBar = document.getElementById("ownerStatusBar");
@@ -12187,14 +12978,19 @@
 
     getSessionAnalytics: function(opts){
       var pin = getOwnerPin();
-      if(!pin) return Promise.resolve(null);
+      var admTok = "";
+      try { admTok = sessionStorage.getItem("mamcom.admin_token") || ""; } catch (e) {}
+      if(!pin && !admTok) return Promise.resolve(null);
       var o = opts || {};
       var qs = "range=" + encodeURIComponent(o.range || "all") +
                "&source=" + encodeURIComponent(o.source || "all") +
                "&lang=" + encodeURIComponent(o.lang || "all");
+      var hdrs = {};
+      if (pin) hdrs["x-admin-pin"] = pin;
+      if (admTok) hdrs["x-admin-token"] = admTok;
       return fetch("/api/admin/analytics?" + qs, {
         method: "GET",
-        headers: { "x-admin-pin": pin }
+        headers: hdrs
       }).then(function(r){
         if(!r.ok) return null;
         return r.json();
@@ -12257,7 +13053,12 @@
         if(r.status === 429) throw new Error("Tài khoản chủ tạm khóa 10 phút do nhập sai quá nhiều lần!");
         return r.json();
       }).then(function(d){
-        if(d && d.ok === true) return true;
+        if(d && d.ok === true){
+          if(d.token){
+            try { sessionStorage.setItem("mamcom.admin_token", String(d.token)); } catch(e){}
+          }
+          return true;
+        }
         if(d && d.error) throw new Error(d.error);
         return false;
       }).catch(function(err){
@@ -12799,7 +13600,7 @@
     // ---- orders (thẻ đơn hàng) ----
     saveOrder: function(order){
       if(!USE_SUPABASE) return Promise.resolve(null);
-      return SUPABASE.from("orders").insert({
+      var fullRow = {
         id: order.id,
         status: order.status || "pending",
         people: order.people || "",
@@ -12811,10 +13612,32 @@
         products: order.products || [],
         schedule: order.schedule || [],
         total: order.total || 0,
-        visitor_id: order.visitor_id || ""
-      }).select("id").single().then(function(r){
-        if(r.error) throw r.error;
-        return r.data;
+        visitor_id: order.visitor_id || "",
+        district: order.district || "",
+        ship_zone: order.ship_zone || null,
+        ship_fee: (typeof order.ship_fee === "number") ? order.ship_fee : 0,
+        traffic_source: order.traffic_source || ""
+      };
+      return SUPABASE.from("orders").insert(fullRow).select("id").single().then(function(r){
+        if(!r.error) return r.data;
+        // Fallback nếu DB chưa migrate 4 cột mới
+        return SUPABASE.from("orders").insert({
+          id: fullRow.id,
+          status: fullRow.status,
+          people: fullRow.people,
+          phone: fullRow.phone,
+          address: fullRow.address,
+          note: fullRow.note,
+          date: fullRow.date,
+          time: fullRow.time,
+          products: fullRow.products,
+          schedule: fullRow.schedule,
+          total: fullRow.total,
+          visitor_id: fullRow.visitor_id
+        }).select("id").single().then(function(r2){
+          if(r2.error) throw r2.error;
+          return r2.data;
+        });
       });
     },
 
@@ -13073,8 +13896,21 @@
   var btnAddBlockedDate   = document.getElementById("btnAddBlockedDate");
   var cfgBlockedDatesList = document.getElementById("cfgBlockedDatesList");
   var cfgHolidayNotice    = document.getElementById("cfgHolidayNotice");
+  var cfgShipFreeNear     = document.getElementById("cfgShipFreeNear");
+  var cfgShipFreeAll      = document.getElementById("cfgShipFreeAll");
+  var cfgShipNearFee      = document.getElementById("cfgShipNearFee");
+  var cfgShipFarUnder     = document.getElementById("cfgShipFarUnder");
+  var cfgShipFarOver      = document.getElementById("cfgShipFarOver");
+  var cfgShipNearAnchor   = document.getElementById("cfgShipNearAnchor");
+  var cfgShipFarAnchor    = document.getElementById("cfgShipFarAnchor");
+  var cfgShipZone1List    = document.getElementById("cfgShipZone1List");
+  var cfgShipZone2List    = document.getElementById("cfgShipZone2List");
   var btnSavePricingConfig = document.getElementById("btnSavePricingConfig");
   var cfgPricingStatus    = document.getElementById("cfgPricingStatus");
+  var cfgClarityId        = document.getElementById("cfgClarityId");
+  var btnSaveAnalyticsConfig = document.getElementById("btnSaveAnalyticsConfig");
+  var cfgAnalyticsStatus  = document.getElementById("cfgAnalyticsStatus");
+  var utmCopyButtonsBar   = document.getElementById("utmCopyButtonsBar");
 
   var setRefreshStats     = document.getElementById("setRefreshStats");
   var statFilterSource    = document.getElementById("statFilterSource");
@@ -13489,6 +14325,10 @@
       scaleLabel: peopleNum + " người · " + mealsCount + " bữa (" + servingsCount + " suất)",
       total: Number(raw.total) || 0,
       totalFormatted: fmtVnd(raw.total),
+      district: String(raw.district || "").trim(),
+      shipZone: Number(raw.ship_zone) || 0,
+      shipFee: Number(raw.ship_fee) || 0,
+      trafficSource: String(raw.traffic_source || "").trim(),
       customerName: custName,
       phone: String(raw.phone || "").trim(),
       address: String(raw.address || "").trim(),
@@ -13629,12 +14469,20 @@
         ? '<span class="ord-pay-badge ord-pay-badge--paid">✓ Đã TT</span>'
         : '<span class="ord-pay-badge ord-pay-badge--pending">Chờ CK</span>');
 
+    var shipMetaPill = vm.district
+      ? (' · ' + escapeAdminHtml(vm.district) + (vm.shipFee > 0 ? (' · Ship ' + escapeAdminHtml(fmtVnd(vm.shipFee))) : ' · Freeship'))
+      : '';
+    var srcMetaPill = vm.trafficSource
+      ? ('<span style="display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#F4EDE4;color:#5C534E;font-size:10.5px;font-weight:700;">📣 ' + escapeAdminHtml(vm.trafficSource) + '</span>')
+      : '';
+
     return '' +
       '<div class="set__order-card" data-status="' + escapeAdminHtml(vm.status) + '" data-order-id="' + escapeAdminHtml(vm.id) + '">' +
         '<div class="set__order-head">' +
           '<div class="ord-head-left">' +
             '<span class="set__order-code">#' + escapeAdminHtml(vm.code) + '</span>' +
             payBadge +
+            srcMetaPill +
             (vm.createdLabel ? '<span class="set__order-time">' + escapeAdminHtml(vm.createdLabel) + '</span>' : '') +
           '</div>' +
           '<select class="set__order-status-select" data-status="' + escapeAdminHtml(vm.status) + '" data-order-id="' + escapeAdminHtml(vm.id) + '" aria-label="Trạng thái đơn ' + escapeAdminHtml(vm.code) + '">' +
@@ -13646,7 +14494,7 @@
           '</select>' +
         '</div>' +
         '<div class="ord-scale-row">' +
-          '<span class="ord-scale-label">🍽️ ' + escapeAdminHtml(vm.scaleLabel) + '</span>' +
+          '<span class="ord-scale-label">🍽️ ' + escapeAdminHtml(vm.scaleLabel) + shipMetaPill + '</span>' +
           '<span class="ord-scale-total">' + escapeAdminHtml(vm.totalFormatted) + '</span>' +
         '</div>' +
         '<div class="ord-cust-block">' +
@@ -14125,6 +14973,17 @@
     draftBlockedDates = Array.isArray(sched.blockedDates) ? sched.blockedDates.slice() : [];
     renderBlockedDatesChips();
 
+    var sCfg = cfg.shipping || DEFAULT_SITE_CONFIG.shipping;
+    if (cfgShipFreeNear) cfgShipFreeNear.value = String(sCfg.freeNearThreshold != null ? sCfg.freeNearThreshold : 300000);
+    if (cfgShipFreeAll) cfgShipFreeAll.value = String(sCfg.freeAllThreshold != null ? sCfg.freeAllThreshold : 600000);
+    if (cfgShipNearFee) cfgShipNearFee.value = String(sCfg.nearTripFee != null ? sCfg.nearTripFee : 20000);
+    if (cfgShipFarUnder) cfgShipFarUnder.value = String(sCfg.farTripFeeUnder != null ? sCfg.farTripFeeUnder : 30000);
+    if (cfgShipFarOver) cfgShipFarOver.value = String(sCfg.farTripFeeOver != null ? sCfg.farTripFeeOver : 25000);
+    if (cfgShipNearAnchor) cfgShipNearAnchor.value = String(sCfg.nearAnchorFee != null ? sCfg.nearAnchorFee : 30000);
+    if (cfgShipFarAnchor) cfgShipFarAnchor.value = String(sCfg.farAnchorFee != null ? sCfg.farAnchorFee : 55000);
+    if (cfgShipZone1List) cfgShipZone1List.value = (sCfg.zone1Districts || []).join(", ");
+    if (cfgShipZone2List) cfgShipZone2List.value = (sCfg.zone2Districts || []).join(", ");
+
     if (cfgPricingStatus) cfgPricingStatus.textContent = "";
 
     if (cfgTimeSlotsGrid) {
@@ -14166,6 +15025,10 @@
 
   function renderStatsTab() {
     renderOwnerTrackGuard();
+    var cfgNow = loadSiteConfigLocal();
+    if (cfgClarityId && document.activeElement !== cfgClarityId) {
+      cfgClarityId.value = (cfgNow.analytics && cfgNow.analytics.clarityId) || "";
+    }
     document.querySelectorAll("[data-stat-range]").forEach(function(b) {
       b.classList.toggle("is-active", (b.getAttribute("data-stat-range") || "") === currentStatRange);
     });
@@ -14891,6 +15754,19 @@
       var nextCutoffHour = cfgCutoffHour ? parseInt(cfgCutoffHour.value, 10) : 22;
       if (!isFinite(nextCutoffHour) || nextCutoffHour < 0 || nextCutoffHour > 23) nextCutoffHour = 22;
 
+      var parseShipNum = function(inpEl, fallbackVal) {
+        var v = inpEl ? parseInt(inpEl.value, 10) : NaN;
+        return (isFinite(v) && v >= 0 && v <= 10000000) ? v : fallbackVal;
+      };
+      var parseDistList = function(inpEl, fallbackArr) {
+        var txt = inpEl ? String(inpEl.value || "") : "";
+        var arr = txt.split(/[,\n]+/).map(function(s) { return s.trim(); }).filter(Boolean);
+        return arr.length ? arr : fallbackArr.slice();
+      };
+      var prevShip = cur.shipping || DEFAULT_SITE_CONFIG.shipping;
+      var sFreeNear = parseShipNum(cfgShipFreeNear, prevShip.freeNearThreshold);
+      var sFreeAll = Math.max(sFreeNear, parseShipNum(cfgShipFreeAll, prevShip.freeAllThreshold));
+
       var nextCfg = Object.assign({}, cur, {
         pricingV2: true,
         pricing: { solo2: pSolo2, solo34: pSolo34, group2: pGroup2, group34: pGroup34 },
@@ -14907,6 +15783,17 @@
           minDeliveryDate: nextMinDate,
           blockedDates: draftBlockedDates.slice(),
           holidayNotice: (cfgHolidayNotice && cfgHolidayNotice.value.trim()) ? cfgHolidayNotice.value.trim().slice(0, 200) : ""
+        },
+        shipping: {
+          freeNearThreshold: sFreeNear,
+          freeAllThreshold: sFreeAll,
+          nearTripFee: parseShipNum(cfgShipNearFee, prevShip.nearTripFee),
+          farTripFeeUnder: parseShipNum(cfgShipFarUnder, prevShip.farTripFeeUnder),
+          farTripFeeOver: parseShipNum(cfgShipFarOver, prevShip.farTripFeeOver),
+          nearAnchorFee: parseShipNum(cfgShipNearAnchor, prevShip.nearAnchorFee),
+          farAnchorFee: parseShipNum(cfgShipFarAnchor, prevShip.farAnchorFee),
+          zone1Districts: parseDistList(cfgShipZone1List, prevShip.zone1Districts),
+          zone2Districts: parseDistList(cfgShipZone2List, prevShip.zone2Districts)
         }
       });
 
@@ -14925,6 +15812,50 @@
         showToast("✓ Đã cập nhật Bảng giá & Vận hành");
       }).finally(function() {
         btnSavePricingConfig.disabled = false;
+      });
+    });
+  }
+
+  // Tab 4 UTM Bio Copy + Microsoft Clarity + Contact & FAQ + Backup + Change PIN
+  if (utmCopyButtonsBar) {
+    utmCopyButtonsBar.querySelectorAll("[data-copy-utm]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var ch = btn.getAttribute("data-copy-utm") || "instagram";
+        var fullUrl = "https://mamcomvn.vercel.app/?utm_source=" + encodeURIComponent(ch);
+        copyWithButtonFeedback(btn, fullUrl, "✓ Đã copy link " + ch);
+        showToast("✓ Đã copy link " + ch + ": " + fullUrl, 3200);
+      });
+    });
+  }
+  if (btnSaveAnalyticsConfig) {
+    btnSaveAnalyticsConfig.addEventListener("click", function() {
+      var rawId = cfgClarityId ? cfgClarityId.value.trim() : "";
+      if (rawId && !/^[a-z0-9_-]{6,40}$/i.test(rawId)) {
+        if (cfgAnalyticsStatus) {
+          cfgAnalyticsStatus.style.color = "#DC2626";
+          cfgAnalyticsStatus.textContent = "Mã Clarity Project ID không hợp lệ (6–40 ký tự chữ/số).";
+        }
+        return;
+      }
+      var cur = loadSiteConfigLocal();
+      var nextCfg = Object.assign({}, cur, {
+        analytics: { clarityId: rawId }
+      });
+      if (cfgAnalyticsStatus) {
+        cfgAnalyticsStatus.style.color = "#78716C";
+        cfgAnalyticsStatus.textContent = "Đang lưu Clarity ID...";
+      }
+      btnSaveAnalyticsConfig.disabled = true;
+      sharedStore.saveSiteConfig(nextCfg).then(function() {
+        if (cfgAnalyticsStatus) {
+          cfgAnalyticsStatus.style.color = "#15803D";
+          cfgAnalyticsStatus.textContent = rawId
+            ? "✓ Đã lưu Clarity Project ID (" + rawId + ") lên Supabase!"
+            : "✓ Đã tắt Microsoft Clarity (trống).";
+        }
+        showToast(rawId ? "✓ Đã lưu Microsoft Clarity ID" : "✓ Đã xóa Clarity ID");
+      }).finally(function() {
+        btnSaveAnalyticsConfig.disabled = false;
       });
     });
   }

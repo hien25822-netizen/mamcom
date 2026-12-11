@@ -1,6 +1,6 @@
 // Vercel Serverless Function: Webhook nhận biến động số dư chính thức từ PayOS (HMAC-SHA256 + Idempotency + Check Amount)
 import crypto from "crypto";
-import { getSupabaseConfig, sbHeaders, parseJsonBody } from "../_shared.js";
+import { getSupabaseConfig, sbHeaders, parseJsonBody, buildPaidTelegramText } from "../_shared.js";
 
 const CONFIRMED_STATUSES = new Set(["confirmed", "preparing", "prepping", "done", "completed"]);
 
@@ -44,7 +44,7 @@ function verifyPayosSignature(data, signature, checksumKey) {
 async function fetchOrderSummary(sb, orderId) {
   try {
     const res = await fetch(
-      `${sb.url}/rest/v1/orders?select=id,status,total&id=eq.${encodeURIComponent(orderId)}&limit=1`,
+      `${sb.url}/rest/v1/orders?select=id,status,total,phone,address,note,people,district,ship_zone,ship_fee,traffic_source&id=eq.${encodeURIComponent(orderId)}&limit=1`,
       {
         headers: sbHeaders(sb.key, { "x-order-id": orderId })
       }
@@ -163,12 +163,19 @@ export default async function handler(req, res) {
 
       if (TELEGRAM_BOT_TOKEN && shouldNotify) {
         try {
+          const paidMsg = buildPaidTelegramText({
+            orderId,
+            transferAmount,
+            orderRow: existingOrder,
+            gatewayLabel: "MB Bank (VietQR PRO · PayOS)",
+            subNote: "⚡ Màn hình khách đã tự động hoàn tất và đơn đã được chuyển sang Bếp Sơ Chế."
+          });
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               chat_id: TELEGRAM_CHAT_ID,
-              text: `🎉 <b>KHÁCH HÀNG ĐÃ THANH TOÁN THÀNH CÔNG!</b>\n━━━━━━━━━━━━━━━━━━━━━\n🆔 <b>Mã đơn:</b> <code>${orderId}</code>\n💰 <b>Số tiền:</b> ${transferAmount ? transferAmount.toLocaleString("vi-VN") + " ₫" : "Đã đối soát khớp"}\n🏦 <b>Ngân hàng:</b> MB Bank (VietQR PRO - PayOS)\n⚡ Màn hình khách đã tự động hoàn tất và số mâm đã được cộng vào hệ thống.`,
+              text: paidMsg,
               parse_mode: "HTML"
             })
           });

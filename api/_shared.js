@@ -19,6 +19,22 @@ export const DEFAULT_DELIVERY_SCHEDULE = {
   cutoffHour: 22
 };
 
+export const DEFAULT_SHIPPING_CONFIG = {
+  freeNearThreshold: 300000,
+  freeAllThreshold: 600000,
+  nearTripFee: 20000,
+  farTripFeeUnder: 30000,
+  farTripFeeOver: 25000,
+  nearAnchorFee: 30000,
+  farAnchorFee: 55000,
+  zone1Districts: ["Hai Bà Trưng", "Hoàn Kiếm", "Đống Đa", "Hoàng Mai", "Ba Đình"],
+  zone2Districts: ["Thanh Xuân", "Cầu Giấy", "Tây Hồ", "Long Biên", "Hà Đông", "Nam Từ Liêm", "Bắc Từ Liêm", "Gia Lâm", "Thanh Trì"]
+};
+
+export const DEFAULT_ANALYTICS_CONFIG = {
+  clarityId: ""
+};
+
 export function getSupabaseConfig() {
   const url = (process.env.SUPABASE_URL || DEFAULT_SUPABASE_URL).replace(/\/+$/, "");
   const anonKey = process.env.SUPABASE_KEY || DEFAULT_SUPABASE_KEY;
@@ -105,12 +121,49 @@ export function extractAdminPin(req) {
   return "";
 }
 
+export function extractAdminToken(req) {
+  const body = parseJsonBody(req);
+  const headerTok = req?.headers?.["x-admin-token"];
+  if (typeof headerTok === "string" && headerTok.trim()) return headerTok.trim();
+  if (typeof body?.token === "string" && body.token.trim()) return body.token.trim();
+  return "";
+}
+
+function getTokenSigningSecret() {
+  return String(
+    process.env.ADMIN_TOKEN_SECRET ||
+    process.env.ADMIN_PIN ||
+    process.env.PAYOS_CHECKSUM_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    "mamcom_admin_token_secret_v1"
+  );
+}
+
+export function signAdminSessionToken(ttlMs = 8 * 3600 * 1000) {
+  const exp = Date.now() + Math.max(60000, Number(ttlMs) || 8 * 3600 * 1000);
+  const nonce = crypto.randomBytes(8).toString("hex");
+  const payload = `${exp}.${nonce}`;
+  const sig = crypto.createHmac("sha256", getTokenSigningSecret()).update(payload).digest("hex");
+  return `${payload}.${sig}`;
+}
+
+export function verifyAdminSessionToken(token) {
+  const raw = String(token || "").trim();
+  if (!raw) return false;
+  const parts = raw.split(".");
+  if (parts.length !== 3) return false;
+  const exp = Number(parts[0]);
+  const nonce = parts[1];
+  const sig = parts[2];
+  if (!Number.isFinite(exp) || exp < Date.now() || !/^[a-f0-9]{8,32}$/i.test(nonce) || !/^[a-f0-9]{32,128}$/i.test(sig)) {
+    return false;
+  }
+  const expected = crypto.createHmac("sha256", getTokenSigningSecret()).update(`${parts[0]}.${nonce}`).digest("hex");
+  return timingSafeEqualStr(sig.toLowerCase(), expected.toLowerCase());
+}
+
 export async function verifyAdminPinServer(pin, req) {
   const cleanPin = String(pin || "").trim();
-  if (!cleanPin) {
-    return { ok: false, status: 401, error: "Cần xác thực mã PIN quản trị." };
-  }
-
   const ip = getClientIp(req);
   const now = Date.now();
   const bucket = pinFailBuckets.get(ip);
@@ -120,6 +173,19 @@ export async function verifyAdminPinServer(pin, req) {
       status: 429,
       error: "Tài khoản chủ tạm khóa 10 phút do nhập sai PIN quá nhiều lần!"
     };
+  }
+
+  const token = extractAdminToken(req);
+  if (!cleanPin && token) {
+    if (verifyAdminSessionToken(token)) {
+      return { ok: true, viaToken: true };
+    }
+    recordPinFailure(ip);
+    return { ok: false, status: 401, error: "Phiên đăng nhập quản trị đã hết hạn, vui lòng nhập lại mã PIN." };
+  }
+
+  if (!cleanPin) {
+    return { ok: false, status: 401, error: "Cần xác thực mã PIN quản trị." };
   }
 
   const envPin = String(process.env.ADMIN_PIN || "").trim();
@@ -217,9 +283,49 @@ export function normalizeDeliveryScheduleServer(rawSched) {
   return out;
 }
 
+export function normalizeShippingConfigServer(rawShip) {
+  const out = {
+    ...DEFAULT_SHIPPING_CONFIG,
+    zone1Districts: [...DEFAULT_SHIPPING_CONFIG.zone1Districts],
+    zone2Districts: [...DEFAULT_SHIPPING_CONFIG.zone2Districts]
+  };
+  if (!rawShip || typeof rawShip !== "object") return out;
+  for (const k of [
+    "freeNearThreshold",
+    "freeAllThreshold",
+    "nearTripFee",
+    "farTripFeeUnder",
+    "farTripFeeOver",
+    "nearAnchorFee",
+    "farAnchorFee"
+  ]) {
+    const v = parseInt(rawShip[k], 10);
+    if (Number.isFinite(v) && v >= 0 && v <= 10000000) {
+      out[k] = v;
+    }
+  }
+  if (Array.isArray(rawShip.zone1Districts)) {
+    const z1 = rawShip.zone1Districts.map((s) => String(s || "").trim()).filter(Boolean);
+    if (z1.length) out.zone1Districts = z1;
+  }
+  if (Array.isArray(rawShip.zone2Districts)) {
+    const z2 = rawShip.zone2Districts.map((s) => String(s || "").trim()).filter(Boolean);
+    if (z2.length) out.zone2Districts = z2;
+  }
+  return out;
+}
+
+export function normalizeAnalyticsConfigServer(rawAna) {
+  const rawId = rawAna && typeof rawAna.clarityId === "string" ? rawAna.clarityId.trim() : "";
+  const clarityId = /^[A-Za-z0-9_-]{4,40}$/.test(rawId) ? rawId : "";
+  return { clarityId };
+}
+
 export function normalizeSiteConfigServer(raw) {
   const cfg = (raw && typeof raw === "object") ? { ...raw } : {};
   cfg.pricing = normalizePricingServer(cfg.pricing);
+  cfg.shipping = normalizeShippingConfigServer(cfg.shipping);
+  cfg.analytics = normalizeAnalyticsConfigServer(cfg.analytics);
   cfg.deliverySchedule = normalizeDeliveryScheduleServer(
     cfg.deliverySchedule || {
       blockedDates: cfg.blockedDates,
@@ -230,6 +336,161 @@ export function normalizeSiteConfigServer(raw) {
     }
   );
   return cfg;
+}
+
+function foldVietnameseDistrictKey(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .replace(/^(quan|huyen|thi xa|q\.|h\.|district)\s+/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function resolveDistrictZoneServer(rawDistrict, shippingCfg) {
+  const sCfg = normalizeShippingConfigServer(shippingCfg);
+  const key = foldVietnameseDistrictKey(rawDistrict);
+  if (!key) return { district: "", zone: 0 };
+
+  for (const d of sCfg.zone1Districts) {
+    if (foldVietnameseDistrictKey(d) === key) {
+      return { district: d, zone: 1 };
+    }
+  }
+  for (const d of sCfg.zone2Districts) {
+    if (foldVietnameseDistrictKey(d) === key) {
+      return { district: d, zone: 2 };
+    }
+  }
+  return { district: "", zone: 0 };
+}
+
+export function calcShippingMetricsServer(subtotal, meals, rawDistrict, shippingCfg) {
+  const sCfg = normalizeShippingConfigServer(shippingCfg);
+  const sub = Math.max(0, Math.round(Number(subtotal) || 0));
+  const m = parseInt(meals, 10);
+  const trips = m === 4 ? 2 : 1;
+  const resolved = resolveDistrictZoneServer(rawDistrict, sCfg);
+  if (!resolved.zone) {
+    return {
+      valid: false,
+      district: "",
+      zone: 0,
+      trips,
+      shipFee: 0,
+      anchorTotal: 0,
+      subsidy: 0,
+      grandTotal: sub
+    };
+  }
+  const zone = resolved.zone;
+  const anchorPerTrip = zone === 1 ? sCfg.nearAnchorFee : sCfg.farAnchorFee;
+  const anchorTotal = anchorPerTrip * trips;
+  let shipFee = 0;
+
+  if (sub >= sCfg.freeAllThreshold) {
+    shipFee = 0;
+  } else if (zone === 1) {
+    if (sub >= sCfg.freeNearThreshold) {
+      shipFee = trips === 1 ? 0 : sCfg.nearTripFee;
+    } else {
+      shipFee = sCfg.nearTripFee * trips;
+    }
+  } else {
+    const perTrip = sub >= sCfg.freeNearThreshold ? sCfg.farTripFeeOver : sCfg.farTripFeeUnder;
+    shipFee = perTrip * trips;
+  }
+
+  const subsidy = Math.max(0, anchorTotal - shipFee);
+  return {
+    valid: true,
+    district: resolved.district,
+    zone,
+    trips,
+    shipFee,
+    anchorTotal,
+    subsidy,
+    grandTotal: sub + shipFee
+  };
+}
+
+export function escapeTelegramHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+export function formatTrafficSourceLabel(src) {
+  const s = String(src || "").trim().toLowerCase();
+  if (s === "tiktok") return "TikTok";
+  if (s === "instagram") return "Instagram";
+  if (s === "threads") return "Threads";
+  if (s === "facebook") return "Facebook";
+  if (s === "zalo") return "Zalo";
+  if (s === "google") return "Google";
+  return "Direct";
+}
+
+export function extractOrderMetaFromRow(ord) {
+  if (!ord || typeof ord !== "object") {
+    return { customerName: "", phone: "", address: "", district: "", shipZone: 0, shipFee: 0, trafficSource: "direct" };
+  }
+  const noteStr = String(ord.note || "");
+  let customerName = "";
+  const nmMatch = noteStr.match(/Khách:\s*([^·|\n\[]+)/i);
+  if (nmMatch && nmMatch[1]) {
+    customerName = nmMatch[1].trim();
+  }
+  return {
+    customerName,
+    phone: String(ord.phone || "").trim(),
+    address: String(ord.address || "").trim(),
+    district: String(ord.district || "").trim(),
+    shipZone: Number(ord.ship_zone || 0) || 0,
+    shipFee: Number(ord.ship_fee || 0) || 0,
+    trafficSource: String(ord.traffic_source || "direct").trim().toLowerCase()
+  };
+}
+
+export function buildPaidTelegramText({ orderId, transferAmount, orderRow, gatewayLabel, subNote }) {
+  const meta = extractOrderMetaFromRow(orderRow);
+  const amountNum = Number(transferAmount || (orderRow && orderRow.total) || 0) || 0;
+  const amountText = amountNum > 0 ? `${amountNum.toLocaleString("vi-VN")} ₫` : "Đã đối soát khớp";
+  const srcLabel = formatTrafficSourceLabel(meta.trafficSource);
+
+  const lines = [
+    `🎉 <b>KHÁCH HÀNG ĐÃ THANH TOÁN THÀNH CÔNG!</b>`,
+    `━━━━━━━━━━━━━━━━━━━━━`,
+    `🆔 <b>Mã đơn:</b> <code>${escapeTelegramHtml(orderId)}</code>`,
+    `💰 <b>Tổng thanh toán:</b> <b>${amountText}</b>`,
+    `📣 <b>Nguồn khách:</b> ${escapeTelegramHtml(srcLabel)}`
+  ];
+
+  if (meta.customerName) {
+    lines.push(`👤 <b>Khách hàng:</b> <code>${escapeTelegramHtml(meta.customerName)}</code>`);
+  }
+  if (meta.phone) {
+    lines.push(`📞 <b>Điện thoại:</b> <code>${escapeTelegramHtml(meta.phone)}</code>`);
+  }
+  if (meta.address) {
+    lines.push(`🏠 <b>Địa chỉ:</b> <code>${escapeTelegramHtml(meta.address)}</code>`);
+  }
+  if (meta.district) {
+    const zLabel = meta.shipZone === 1 ? "Vùng 1 - Gần" : (meta.shipZone === 2 ? "Vùng 2 - Xa" : "");
+    const shipStr = meta.shipFee === 0 ? "0đ (Freeship)" : `${meta.shipFee.toLocaleString("vi-VN")}đ`;
+    lines.push(`📍 <b>Quận/Huyện:</b> ${escapeTelegramHtml(meta.district)}${zLabel ? ` (${zLabel})` : ""} · Ship: ${shipStr}`);
+  }
+  if (gatewayLabel) {
+    lines.push(`🏦 <b>Kênh nhận:</b> ${gatewayLabel}`);
+  }
+  if (subNote) {
+    lines.push(subNote);
+  }
+  return lines.join("\n");
 }
 
 export async function fetchActiveSiteConfigServer() {

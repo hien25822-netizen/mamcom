@@ -3,6 +3,7 @@ import crypto from "crypto";
 import {
   fetchActiveSiteConfigServer,
   calcPackageMetrics,
+  calcShippingMetricsServer,
   isDateBlockedServer,
   parseJsonBody
 } from "../_shared.js";
@@ -30,12 +31,12 @@ export default async function handler(req, res) {
 
   try {
     const body = parseJsonBody(req);
-    const { orderId, people, meals, amount, description, deliveryDate, deliveryDate2 } = body;
+    const { orderId, people, meals, amount, description, deliveryDate, deliveryDate2, district } = body;
 
-    // 1. Tải cấu hình bảng giá & lịch giao thật đang hiệu lực từ Supabase (fallback về chuẩn 69k/62k & 59k/53k)
+    // 1. Tải cấu hình bảng giá, ship 2 vùng & lịch giao thật từ Supabase
     const activeCfg = await fetchActiveSiteConfigServer();
 
-    // 2. Xác thực số người (1..4) & số bữa (2..4) và tự tính lại expectedAmount ở server
+    // 2. Xác thực số người (1..4) & số bữa (2..4) và tự tính lại expectedSubtotal + expectedShipFee ở server
     const metrics = calcPackageMetrics(people, meals, activeCfg.pricing);
     if (!metrics) {
       return res.status(400).json({
@@ -44,12 +45,23 @@ export default async function handler(req, res) {
       });
     }
 
+    const shipInfo = calcShippingMetricsServer(metrics.totalPrice, metrics.meals, district, activeCfg.shipping);
+    if (!shipInfo || !shipInfo.valid) {
+      return res.status(400).json({
+        code: "INVALID_DISTRICT",
+        error: "Vui lòng chọn Quận/Huyện giao hàng hợp lệ tại Hà Nội."
+      });
+    }
+
+    const expectedTotal = shipInfo.grandTotal;
     const clientAmount = Math.round(Number(amount)) || 0;
-    if (clientAmount !== metrics.totalPrice) {
+    if (clientAmount !== expectedTotal) {
       return res.status(400).json({
         code: "PRICE_MISMATCH",
-        expectedAmount: metrics.totalPrice,
-        error: "Giá đơn hàng vừa được cập nhật, vui lòng tải lại trang."
+        expectedAmount: expectedTotal,
+        expectedSubtotal: metrics.totalPrice,
+        expectedShipFee: shipInfo.shipFee,
+        error: "Giá đơn hàng hoặc phí ship vừa được cập nhật, vui lòng tải lại trang."
       });
     }
 
@@ -71,7 +83,7 @@ export default async function handler(req, res) {
       }
     }
 
-    const cleanAmount = metrics.totalPrice;
+    const cleanAmount = expectedTotal;
 
     // Lấy mã số đơn hàng (dạng số nguyên)
     let numericOrderCode = Number(String(orderId || "").replace(/\D/g, ""));
@@ -150,6 +162,10 @@ export default async function handler(req, res) {
       orderCode: numericOrderCode,
       orderId: "MC" + numericOrderCode,
       amount: cleanAmount,
+      subtotal: metrics.totalPrice,
+      shipFee: shipInfo.shipFee,
+      shipZone: shipInfo.zone,
+      district: shipInfo.district,
       description: data.data.description || desc,
       accountNumber: data.data.accountNumber,
       accountName: data.data.accountName,

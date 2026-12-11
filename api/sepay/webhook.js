@@ -1,5 +1,5 @@
 // Vercel Serverless Function: Webhook SePay liên kết MB Bank (yêu cầu SEPAY_API_KEY + đối soát số tiền & idempotent)
-import { getSupabaseConfig, sbHeaders, parseJsonBody, timingSafeEqualStr } from "../_shared.js";
+import { getSupabaseConfig, sbHeaders, parseJsonBody, timingSafeEqualStr, buildPaidTelegramText } from "../_shared.js";
 
 const CONFIRMED_STATUSES = new Set(["confirmed", "preparing", "prepping", "done", "completed"]);
 
@@ -53,15 +53,17 @@ export default async function handler(req, res) {
 
     let alreadyConfirmed = false;
     let expectedTotal = 0;
+    let existingOrderRow = null;
     try {
       const ordRes = await fetch(
-        `${sb.url}/rest/v1/orders?select=id,status,total&id=eq.${encodeURIComponent(orderId)}&limit=1`,
+        `${sb.url}/rest/v1/orders?select=id,status,total,phone,address,note,people,district,ship_zone,ship_fee,traffic_source&id=eq.${encodeURIComponent(orderId)}&limit=1`,
         { headers: sbHeaders(sb.key, { "x-order-id": orderId }) }
       );
       if (ordRes.ok) {
         const rows = await ordRes.json().catch(() => []);
         const ord = Array.isArray(rows) ? rows[0] : null;
         if (ord) {
+          existingOrderRow = ord;
           expectedTotal = Number(ord.total) || 0;
           if (CONFIRMED_STATUSES.has(String(ord.status || "").toLowerCase())) {
             alreadyConfirmed = true;
@@ -95,12 +97,19 @@ export default async function handler(req, res) {
 
       if (TELEGRAM_BOT_TOKEN && shouldNotify) {
         try {
+          const paidMsg = buildPaidTelegramText({
+            orderId,
+            transferAmount,
+            orderRow: existingOrderRow,
+            gatewayLabel: `MB Bank ${payload.accountNumber || "2258228668"} (SePay)`,
+            subNote: "⚡ Màn hình khách đã tự động hoàn tất và đơn đã được chuyển sang Bếp Sơ Chế."
+          });
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               chat_id: TELEGRAM_CHAT_ID,
-              text: `🎉 <b>KHÁCH HÀNG ĐÃ THANH TOÁN THÀNH CÔNG!</b>\n━━━━━━━━━━━━━━━━━━━━━\n🆔 <b>Mã đơn:</b> <code>${orderId}</code>\n💰 <b>Số tiền:</b> ${transferAmount ? transferAmount.toLocaleString("vi-VN") + " ₫" : "Đã đối soát khớp"}\n🏦 <b>Ngân hàng:</b> MB Bank <code>${payload.accountNumber || "2258228668"}</code> (SePay)\n⚡ Màn hình khách đã tự động hoàn tất và số mâm đã được cộng vào hệ thống.`,
+              text: paidMsg,
               parse_mode: "HTML"
             })
           });

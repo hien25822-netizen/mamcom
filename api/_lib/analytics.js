@@ -214,7 +214,7 @@ export default async function handler(req, res) {
     let missingReason = "";
 
     if (sb.hasServiceKey) {
-      let ordUrl = `${sb.url}/rest/v1/orders?select=id,status,people,note,total,created_at,products,schedule,visitor_id&order=created_at.desc&limit=2000`;
+      let ordUrl = `${sb.url}/rest/v1/orders?select=id,status,people,note,total,created_at,products,schedule,visitor_id,district,ship_zone,ship_fee,traffic_source&order=created_at.desc&limit=2000`;
       if (sinceIso) ordUrl += `&created_at=gte.${encodeURIComponent(sinceIso)}`;
 
       let evtUrl = `${sb.url}/rest/v1/funnel_events?select=session_id,visitor_id,event_name,source,device,lang,is_returning,people,meals,amount,meta,created_at&order=created_at.desc&limit=10000`;
@@ -441,6 +441,15 @@ export default async function handler(req, res) {
       if (s.events.has("step1_done")) row.step1_done += 1;
       if (s.events.has("qr_opened")) row.qr_opened += 1;
       if (s.events.has("paid")) row.paid += 1;
+    }
+    for (const po of dbPaidOrdersAll) {
+      if (filterLang !== "all" && detectOrderLang(po) !== filterLang) continue;
+      const oid = String(po.id || "").toUpperCase();
+      if (!orderIdToSessionId.has(oid) && po.traffic_source) {
+        const src = String(po.traffic_source).toLowerCase();
+        const row = byChannelMap.get(byChannelMap.has(src) ? src : "direct");
+        if (row) row.paid += 1;
+      }
     }
     const byChannel = CHANNEL_ORDER.map((k) => {
       const r = byChannelMap.get(k);
