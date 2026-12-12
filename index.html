@@ -845,7 +845,7 @@
 
   .pkg-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 7px;
     padding-top: 14px;
     align-items: stretch;
@@ -857,10 +857,10 @@
   }
   .pkg-card {
     position: relative;
-    border: 1.5px solid #E8DFD5;
+    border: 1.5px solid #EAE0D5;
     border-radius: 16px;
     background: #FFFFFF;
-    padding: 20px 4px 11px;
+    padding: 16px 6px 12px;
     cursor: pointer;
     transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     display: flex;
@@ -872,17 +872,9 @@
     height: 100%;
     min-width: 0;
   }
-  .pkg-card[data-meals="3"] {
-    background: linear-gradient(180deg, #FFFFFF 0%, #F8FDF9 100%);
-    border-color: #CFEAD8;
-  }
-  .pkg-card[data-meals="4"] {
-    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
-    border-color: #F3D17A;
-  }
   @media (min-width: 520px) {
     .pkg-card {
-      padding: 20px 10px 14px;
+      padding: 18px 10px 14px;
       gap: 5px;
     }
   }
@@ -895,9 +887,9 @@
   }
   .pkg-card.is-active,
   .pkg-card.is-selected {
-    border: 1.5px solid var(--brand-red);
-    background: var(--brand-red-tint);
-    box-shadow: inset 0 0 0 0.5px var(--brand-red), 0 6px 18px rgba(217, 38, 28, 0.10);
+    border: 2px solid #D9261C;
+    background: #FFF9F8;
+    box-shadow: 0 8px 22px rgba(217, 38, 28, 0.10);
   }
   .pkg-check {
     position: absolute;
@@ -1012,22 +1004,38 @@
       letter-spacing: -0.025em;
     }
   }
+  .pkg-foot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 2px;
+  }
   .pkg-foot-pill {
     display: inline-block;
     max-width: 100%;
-    line-height: 1.3;
+    line-height: 1.25;
     padding: 4px 8px;
-    border-radius: 10px;
-    font-size: clamp(9.5px, 2.5vw, 11px);
+    border-radius: 999px;
+    font-size: clamp(10px, 2.6vw, 11.5px);
     text-align: center;
     white-space: normal;
-    margin-top: auto;
+    overflow-wrap: break-word;
   }
-  @media (min-width: 600px) {
+  @media (min-width: 520px) {
     .pkg-foot-pill {
       padding: 4px 10px;
-      white-space: nowrap;
     }
+  }
+  .pkg-subnote {
+    font-size: 11px;
+    color: #78716C;
+    font-weight: 600;
+    margin-top: 5px;
+    line-height: 1.25;
+    text-align: center;
+    max-width: 100%;
   }
   .pkg-foot-pill--tier1,
   .pkg-foot-pill--neutral {
@@ -1055,25 +1063,28 @@
   .upsell-banner,
   .pkg-reward-banner {
     margin: 14px 0 16px;
-    border-radius: 14px;
-    padding: 10px 14px;
+    border-radius: 12px;
+    padding: 11px 14px;
     font-size: 12.5px;
-    line-height: 1.4;
+    line-height: 1.45;
     min-height: 40px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
+    gap: 3px;
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .upsell-banner.is-nudge,
   .pkg-reward-banner.is-nudge {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 10px 12px 10px 14px;
-    border-radius: 14px;
+    padding: 11px 14px;
+    border-radius: 12px;
     background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
     border: 1px solid #FDE68A;
     text-align: left;
@@ -1127,8 +1138,16 @@
   .pkg-reward-banner.is-unlocked {
     background: #ECFDF3;
     border: 1px solid #BBF7D0;
-    color: #15803D;
+    color: #166534;
     font-weight: 700;
+  }
+  .pkg-reward-sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: #166534;
+    opacity: 0.88;
+    line-height: 1.4;
+    text-wrap: pretty;
   }
   .upsell-banner.is-pop,
   .pkg-reward-banner.is-pop {
@@ -1577,9 +1596,23 @@
   .summary-line {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
     font-size: 13.5px;
     color: #574F4A;
     margin-top: 4px;
+  }
+  #summaryShipVal {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .ship-sub-note {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #15803D;
+    margin-top: 2px;
+    white-space: nowrap;
   }
   .summary-line.is-total {
     font-size: 16px;
@@ -1688,17 +1721,19 @@
     margin-right: 4px;
   }
   .ship-subsidy-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 1px 7px;
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-top: 3px;
+    padding: 2px 8px;
     border-radius: 999px;
     background: #ECFDF3;
     border: 1px solid #BBF7D0;
     color: #15803D;
     font-size: 10.5px;
     font-weight: 800;
-    margin-left: 5px;
-    vertical-align: middle;
+    white-space: nowrap;
+    text-align: center;
   }
   .batch2-card__badge.is-paid {
     color: #92400E;
@@ -5182,7 +5217,7 @@
         <div class="order-summary-box" id="orderSummaryBox">
           <div class="summary-row-top">
             <div class="summary-pkg-title" id="summaryPkgTitle">Gói 3 bữa cho 2 người (6 suất)</div>
-            <div style="font-size:11.5px;font-weight:700;color:#15803D;background:#ECFDF3;padding:2px 8px;border-radius:99px;" id="summaryFreeshipBadge">100% Freeship</div>
+            <div style="font-size:11.5px;font-weight:700;color:#15803D;background:#ECFDF3;padding:2px 8px;border-radius:99px;white-space:nowrap;flex-shrink:0;" id="summaryFreeshipBadge">100% Freeship</div>
           </div>
           <div class="summary-dishes-chips" id="summaryDishesChips"></div>
           <div class="summary-alert-missing" id="summaryAlertMissing">
@@ -5201,7 +5236,7 @@
             <span id="summarySaveVal" style="color:#15803D;font-weight:700;">36.000đ</span>
           </div>
           <div class="summary-line">
-            <span>Phí vận chuyển</span>
+            <span id="sumShipRowLabel">Phí vận chuyển</span>
             <span id="summaryShipVal" style="color:#15803D;font-weight:700;">0đ (Miễn phí)</span>
           </div>
           <div class="summary-line is-total">
@@ -5295,14 +5330,14 @@
           <label class="form-label" for="cDistrict" id="lblDistrict">Quận / Huyện nhận hàng tại Hà Nội <span class="req-star">*</span></label>
           <select class="form-select" id="cDistrict" required aria-describedby="cDistrictError cDistrictLive">
             <option value="" disabled selected>— Chọn quận / huyện nhận hàng —</option>
-            <optgroup id="districtOptZone1" label="Vùng 1 — Nội thành gần bếp (Hai Bà Trưng, Hoàn Kiếm... · Freeship từ 300k)">
+            <optgroup id="districtOptZone1" label="Khu vực gần bếp (Miễn phí ship đơn từ 300k)">
               <option value="Hai Bà Trưng">Hai Bà Trưng</option>
               <option value="Hoàn Kiếm">Hoàn Kiếm</option>
               <option value="Đống Đa">Đống Đa</option>
               <option value="Hoàng Mai">Hoàng Mai</option>
               <option value="Ba Đình">Ba Đình</option>
             </optgroup>
-            <optgroup id="districtOptZone2" label="Vùng 2 — Các quận/huyện khác (Trợ ship từ 25k · Freeship từ 600k)">
+            <optgroup id="districtOptZone2" label="Khu vực xa hơn (Mâm Cơm hỗ trợ đến 30k/lần giao)">
               <option value="Thanh Xuân">Thanh Xuân</option>
               <option value="Cầu Giấy">Cầu Giấy</option>
               <option value="Tây Hồ">Tây Hồ</option>
@@ -6726,14 +6761,13 @@
     var currentVal = (typeof appState !== "undefined" && appState.district) ? appState.district : sel.value;
 
     var freeNearK = Math.round((sCfg.freeNearThreshold || 300000) / 1000) + "k";
-    var freeAllK = Math.round((sCfg.freeAllThreshold || 600000) / 1000) + "k";
-    var farOverK = Math.round((sCfg.farTripFeeOver || 25000) / 1000) + "k";
+    var zone2SubMaxK = Math.max(0, Math.round(((sCfg.farAnchorFee || 55000) - (sCfg.farTripFeeOver || 25000)) / 1000)) + "k";
     var z1Lbl = (currentLang === "en")
-      ? ("Zone 1 — Central Hanoi near kitchen (Free ship from " + freeNearK + ")")
-      : ("Vùng 1 — Nội thành gần bếp (Hai Bà Trưng, Hoàn Kiếm... · Freeship từ " + freeNearK + ")");
+      ? ("Central districts (Free delivery from " + freeNearK + ")")
+      : ("Khu vực gần bếp (Miễn phí ship đơn từ " + freeNearK + ")");
     var z2Lbl = (currentLang === "en")
-      ? ("Zone 2 — Outer Hanoi districts (Subsidized from " + farOverK + " · Free from " + freeAllK + ")")
-      : ("Vùng 2 — Các quận/huyện khác (Trợ ship từ " + farOverK + " · Freeship từ " + freeAllK + ")");
+      ? ("Other Hanoi districts (Up to " + zone2SubMaxK + " delivery support)")
+      : ("Khu vực xa hơn (Mâm Cơm hỗ trợ đến " + zone2SubMaxK + "/lần giao)");
     var phOptText = (currentLang === "en") ? "— Choose your Hanoi district —" : "— Chọn quận / huyện nhận hàng —";
     var otherVal = "Khác (Hà Nội)";
     var otherLbl = (currentLang === "en") ? "Other district in Hanoi" : "Quận / huyện khác (Hà Nội)";
@@ -7290,32 +7324,43 @@
       unitGroup: "/người/bữa",
       totalLabel: "Tổng:",
       freeship: "Freeship",
-      freeship2x: "Freeship 2 lần",
-      freeshipAll: "Freeship toàn HN",
-      freeshipNear: "Freeship nội thành",
-      freeshipB1: "Freeship đợt 1",
-      freeship2xAll: "2× Freeship toàn HN",
-      shipSubsidyFrom: "Trợ ship từ {fee}",
-      shipTierRewardAll: "Freeship toàn Hà Nội · 2 đợt",
-      shipTierRewardNear: "Freeship nội thành · Trợ 30k ship xa",
-      shipTierRewardSmall: "Trợ ship từ {fee}",
-      upsellUnlockNear: " & mở khóa Freeship nội thành",
-      upsellUnlockAll: " & mở khóa Freeship toàn Hà Nội",
-      badgeShipThresholdNear: "Freeship nội thành từ 300k",
-      badgeShipSubsidized: "Trợ ship 50%–70%",
-      badgeShipSaved: "Mâm Cơm trợ {amt}",
+      freeship2x: "Miễn phí cả 2 lần",
+      freeshipAll: "Miễn phí giao hàng",
+      freeshipNear: "Miễn phí gần bếp",
+      freeshipB1: "Miễn phí lần giao đầu",
+      pkgBadgeStarter: "Gọn nhẹ",
+      pkgBadgePopularFallback: "Tiết kiệm",
+      pkgBadgeDiscount: "Giảm {pct}%",
+      pkgSplitSubnote: "Giao tươi 2 lần",
+      badgeShipThresholdNear: "Miễn phí gần bếp từ 300k",
+      badgeShipSubsidized: "Mâm Cơm hỗ trợ ship",
+      badgeShipSaved: "Mâm Cơm hỗ trợ {amt}",
       sumShipSelectHint: "Chọn quận bên dưới (từ 0đ)",
-      sumShipSubsidyPill: "Trợ giá {amt}",
+      sumShipSubsidyPill: "Mâm Cơm hỗ trợ {amt}",
+      sumShipSplitNote: "Miễn phí lần 1 · Lần 2 chỉ {fee}",
       lblDistrict: "Quận / Huyện nhận hàng tại Hà Nội <span class=\"req-star\">*</span>",
       toastErrDistrict: "Vui lòng chọn quận/huyện giao hàng tại Hà Nội!",
-      trip2SubBadge: "Trợ ship 50%",
+      trip2SubBadge: "Hỗ trợ 50% ship",
       discountPrefix: "Giảm",
       pctOffText: "Giảm {pct}%",
-      upsellOffer: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%){extra}",
+      upsellOffer: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%)",
+      upsellOfferNear: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> và được miễn phí giao hàng gần bếp",
       upsellGeneric: "💡 Chọn 3 bữa để nhận ưu đãi",
       upsellBtn: "Chọn 3 bữa",
-      unlockedPrefix: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%) · ",
-      unlockedSimple: "✓ ",
+      rewardSmall3: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%) · Giao nhanh chỉ từ {fee}",
+      rewardNear3: "✓ Tiết kiệm <strong>{save}</strong> · Miễn phí ship gần bếp (hỗ trợ {sub} ship xa)",
+      rewardAll3: "✓ Tiết kiệm <strong>{save}</strong> · Miễn phí giao hàng toàn Hà Nội",
+      rewardSplitHead1N: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%)",
+      rewardSplitSub1N: "4 bữa được chia 2 lần giao cách nhau để rau thịt luôn tươi như mới đi chợ.",
+      rewardSplitHead2N: "✓ Tiết kiệm <strong>{save}</strong> · Miễn phí lần giao đầu (hỗ trợ {sub} ship xa)",
+      rewardSplitSub2N: "4 bữa được chia 2 lần giao cách nhau để đồ luôn tươi (lần giao thứ 2 chỉ từ {fee2}).",
+      rewardSplitHeadAll: "✓ Tiết kiệm <strong>{save}</strong> · Miễn phí giao hàng toàn Hà Nội",
+      rewardSplitSubAll: "4 bữa được chia 2 lần giao tươi tận nhà hoàn toàn miễn phí.",
+      stickyDeliveryFrom: "Giao từ {fee}",
+      stickyFree1st: "Miễn phí lần 1",
+      stickyFreeCentral: "Miễn phí gần bếp",
+      stickyFreeAll: "Miễn phí ship",
+      stickyFreeBoth: "Miễn phí cả 2 lần",
       btnStep1Next: "Chọn món ngay →",
       btnStep2Back: "← Đổi gói",
       btnAutoMix: "Chọn ngẫu nhiên",
@@ -7350,7 +7395,9 @@
       sumUnit: "Đơn giá",
       sumSave: "Tiết kiệm",
       sumShip: "Phí vận chuyển",
+      sumShipTrips: "Phí giao hàng (2 lần giao tươi)",
       sumShipFree: "0đ (Miễn phí)",
+      sumShipFreeBoth: "0đ (Miễn phí cả 2 lần)",
       sumTotal: "Tổng thanh toán",
       lblName: "Họ tên của bạn <span class=\"req-star\">*</span>",
       phName: "VD: Nguyễn Minh Anh",
@@ -7532,32 +7579,43 @@
       unitGroup: "/person/meal",
       totalLabel: "Total:",
       freeship: "Free delivery",
-      freeship2x: "2× Free delivery",
-      freeshipAll: "Free ship all Hanoi",
-      freeshipNear: "Central free ship",
-      freeshipB1: "Drop 1 free ship",
-      freeship2xAll: "2× Free all Hanoi",
-      shipSubsidyFrom: "Delivery from {fee}",
-      shipTierRewardAll: "Free delivery Hanoi-wide · 2 drops",
-      shipTierRewardNear: "Central free delivery · 30k off far districts",
-      shipTierRewardSmall: "Subsidized delivery from {fee}",
-      upsellUnlockNear: " & unlock central free delivery",
-      upsellUnlockAll: " & unlock Hanoi-wide free delivery",
-      badgeShipThresholdNear: "Central free from 300k",
-      badgeShipSubsidized: "50%–70% ship subsidy",
+      freeship2x: "Free both trips",
+      freeshipAll: "Free delivery",
+      freeshipNear: "Free central ship",
+      freeshipB1: "Free 1st delivery",
+      pkgBadgeStarter: "Starter",
+      pkgBadgePopularFallback: "Popular",
+      pkgBadgeDiscount: "Save {pct}%",
+      pkgSplitSubnote: "2 fresh deliveries",
+      badgeShipThresholdNear: "Free central delivery from 300k",
+      badgeShipSubsidized: "Delivery subsidized",
       badgeShipSaved: "Mâm Cơm covers {amt}",
       sumShipSelectHint: "Choose district below (from 0đ)",
-      sumShipSubsidyPill: "{amt} off",
+      sumShipSubsidyPill: "Mâm Cơm covers {amt}",
+      sumShipSplitNote: "Free 1st drop · 2nd only {fee}",
       lblDistrict: "Hanoi delivery district <span class=\"req-star\">*</span>",
       toastErrDistrict: "Please choose your delivery district in Hanoi!",
-      trip2SubBadge: "50% off ship",
+      trip2SubBadge: "50% off delivery",
       discountPrefix: "Save",
       pctOffText: "{pct}% off",
-      upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off){extra}",
+      upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off)",
+      upsellOfferNear: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> &amp; unlock free central delivery",
       upsellGeneric: "💡 Pick 3 meals to unlock savings",
       upsellBtn: "Pick 3 meals",
-      unlockedPrefix: "✓ Save <strong>{save}</strong> ({pct}% off) · ",
-      unlockedSimple: "✓ ",
+      rewardSmall3: "✓ Save <strong>{save}</strong> ({pct}% off) · Fast delivery from {fee}",
+      rewardNear3: "✓ Save <strong>{save}</strong> · Free central delivery ({sub} off farther districts)",
+      rewardAll3: "✓ Save <strong>{save}</strong> · Free delivery across Hanoi",
+      rewardSplitHead1N: "✓ Save <strong>{save}</strong> ({pct}% off)",
+      rewardSplitSub1N: "Split into 2 separate deliveries so your ingredients stay peak-fresh all week.",
+      rewardSplitHead2N: "✓ Save <strong>{save}</strong> · Free first delivery ({sub} off farther districts)",
+      rewardSplitSub2N: "Split into 2 fresh deliveries so food never sits in the fridge (2nd delivery from {fee2}).",
+      rewardSplitHeadAll: "✓ Save <strong>{save}</strong> · Free Hanoi-wide delivery",
+      rewardSplitSubAll: "Split into 2 separate fresh deliveries — completely free both times.",
+      stickyDeliveryFrom: "Delivery from {fee}",
+      stickyFree1st: "Free 1st drop",
+      stickyFreeCentral: "Free central ship",
+      stickyFreeAll: "Free delivery",
+      stickyFreeBoth: "Free both trips",
       btnStep1Next: "Pick your dishes →",
       btnStep2Back: "← Change plan",
       btnAutoMix: "Random mix",
@@ -7592,7 +7650,9 @@
       sumUnit: "Unit price",
       sumSave: "You save",
       sumShip: "Delivery fee",
+      sumShipTrips: "Delivery fee (2 fresh trips)",
       sumShipFree: "Free",
+      sumShipFreeBoth: "Free (both trips)",
       sumTotal: "Total",
       lblName: "Your name <span class=\"req-star\">*</span>",
       phName: "e.g. Alex Nguyen",
@@ -7890,10 +7950,10 @@
     }
     var saveLbl = document.querySelector("#summarySaveRow span:first-child");
     if (saveLbl) saveLbl.textContent = t("sumSave");
-    var shipEl = document.getElementById("summaryShipVal");
-    if (shipEl && shipEl.parentElement) {
-      var sl = shipEl.parentElement.querySelector("span:first-child");
-      if (sl) sl.textContent = t("sumShip");
+    var isSplit4Plan = (typeof appState !== "undefined" && appState && appState.meals === 4);
+    var shipRowLblEl = document.getElementById("sumShipRowLabel");
+    if (shipRowLblEl) {
+      shipRowLblEl.textContent = isSplit4Plan ? t("sumShipTrips") : t("sumShip");
     }
     var lblDistrictEl = document.getElementById("lblDistrict");
     if (lblDistrictEl) lblDistrictEl.innerHTML = t("lblDistrict");
@@ -7914,7 +7974,6 @@
     if (lblPhone) lblPhone.textContent = t("lblPhone");
     var cPhone = document.getElementById("cPhone");
     if (cPhone) cPhone.placeholder = t("phPhone");
-    var isSplit4Plan = (typeof appState !== "undefined" && appState && appState.meals === 4);
     var lblDate = document.querySelector('label[for="cDate"]');
     if (lblDate) lblDate.textContent = isSplit4Plan ? t("lblDateBatch1") : t("lblDate");
     var btnCustomLbl = document.getElementById("btnDateCustomLabel");
@@ -8775,7 +8834,9 @@
     var sCfg = getShippingConfig();
     var freeNearT = sCfg.freeNearThreshold || 300000;
     var freeAllT = sCfg.freeAllThreshold || 600000;
+    var nearFeeFull = formatVND(sCfg.nearTripFee || 20000);
     var nearFeeK = Math.round((sCfg.nearTripFee || 20000) / 1000) + "k";
+    var zone2SubMaxK = Math.max(0, Math.round(((sCfg.farAnchorFee || 55000) - (sCfg.farTripFeeOver || 25000)) / 1000)) + "k";
 
     var recMeals = getRecommendedMeals(appState.people);
     var pkgGrid = document.getElementById("pkgGrid");
@@ -8795,23 +8856,18 @@
 
       var unitHtml = (appState.people === 1) ? t("unitSolo") : t("unitGroup");
 
-      var shipBadgeLabel = "";
-      if (m === 4) {
-        shipBadgeLabel = (p.total >= freeAllT) ? t("freeship2xAll")
-          : (p.total >= freeNearT ? t("freeshipB1") : t("shipSubsidyFrom", { fee: nearFeeK }));
-      } else {
-        shipBadgeLabel = (p.total >= freeAllT) ? t("freeshipAll")
-          : (p.total >= freeNearT ? t("freeshipNear") : t("shipSubsidyFrom", { fee: nearFeeK }));
-      }
-
-      var footPill = "";
+      var footWrapHtml = '<div class="pkg-foot-wrap">';
       if (m === 2) {
-        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier1">' + escHtml(shipBadgeLabel) + '</span>';
+        footWrapHtml += '<span class="pkg-foot-pill pkg-foot-pill--tier1">' + escHtml(t("pkgBadgeStarter")) + '</span>';
       } else if (m === 3) {
-        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier2">' + escHtml(shipBadgeLabel) + (p.discountPct > 0 ? (' · ' + escHtml(t("pctOffText", { pct: p.discountPct }))) : '') + '</span>';
+        var lbl3 = p.discountPct > 0 ? t("pkgBadgeDiscount", { pct: p.discountPct }) : t("pkgBadgePopularFallback");
+        footWrapHtml += '<span class="pkg-foot-pill pkg-foot-pill--tier2">' + escHtml(lbl3) + '</span>';
       } else {
-        footPill = '<span class="pkg-foot-pill pkg-foot-pill--tier3">' + escHtml(shipBadgeLabel) + (p.discountPct > 0 ? (' · ' + escHtml(t("pctOffText", { pct: p.discountPct }))) : '') + '</span>';
+        var lbl4 = p.discountPct > 0 ? t("pkgBadgeDiscount", { pct: p.discountPct }) : t("pkgBadgePopularFallback");
+        footWrapHtml += '<span class="pkg-foot-pill pkg-foot-pill--tier3">' + escHtml(lbl4) + '</span>';
+        footWrapHtml += '<div class="pkg-subnote">' + escHtml(t("pkgSplitSubnote")) + '</div>';
       }
+      footWrapHtml += '</div>';
 
       html += '<div class="pkg-card ' + (isActive ? 'is-active is-selected' : '') + '" data-meals="' + m + '">';
       html += '  <span class="pkg-check" aria-hidden="true">✓</span>';
@@ -8820,31 +8876,69 @@
       html += '  <div class="pkg-price' + ((shouldPopPriceThisRender && isActive) ? ' is-price-pop' : '') + '">' + formatVND(p.perPerson) + '</div>';
       html += '  <div class="pkg-unit">' + unitHtml + '</div>';
       html += '  <div class="pkg-total-line">' + t("totalLabel") + ' <strong>' + formatVND(p.total) + '</strong></div>';
-      html += '  ' + footPill;
+      html += '  ' + footWrapHtml;
       html += '</div>';
     });
     pkgGrid.innerHTML = html;
 
     var curPricing = computePricing(appState.people, appState.meals);
-    var curShipRewardText = (curPricing.total >= freeAllT)
-      ? t("shipTierRewardAll")
-      : (curPricing.total >= freeNearT ? t("shipTierRewardNear") : t("shipTierRewardSmall", { fee: nearFeeK }));
     var rewardBanner = document.getElementById("pkgRewardBanner");
     if (rewardBanner) {
       if (appState.meals === 2) {
         var p2 = computePricing(appState.people, 2);
         var p3 = computePricing(appState.people, 3);
-        var extraShip = "";
-        if (p3.total >= freeAllT && p2.total < freeAllT) extraShip = t("upsellUnlockAll");
-        else if (p3.total >= freeNearT && p2.total < freeNearT) extraShip = t("upsellUnlockNear");
+        var nudgeHtml = "";
+        if (p3.discountPct > 0 && p3.save > 0) {
+          nudgeHtml = (p3.total >= freeNearT && p2.total < freeNearT)
+            ? t("upsellOfferNear", { save: formatVND(p3.save) })
+            : t("upsellOffer", { save: formatVND(p3.save), pct: p3.discountPct });
+        } else {
+          nudgeHtml = t("upsellGeneric");
+        }
         rewardBanner.className = "upsell-banner is-nudge";
         rewardBanner.innerHTML =
-          '<span class="upsell-text">' + (p3.discountPct > 0 ? t("upsellOffer", { pct: p3.discountPct, save: formatVND(p3.save), extra: extraShip }) : t("upsellGeneric")) + '</span>' +
+          '<span class="upsell-text">' + nudgeHtml + '</span>' +
           '<button type="button" class="btn-upgrade-3meals" id="btnUpgradeTo3">' + t("upsellBtn") + '</button>';
+      } else if (appState.meals === 3) {
+        rewardBanner.className = "upsell-banner pkg-reward-banner is-unlocked";
+        var saveStr3 = curPricing.discountPct > 0 ? formatVND(curPricing.save) : "";
+        var rewardHtml3 = "";
+        if (curPricing.total < freeNearT) {
+          rewardHtml3 = saveStr3
+            ? t("rewardSmall3", { save: saveStr3, pct: curPricing.discountPct, fee: nearFeeFull })
+            : ("✓ " + (currentLang === "en" ? ("Fast delivery from " + nearFeeFull) : ("Giao nhanh chỉ từ " + nearFeeFull)));
+        } else if (curPricing.total < freeAllT) {
+          rewardHtml3 = saveStr3
+            ? t("rewardNear3", { save: saveStr3, sub: zone2SubMaxK })
+            : ("✓ " + (currentLang === "en" ? ("Free central delivery (" + zone2SubMaxK + " off farther districts)") : ("Miễn phí ship gần bếp (hỗ trợ " + zone2SubMaxK + " ship xa)")));
+        } else {
+          rewardHtml3 = saveStr3
+            ? t("rewardAll3", { save: saveStr3 })
+            : ("✓ " + (currentLang === "en" ? "Free delivery across Hanoi" : "Miễn phí giao hàng toàn Hà Nội"));
+        }
+        rewardBanner.innerHTML = '<div class="pkg-reward-main">' + rewardHtml3 + '</div>';
       } else {
         rewardBanner.className = "upsell-banner pkg-reward-banner is-unlocked";
+        var saveStr4 = curPricing.discountPct > 0 ? formatVND(curPricing.save) : "";
+        var head4 = "";
+        var sub4 = "";
+        if (curPricing.total < freeNearT) {
+          head4 = saveStr4 ? t("rewardSplitHead1N", { save: saveStr4, pct: curPricing.discountPct }) : ("✓ " + t("freeship"));
+          sub4 = t("rewardSplitSub1N");
+        } else if (curPricing.total < freeAllT) {
+          head4 = saveStr4
+            ? t("rewardSplitHead2N", { save: saveStr4, sub: zone2SubMaxK })
+            : ("✓ " + (currentLang === "en" ? ("Free first delivery (" + zone2SubMaxK + " off farther districts)") : ("Miễn phí lần giao đầu (hỗ trợ " + zone2SubMaxK + " ship xa)")));
+          sub4 = t("rewardSplitSub2N", { fee2: nearFeeK });
+        } else {
+          head4 = saveStr4
+            ? t("rewardSplitHeadAll", { save: saveStr4 })
+            : ("✓ " + (currentLang === "en" ? "Free Hanoi-wide delivery" : "Miễn phí giao hàng toàn Hà Nội"));
+          sub4 = t("rewardSplitSubAll");
+        }
         rewardBanner.innerHTML =
-          '<span>' + (curPricing.discountPct > 0 ? t("unlockedPrefix", { pct: curPricing.discountPct, save: formatVND(curPricing.save) }) : t("unlockedSimple")) + escHtml(curShipRewardText) + '</span>';
+          '<div class="pkg-reward-main">' + head4 + '</div>' +
+          '<div class="pkg-reward-sub">' + escHtml(sub4) + '</div>';
       }
       if (shouldPopPriceThisRender) {
         triggerPopAnim(rewardBanner, "is-pop");
@@ -9057,6 +9151,11 @@
       if (saveRowEl) saveRowEl.style.display = "none";
     }
 
+    var shipRowLblEl = document.getElementById("sumShipRowLabel");
+    if (shipRowLblEl) {
+      shipRowLblEl.textContent = (appState.meals === 4) ? t("sumShipTrips") : t("sumShip");
+    }
+
     var fsBadgeEl = document.getElementById("summaryFreeshipBadge");
     var shipInfo = calcShippingMetrics(pricing.total, appState.meals, appState.district);
     if (fsBadgeEl) {
@@ -9076,15 +9175,25 @@
       if (!shipInfo.districtSelected) {
         shipValEl.innerHTML = '<span style="color:#5C534E;font-weight:700;">' + escHtml(t("sumShipSelectHint")) + '</span>';
       } else if (shipInfo.shipFee === 0) {
+        var freeText = (appState.meals === 4 && shipInfo.unlockedFreeAll) ? t("sumShipFreeBoth") : t("sumShipFree");
         shipValEl.innerHTML = '<span style="color:#15803D;font-weight:800;">' +
           (shipInfo.anchorFee > 0 ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '') +
-          escHtml(t("sumShipFree")) + '</span>';
+          escHtml(freeText) + '</span>';
       } else {
-        var subShortK = Math.round(shipInfo.subsidy / 1000) + "k";
-        shipValEl.innerHTML =
-          (shipInfo.anchorFee > 0 ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '') +
-          '<strong style="color:#1F1A17;font-weight:800;">' + escHtml(formatVND(shipInfo.shipFee)) + '</strong>' +
-          (shipInfo.subsidy > 0 ? ('<span class="ship-subsidy-pill">' + escHtml(t("sumShipSubsidyPill", { amt: subShortK })) + '</span>') : '');
+        var anchorHtml = (shipInfo.anchorFee > 0) ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '';
+        var isZone1SplitPaid = (appState.meals === 4 && shipInfo.zone === 1 && shipInfo.perTripFee1 === 0 && shipInfo.perTripFee2 > 0);
+        if (isZone1SplitPaid) {
+          var fee2K = Math.round(shipInfo.perTripFee2 / 1000) + "k";
+          shipValEl.innerHTML =
+            anchorHtml +
+            '<strong style="color:#1F1A17;font-weight:800;">' + escHtml(formatVND(shipInfo.shipFee)) + '</strong>' +
+            '<span class="ship-sub-note">' + escHtml(t("sumShipSplitNote", { fee: fee2K })) + '</span>';
+        } else {
+          shipValEl.innerHTML =
+            anchorHtml +
+            '<strong style="color:#1F1A17;font-weight:800;">' + escHtml(formatVND(shipInfo.shipFee)) + '</strong>' +
+            (shipInfo.subsidy > 0 ? ('<span class="ship-subsidy-pill">' + escHtml(t("sumShipSubsidyPill", { amt: formatVND(shipInfo.subsidy) })) + '</span>') : '');
+        }
       }
     }
 
@@ -9094,7 +9203,7 @@
         trip2BadgeEl.classList.remove("is-paid");
         trip2BadgeEl.textContent = shipInfo.unlockedFreeAll
           ? t("freeship")
-          : (shipInfo.unlockedFreeNear ? (currentLang === "en" ? "0đ central / 25k far" : "0đ nội thành / 25k xa") : t("trip2SubBadge"));
+          : (shipInfo.unlockedFreeNear ? (currentLang === "en" ? "Free central / 25k far" : "Miễn phí gần / 25k xa") : t("trip2SubBadge"));
       } else if (shipInfo.perTripFee2 === 0) {
         trip2BadgeEl.classList.remove("is-paid");
         trip2BadgeEl.textContent = t("freeship");
@@ -9360,12 +9469,12 @@
       var nearFeeStickyK = Math.round((sCfgSticky.nearTripFee || 20000) / 1000) + "k";
       if (appState.meals === 4) {
         stickyFsPill.textContent = pricing.total >= (sCfgSticky.freeAllThreshold || 600000)
-          ? t("freeship2xAll")
-          : (pricing.total >= (sCfgSticky.freeNearThreshold || 300000) ? t("freeshipB1") : t("shipSubsidyFrom", { fee: nearFeeStickyK }));
+          ? t("stickyFreeBoth")
+          : (pricing.total >= (sCfgSticky.freeNearThreshold || 300000) ? t("stickyFree1st") : t("stickyDeliveryFrom", { fee: nearFeeStickyK }));
       } else {
         stickyFsPill.textContent = pricing.total >= (sCfgSticky.freeAllThreshold || 600000)
-          ? t("freeshipAll")
-          : (pricing.total >= (sCfgSticky.freeNearThreshold || 300000) ? t("freeshipNear") : t("shipSubsidyFrom", { fee: nearFeeStickyK }));
+          ? t("stickyFreeAll")
+          : (pricing.total >= (sCfgSticky.freeNearThreshold || 300000) ? t("stickyFreeCentral") : t("stickyDeliveryFrom", { fee: nearFeeStickyK }));
       }
     }
     var btnSticky = document.getElementById("btnStickyAction");
