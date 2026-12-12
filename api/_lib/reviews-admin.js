@@ -12,7 +12,8 @@ import {
   buildStorageObjectPath,
   uploadToSupabaseBucket,
   deleteStorageObjectsByUrls,
-  sanitizeReviewRowPublic
+  sanitizeReviewRowPublic,
+  invokeReviewEdgeBridge
 } from "./review-utils.js";
 
 function getRowPhotoUrls(row) {
@@ -140,9 +141,29 @@ export async function handleAdminReviewAction(req, res) {
       });
     }
 
-    // RPC fallback when SUPABASE_SERVICE_ROLE_KEY is unset
+    // Privileged Edge Bridge fallback (purges Storage + checks PIN cleanly) when SUPABASE_SERVICE_ROLE_KEY is unset on Vercel
     if (!pin) {
       return res.status(401).json({ ok: false, error: "Vui lòng nhập lại mã PIN quản trị." });
+    }
+    const bridgeMod = await invokeReviewEdgeBridge(sb, {
+      action: "admin-review-action",
+      subAction: action,
+      pin,
+      kind,
+      id,
+      reply: action === "reply" ? sanitizeCleanText(body.reply ?? body.owner_reply ?? "", 600) : undefined,
+      is_verified: action === "verify" ? (body.is_verified === true) : undefined
+    });
+    if (bridgeMod.ok) {
+      if (action === "delete") {
+        return res.status(200).json({ ok: true, action, kind, deletedId: id, deletedPhotos: bridgeMod.data?.deletedPhotos || 0 });
+      }
+      return res.status(200).json({
+        ok: true,
+        action,
+        kind,
+        row: sanitizeReviewRowPublic(bridgeMod.data?.row)
+      });
     }
     if (action === "delete") {
       const rpcName = kind === "comment" ? "admin_delete_comment" : "admin_delete_dish_review";
@@ -210,6 +231,21 @@ export async function handleAdminUploadImage(req, res) {
     }
 
     const sb = getSupabaseConfig();
+    if (!sb.hasServiceKey && pin) {
+      const bridgeUp = await invokeReviewEdgeBridge(sb, {
+        action: "admin-upload-dish-image",
+        pin,
+        image: `data:${decoded.mime};base64,${decoded.buffer.toString("base64")}`
+      });
+      if (bridgeUp.ok && bridgeUp.data?.url) {
+        return res.status(200).json({
+          ok: true,
+          url: bridgeUp.data.url,
+          mime: decoded.mime,
+          bytes: decoded.buffer.length
+        });
+      }
+    }
     const objectPath = buildStorageObjectPath("dishes", decoded.ext);
     const uploaded = await uploadToSupabaseBucket(
       sb,

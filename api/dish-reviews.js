@@ -16,8 +16,8 @@ import {
   deleteStorageObjectsByUrls,
   sanitizeReviewPhotoUrls,
   checkPhoneVerifiedBuyer,
-  pickCulinaryNickname,
-  sanitizeReviewRowPublic
+  sanitizeReviewRowPublic,
+  invokeReviewEdgeBridge
 } from "./_lib/review-utils.js";
 
 const UPLOAD_RATE_BUCKETS = new Map();
@@ -130,21 +130,40 @@ export default async function handler(req, res) {
         }
 
         const objectPath = buildStorageObjectPath("reviews", decoded.ext);
-        const uploaded = await uploadToSupabaseBucket(
-          sb,
-          "review-photos",
-          objectPath,
-          decoded.buffer,
-          decoded.mime,
-          false // Strictly requires Service Role Key; anon never writes to review-photos
-        );
-        if (!uploaded.ok) {
-          return res.status(uploaded.status || 503).json({ ok: false, error: uploaded.error });
+        if (sb.hasServiceKey) {
+          const uploaded = await uploadToSupabaseBucket(
+            sb,
+            "review-photos",
+            objectPath,
+            decoded.buffer,
+            decoded.mime,
+            false
+          );
+          if (!uploaded.ok) {
+            return res.status(uploaded.status || 503).json({ ok: false, error: uploaded.error });
+          }
+          return res.status(200).json({
+            ok: true,
+            url: uploaded.url,
+            mime: decoded.mime,
+            bytes: decoded.buffer.length
+          });
         }
 
+        // Delegate to privileged Supabase Edge Function (has SUPABASE_SERVICE_ROLE_KEY natively)
+        const bridgeRes = await invokeReviewEdgeBridge(sb, {
+          action: "upload-photo",
+          image: `data:${decoded.mime};base64,${decoded.buffer.toString("base64")}`
+        });
+        if (!bridgeRes.ok || !bridgeRes.data?.url) {
+          return res.status(bridgeRes.status >= 400 ? bridgeRes.status : 500).json({
+            ok: false,
+            error: bridgeRes.data?.error || "Không thể tải ảnh lên Storage."
+          });
+        }
         return res.status(200).json({
           ok: true,
-          url: uploaded.url,
+          url: bridgeRes.data.url,
           mime: decoded.mime,
           bytes: decoded.buffer.length
         });
@@ -160,9 +179,7 @@ export default async function handler(req, res) {
         return res.status(400).json({ ok: false, error: "Nội dung đánh giá cần ít nhất 2 ký tự." });
       }
 
-      const rawLang = String(body.lang || "vi").trim().toLowerCase();
-      const lang = rawLang === "en" ? "en" : "vi";
-      const visitorId = sanitizeCleanText(body.visitorId || body.visitor_id || "", 80);
+      const visitorId = sanitizeCleanText(body.visitorId || body.visitor_id || "", 80) || ip;
       const dishKey = sanitizeCleanText(body.dishKey || body.dish_key || "", 120);
       const dishName = sanitizeCleanText(body.dishName || body.dish_name || "", 140);
 
@@ -180,20 +197,46 @@ export default async function handler(req, res) {
       }
       const photos = photoCheck.photos;
 
-      let finalName = sanitizeCleanText(body.name, 60);
-      if (!finalName) {
-        const recent = kind === "comment"
-          ? await fetchPublicComments(sb)
-          : await fetchPublicDishReviews(sb, "");
-        finalName = pickCulinaryNickname(lang, recent);
-      }
-
-      // Private server-side verified-buyer check (phone is NEVER persisted or returned)
-      const isVerified = await checkPhoneVerifiedBuyer(sb, body.phone || body.orderPhone || "");
+      // Preserve empty string "" strictly when customer leaves Name blank — zero generated nicknames
+      const finalName = sanitizeCleanText(body.name, 60);
+      const rawPhone = String(body.phone || body.orderPhone || "").trim();
       const nowSec = Math.floor(Date.now() / 1000);
 
+      if (!sb.hasServiceKey) {
+        const bridgeRes = await invokeReviewEdgeBridge(sb, {
+          action: "submit-review",
+          kind,
+          rating,
+          text,
+          name: finalName,
+          photos,
+          phone: rawPhone,
+          dishKey,
+          dishName,
+          visitorId
+        });
+        if (!bridgeRes.ok) {
+          const errMsg = String(bridgeRes.data?.error || "Không thể gửi đánh giá.");
+          if (bridgeRes.status === 429 || /rate-limited|RATE_LIMITED/i.test(errMsg)) {
+            return res.status(429).json({ ok: false, error: "RATE_LIMITED" });
+          }
+          return res.status(bridgeRes.status >= 400 ? bridgeRes.status : 500).json({ ok: false, error: errMsg });
+        }
+        const d = bridgeRes.data || {};
+        if (kind === "comment") {
+          const comments = Array.isArray(d.comments) ? d.comments.map(sanitizeReviewRowPublic) : await fetchPublicComments(sb);
+          const created = d.review ? sanitizeReviewRowPublic(d.review) : comments[0] || null;
+          return res.status(200).json({ ok: true, kind: "comment", review: created, comments });
+        }
+        const reviews = Array.isArray(d.reviews) ? d.reviews.map(sanitizeReviewRowPublic) : await fetchPublicDishReviews(sb, "");
+        const created = d.review ? sanitizeReviewRowPublic(d.review) : reviews[0] || null;
+        return res.status(200).json({ ok: true, kind: "dish", review: created, reviews });
+      }
+
+      // Direct Service Role execution path
+      const isVerified = await checkPhoneVerifiedBuyer(sb, rawPhone);
+
       if (kind === "comment") {
-        const writeKey = sb.hasServiceKey ? sb.serviceKey : sb.key;
         const payload = {
           rating,
           text,
@@ -201,12 +244,12 @@ export default async function handler(req, res) {
           ts: nowSec,
           img: photos[0] || null,
           photos,
-          ...(sb.hasServiceKey ? { is_verified: isVerified } : {})
+          is_verified: isVerified
         };
 
         const insRes = await fetch(`${sb.url}/rest/v1/comments`, {
           method: "POST",
-          headers: sbHeaders(writeKey, { Prefer: "return=representation" }),
+          headers: sbHeaders(sb.serviceKey, { Prefer: "return=representation" }),
           body: JSON.stringify(payload)
         });
         const insData = await insRes.json().catch(() => []);
@@ -219,54 +262,28 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true, kind: "comment", review: created, comments });
       }
 
-      // kind === "dish"
-      if (sb.hasServiceKey) {
-        const payload = {
-          dish_key: dishKey,
-          dish_name: dishName || dishKey,
-          rating,
-          text,
-          name: finalName,
-          ts: nowSec,
-          photos,
-          is_verified: isVerified
-        };
-        const insRes = await fetch(`${sb.url}/rest/v1/dish_reviews`, {
-          method: "POST",
-          headers: sbHeaders(sb.serviceKey, { Prefer: "return=representation" }),
-          body: JSON.stringify(payload)
-        });
-        const insData = await insRes.json().catch(() => []);
-        if (!insRes.ok || !Array.isArray(insData) || !insData[0]) {
-          const msg = (insData && insData.message) ? insData.message : "Không thể lưu đánh giá món ăn.";
-          return res.status(500).json({ ok: false, error: msg });
-        }
-        const created = sanitizeReviewRowPublic(insData[0]);
-        const reviews = await fetchPublicDishReviews(sb, "");
-        return res.status(200).json({ ok: true, kind: "dish", review: created, reviews });
-      }
-
-      // Fallback when SUPABASE_SERVICE_ROLE_KEY is unset (no review-photos allowed without serviceKey)
-      const rpcRes = await fetch(`${sb.url}/rest/v1/rpc/add_dish_review`, {
+      const payload = {
+        dish_key: dishKey,
+        dish_name: dishName || dishKey,
+        rating,
+        text,
+        name: finalName,
+        ts: nowSec,
+        photos,
+        is_verified: isVerified
+      };
+      const insRes = await fetch(`${sb.url}/rest/v1/dish_reviews`, {
         method: "POST",
-        headers: sbHeaders(sb.key),
-        body: JSON.stringify({
-          p_dish_key: dishKey,
-          p_dish_name: dishName || dishKey,
-          p_rating: rating,
-          p_text: text,
-          p_name: finalName,
-          p_visitor_id: visitorId || ip
-        })
+        headers: sbHeaders(sb.serviceKey, { Prefer: "return=representation" }),
+        body: JSON.stringify(payload)
       });
-      const rpcData = await rpcRes.json().catch(() => ({}));
-      if (!rpcRes.ok) {
-        const rawErr = rpcData?.message || "Không thể gửi đánh giá món.";
-        const status = /RATE_LIMITED/i.test(rawErr) ? 429 : 400;
-        return res.status(status).json({ ok: false, error: rawErr.replace(/^RATE_LIMITED:\s*/i, "") });
+      const insData = await insRes.json().catch(() => []);
+      if (!insRes.ok || !Array.isArray(insData) || !insData[0]) {
+        const msg = (insData && insData.message) ? insData.message : "Không thể lưu đánh giá món ăn.";
+        return res.status(500).json({ ok: false, error: msg });
       }
-      const reviews = Array.isArray(rpcData?.reviews) ? rpcData.reviews.map(sanitizeReviewRowPublic) : await fetchPublicDishReviews(sb, "");
-      const created = rpcData?.review ? sanitizeReviewRowPublic(rpcData.review) : reviews[0] || null;
+      const created = sanitizeReviewRowPublic(insData[0]);
+      const reviews = await fetchPublicDishReviews(sb, "");
       return res.status(200).json({ ok: true, kind: "dish", review: created, reviews });
     }
 
@@ -322,6 +339,23 @@ export default async function handler(req, res) {
 
       if (!pin) {
         return res.status(401).json({ ok: false, error: "Vui lòng nhập lại mã PIN quản trị." });
+      }
+      const bridgeDel = await invokeReviewEdgeBridge(sb, {
+        action: "admin-review-action",
+        subAction: "delete",
+        pin,
+        kind,
+        id
+      });
+      if (bridgeDel.ok) {
+        const list = kind === "comment"
+          ? (Array.isArray(bridgeDel.data?.comments) ? bridgeDel.data.comments.map(sanitizeReviewRowPublic) : [])
+          : (Array.isArray(bridgeDel.data?.reviews) ? bridgeDel.data.reviews.map(sanitizeReviewRowPublic) : []);
+        return res.status(200).json(
+          kind === "comment"
+            ? { ok: true, kind, deletedPhotos: bridgeDel.data?.deletedPhotos || 0, comments: list, reviews: list }
+            : { ok: true, kind, deletedPhotos: bridgeDel.data?.deletedPhotos || 0, reviews: list }
+        );
       }
       const rpcName = kind === "comment" ? "admin_delete_comment" : "admin_delete_dish_review";
       const rpcRes = await fetch(`${sb.url}/rest/v1/rpc/${rpcName}`, {

@@ -1015,17 +1015,20 @@
   .pkg-foot-pill {
     display: inline-block;
     max-width: 100%;
+    box-sizing: border-box;
     line-height: 1.25;
-    padding: 4px 8px;
+    padding: 4px 7px;
     border-radius: 999px;
-    font-size: clamp(10px, 2.6vw, 11.5px);
+    font-size: clamp(9.2px, 2.4vw, 11px);
+    letter-spacing: -0.015em;
     text-align: center;
-    white-space: normal;
-    overflow-wrap: break-word;
+    white-space: nowrap;
   }
   @media (min-width: 520px) {
     .pkg-foot-pill {
       padding: 4px 10px;
+      font-size: 12px;
+      letter-spacing: 0;
     }
   }
   .pkg-subnote {
@@ -5118,6 +5121,11 @@
     line-height: 1.2;
     white-space: nowrap;
   }
+  .rev-card-time--top {
+    margin-top: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
   .rev-photo-strip {
     display: flex;
     align-items: center;
@@ -5184,6 +5192,8 @@
 
   /* Photo Viewer <dialog> (Top-layer native modal above #lightbox) */
   .photo-viewer-dialog {
+    position: fixed;
+    z-index: 3200;
     border: none;
     padding: 0;
     margin: 0;
@@ -5861,6 +5871,57 @@
         </div>
       </section>
 
+      <!-- ĐÁNH GIÁ THỰC TẾ CỦA KHÁCH HÀNG (ĐẨY LÊN NGAY DƯỚI CAM KẾT) -->
+      <section class="card" id="revBox">
+        <div class="rev-head-row">
+          <div>
+            <h2 class="step-title">Đánh giá từ khách hàng</h2>
+            <div class="rev-summary">
+              <span class="rev-stars-big" id="revAvgStars">★ 5.0</span>
+              <span class="rev-count-txt" id="revCountText">Đang tải nhận xét...</span>
+            </div>
+          </div>
+          <button type="button" class="btn-toggle-rev" id="btnToggleRevForm" aria-expanded="false">
+            ✍️ Viết đánh giá
+          </button>
+        </div>
+
+        <form class="rev-form" id="revForm">
+          <div style="font-size:13.5px;font-weight:700;color:#1E1917;margin-bottom:8px;">Gửi nhận xét của bạn:</div>
+          <div class="rev-stars-picker" id="revStarPicker">
+            <button type="button" class="star-btn is-active" data-star="1">★</button>
+            <button type="button" class="star-btn is-active" data-star="2">★</button>
+            <button type="button" class="star-btn is-active" data-star="3">★</button>
+            <button type="button" class="star-btn is-active" data-star="4">★</button>
+            <button type="button" class="star-btn is-active" data-star="5">★</button>
+          </div>
+          <input type="text" class="rev-input" id="revName" maxlength="60" placeholder="Tên của bạn (không bắt buộc)" />
+          <textarea class="rev-textarea" id="revText" maxlength="600" placeholder="Cảm nhận của bạn về độ tươi, gia vị và thời gian nấu..." required></textarea>
+          <div class="rev-phone-wrap">
+            <input type="tel" class="rev-input" id="revPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="SĐT đã đặt hàng (không bắt buộc — hiện nhãn Đã đặt Mâm Cơm)" />
+            <div class="rev-phone-hint" id="revPhoneHint">Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.</div>
+          </div>
+          <div class="rev-upload-wrap">
+            <div class="rev-form-row">
+              <label class="rev-upload-label" for="revPhotoInput">
+                <span id="revPhotoLbl">📷 Thêm ảnh chụp thực tế (tối đa 3 ảnh)</span>
+                <input type="file" id="revPhotoInput" accept="image/*" multiple style="display:none;" />
+                <span id="revPhotoName" style="font-weight:400;color:#78716C;font-size:12px;"></span>
+              </label>
+              <button type="submit" class="btn-submit-rev" id="btnSubmitRev">Gửi nhận xét</button>
+            </div>
+            <div class="rev-upload-previews" id="revPhotoPreviews" hidden></div>
+          </div>
+        </form>
+
+        <div class="rev-filter-bar" id="revFilterBar" hidden></div>
+        <div class="rev-list" id="revList">
+          <div id="revEmptyState" style="text-align:center;padding:16px;color:#78716C;font-size:13.5px;">
+            Hãy là người đầu tiên gửi nhận xét cho Mâm Cơm!
+          </div>
+        </div>
+      </section>
+
       <!-- 4 CÂU HỎI THƯỜNG GẶP -->
       <section class="card qa" id="qaSection">
         <div class="card-head">
@@ -5902,57 +5963,6 @@
             <div class="qa-body">
               Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa), đồng thời mở khóa Freeship nội thành từ 300.000đ và Freeship toàn Hà Nội từ 600.000đ (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship).
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ĐÁNH GIÁ THỰC TẾ CỦA KHÁCH HÀNG (FORM ẨN GỌN SAU NÚT VIẾT ĐÁNH GIÁ) -->
-      <section class="card" id="revBox">
-        <div class="rev-head-row">
-          <div>
-            <h2 class="step-title">Đánh giá từ khách hàng</h2>
-            <div class="rev-summary">
-              <span class="rev-stars-big" id="revAvgStars">★ 5.0</span>
-              <span class="rev-count-txt" id="revCountText">Đang tải nhận xét...</span>
-            </div>
-          </div>
-          <button type="button" class="btn-toggle-rev" id="btnToggleRevForm" aria-expanded="false">
-            ✍️ Viết đánh giá
-          </button>
-        </div>
-
-        <form class="rev-form" id="revForm">
-          <div style="font-size:13.5px;font-weight:700;color:#1E1917;margin-bottom:8px;">Gửi nhận xét của bạn:</div>
-          <div class="rev-stars-picker" id="revStarPicker">
-            <button type="button" class="star-btn is-active" data-star="1">★</button>
-            <button type="button" class="star-btn is-active" data-star="2">★</button>
-            <button type="button" class="star-btn is-active" data-star="3">★</button>
-            <button type="button" class="star-btn is-active" data-star="4">★</button>
-            <button type="button" class="star-btn is-active" data-star="5">★</button>
-          </div>
-          <input type="text" class="rev-input" id="revName" maxlength="60" placeholder="Để trống sẽ dùng biệt danh ngẫu nhiên (VD: Mẹ Bắp)" />
-          <textarea class="rev-textarea" id="revText" maxlength="600" placeholder="Cảm nhận của bạn về độ tươi, gia vị và thời gian nấu..." required></textarea>
-          <div class="rev-phone-wrap">
-            <input type="tel" class="rev-input" id="revPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="SĐT đã đặt hàng (không bắt buộc — để gắn huy hiệu Đã mua)" />
-            <div class="rev-phone-hint" id="revPhoneHint">Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.</div>
-          </div>
-          <div class="rev-upload-wrap">
-            <div class="rev-form-row">
-              <label class="rev-upload-label" for="revPhotoInput">
-                <span id="revPhotoLbl">📷 Đính kèm ảnh (tối đa 3 ảnh)</span>
-                <input type="file" id="revPhotoInput" accept="image/*" multiple style="display:none;" />
-                <span id="revPhotoName" style="font-weight:400;color:#78716C;font-size:12px;"></span>
-              </label>
-              <button type="submit" class="btn-submit-rev" id="btnSubmitRev">Gửi nhận xét</button>
-            </div>
-            <div class="rev-upload-previews" id="revPhotoPreviews" hidden></div>
-          </div>
-        </form>
-
-        <div class="rev-filter-bar" id="revFilterBar" hidden></div>
-        <div class="rev-list" id="revList">
-          <div id="revEmptyState" style="text-align:center;padding:16px;color:#78716C;font-size:13.5px;">
-            Hãy là người đầu tiên gửi nhận xét cho Mâm Cơm!
           </div>
         </div>
       </section>
@@ -6214,16 +6224,16 @@
             <button type="button" class="star-btn is-active" data-star="4" aria-label="4 sao">★</button>
             <button type="button" class="star-btn is-active" data-star="5" aria-label="5 sao">★</button>
           </div>
-          <input type="text" class="rev-input" id="dishRevName" maxlength="60" placeholder="Để trống sẽ dùng biệt danh ngẫu nhiên (VD: Mẹ Bắp)" />
+          <input type="text" class="rev-input" id="dishRevName" maxlength="60" placeholder="Tên của bạn (không bắt buộc)" />
           <textarea class="rev-textarea" id="dishRevText" minlength="2" maxlength="600" placeholder="Cảm nhận của bạn về món ăn này (tối thiểu 2 ký tự)..." required></textarea>
           <div class="rev-phone-wrap">
-            <input type="tel" class="rev-input" id="dishRevPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="SĐT đã đặt hàng (không bắt buộc — để gắn huy hiệu Đã mua)" />
+            <input type="tel" class="rev-input" id="dishRevPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="SĐT đã đặt hàng (không bắt buộc — hiện nhãn Đã đặt Mâm Cơm)" />
             <div class="rev-phone-hint" id="dishRevPhoneHint">Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.</div>
           </div>
           <div class="rev-upload-wrap">
             <div class="rev-form-row">
               <label class="rev-upload-label" for="dishRevPhotoInput">
-                <span id="dishRevPhotoLbl">📷 Đính kèm ảnh (tối đa 3 ảnh)</span>
+                <span id="dishRevPhotoLbl">📷 Thêm ảnh chụp thực tế (tối đa 3 ảnh)</span>
                 <input type="file" id="dishRevPhotoInput" accept="image/*" multiple style="display:none;" />
                 <span id="dishRevPhotoName" style="font-weight:400;color:#78716C;font-size:12px;"></span>
               </label>
@@ -7853,10 +7863,10 @@
       freeshipAll: "Miễn phí giao hàng",
       freeshipNear: "Miễn phí gần bếp",
       freeshipB1: "Miễn phí lần giao đầu",
-      pkgBadgeStarter: "Gọn nhẹ",
+      pkgBadgeStarter: "Tiêu chuẩn",
       pkgBadgePopularFallback: "Tiết kiệm",
-      pkgBadgeDiscount: "Giảm {pct}%",
-      pkgSplitSubnote: "2 lần ship tươi",
+      pkgBadgeDiscount: "Giảm {amount}",
+      pkgSplitSubnote: "Giao 2 lần",
       badgeShipThresholdNear: "Miễn phí ship gần từ 300k",
       badgeShipSubsidized: "Mâm Cơm hỗ trợ ship",
       badgeShipSaved: "Mâm Cơm hỗ trợ {amt}",
@@ -7868,21 +7878,21 @@
       trip2SubBadge: "Hỗ trợ 50% ship",
       discountPrefix: "Giảm",
       pctOffText: "Giảm {pct}%",
-      upsellOffer: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%)",
-      upsellOfferNear: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> &amp; <strong class=\"upsell-save\">Miễn phí ship gần</strong>",
-      upsellOfferNearAlready: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%) · Đang được <strong class=\"upsell-save\">Miễn phí ship gần</strong>",
-      upsellOfferAll: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> &amp; <strong class=\"upsell-save\">Miễn phí ship toàn Hà Nội</strong>",
-      upsellGeneric: "💡 Chọn 3 bữa để nhận ưu đãi",
+      upsellOffer: "💡 Chọn 3 bữa để bạn tiết kiệm ngay <strong class=\"upsell-save\">{save}</strong> (chỉ còn <strong class=\"upsell-save\">{unit3}/bữa</strong>)",
+      upsellOfferNear: "💡 Chọn 3 bữa để bạn tiết kiệm <strong class=\"upsell-save\">{save}</strong> và được <strong class=\"upsell-save\">miễn phí ship khu vực gần bếp</strong>",
+      upsellOfferNearAlready: "💡 Bạn đang được <strong class=\"upsell-save\">miễn phí ship gần</strong> — chọn 3 bữa để tiết kiệm thêm <strong class=\"upsell-save\">{save}</strong>",
+      upsellOfferAll: "💡 Chọn 3 bữa để bạn tiết kiệm ngay <strong class=\"upsell-save\">{save}</strong> và được <strong class=\"upsell-save\">miễn phí ship toàn Hà Nội</strong>",
+      upsellGeneric: "💡 Chọn 3 bữa để bạn nhận thêm ưu đãi",
       upsellBtn: "Chọn 3 bữa",
-      rewardSmall3: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%) · <strong>Ship trợ giá từ {fee}</strong>",
-      rewardNear3: "✓ Tiết kiệm <strong>{save}</strong> · <strong>Miễn phí ship gần</strong> (hỗ trợ {sub} ship xa)",
-      rewardAll3: "✓ Tiết kiệm <strong>{save}</strong> · <strong>Miễn phí ship toàn Hà Nội</strong>",
-      rewardSplitHead1N: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%)",
-      rewardSplitSub1N: "4 bữa được chia 2 lần ship để rau thịt luôn tươi như mới đi chợ.",
-      rewardSplitHead2N: "✓ Tiết kiệm <strong>{save}</strong> · <strong>Miễn phí ship lần đầu</strong> (hỗ trợ {sub} ship xa)",
-      rewardSplitSub2N: "4 bữa được chia 2 lần ship để đồ luôn tươi (lần ship thứ 2 chỉ từ {fee2}).",
-      rewardSplitHeadAll: "✓ Tiết kiệm <strong>{save}</strong> · <strong>Miễn phí ship toàn Hà Nội</strong>",
-      rewardSplitSubAll: "4 bữa được chia 2 lần ship tận nhà hoàn toàn miễn phí.",
+      rewardSmall3: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Mâm Cơm trợ giá ship cho bạn chỉ từ {fee}</strong>",
+      rewardNear3: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí ship gần cho bạn</strong> (hỗ trợ {sub} nếu bạn ở xa)",
+      rewardAll3: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí ship toàn Hà Nội cho nhà bạn</strong>",
+      rewardSplitHead1N: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Trợ giá ship cho bạn chỉ từ {fee}/lần</strong>",
+      rewardSplitSub1N: "Mâm Cơm chia 4 bữa thành 2 lần giao tận nhà cho bạn để rau thịt luôn tươi như mới đi chợ.",
+      rewardSplitHead2N: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí ship lần đầu cho bạn</strong> (hỗ trợ {sub} nếu bạn ở xa)",
+      rewardSplitSub2N: "Mâm Cơm chia 4 bữa thành 2 lần giao tận nhà cho bạn để đồ luôn tươi (lần 2 chỉ từ {fee2}).",
+      rewardSplitHeadAll: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí ship toàn Hà Nội cho nhà bạn</strong>",
+      rewardSplitSubAll: "Mâm Cơm chia 4 bữa thành 2 lần giao tận nhà hoàn toàn miễn phí để cả nhà luôn ăn đồ tươi.",
       stickyDeliveryFrom: "Giao từ {fee}",
       stickyFree1st: "Miễn phí lần 1",
       stickyFreeCentral: "Miễn phí gần bếp",
@@ -7922,7 +7932,7 @@
       sumUnit: "Đơn giá",
       sumSave: "Tiết kiệm",
       sumShip: "Phí vận chuyển",
-      sumShipTrips: "Phí giao hàng (2 lần ship tươi)",
+      sumShipTrips: "Phí giao hàng (2 lần giao)",
       sumShipFree: "0đ (Miễn phí)",
       sumShipFreeBoth: "0đ (Miễn phí cả 2 lần ship)",
       sumTotal: "Tổng thanh toán",
@@ -7969,26 +7979,26 @@
       revCount: "({n} đánh giá thực tế)",
       revWriteBtn: "✍️ Viết đánh giá",
       revFormTitle: "Gửi nhận xét của bạn:",
-      revNamePh: "Để trống sẽ dùng biệt danh ngẫu nhiên (VD: Mẹ Bắp)",
+      revNamePh: "Tên của bạn (không bắt buộc)",
       revTextPh: "Cảm nhận của bạn về độ tươi, gia vị và thời gian nấu...",
-      revPhonePh: "SĐT đã đặt hàng (không bắt buộc — để gắn huy hiệu Đã mua)",
+      revPhonePh: "SĐT đã đặt hàng (không bắt buộc — hiện nhãn Đã đặt Mâm Cơm)",
       revPhoneHint: "Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.",
-      revPhotoLbl: "📷 Đính kèm ảnh (tối đa 3 ảnh)",
+      revPhotoLbl: "📷 Thêm ảnh chụp thực tế (tối đa 3 ảnh)",
       revPhotoCount: "Đã chọn {n}/3 ảnh",
       revPhotoMax: "Tối đa 3 ảnh cho mỗi đánh giá nhé!",
       revPhotoTooBig: "Ảnh sau nén vẫn vượt quá 500KB, vui lòng chọn ảnh khác nhé!",
       revSubmitBtn: "Gửi nhận xét",
       revSendingBtn: "Đang gửi...",
       revEmpty: "Hãy là người đầu tiên gửi nhận xét cho Mâm Cơm!",
-      revAnon: "Mẹ Bắp",
       revMore: "Xem thêm {n} đánh giá",
-      revThanks: "Cảm ơn bạn đã gửi nhận xét cho Mâm Cơm!",
+      revThanks: "✓ Cảm ơn bạn đã gửi đánh giá cho Mâm Cơm!",
       revThanksNamed: "✓ Cảm ơn \"{name}\" đã gửi đánh giá cho Mâm Cơm!",
-      revVerifiedBadge: "Đã mua hàng",
-      revOwnerReplyHead: "Phản hồi từ Bếp Mâm Cơm",
+      revVerifiedBadge: "Đã đặt Mâm Cơm",
+      revOwnerReplyHead: "Phản hồi từ Mâm Cơm",
       revFilterAll: "Tất cả ({n})",
       revFilterPhotos: "Có hình ảnh ({n})",
       revPhotoAlt: "Ảnh đánh giá từ {name}",
+      revPhotoAltAnon: "Ảnh đánh giá thực tế từ khách hàng",
       revOrdersStat: "{n} lượt đặt",
       revRateLimited: "Bạn vừa gửi đánh giá rồi, vui lòng đợi một lát trước khi gửi tiếp nhé!",
       revPhotoErr: "Không thể tải ảnh lên, vui lòng thử ảnh khác nhỏ hơn hoặc thử lại.",
@@ -8065,7 +8075,7 @@
       dishRevSummary: "{avg} / 5 · {n} đánh giá",
       dishRevWriteBtn: "✍️ Viết đánh giá",
       dishRevFormTitle: "Gửi đánh giá cho món này:",
-      dishRevNamePh: "Để trống sẽ dùng biệt danh ngẫu nhiên (VD: Mẹ Bắp)",
+      dishRevNamePh: "Tên của bạn (không bắt buộc)",
       dishRevTextPh: "Cảm nhận của bạn về món ăn này (tối thiểu 2 ký tự)...",
       dishRevSubmitBtn: "Gửi đánh giá",
       dishRevSendingBtn: "Đang gửi...",
@@ -8122,10 +8132,10 @@
       freeshipAll: "Free delivery",
       freeshipNear: "Free central ship",
       freeshipB1: "Free 1st delivery",
-      pkgBadgeStarter: "Starter",
+      pkgBadgeStarter: "Standard",
       pkgBadgePopularFallback: "Popular",
-      pkgBadgeDiscount: "Save {pct}%",
-      pkgSplitSubnote: "2 fresh deliveries",
+      pkgBadgeDiscount: "Save {amount}",
+      pkgSplitSubnote: "2 deliveries",
       badgeShipThresholdNear: "Free nearby shipping from 300k",
       badgeShipSubsidized: "Delivery subsidized",
       badgeShipSaved: "Mâm Cơm covers {amt}",
@@ -8137,21 +8147,21 @@
       trip2SubBadge: "50% off delivery",
       discountPrefix: "Save",
       pctOffText: "{pct}% off",
-      upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off)",
-      upsellOfferNear: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> &amp; <strong class=\"upsell-save\">Free nearby shipping</strong>",
-      upsellOfferNearAlready: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off) · Includes <strong class=\"upsell-save\">Free nearby shipping</strong>",
-      upsellOfferAll: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> &amp; <strong class=\"upsell-save\">Free shipping across Hanoi</strong>",
-      upsellGeneric: "💡 Pick 3 meals to unlock savings",
+      upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> right away (only <strong class=\"upsell-save\">{unit3}/meal</strong>)",
+      upsellOfferNear: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> and get <strong class=\"upsell-save\">free nearby shipping</strong>",
+      upsellOfferNearAlready: "💡 You already get <strong class=\"upsell-save\">free nearby shipping</strong> — pick 3 meals to save <strong class=\"upsell-save\">{save}</strong>",
+      upsellOfferAll: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> right away and get <strong class=\"upsell-save\">free shipping across Hanoi</strong>",
+      upsellGeneric: "💡 Pick 3 meals to unlock extra savings",
       upsellBtn: "Pick 3 meals",
-      rewardSmall3: "✓ Save <strong>{save}</strong> ({pct}% off) · <strong>Subsidized shipping from {fee}</strong>",
-      rewardNear3: "✓ Save <strong>{save}</strong> · <strong>Free nearby shipping</strong> ({sub} off farther areas)",
-      rewardAll3: "✓ Save <strong>{save}</strong> · <strong>Free shipping across Hanoi</strong>",
-      rewardSplitHead1N: "✓ Save <strong>{save}</strong> ({pct}% off)",
-      rewardSplitSub1N: "4 meals are split into 2 separate deliveries so ingredients stay market-fresh.",
-      rewardSplitHead2N: "✓ Save <strong>{save}</strong> · <strong>Free first delivery</strong> ({sub} off farther areas)",
-      rewardSplitSub2N: "4 meals are split into 2 separate deliveries to stay fresh (2nd delivery from {fee2}).",
-      rewardSplitHeadAll: "✓ Save <strong>{save}</strong> · <strong>Free shipping across Hanoi</strong>",
-      rewardSplitSubAll: "4 meals are split into 2 separate home deliveries — completely free.",
+      rewardSmall3: "✓ You save <strong>{save}</strong> · <strong>Subsidized shipping for you from {fee}</strong>",
+      rewardNear3: "✓ You save <strong>{save}</strong> · <strong>Free nearby shipping for you</strong> ({sub} off if you're farther away)",
+      rewardAll3: "✓ You save <strong>{save}</strong> · <strong>Free shipping across Hanoi for your home</strong>",
+      rewardSplitHead1N: "✓ You save <strong>{save}</strong> · <strong>Subsidized shipping for you from {fee}/trip</strong>",
+      rewardSplitSub1N: "We split 4 meals into 2 separate home deliveries so your meat and greens stay market-fresh.",
+      rewardSplitHead2N: "✓ You save <strong>{save}</strong> · <strong>Free 1st delivery for you</strong> ({sub} off if you're farther away)",
+      rewardSplitSub2N: "We split 4 meals into 2 separate home deliveries to stay fresh (2nd delivery from {fee2}).",
+      rewardSplitHeadAll: "✓ You save <strong>{save}</strong> · <strong>Free shipping across Hanoi for your home</strong>",
+      rewardSplitSubAll: "We split 4 meals into 2 free home deliveries so your family always cooks with fresh ingredients.",
       stickyDeliveryFrom: "Delivery from {fee}",
       stickyFree1st: "Free 1st drop",
       stickyFreeCentral: "Free central ship",
@@ -8191,7 +8201,7 @@
       sumUnit: "Unit price",
       sumSave: "You save",
       sumShip: "Delivery fee",
-      sumShipTrips: "Delivery fee (2 fresh trips)",
+      sumShipTrips: "Delivery fee (2 deliveries)",
       sumShipFree: "Free",
       sumShipFreeBoth: "Free (both trips)",
       sumTotal: "Total",
@@ -8238,26 +8248,26 @@
       revCount: "({n} verified reviews)",
       revWriteBtn: "✍️ Write a review",
       revFormTitle: "Share your review:",
-      revNamePh: "Optional (or auto culinary nickname)",
+      revNamePh: "Your name (optional)",
       revTextPh: "Share your thoughts on freshness, flavors, and how easy it was to cook...",
-      revPhonePh: "Order phone (optional — adds Verified Purchase badge)",
+      revPhonePh: "Order phone (optional — adds Ordered from Mâm Cơm badge)",
       revPhoneHint: "Used privately to verify your order — never shown publicly.",
-      revPhotoLbl: "📷 Attach photos (up to 3)",
+      revPhotoLbl: "📷 Add real photos (up to 3)",
       revPhotoCount: "{n}/3 selected",
       revPhotoMax: "Maximum 3 photos per review.",
       revPhotoTooBig: "Compressed photo still exceeds 500KB, please choose a smaller image.",
       revSubmitBtn: "Submit review",
       revSendingBtn: "Sending...",
       revEmpty: "Be the first to leave a review for Mâm Cơm!",
-      revAnon: "Hanoi Food Lover",
       revMore: "Show {n} more reviews",
-      revThanks: "Thank you for reviewing Mâm Cơm!",
+      revThanks: "✓ Thank you for sharing your review!",
       revThanksNamed: "✓ Thank you, \"{name}\", for reviewing Mâm Cơm!",
-      revVerifiedBadge: "Verified Purchase",
-      revOwnerReplyHead: "Reply from Mâm Cơm Kitchen",
+      revVerifiedBadge: "Ordered from Mâm Cơm",
+      revOwnerReplyHead: "Reply from Mâm Cơm",
       revFilterAll: "All ({n})",
       revFilterPhotos: "With photos ({n})",
       revPhotoAlt: "Customer photo by {name}",
+      revPhotoAltAnon: "Real customer photo",
       revOrdersStat: "{n} orders",
       revRateLimited: "You just posted a review — please wait a moment before posting another.",
       revPhotoErr: "Could not upload your photo. Please try a smaller image or try again.",
@@ -8334,7 +8344,7 @@
       dishRevSummary: "{avg} / 5 · {n} reviews",
       dishRevWriteBtn: "✍️ Write a review",
       dishRevFormTitle: "Review this dish:",
-      dishRevNamePh: "Optional (or auto culinary nickname)",
+      dishRevNamePh: "Your name (optional)",
       dishRevTextPh: "Share how you liked this dish (min 2 characters)...",
       dishRevSubmitBtn: "Submit review",
       dishRevSendingBtn: "Sending...",
@@ -9417,6 +9427,7 @@
     var freeAllT = sCfg.freeAllThreshold || 600000;
     var nearFeeFull = formatVND(sCfg.nearTripFee || 20000);
     var nearFeeK = Math.round((sCfg.nearTripFee || 20000) / 1000) + "k";
+    var zone2SubMaxFull = formatVND(Math.max(0, (sCfg.farAnchorFee || 55000) - (sCfg.farTripFeeOver || 25000)));
     var zone2SubMaxK = Math.max(0, Math.round(((sCfg.farAnchorFee || 55000) - (sCfg.farTripFeeOver || 25000)) / 1000)) + "k";
 
     var recMeals = getRecommendedMeals(appState.people);
@@ -9437,14 +9448,17 @@
 
       var unitHtml = (appState.people === 1) ? t("unitSolo") : t("unitGroup");
 
+      var saveAmtStr = p.save > 0
+        ? (currentLang === "en" && p.save % 1000 === 0 ? Math.round(p.save / 1000) + "k" : formatVND(p.save))
+        : "";
       var footWrapHtml = '<div class="pkg-foot-wrap">';
       if (m === 2) {
         footWrapHtml += '<span class="pkg-foot-pill pkg-foot-pill--tier1">' + escHtml(t("pkgBadgeStarter")) + '</span>';
       } else if (m === 3) {
-        var lbl3 = p.discountPct > 0 ? t("pkgBadgeDiscount", { pct: p.discountPct }) : t("pkgBadgePopularFallback");
+        var lbl3 = saveAmtStr ? t("pkgBadgeDiscount", { amount: saveAmtStr }) : t("pkgBadgePopularFallback");
         footWrapHtml += '<span class="pkg-foot-pill pkg-foot-pill--tier2">' + escHtml(lbl3) + '</span>';
       } else {
-        var lbl4 = p.discountPct > 0 ? t("pkgBadgeDiscount", { pct: p.discountPct }) : t("pkgBadgePopularFallback");
+        var lbl4 = saveAmtStr ? t("pkgBadgeDiscount", { amount: saveAmtStr }) : t("pkgBadgePopularFallback");
         footWrapHtml += '<span class="pkg-foot-pill pkg-foot-pill--tier3">' + escHtml(lbl4) + '</span>';
         footWrapHtml += '<div class="pkg-subnote">' + escHtml(t("pkgSplitSubnote")) + '</div>';
       }
@@ -9473,11 +9487,11 @@
           if (p3.total >= freeAllT && p2.total < freeAllT) {
             nudgeHtml = t("upsellOfferAll", { save: formatVND(p3.save) });
           } else if (p2.total >= freeNearT && p3.total < freeAllT) {
-            nudgeHtml = t("upsellOfferNearAlready", { save: formatVND(p3.save), pct: p3.discountPct });
+            nudgeHtml = t("upsellOfferNearAlready", { save: formatVND(p3.save) });
           } else if (p3.total >= freeNearT && p2.total < freeNearT) {
             nudgeHtml = t("upsellOfferNear", { save: formatVND(p3.save) });
           } else {
-            nudgeHtml = t("upsellOffer", { save: formatVND(p3.save), pct: p3.discountPct });
+            nudgeHtml = t("upsellOffer", { save: formatVND(p3.save), unit3: formatVND(p3.perPerson) });
           }
         } else {
           nudgeHtml = t("upsellGeneric");
@@ -9492,16 +9506,16 @@
         var rewardHtml3 = "";
         if (curPricing.total < freeNearT) {
           rewardHtml3 = saveStr3
-            ? t("rewardSmall3", { save: saveStr3, pct: curPricing.discountPct, fee: nearFeeFull })
-            : ("✓ " + (currentLang === "en" ? ("Fast delivery from " + nearFeeFull) : ("Giao nhanh chỉ từ " + nearFeeFull)));
+            ? t("rewardSmall3", { save: saveStr3, fee: nearFeeFull })
+            : ("✓ " + (currentLang === "en" ? ("Subsidized shipping for you from " + nearFeeFull) : ("Mâm Cơm trợ giá ship cho bạn chỉ từ " + nearFeeFull)));
         } else if (curPricing.total < freeAllT) {
           rewardHtml3 = saveStr3
-            ? t("rewardNear3", { save: saveStr3, sub: zone2SubMaxK })
-            : ("✓ " + (currentLang === "en" ? ("Free central delivery (" + zone2SubMaxK + " off farther districts)") : ("Miễn phí ship gần bếp (hỗ trợ " + zone2SubMaxK + " ship xa)")));
+            ? t("rewardNear3", { save: saveStr3, sub: zone2SubMaxFull })
+            : ("✓ " + (currentLang === "en" ? ("Free nearby shipping for you (" + zone2SubMaxFull + " off if farther)") : ("Miễn phí ship gần cho bạn (hỗ trợ " + zone2SubMaxFull + " nếu bạn ở xa)")));
         } else {
           rewardHtml3 = saveStr3
             ? t("rewardAll3", { save: saveStr3 })
-            : ("✓ " + (currentLang === "en" ? "Free delivery across Hanoi" : "Miễn phí giao hàng toàn Hà Nội"));
+            : ("✓ " + (currentLang === "en" ? "Free shipping across Hanoi for your home" : "Miễn phí ship toàn Hà Nội cho nhà bạn"));
         }
         rewardBanner.innerHTML = '<div class="pkg-reward-main">' + rewardHtml3 + '</div>';
       } else {
@@ -9510,17 +9524,17 @@
         var head4 = "";
         var sub4 = "";
         if (curPricing.total < freeNearT) {
-          head4 = saveStr4 ? t("rewardSplitHead1N", { save: saveStr4, pct: curPricing.discountPct }) : ("✓ " + t("freeship"));
+          head4 = saveStr4 ? t("rewardSplitHead1N", { save: saveStr4, fee: nearFeeFull }) : ("✓ " + t("freeship"));
           sub4 = t("rewardSplitSub1N");
         } else if (curPricing.total < freeAllT) {
           head4 = saveStr4
-            ? t("rewardSplitHead2N", { save: saveStr4, sub: zone2SubMaxK })
-            : ("✓ " + (currentLang === "en" ? ("Free first delivery (" + zone2SubMaxK + " off farther districts)") : ("Miễn phí lần giao đầu (hỗ trợ " + zone2SubMaxK + " ship xa)")));
-          sub4 = t("rewardSplitSub2N", { fee2: nearFeeK });
+            ? t("rewardSplitHead2N", { save: saveStr4, sub: zone2SubMaxFull })
+            : ("✓ " + (currentLang === "en" ? ("Free 1st delivery for you (" + zone2SubMaxFull + " off if farther)") : ("Miễn phí ship lần đầu cho bạn (hỗ trợ " + zone2SubMaxFull + " nếu bạn ở xa)")));
+          sub4 = t("rewardSplitSub2N", { fee2: nearFeeFull });
         } else {
           head4 = saveStr4
             ? t("rewardSplitHeadAll", { save: saveStr4 })
-            : ("✓ " + (currentLang === "en" ? "Free Hanoi-wide delivery" : "Miễn phí giao hàng toàn Hà Nội"));
+            : ("✓ " + (currentLang === "en" ? "Free shipping across Hanoi for your home" : "Miễn phí ship toàn Hà Nội cho nhà bạn"));
           sub4 = t("rewardSplitSubAll");
         }
         rewardBanner.innerHTML =
@@ -12602,39 +12616,6 @@
   /* ================= TIER 2: ADMIN, SUPABASE & REAL REVIEWS SYNC ================= */
 
   var allComments = [];
-  var CULINARY_NICKNAMES = {
-    vi: [
-      "Mẹ Bắp", "Cô Út Bếp Quê", "Anh Tùng Cơm Nhà", "Chị Lan Góc Bếp",
-      "Bé Mỡ", "Bố Sóc", "Chị Hân Thích Nấu", "Bếp Nhỏ Nhà Vy",
-      "Anh Minh Văn Phòng", "Mẹ Cam", "Chị Thảo Cầu Giấy", "Cô Ba Nấu Khéo",
-      "Em Linh Ăn Ngon", "Anh Khôi Chiều Muộn"
-    ],
-    en: [
-      "Hanoi Food Lover", "Chef At Home", "Tay Ho Foodie", "Mama's Table",
-      "Quick Wok Hanoi", "Ba Dinh Home Cook", "Bowl & Chopsticks",
-      "Cozy Kitchen Fan", "Expats Cook VN", "Warm Pot Foodie"
-    ]
-  };
-
-  function pickCulinaryNickname(lang, recentList) {
-    var pool = (lang === "en") ? CULINARY_NICKNAMES.en : CULINARY_NICKNAMES.vi;
-    var recent = {};
-    (Array.isArray(recentList) ? recentList : []).slice(0, 3).forEach(function(item) {
-      var nm = item && item.name ? String(item.name).trim().toLowerCase() : "";
-      if (nm) recent[nm] = true;
-    });
-    var candidates = pool.filter(function(n) { return !recent[n.toLowerCase()]; });
-    var active = candidates.length ? candidates : pool;
-    return active[Math.floor(Math.random() * active.length)];
-  }
-
-  function resolveDisplayReviewerName(rawName, idSeed) {
-    var clean = String(rawName || "").trim();
-    if (clean) return clean;
-    var pool = (currentLang === "en") ? CULINARY_NICKNAMES.en : CULINARY_NICKNAMES.vi;
-    var seed = Math.abs(parseInt(idSeed, 10) || 0);
-    return pool[seed % pool.length];
-  }
 
   function formatReviewTimestamp(rawTs, rawCreatedAt, lang) {
     var l = (lang === "en") ? "en" : "vi";
@@ -12708,15 +12689,19 @@
           ctx.drawImage(srcEl, 0, 0, tw, th);
           if (cleanup) cleanup();
 
-          var outUrl = canvas.toDataURL("image/webp", 0.80);
+          var outUrl = canvas.toDataURL("image/webp", 0.78);
           var outMime = "image/webp";
           if (outUrl.indexOf("data:image/webp") !== 0) {
-            outUrl = canvas.toDataURL("image/jpeg", 0.82);
+            outUrl = canvas.toDataURL("image/jpeg", 0.78);
             outMime = "image/jpeg";
           }
           var byteLen = estimateDataUrlBytes(outUrl);
-          if (byteLen > 350 * 1024) {
-            outUrl = canvas.toDataURL(outMime, 0.68);
+          if (byteLen > 290 * 1024) {
+            outUrl = canvas.toDataURL(outMime, 0.62);
+            byteLen = estimateDataUrlBytes(outUrl);
+          }
+          if (byteLen > 300 * 1024) {
+            outUrl = canvas.toDataURL(outMime, 0.48);
             byteLen = estimateDataUrlBytes(outUrl);
           }
           if (byteLen > 500 * 1024) {
@@ -12911,32 +12896,44 @@
   function renderReviewCardHtml(c, showPhoto) {
     var r = parseInt(c.rating, 10) || 5;
     var starsStr = "★".repeat(r) + "☆".repeat(Math.max(0, 5 - r));
-    var nameStr = resolveDisplayReviewerName(c.name, c.id);
-    var initialChar = nameStr.charAt(0).toUpperCase() || "M";
+    var nameStr = (c && c.name && String(c.name).trim()) ? String(c.name).trim() : "";
     var timeStr = formatReviewTimestamp(c.ts, c.created_at, currentLang);
     var photos = showPhoto ? getReviewPhotosArray(c) : [];
 
     var h = '<div class="rev-card">';
     h += '  <div class="rev-card-head">';
-    h += '    <div class="rev-card-author">';
-    h += '      <span class="rev-avatar" aria-hidden="true">' + escHtml(initialChar) + '</span>';
-    h += '      <span class="rev-card-meta-left">';
-    h += '        <span class="rev-card-name">' + escHtml(nameStr) + '</span>';
-    if (c.is_verified) {
-      h += '        <span class="rev-verified-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' + escHtml(t("revVerifiedBadge")) + '</span>';
+    if (nameStr) {
+      var initialChar = nameStr.charAt(0).toUpperCase();
+      h += '    <div class="rev-card-author">';
+      h += '      <span class="rev-avatar" aria-hidden="true">' + escHtml(initialChar) + '</span>';
+      h += '      <span class="rev-card-meta-left">';
+      h += '        <span class="rev-card-name">' + escHtml(nameStr) + '</span>';
+      if (c.is_verified) {
+        h += '        <span class="rev-verified-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' + escHtml(t("revVerifiedBadge")) + '</span>';
+      }
+      h += '      </span>';
+      h += '    </div>';
+      h += '    <span class="rev-card-stars">' + starsStr + '</span>';
+    } else {
+      h += '    <div class="rev-card-meta-left">';
+      h += '      <span class="rev-card-stars">' + starsStr + '</span>';
+      if (c.is_verified) {
+        h += '      <span class="rev-verified-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' + escHtml(t("revVerifiedBadge")) + '</span>';
+      }
+      h += '    </div>';
+      if (timeStr) {
+        h += '    <span class="rev-card-time rev-card-time--top">' + escHtml(timeStr) + '</span>';
+      }
     }
-    h += '      </span>';
-    h += '    </div>';
-    h += '    <span class="rev-card-stars">' + starsStr + '</span>';
     h += '  </div>';
     h += '  <div class="rev-card-text">' + escHtml(c.text) + '</div>';
 
     if (photos.length) {
       var photosJsonAttr = escAttr(JSON.stringify(photos));
-      var photoAlt = t("revPhotoAlt", { name: nameStr });
+      var photoAlt = nameStr ? t("revPhotoAlt", { name: nameStr }) : t("revPhotoAltAnon");
       h += '  <div class="rev-photo-strip">';
       photos.forEach(function(pUrl, pIdx) {
-        h += '    <button type="button" class="rev-thumb-btn" data-pv-photos="' + photosJsonAttr + '" data-pv-idx="' + pIdx + '" data-pv-cap="' + escAttr(nameStr) + '" aria-label="' + escAttr(photoAlt) + '">';
+        h += '    <button type="button" class="rev-thumb-btn" data-pv-photos="' + photosJsonAttr + '" data-pv-idx="' + pIdx + '"' + (nameStr ? ' data-pv-cap="' + escAttr(nameStr) + '"' : '') + ' aria-label="' + escAttr(photoAlt) + '">';
         h += '      <img src="' + escAttr(pUrl) + '" alt="' + escAttr(photoAlt) + '" width="68" height="68" loading="lazy" decoding="async" fetchpriority="low" />';
         h += '    </button>';
       });
@@ -12954,7 +12951,7 @@
       h += '  </div>';
     }
 
-    if (timeStr) {
+    if (nameStr && timeStr) {
       h += '  <div class="rev-card-time">' + escHtml(timeStr) + '</div>';
     }
     h += '</div>';
@@ -13067,16 +13064,15 @@
 
       var dishKey = getDishKey(dish);
       var dishName = dish.name || "";
-      var displayName = nameVal || pickCulinaryNickname(currentLang, getDishReviewsFor(dish).reviews);
 
       uploadAllPendingPhotos(pendingDishPhotos).then(function(photoUrls) {
         if (typeof sharedStore !== "undefined" && typeof sharedStore.addDishReview === "function") {
-          return sharedStore.addDishReview(dishKey, dishName, activeStars, textVal, displayName, photoUrls, phoneVal, currentLang);
+          return sharedStore.addDishReview(dishKey, dishName, activeStars, textVal, nameVal, photoUrls, phoneVal, currentLang);
         }
-        return { ok: true, review: { id: Date.now(), dish_key: dishKey, dish_name: dishName, rating: activeStars, text: textVal, name: displayName, ts: Math.floor(Date.now() / 1000), photos: photoUrls } };
+        return { ok: true, review: { id: Date.now(), dish_key: dishKey, dish_name: dishName, rating: activeStars, text: textVal, name: nameVal, ts: Math.floor(Date.now() / 1000), photos: photoUrls } };
       }).then(function(res) {
-        var finalAuthor = (res && res.review && res.review.name) ? res.review.name : displayName;
-        showToast(t("revThanksNamed", { name: finalAuthor }));
+        var finalAuthor = (res && res.review && typeof res.review.name === "string") ? res.review.name.trim() : nameVal;
+        showToast(finalAuthor ? t("revThanksNamed", { name: finalAuthor }) : t("revThanks"));
         if (textInp) textInp.value = "";
         if (nameInp) nameInp.value = "";
         if (phoneInp) phoneInp.value = "";
@@ -13130,16 +13126,14 @@
         submitBtn.textContent = t("revSendingBtn");
       }
 
-      var displayName = nameVal || pickCulinaryNickname(currentLang, allComments);
-
       uploadAllPendingPhotos(pendingGeneralPhotos).then(function(photoUrls) {
         if (typeof sharedStore !== "undefined" && typeof sharedStore.addComment === "function") {
-          return sharedStore.addComment(activeStars, textVal, displayName, photoUrls, phoneVal, currentLang);
+          return sharedStore.addComment(activeStars, textVal, nameVal, photoUrls, phoneVal, currentLang);
         }
-        return { ok: true, review: { id: Date.now(), rating: activeStars, text: textVal, name: displayName, ts: Math.floor(Date.now() / 1000), photos: photoUrls } };
+        return { ok: true, review: { id: Date.now(), rating: activeStars, text: textVal, name: nameVal, ts: Math.floor(Date.now() / 1000), photos: photoUrls } };
       }).then(function(res) {
-        var finalAuthor = (res && res.review && res.review.name) ? res.review.name : displayName;
-        showToast(t("revThanksNamed", { name: finalAuthor }));
+        var finalAuthor = (res && res.review && typeof res.review.name === "string") ? res.review.name.trim() : nameVal;
+        showToast(finalAuthor ? t("revThanksNamed", { name: finalAuthor }) : t("revThanks"));
         if (textInp) textInp.value = "";
         if (nameInp) nameInp.value = "";
         if (phoneInp) phoneInp.value = "";
@@ -16606,14 +16600,14 @@
     var dishLbl = (!isComment && item.dish_name && item.dish_name.trim())
       ? ("[" + item.dish_name.trim() + "] ")
       : (!isComment && item.dish_key ? ("[" + item.dish_key + "] ") : "");
-    var authorLbl = resolveDisplayReviewerName(item.name, item.id);
+    var authorLbl = (item.name && String(item.name).trim()) ? String(item.name).trim() : "(Không để tên)";
     var tsLabel = formatReviewTimestamp(item.ts, item.created_at, "vi") || fmtTs(item.ts);
     var photos = getReviewPhotosArray(item);
 
     var headHtml = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
       '<div style="font-size:12.5px;font-weight:800;color:#1F1A17;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
         '<span>' + escHtml(dishLbl + authorLbl) + '</span>' +
-        (item.is_verified ? '<span class="rev-verified-badge">✓ Đã mua hàng</span>' : '') +
+        (item.is_verified ? '<span class="rev-verified-badge">✓ Đã đặt Mâm Cơm</span>' : '') +
       '</div>' +
       '<span style="font-size:11px;color:#827872;font-weight:600;">' + escHtml(starStr(item.rating || 0) + (tsLabel ? " · " + tsLabel : "")) + '</span>' +
     '</div>';
@@ -16636,11 +16630,11 @@
 
     var actionsHtml = '<div class="adm-rev-actions">' +
       '<button type="button" class="adm-rev-btn" data-adm-act="toggle-reply">' + (item.owner_reply ? "✏️ Sửa phản hồi" : "💬 Phản hồi") + '</button>' +
-      '<button type="button" class="adm-rev-btn adm-rev-btn--verify ' + (item.is_verified ? "is-on" : "") + '" data-adm-act="toggle-verify">' + (item.is_verified ? "✓ Đã mua hàng" : "✓ Xác thực đã mua") + '</button>' +
+      '<button type="button" class="adm-rev-btn adm-rev-btn--verify ' + (item.is_verified ? "is-on" : "") + '" data-adm-act="toggle-verify">' + (item.is_verified ? "✓ Đã đặt Mâm Cơm" : "✓ Xác thực đã đặt") + '</button>' +
       '<button type="button" class="adm-rev-btn adm-rev-btn--del" data-adm-act="delete">✕ Xóa</button>' +
     '</div>' +
     '<div class="adm-rev-reply-box" hidden>' +
-      '<textarea maxlength="600" placeholder="Nhập phản hồi từ Bếp Mâm Cơm...">' + escHtml(item.owner_reply || "") + '</textarea>' +
+      '<textarea maxlength="600" placeholder="Nhập phản hồi từ Mâm Cơm...">' + escHtml(item.owner_reply || "") + '</textarea>' +
       '<div class="adm-rev-reply-btns">' +
         '<button type="button" class="adm-rev-btn" data-adm-act="cancel-reply">Hủy</button>' +
         '<button type="button" class="adm-rev-btn" style="background:#261F1B;border-color:#261F1B;color:#FFFFFF;" data-adm-act="save-reply">Lưu phản hồi</button>' +
@@ -16699,7 +16693,7 @@
         sharedStore.moderateReview(kind, item.id, { action: "verify", is_verified: nextVal }).then(function(updated) {
           item.is_verified = updated ? !!updated.is_verified : nextVal;
           onRefresh();
-          showToast(item.is_verified ? "✓ Đã gắn huy hiệu Đã mua hàng" : "Đã bỏ huy hiệu Đã mua hàng");
+          showToast(item.is_verified ? "✓ Đã gắn huy hiệu Đã đặt Mâm Cơm" : "Đã bỏ huy hiệu Đã đặt Mâm Cơm");
         }).catch(function(err) {
           verifyBtn.disabled = false;
           showToast("⚠️ Không cập nhật được xác thực: " + ((err && err.message) || ""), 3500, true);

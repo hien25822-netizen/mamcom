@@ -5,35 +5,26 @@ import { getVietnamNowParts } from "../_shared.js";
 export const MAX_REVIEW_PHOTO_BYTES = 512000; // 500 KB (500 * 1024)
 export const MAX_REVIEW_PHOTOS = 3;
 
-export const CULINARY_NICKNAMES_VI = [
-  "Mẹ Bắp",
-  "Cô Út Bếp Quê",
-  "Anh Tùng Cơm Nhà",
-  "Chị Lan Góc Bếp",
-  "Bé Mỡ",
-  "Bố Sóc",
-  "Chị Hân Thích Nấu",
-  "Bếp Nhỏ Nhà Vy",
-  "Anh Minh Văn Phòng",
-  "Mẹ Cam",
-  "Chị Thảo Cầu Giấy",
-  "Cô Ba Nấu Khéo",
-  "Em Linh Ăn Ngon",
-  "Anh Khôi Chiều Muộn"
-];
-
-export const CULINARY_NICKNAMES_EN = [
-  "Hanoi Food Lover",
-  "Chef At Home",
-  "Tay Ho Foodie",
-  "Mama's Table",
-  "Quick Wok Hanoi",
-  "Ba Dinh Home Cook",
-  "Bowl & Chopsticks",
-  "Cozy Kitchen Fan",
-  "Expats Cook VN",
-  "Warm Pot Foodie"
-];
+export async function invokeReviewEdgeBridge(sb, payload) {
+  if (!sb || !sb.url || !sb.key) {
+    return { ok: false, status: 500, data: { error: "Thiếu cấu hình Supabase." } };
+  }
+  try {
+    const res = await fetch(`${sb.url}/functions/v1/add-comment`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: sb.key,
+        Authorization: `Bearer ${sb.key}`
+      },
+      body: JSON.stringify(payload || {})
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok && data?.ok !== false, status: res.status, data };
+  } catch (err) {
+    return { ok: false, status: 502, data: { error: err?.message || "Edge bridge connection failed" } };
+  }
+}
 
 export function sanitizeCleanText(raw, maxLen = 600) {
   return String(raw || "")
@@ -276,22 +267,6 @@ export async function checkPhoneVerifiedBuyer(sb, rawPhone) {
   } catch {
     return false;
   }
-}
-
-export function pickCulinaryNickname(lang, recentRows = []) {
-  const pool = String(lang || "vi").toLowerCase() === "en"
-    ? CULINARY_NICKNAMES_EN
-    : CULINARY_NICKNAMES_VI;
-  const recentSet = new Set(
-    (Array.isArray(recentRows) ? recentRows : [])
-      .slice(0, 3)
-      .map((r) => String(r?.name || "").trim().toLowerCase())
-      .filter(Boolean)
-  );
-  const candidates = pool.filter((n) => !recentSet.has(n.toLowerCase()));
-  const activePool = candidates.length ? candidates : pool;
-  const idx = crypto.randomInt(0, activePool.length);
-  return activePool[idx];
 }
 
 export function sanitizeReviewRowPublic(row) {
