@@ -5,6 +5,7 @@ import ordersStatusHandler from "./_lib/orders-status.js";
 import verifyPinHandler from "./_lib/verify-pin.js";
 import changePinHandler from "./_lib/change-pin.js";
 import { handlePrepBom, handlePrepShipCost, handlePrepOrders } from "./_lib/prep-finance.js";
+import { handleAdminReviewAction, handleAdminUploadImage } from "./_lib/reviews-admin.js";
 
 function resolveAction(req) {
   const qAct = String(req?.query?.action || "").trim().toLowerCase();
@@ -18,6 +19,8 @@ function resolveAction(req) {
   if (urlPath.endsWith("/prep-orders")) return "prep-orders";
   if (urlPath.endsWith("/verify-pin")) return "verify-pin";
   if (urlPath.endsWith("/change-pin")) return "change-pin";
+  if (urlPath.endsWith("/review-action")) return "review-action";
+  if (urlPath.endsWith("/upload-image")) return "upload-image";
   return "";
 }
 
@@ -31,5 +34,7 @@ export default async function handler(req, res) {
   if (action === "prep-orders") return handlePrepOrders(req, res);
   if (action === "verify-pin") return verifyPinHandler(req, res);
   if (action === "change-pin") return changePinHandler(req, res);
+  if (action === "review-action") return handleAdminReviewAction(req, res);
+  if (action === "upload-image") return handleAdminUploadImage(req, res);
   return res.status(404).json({ ok: false, error: "Unknown admin action" });
 }

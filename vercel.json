@@ -13,7 +13,10 @@
     { "source": "/api/admin/prep-orders", "destination": "/api/admin?action=prep-orders" },
     { "source": "/api/verify-pin", "destination": "/api/admin?action=verify-pin" },
     { "source": "/api/admin/verify-pin", "destination": "/api/admin?action=verify-pin" },
-    { "source": "/api/change-pin", "destination": "/api/admin?action=change-pin" }
+    { "source": "/api/change-pin", "destination": "/api/admin?action=change-pin" },
+    { "source": "/api/admin/review-action", "destination": "/api/admin?action=review-action" },
+    { "source": "/api/admin/upload-image", "destination": "/api/admin?action=upload-image" },
+    { "source": "/api/reviews", "destination": "/api/dish-reviews" }
   ],
   "headers": [
     {

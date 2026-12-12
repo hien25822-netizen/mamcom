@@ -1625,8 +1625,50 @@
         }
       }
       state.bomData = base;
-      try { localStorage.setItem('mamcom_prep_bom_cache_v1', JSON.stringify(base)); } catch (e) {}
-      return base;
+      if (typeof syncMenuDishesIntoBom === 'function') syncMenuDishesIntoBom();
+      try { localStorage.setItem('mamcom_prep_bom_cache_v1', JSON.stringify(state.bomData)); } catch (e) {}
+      return state.bomData;
+    }
+
+    function isMenuDishHidden(d) {
+      if (!d) return true;
+      if (d.hidden === true) return true;
+      if (typeof d.categories === 'string' && d.categories.trim().charAt(0) === '{') {
+        try {
+          var parsed = JSON.parse(d.categories.trim());
+          if (parsed && parsed.hidden === true) return true;
+        } catch (e) {}
+      } else if (d.categories && typeof d.categories === 'object' && d.categories.hidden === true) {
+        return true;
+      }
+      return false;
+    }
+
+    function syncMenuDishesIntoBom() {
+      if (!state.bomData || !Array.isArray(state.bomData.dishes) || !Array.isArray(state.menuDishes)) return;
+      state.menuDishes.forEach(function(d, idx) {
+        if (!d || !d.name || isMenuDishHidden(d)) return;
+        var existing = findBomForDishName(d.name);
+        if (existing) return;
+        var slug = String(d.dish_key || stripPrepDiacritics(d.name).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('dish-' + idx));
+        if (state.bomData.dishes.some(function(b) { return b.key === slug; })) return;
+        state.bomData.dishes.push({
+          key: slug,
+          code: 'MC' + String(state.bomData.dishes.length + 1).padStart(2, '0'),
+          name: String(d.name).trim(),
+          ingredients: [
+            {
+              id: 'ing-' + slug.slice(0, 12) + '-1',
+              name: 'Nguyên liệu chính (tự nhập định lượng)',
+              category: 'Khác',
+              finishedQty: 150,
+              unit: 'g',
+              yieldPct: 90,
+              marketPrice: 120000
+            }
+          ]
+        });
+      });
     }
 
     function stripPrepDiacritics(str) {
@@ -5950,6 +5992,7 @@ Tổng tiền: ${formatVND(order.total)}`;
 
     function renderBomTabView() {
       if (!state.bomData) ensureBomDataInitialized(null);
+      else syncMenuDishesIntoBom();
       const bom = state.bomData;
       const fc = bom.fixedCosts || DEFAULT_BOM_SEED.fixedCosts;
 

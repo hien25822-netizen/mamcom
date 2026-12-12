@@ -933,9 +933,9 @@
     align-items: center;
     justify-content: center;
     white-space: nowrap;
-    font-size: 9.5px;
+    font-size: 8.8px;
     font-weight: 800;
-    padding: 2px 7px;
+    padding: 2px 6px;
     border-radius: 99px;
     line-height: 1.25;
     box-shadow: 0 2px 6px rgba(31, 26, 23, 0.08);
@@ -1115,18 +1115,18 @@
     padding: 0 14px;
     border-radius: 999px;
     background: #FFFFFF;
-    color: #DA241C;
-    border: 1.5px solid #DA241C;
+    color: #D9261C;
+    border: 1.5px solid #D9261C;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(218, 36, 28, 0.10);
+    box-shadow: 0 2px 6px rgba(217, 38, 28, 0.10);
     transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-upgrade-3meals:hover,
   .pkg-upgrade-btn:hover {
-    background: #DA241C;
+    background: #D9261C;
     color: #FFFFFF;
     transform: translateY(-1px);
   }
@@ -1139,13 +1139,17 @@
     background: #ECFDF3;
     border: 1px solid #BBF7D0;
     color: #166534;
-    font-weight: 700;
+    font-weight: 600;
+  }
+  .pkg-reward-main strong {
+    font-weight: 800;
+    color: #14532D;
   }
   .pkg-reward-sub {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 500;
     color: #166534;
-    opacity: 0.88;
+    opacity: 0.92;
     line-height: 1.4;
     text-wrap: pretty;
   }
@@ -4995,6 +4999,409 @@
     color: #78716C;
     font-weight: 600;
   }
+
+  /* ====== HỆ THỐNG FEEDBACK "LEGIT TUYỆT ĐỐI" (ẢNH 68x68, VIEWER DIALOG, PHẢN HỒI, VERIFIED, FILTER) ====== */
+  .rev-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+  }
+  .rev-filter-pill {
+    appearance: none;
+    border: 1px solid #EAE0D5;
+    background: #FFFFFF;
+    color: #5C534E;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .rev-filter-pill:hover {
+    border-color: #261F1B;
+    color: #1F1A17;
+  }
+  .rev-filter-pill.is-active {
+    background: #261F1B;
+    border-color: #261F1B;
+    color: #FFFFFF;
+  }
+  .rev-phone-wrap {
+    margin-bottom: 10px;
+  }
+  .rev-phone-wrap .rev-input {
+    margin-bottom: 4px;
+  }
+  .rev-phone-hint {
+    font-size: 11px;
+    color: #827872;
+    line-height: 1.4;
+    padding-left: 2px;
+  }
+  .rev-upload-wrap {
+    margin-bottom: 10px;
+  }
+  .rev-upload-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .rev-photo-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: #78716C;
+  }
+  .rev-upload-previews {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .rev-pre-item {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #EAE0D5;
+    background: #FAF6F0;
+    flex-shrink: 0;
+  }
+  .rev-pre-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .rev-pre-rm {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(31, 26, 23, 0.84);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .rev-card-meta-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .rev-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .rev-photo-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .rev-thumb-btn {
+    appearance: none;
+    padding: 0;
+    width: 68px;
+    height: 68px;
+    border-radius: 10px;
+    border: 1px solid #EAE0D5;
+    background: #FAF6F0;
+    overflow: hidden;
+    cursor: zoom-in;
+    flex-shrink: 0;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .rev-thumb-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(31, 26, 23, 0.14);
+  }
+  .rev-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .rev-owner-reply {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    border-left: 3px solid #D9261C;
+  }
+  .rev-owner-reply__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .rev-owner-reply__badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #D9261C;
+  }
+  .rev-owner-reply__time {
+    font-size: 10.5px;
+    color: #827872;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .rev-owner-reply__body {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #3F3834;
+    white-space: pre-line;
+  }
+
+  /* Photo Viewer <dialog> (Top-layer native modal above #lightbox) */
+  .photo-viewer-dialog {
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    background: transparent;
+    color: #FFFFFF;
+    overflow: hidden;
+  }
+  .photo-viewer-dialog::backdrop {
+    background: rgba(15, 12, 10, 0.90);
+    backdrop-filter: blur(4px);
+  }
+  .pv-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 54px 16px 64px;
+    box-sizing: border-box;
+    touch-action: pan-y;
+  }
+  .pv-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(31, 26, 23, 0.78);
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+  .pv-img-wrap {
+    max-width: min(92vw, 900px);
+    max-height: calc(100dvh - 130px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pv-img {
+    max-width: 100%;
+    max-height: calc(100dvh - 130px);
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+    user-select: none;
+  }
+  .pv-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(31, 26, 23, 0.76);
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+  .pv-nav--prev { left: 14px; }
+  .pv-nav--next { right: 14px; }
+  .pv-nav[hidden] { display: none; }
+  .pv-footer {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(31, 26, 23, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    max-width: 90vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Admin Tab 4 Moderation Controls & Tab 2 Order Count + EN Fields */
+  .adm-rev-thumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .adm-rev-thumbs img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #EAE0D5;
+    cursor: zoom-in;
+  }
+  .adm-rev-reply-preview {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #FAF6F0;
+    border-left: 2.5px solid #D9261C;
+    font-size: 11.5px;
+    color: #3F3834;
+    line-height: 1.4;
+  }
+  .adm-rev-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .adm-rev-btn {
+    border: 1px solid #DDD2C6;
+    background: #FFFFFF;
+    color: #3F3834;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .adm-rev-btn:hover {
+    border-color: #261F1B;
+  }
+  .adm-rev-btn--verify.is-on {
+    background: #ECFDF3;
+    border-color: #BBF7D0;
+    color: #15803D;
+  }
+  .adm-rev-btn--del {
+    color: #B91C1C;
+    border-color: #FECACA;
+    background: #FEF2F2;
+  }
+  .adm-rev-reply-box {
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 10px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+  }
+  .adm-rev-reply-box textarea {
+    width: 100%;
+    min-height: 58px;
+    border-radius: 8px;
+    border: 1px solid #DDD2C6;
+    padding: 7px 9px;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1F1A17;
+    background: #FFFFFF;
+    resize: vertical;
+  }
+  .adm-rev-reply-btns {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .dish-order-count-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #5C534E;
+    white-space: nowrap;
+  }
+  .adm-dish-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    margin: 10px 0 12px;
+  }
+  .adm-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1F1A17;
+  }
+  .adm-dish-orders-hint {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: #5C534E;
+    font-weight: 600;
+  }
   </style>
   <noscript><style>#splash{display:none!important;}</style></noscript>
 </head>
@@ -5523,18 +5930,26 @@
             <button type="button" class="star-btn is-active" data-star="4">★</button>
             <button type="button" class="star-btn is-active" data-star="5">★</button>
           </div>
-          <input type="text" class="rev-input" id="revName" placeholder="Tên của bạn (không bắt buộc)" />
-          <textarea class="rev-textarea" id="revText" placeholder="Cảm nhận của bạn về độ tươi, gia vị và thời gian nấu..." required></textarea>
-          <div class="rev-form-row">
-            <label class="rev-upload-label">
-              <span>📷 Đính kèm ảnh</span>
-              <input type="file" id="revPhotoInput" accept="image/*" style="display:none;" />
-              <span id="revPhotoName" style="font-weight:400;color:#78716C;font-size:12px;"></span>
-            </label>
-            <button type="submit" class="btn-submit-rev" id="btnSubmitRev">Gửi nhận xét</button>
+          <input type="text" class="rev-input" id="revName" maxlength="60" placeholder="Để trống sẽ dùng biệt danh ngẫu nhiên (VD: Mẹ Bắp)" />
+          <textarea class="rev-textarea" id="revText" maxlength="600" placeholder="Cảm nhận của bạn về độ tươi, gia vị và thời gian nấu..." required></textarea>
+          <div class="rev-phone-wrap">
+            <input type="tel" class="rev-input" id="revPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="SĐT đã đặt hàng (không bắt buộc — để gắn huy hiệu Đã mua)" />
+            <div class="rev-phone-hint" id="revPhoneHint">Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.</div>
+          </div>
+          <div class="rev-upload-wrap">
+            <div class="rev-form-row">
+              <label class="rev-upload-label" for="revPhotoInput">
+                <span id="revPhotoLbl">📷 Đính kèm ảnh (tối đa 3 ảnh)</span>
+                <input type="file" id="revPhotoInput" accept="image/*" multiple style="display:none;" />
+                <span id="revPhotoName" style="font-weight:400;color:#78716C;font-size:12px;"></span>
+              </label>
+              <button type="submit" class="btn-submit-rev" id="btnSubmitRev">Gửi nhận xét</button>
+            </div>
+            <div class="rev-upload-previews" id="revPhotoPreviews" hidden></div>
           </div>
         </form>
 
+        <div class="rev-filter-bar" id="revFilterBar" hidden></div>
         <div class="rev-list" id="revList">
           <div id="revEmptyState" style="text-align:center;padding:16px;color:#78716C;font-size:13.5px;">
             Hãy là người đầu tiên gửi nhận xét cho Mâm Cơm!
@@ -5799,13 +6214,26 @@
             <button type="button" class="star-btn is-active" data-star="4" aria-label="4 sao">★</button>
             <button type="button" class="star-btn is-active" data-star="5" aria-label="5 sao">★</button>
           </div>
-          <input type="text" class="rev-input" id="dishRevName" maxlength="60" placeholder="Khách hàng Mâm Cơm" />
-          <textarea class="rev-textarea" id="dishRevText" minlength="2" maxlength="500" placeholder="Cảm nhận của bạn về món ăn này (tối thiểu 2 ký tự)..." required></textarea>
-          <div class="rev-form-row" style="justify-content:flex-end;">
-            <button type="submit" class="btn-submit-rev" id="btnSubmitDishRev">Gửi đánh giá</button>
+          <input type="text" class="rev-input" id="dishRevName" maxlength="60" placeholder="Để trống sẽ dùng biệt danh ngẫu nhiên (VD: Mẹ Bắp)" />
+          <textarea class="rev-textarea" id="dishRevText" minlength="2" maxlength="600" placeholder="Cảm nhận của bạn về món ăn này (tối thiểu 2 ký tự)..." required></textarea>
+          <div class="rev-phone-wrap">
+            <input type="tel" class="rev-input" id="dishRevPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="SĐT đã đặt hàng (không bắt buộc — để gắn huy hiệu Đã mua)" />
+            <div class="rev-phone-hint" id="dishRevPhoneHint">Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.</div>
+          </div>
+          <div class="rev-upload-wrap">
+            <div class="rev-form-row">
+              <label class="rev-upload-label" for="dishRevPhotoInput">
+                <span id="dishRevPhotoLbl">📷 Đính kèm ảnh (tối đa 3 ảnh)</span>
+                <input type="file" id="dishRevPhotoInput" accept="image/*" multiple style="display:none;" />
+                <span id="dishRevPhotoName" style="font-weight:400;color:#78716C;font-size:12px;"></span>
+              </label>
+              <button type="submit" class="btn-submit-rev" id="btnSubmitDishRev">Gửi đánh giá</button>
+            </div>
+            <div class="rev-upload-previews" id="dishRevPhotoPreviews" hidden></div>
           </div>
         </form>
 
+        <div class="rev-filter-bar" id="dishRevFilterBar" hidden></div>
         <div class="rev-list" id="dishRevList"></div>
       </div>
     </div>
@@ -5917,12 +6345,20 @@
             <button type="button" class="adm-icon-btn" id="admDishFormClose">✕ Đóng</button>
           </div>
           <div>
-            <label class="set__label" for="admDishName">Tên mâm cơm *</label>
+            <label class="set__label" for="admDishName">Tên mâm cơm (Tiếng Việt) *</label>
             <input type="text" class="adm-input" id="admDishName" maxlength="80" placeholder="VD: Thịt rang cháy cạnh & Canh rau muống dầm sấu" />
           </div>
           <div>
-            <label class="set__label" for="admDishDesc">Mô tả chi tiết (hiện khi khách bấm kính lúp)</label>
+            <label class="set__label" for="admDishNameEn">Tên tiếng Anh (tùy chọn — hiện khi khách chọn English)</label>
+            <input type="text" class="adm-input" id="admDishNameEn" maxlength="110" placeholder="VD: Caramelized Pork Belly & Water Spinach Sour Soup" />
+          </div>
+          <div>
+            <label class="set__label" for="admDishDesc">Mô tả chi tiết Tiếng Việt (hiện khi khách bấm kính lúp)</label>
             <textarea class="adm-textarea" id="admDishDesc" rows="2" maxlength="200" placeholder="Thành phần nguyên liệu, hương vị, khẩu phần..."></textarea>
+          </div>
+          <div>
+            <label class="set__label" for="admDishDescEn">Mô tả tiếng Anh (tùy chọn)</label>
+            <textarea class="adm-textarea" id="admDishDescEn" rows="2" maxlength="240" placeholder="English description: savory pork, crisp greens, sauce packet..."></textarea>
           </div>
           <div class="adm-nutri-box">
             <div class="adm-nutri-box-title">Thông số dinh dưỡng (1 khẩu phần)</div>
@@ -5958,7 +6394,12 @@
             </div>
           </div>
           <div>
-            <label class="set__label">Ảnh món thật</label>
+            <label class="set__label" for="admDishBaseOrders">Số lượt đặt nền (trước khi mở bán online)</label>
+            <input type="number" min="0" step="1" inputmode="numeric" class="adm-input" id="admDishBaseOrders" placeholder="0" />
+            <div class="adm-dish-orders-hint" id="admDishLiveOrdersHint">Đơn thật từ Supabase: 0 · Tổng hiển thị: 0 lượt đặt</div>
+          </div>
+          <div>
+            <label class="set__label">Ảnh món thật (tự nén WebP 1200px &amp; lưu Cloud Storage)</label>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
               <input type="file" id="admDishFile" accept="image/*" style="font-size:12px;max-width:220px;" />
               <input type="url" class="adm-input" id="admDishImgUrl" placeholder="Hoặc dán URL ảnh https://..." style="flex:1;min-width:180px;" />
@@ -5969,7 +6410,7 @@
             </div>
           </div>
           <label style="display:flex;align-items:center;justify-content:space-between;background:#FAF6F0;padding:9px 12px;border-radius:11px;border:1px solid #EAE1D8;cursor:pointer;">
-            <span style="font-size:13px;font-weight:700;color:#1E1917;">Hiển thị cho khách đặt</span>
+            <span id="admDishVisLabel" style="font-size:13px;font-weight:700;color:#1E1917;">Đang bán (hiển thị cho khách đặt)</span>
             <input type="checkbox" switch class="adm-switch" id="admDishVisible" checked />
           </label>
           <div style="display:flex;gap:8px;align-items:center;">
@@ -6763,11 +7204,11 @@
     var freeNearK = Math.round((sCfg.freeNearThreshold || 300000) / 1000) + "k";
     var zone2SubMaxK = Math.max(0, Math.round(((sCfg.farAnchorFee || 55000) - (sCfg.farTripFeeOver || 25000)) / 1000)) + "k";
     var z1Lbl = (currentLang === "en")
-      ? ("Central districts (Free delivery from " + freeNearK + ")")
-      : ("Khu vực gần bếp (Miễn phí ship đơn từ " + freeNearK + ")");
+      ? ("Central districts (Free shipping from " + freeNearK + ")")
+      : ("Khu vực gần bếp (Miễn phí ship từ " + freeNearK + ")");
     var z2Lbl = (currentLang === "en")
-      ? ("Other Hanoi districts (Up to " + zone2SubMaxK + " delivery support)")
-      : ("Khu vực xa hơn (Mâm Cơm hỗ trợ đến " + zone2SubMaxK + "/lần giao)");
+      ? ("Farther districts (Up to " + zone2SubMaxK + " off per trip)")
+      : ("Khu vực xa hơn (Hỗ trợ đến " + zone2SubMaxK + "/lần ship)");
     var phOptText = (currentLang === "en") ? "— Choose your Hanoi district —" : "— Chọn quận / huyện nhận hàng —";
     var otherVal = "Khác (Hà Nội)";
     var otherLbl = (currentLang === "en") ? "Other district in Hanoi" : "Quận / huyện khác (Hà Nội)";
@@ -6912,9 +7353,28 @@
     return (n !== null && !isNaN(n) && isFinite(n) && n >= 0) ? n : null;
   }
 
+  var liveDishOrderCounts = {};
+  var pendingGeneralPhotos = [];
+  var pendingDishPhotos = [];
+
+  var DEFAULT_BASE_ORDER_COUNTS = {
+    "thit-rang-chay-canh-canh-rau-muong-dam-sau": 62,
+    "thit-bam-trung-rang-hanh-canh-rau-cai": 48,
+    "thit-vien-sot-mam-toi-canh-bap-cai-luoc": 43,
+    "ga-chien-mam-canh-chua-thit-bam": 51,
+    "ga-xao-nam-canh-cai-cuc-thit-bam": 39,
+    "ga-om-nam-rau-muong-xao-toi": 41
+  };
+
+  function safeReadOrderCountField(val) {
+    if (val === null || val === undefined || val === "") return null;
+    var n = parseInt(val, 10);
+    return (Number.isFinite(n) && n >= 0) ? n : null;
+  }
+
   function buildNutritionObj(src, manualFlag) {
     var s = (src && typeof src === "object") ? src : {};
-    return {
+    var obj = {
       kcal: safeReadMacroField(s.kcal),
       protein: safeReadMacroField(s.protein),
       carbs: safeReadMacroField(s.carbs),
@@ -6924,6 +7384,11 @@
       dietTags: (typeof s.dietTags === "string") ? s.dietTags.trim() : "",
       manual: !!(manualFlag || s.manual)
     };
+    if (typeof s.nameEn === "string" && s.nameEn.trim()) obj.nameEn = s.nameEn.trim();
+    if (typeof s.descEn === "string" && s.descEn.trim()) obj.descEn = s.descEn.trim();
+    var boc = safeReadOrderCountField(s.baseOrderCount);
+    if (boc !== null) obj.baseOrderCount = boc;
+    return obj;
   }
 
   function getDishKey(d) {
@@ -6943,6 +7408,9 @@
       fiber: null,
       servingNote: "",
       dietTags: "",
+      nameEn: "",
+      descEn: "",
+      baseOrderCount: null,
       manual: false,
       dishKey: "",
       isHidden: false,
@@ -6980,6 +7448,17 @@
       meta.hasHiddenFlag = true;
     }
 
+    meta.nameEn = String(
+      (d.nameEn || (nutriSrc && nutriSrc.nameEn) || (meta.catObj && meta.catObj.nameEn) || "")
+    ).trim();
+    meta.descEn = String(
+      (d.descEn || (nutriSrc && nutriSrc.descEn) || (meta.catObj && meta.catObj.descEn) || "")
+    ).trim();
+    var boc = safeReadOrderCountField(d.baseOrderCount);
+    if (boc === null && nutriSrc) boc = safeReadOrderCountField(nutriSrc.baseOrderCount);
+    if (boc === null && meta.catObj) boc = safeReadOrderCountField(meta.catObj.baseOrderCount);
+    meta.baseOrderCount = boc;
+
     if (nutriSrc) {
       meta.kcal = safeReadMacroField(nutriSrc.kcal);
       meta.protein = safeReadMacroField(nutriSrc.protein);
@@ -6990,7 +7469,6 @@
       meta.dietTags = typeof nutriSrc.dietTags === "string" ? nutriSrc.dietTags.trim() : "";
       meta.manual = true;
     } else {
-      // Read direct top-level or legacy catObj fields if present (including strict 0)
       var directKcal = safeReadMacroField(d.kcal);
       var directProt = safeReadMacroField(d.protein);
       var directCarbs = safeReadMacroField(d.carbs);
@@ -7007,7 +7485,6 @@
       meta.dietTags = typeof d.dietTags === "string" ? d.dietTags.trim() : "";
     }
 
-    // Apply default nutrition only when Owner has NOT saved manual nutrition values yet
     if (!meta.manual && (meta.kcal === null || meta.protein === null || meta.carbs === null || meta.fat === null)) {
       var nm = String(d.name || "").toLowerCase();
       var fallbackMap = [
@@ -7033,6 +7510,19 @@
     return meta;
   }
 
+  function getDishOrderStats(dish) {
+    if (!dish) return { baseCount: 0, liveCount: 0, total: 0 };
+    var m = getDishMeta(dish);
+    var dKey = (m && m.dishKey) || getDishKey(dish);
+    var nameSlug = slugifyDishKey(dish.name || "");
+    var baseCount = (m && m.baseOrderCount !== null && m.baseOrderCount !== undefined)
+      ? m.baseOrderCount
+      : (DEFAULT_BASE_ORDER_COUNTS[dKey] || DEFAULT_BASE_ORDER_COUNTS[nameSlug] || 0);
+    var counts = (typeof liveDishOrderCounts === "object" && liveDishOrderCounts) ? liveDishOrderCounts : {};
+    var liveCount = Math.max(0, parseInt(counts[dKey], 10) || parseInt(counts[nameSlug], 10) || 0);
+    return { baseCount: baseCount, liveCount: liveCount, total: baseCount + liveCount };
+  }
+
   function serializeDishWithMeta(dish, nutriOrKcal, proteinOrVisible, maybeVisible) {
     var baseObj = { main: "Cơm nhà", color: "#DA241C", textColor: "#FFFFFF", sub: "", subColor: "#E65100", subColors: {} };
     var raw = dish && dish.categories;
@@ -7052,7 +7542,7 @@
       visibleBool = (proteinOrVisible !== false);
     } else {
       var prevMeta = getDishMeta(dish);
-      nutriObj = {
+      nutriObj = buildNutritionObj({
         kcal: safeReadMacroField(nutriOrKcal),
         protein: safeReadMacroField(proteinOrVisible),
         carbs: prevMeta.carbs,
@@ -7060,9 +7550,44 @@
         fiber: prevMeta.fiber,
         servingNote: prevMeta.servingNote || "",
         dietTags: prevMeta.dietTags || "",
+        nameEn: prevMeta.nameEn || "",
+        descEn: prevMeta.descEn || "",
+        baseOrderCount: prevMeta.baseOrderCount,
         manual: !!prevMeta.manual
-      };
+      }, prevMeta.manual);
       visibleBool = (maybeVisible !== false);
+    }
+
+    var nameEnVal = (dish && typeof dish.nameEn === "string" && dish.nameEn.trim())
+      ? dish.nameEn.trim()
+      : (nutriObj.nameEn || "");
+    var descEnVal = (dish && typeof dish.descEn === "string" && dish.descEn.trim())
+      ? dish.descEn.trim()
+      : (nutriObj.descEn || "");
+    var bocVal = (dish && safeReadOrderCountField(dish.baseOrderCount) !== null)
+      ? safeReadOrderCountField(dish.baseOrderCount)
+      : safeReadOrderCountField(nutriObj.baseOrderCount);
+
+    if (nameEnVal) {
+      baseObj.nameEn = nameEnVal;
+      nutriObj.nameEn = nameEnVal;
+    } else {
+      delete baseObj.nameEn;
+      delete nutriObj.nameEn;
+    }
+    if (descEnVal) {
+      baseObj.descEn = descEnVal;
+      nutriObj.descEn = descEnVal;
+    } else {
+      delete baseObj.descEn;
+      delete nutriObj.descEn;
+    }
+    if (bocVal !== null) {
+      baseObj.baseOrderCount = bocVal;
+      nutriObj.baseOrderCount = bocVal;
+    } else {
+      delete baseObj.baseOrderCount;
+      delete nutriObj.baseOrderCount;
     }
 
     if (nutriObj.kcal !== null) baseObj.kcal = nutriObj.kcal;
@@ -7331,31 +7856,33 @@
       pkgBadgeStarter: "Gọn nhẹ",
       pkgBadgePopularFallback: "Tiết kiệm",
       pkgBadgeDiscount: "Giảm {pct}%",
-      pkgSplitSubnote: "Giao tươi 2 lần",
-      badgeShipThresholdNear: "Miễn phí gần bếp từ 300k",
+      pkgSplitSubnote: "2 lần ship tươi",
+      badgeShipThresholdNear: "Miễn phí ship gần từ 300k",
       badgeShipSubsidized: "Mâm Cơm hỗ trợ ship",
       badgeShipSaved: "Mâm Cơm hỗ trợ {amt}",
       sumShipSelectHint: "Chọn quận bên dưới (từ 0đ)",
       sumShipSubsidyPill: "Mâm Cơm hỗ trợ {amt}",
-      sumShipSplitNote: "Miễn phí lần 1 · Lần 2 chỉ {fee}",
+      sumShipSplitNote: "Miễn phí lần đầu · Lần 2 chỉ {fee}",
       lblDistrict: "Quận / Huyện nhận hàng tại Hà Nội <span class=\"req-star\">*</span>",
       toastErrDistrict: "Vui lòng chọn quận/huyện giao hàng tại Hà Nội!",
       trip2SubBadge: "Hỗ trợ 50% ship",
       discountPrefix: "Giảm",
       pctOffText: "Giảm {pct}%",
       upsellOffer: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%)",
-      upsellOfferNear: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> và được miễn phí giao hàng gần bếp",
+      upsellOfferNear: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> &amp; <strong class=\"upsell-save\">Miễn phí ship gần</strong>",
+      upsellOfferNearAlready: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> (Giảm {pct}%) · Đang được <strong class=\"upsell-save\">Miễn phí ship gần</strong>",
+      upsellOfferAll: "💡 Chọn 3 bữa để tiết kiệm <strong class=\"upsell-save\">{save}</strong> &amp; <strong class=\"upsell-save\">Miễn phí ship toàn Hà Nội</strong>",
       upsellGeneric: "💡 Chọn 3 bữa để nhận ưu đãi",
       upsellBtn: "Chọn 3 bữa",
-      rewardSmall3: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%) · Giao nhanh chỉ từ {fee}",
-      rewardNear3: "✓ Tiết kiệm <strong>{save}</strong> · Miễn phí ship gần bếp (hỗ trợ {sub} ship xa)",
-      rewardAll3: "✓ Tiết kiệm <strong>{save}</strong> · Miễn phí giao hàng toàn Hà Nội",
+      rewardSmall3: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%) · <strong>Ship trợ giá từ {fee}</strong>",
+      rewardNear3: "✓ Tiết kiệm <strong>{save}</strong> · <strong>Miễn phí ship gần</strong> (hỗ trợ {sub} ship xa)",
+      rewardAll3: "✓ Tiết kiệm <strong>{save}</strong> · <strong>Miễn phí ship toàn Hà Nội</strong>",
       rewardSplitHead1N: "✓ Tiết kiệm <strong>{save}</strong> (Giảm {pct}%)",
-      rewardSplitSub1N: "4 bữa được chia 2 lần giao cách nhau để rau thịt luôn tươi như mới đi chợ.",
-      rewardSplitHead2N: "✓ Tiết kiệm <strong>{save}</strong> · Miễn phí lần giao đầu (hỗ trợ {sub} ship xa)",
-      rewardSplitSub2N: "4 bữa được chia 2 lần giao cách nhau để đồ luôn tươi (lần giao thứ 2 chỉ từ {fee2}).",
-      rewardSplitHeadAll: "✓ Tiết kiệm <strong>{save}</strong> · Miễn phí giao hàng toàn Hà Nội",
-      rewardSplitSubAll: "4 bữa được chia 2 lần giao tươi tận nhà hoàn toàn miễn phí.",
+      rewardSplitSub1N: "4 bữa được chia 2 lần ship để rau thịt luôn tươi như mới đi chợ.",
+      rewardSplitHead2N: "✓ Tiết kiệm <strong>{save}</strong> · <strong>Miễn phí ship lần đầu</strong> (hỗ trợ {sub} ship xa)",
+      rewardSplitSub2N: "4 bữa được chia 2 lần ship để đồ luôn tươi (lần ship thứ 2 chỉ từ {fee2}).",
+      rewardSplitHeadAll: "✓ Tiết kiệm <strong>{save}</strong> · <strong>Miễn phí ship toàn Hà Nội</strong>",
+      rewardSplitSubAll: "4 bữa được chia 2 lần ship tận nhà hoàn toàn miễn phí.",
       stickyDeliveryFrom: "Giao từ {fee}",
       stickyFree1st: "Miễn phí lần 1",
       stickyFreeCentral: "Miễn phí gần bếp",
@@ -7395,9 +7922,9 @@
       sumUnit: "Đơn giá",
       sumSave: "Tiết kiệm",
       sumShip: "Phí vận chuyển",
-      sumShipTrips: "Phí giao hàng (2 lần giao tươi)",
+      sumShipTrips: "Phí giao hàng (2 lần ship tươi)",
       sumShipFree: "0đ (Miễn phí)",
-      sumShipFreeBoth: "0đ (Miễn phí cả 2 lần)",
+      sumShipFreeBoth: "0đ (Miễn phí cả 2 lần ship)",
       sumTotal: "Tổng thanh toán",
       lblName: "Họ tên của bạn <span class=\"req-star\">*</span>",
       phName: "VD: Nguyễn Minh Anh",
@@ -7442,16 +7969,28 @@
       revCount: "({n} đánh giá thực tế)",
       revWriteBtn: "✍️ Viết đánh giá",
       revFormTitle: "Gửi nhận xét của bạn:",
-      revNamePh: "Tên của bạn (không bắt buộc)",
+      revNamePh: "Để trống sẽ dùng biệt danh ngẫu nhiên (VD: Mẹ Bắp)",
       revTextPh: "Cảm nhận của bạn về độ tươi, gia vị và thời gian nấu...",
-      revPhotoLbl: "📷 Đính kèm ảnh",
+      revPhonePh: "SĐT đã đặt hàng (không bắt buộc — để gắn huy hiệu Đã mua)",
+      revPhoneHint: "Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.",
+      revPhotoLbl: "📷 Đính kèm ảnh (tối đa 3 ảnh)",
+      revPhotoCount: "Đã chọn {n}/3 ảnh",
+      revPhotoMax: "Tối đa 3 ảnh cho mỗi đánh giá nhé!",
+      revPhotoTooBig: "Ảnh sau nén vẫn vượt quá 500KB, vui lòng chọn ảnh khác nhé!",
       revSubmitBtn: "Gửi nhận xét",
       revSendingBtn: "Đang gửi...",
       revEmpty: "Hãy là người đầu tiên gửi nhận xét cho Mâm Cơm!",
-      revAnon: "Khách hàng Mâm Cơm",
+      revAnon: "Mẹ Bắp",
       revMore: "Xem thêm {n} đánh giá",
       revThanks: "Cảm ơn bạn đã gửi nhận xét cho Mâm Cơm!",
-      revRateLimited: "Bạn vừa gửi đánh giá rồi, vui lòng đợi 1 phút trước khi gửi tiếp nhé!",
+      revThanksNamed: "✓ Cảm ơn \"{name}\" đã gửi đánh giá cho Mâm Cơm!",
+      revVerifiedBadge: "Đã mua hàng",
+      revOwnerReplyHead: "Phản hồi từ Bếp Mâm Cơm",
+      revFilterAll: "Tất cả ({n})",
+      revFilterPhotos: "Có hình ảnh ({n})",
+      revPhotoAlt: "Ảnh đánh giá từ {name}",
+      revOrdersStat: "{n} lượt đặt",
+      revRateLimited: "Bạn vừa gửi đánh giá rồi, vui lòng đợi một lát trước khi gửi tiếp nhé!",
       revPhotoErr: "Không thể tải ảnh lên, vui lòng thử ảnh khác nhỏ hơn hoặc thử lại.",
       revErrPrefix: "Có lỗi khi gửi nhận xét: ",
       revErrRetry: "Thử lại sau nhé!",
@@ -7526,13 +8065,13 @@
       dishRevSummary: "{avg} / 5 · {n} đánh giá",
       dishRevWriteBtn: "✍️ Viết đánh giá",
       dishRevFormTitle: "Gửi đánh giá cho món này:",
-      dishRevNamePh: "Khách hàng Mâm Cơm",
+      dishRevNamePh: "Để trống sẽ dùng biệt danh ngẫu nhiên (VD: Mẹ Bắp)",
       dishRevTextPh: "Cảm nhận của bạn về món ăn này (tối thiểu 2 ký tự)...",
       dishRevSubmitBtn: "Gửi đánh giá",
       dishRevSendingBtn: "Đang gửi...",
       dishRevThanks: "✓ Cảm ơn bạn đã đánh giá món ăn!",
       dishRevTooShort: "Vui lòng viết cảm nhận ít nhất 2 ký tự.",
-      dishRevRateLimited: "Bạn vừa đánh giá món này rồi, vui lòng đợi 20 giây trước khi gửi tiếp nhé!",
+      dishRevRateLimited: "Bạn vừa đánh giá món này rồi, vui lòng đợi một lát trước khi gửi tiếp nhé!",
       dishRevMoreOne: "Xem thêm 1 đánh giá",
       dishRevMore: "Xem thêm {n} đánh giá",
       dishRevErrPrefix: "Không gửi được đánh giá: ",
@@ -7587,30 +8126,32 @@
       pkgBadgePopularFallback: "Popular",
       pkgBadgeDiscount: "Save {pct}%",
       pkgSplitSubnote: "2 fresh deliveries",
-      badgeShipThresholdNear: "Free central delivery from 300k",
+      badgeShipThresholdNear: "Free nearby shipping from 300k",
       badgeShipSubsidized: "Delivery subsidized",
       badgeShipSaved: "Mâm Cơm covers {amt}",
       sumShipSelectHint: "Choose district below (from 0đ)",
       sumShipSubsidyPill: "Mâm Cơm covers {amt}",
-      sumShipSplitNote: "Free 1st drop · 2nd only {fee}",
+      sumShipSplitNote: "Free 1st trip · 2nd only {fee}",
       lblDistrict: "Hanoi delivery district <span class=\"req-star\">*</span>",
       toastErrDistrict: "Please choose your delivery district in Hanoi!",
       trip2SubBadge: "50% off delivery",
       discountPrefix: "Save",
       pctOffText: "{pct}% off",
       upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off)",
-      upsellOfferNear: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> &amp; unlock free central delivery",
+      upsellOfferNear: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> &amp; <strong class=\"upsell-save\">Free nearby shipping</strong>",
+      upsellOfferNearAlready: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> ({pct}% off) · Includes <strong class=\"upsell-save\">Free nearby shipping</strong>",
+      upsellOfferAll: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> &amp; <strong class=\"upsell-save\">Free shipping across Hanoi</strong>",
       upsellGeneric: "💡 Pick 3 meals to unlock savings",
       upsellBtn: "Pick 3 meals",
-      rewardSmall3: "✓ Save <strong>{save}</strong> ({pct}% off) · Fast delivery from {fee}",
-      rewardNear3: "✓ Save <strong>{save}</strong> · Free central delivery ({sub} off farther districts)",
-      rewardAll3: "✓ Save <strong>{save}</strong> · Free delivery across Hanoi",
+      rewardSmall3: "✓ Save <strong>{save}</strong> ({pct}% off) · <strong>Subsidized shipping from {fee}</strong>",
+      rewardNear3: "✓ Save <strong>{save}</strong> · <strong>Free nearby shipping</strong> ({sub} off farther areas)",
+      rewardAll3: "✓ Save <strong>{save}</strong> · <strong>Free shipping across Hanoi</strong>",
       rewardSplitHead1N: "✓ Save <strong>{save}</strong> ({pct}% off)",
-      rewardSplitSub1N: "Split into 2 separate deliveries so your ingredients stay peak-fresh all week.",
-      rewardSplitHead2N: "✓ Save <strong>{save}</strong> · Free first delivery ({sub} off farther districts)",
-      rewardSplitSub2N: "Split into 2 fresh deliveries so food never sits in the fridge (2nd delivery from {fee2}).",
-      rewardSplitHeadAll: "✓ Save <strong>{save}</strong> · Free Hanoi-wide delivery",
-      rewardSplitSubAll: "Split into 2 separate fresh deliveries — completely free both times.",
+      rewardSplitSub1N: "4 meals are split into 2 separate deliveries so ingredients stay market-fresh.",
+      rewardSplitHead2N: "✓ Save <strong>{save}</strong> · <strong>Free first delivery</strong> ({sub} off farther areas)",
+      rewardSplitSub2N: "4 meals are split into 2 separate deliveries to stay fresh (2nd delivery from {fee2}).",
+      rewardSplitHeadAll: "✓ Save <strong>{save}</strong> · <strong>Free shipping across Hanoi</strong>",
+      rewardSplitSubAll: "4 meals are split into 2 separate home deliveries — completely free.",
       stickyDeliveryFrom: "Delivery from {fee}",
       stickyFree1st: "Free 1st drop",
       stickyFreeCentral: "Free central ship",
@@ -7697,16 +8238,28 @@
       revCount: "({n} verified reviews)",
       revWriteBtn: "✍️ Write a review",
       revFormTitle: "Share your review:",
-      revNamePh: "Your name (optional)",
+      revNamePh: "Optional (or auto culinary nickname)",
       revTextPh: "Share your thoughts on freshness, flavors, and how easy it was to cook...",
-      revPhotoLbl: "📷 Attach photo",
+      revPhonePh: "Order phone (optional — adds Verified Purchase badge)",
+      revPhoneHint: "Used privately to verify your order — never shown publicly.",
+      revPhotoLbl: "📷 Attach photos (up to 3)",
+      revPhotoCount: "{n}/3 selected",
+      revPhotoMax: "Maximum 3 photos per review.",
+      revPhotoTooBig: "Compressed photo still exceeds 500KB, please choose a smaller image.",
       revSubmitBtn: "Submit review",
       revSendingBtn: "Sending...",
       revEmpty: "Be the first to leave a review for Mâm Cơm!",
-      revAnon: "Mâm Cơm Customer",
+      revAnon: "Hanoi Food Lover",
       revMore: "Show {n} more reviews",
       revThanks: "Thank you for reviewing Mâm Cơm!",
-      revRateLimited: "You just posted a review — please wait 1 minute before posting another.",
+      revThanksNamed: "✓ Thank you, \"{name}\", for reviewing Mâm Cơm!",
+      revVerifiedBadge: "Verified Purchase",
+      revOwnerReplyHead: "Reply from Mâm Cơm Kitchen",
+      revFilterAll: "All ({n})",
+      revFilterPhotos: "With photos ({n})",
+      revPhotoAlt: "Customer photo by {name}",
+      revOrdersStat: "{n} orders",
+      revRateLimited: "You just posted a review — please wait a moment before posting another.",
       revPhotoErr: "Could not upload your photo. Please try a smaller image or try again.",
       revErrPrefix: "Could not submit review: ",
       revErrRetry: "Please try again shortly!",
@@ -7781,13 +8334,13 @@
       dishRevSummary: "{avg} / 5 · {n} reviews",
       dishRevWriteBtn: "✍️ Write a review",
       dishRevFormTitle: "Review this dish:",
-      dishRevNamePh: "Mâm Cơm Customer",
+      dishRevNamePh: "Optional (or auto culinary nickname)",
       dishRevTextPh: "Share how you liked this dish (min 2 characters)...",
       dishRevSubmitBtn: "Submit review",
       dishRevSendingBtn: "Sending...",
       dishRevThanks: "✓ Thank you for reviewing this dish!",
       dishRevTooShort: "Please write at least 2 characters for your review.",
-      dishRevRateLimited: "You just reviewed this dish — please wait 20 seconds before posting again.",
+      dishRevRateLimited: "You just reviewed this dish — please wait a moment before posting again.",
       dishRevMoreOne: "Show 1 more review",
       dishRevMore: "Show {n} more reviews",
       dishRevErrPrefix: "Could not submit review: ",
@@ -7827,6 +8380,17 @@
     if (!dish) return { name: "", desc: "" };
     if (currentLang !== "en") {
       return { name: dish.name || "", desc: dish.description || "" };
+    }
+    var m = getDishMeta(dish);
+    var customEnName = String(dish.nameEn || (m && m.nameEn) || "").trim();
+    var customEnDesc = String(dish.descEn || (m && m.descEn) || "").trim();
+    if (customEnName || customEnDesc) {
+      var key0 = String(dish.name || "").trim().toLowerCase();
+      var tr0 = DISH_TRANSLATIONS[key0];
+      return {
+        name: customEnName || (tr0 && tr0.name) || dish.name || "",
+        desc: customEnDesc || (tr0 && tr0.desc) || dish.description || ""
+      };
     }
     var key = String(dish.name || "").trim().toLowerCase();
     var entry = DISH_TRANSLATIONS[key];
@@ -8052,10 +8616,17 @@
     if (revNameInp) revNameInp.placeholder = t("revNamePh");
     var revTextInp = document.getElementById("revText");
     if (revTextInp) revTextInp.placeholder = t("revTextPh");
-    var revUploadSpan = document.querySelector("#revForm .rev-upload-label > span:first-child");
+    var revPhoneInp = document.getElementById("revPhone");
+    if (revPhoneInp) revPhoneInp.placeholder = t("revPhonePh");
+    var revPhoneHintEl = document.getElementById("revPhoneHint");
+    if (revPhoneHintEl) revPhoneHintEl.textContent = t("revPhoneHint");
+    var revUploadSpan = document.getElementById("revPhotoLbl") || document.querySelector("#revForm .rev-upload-label > span:first-child");
     if (revUploadSpan) revUploadSpan.textContent = t("revPhotoLbl");
     var revSubmit = document.getElementById("btnSubmitRev");
     if (revSubmit && !revSubmit.disabled) revSubmit.textContent = t("revSubmitBtn");
+    var revEmpty = document.getElementById("revEmptyState");
+    if (revEmpty) revEmpty.textContent = t("revEmpty");
+    if (typeof updatePendingPhotoPreview === "function") updatePendingPhotoPreview("general");
 
     var footTag = document.querySelector(".foot-info > div:first-child strong");
     if (footTag) footTag.textContent = t("footTagline");
@@ -8168,8 +8739,18 @@
     if (dRevNameInp) dRevNameInp.placeholder = t("dishRevNamePh");
     var dRevTxtInp = document.getElementById("dishRevText");
     if (dRevTxtInp) dRevTxtInp.placeholder = t("dishRevTextPh");
+    var dRevPhoneInp = document.getElementById("dishRevPhone");
+    if (dRevPhoneInp) dRevPhoneInp.placeholder = t("revPhonePh");
+    var dRevPhoneHintEl = document.getElementById("dishRevPhoneHint");
+    if (dRevPhoneHintEl) dRevPhoneHintEl.textContent = t("revPhoneHint");
+    var dRevPhotoLbl = document.getElementById("dishRevPhotoLbl");
+    if (dRevPhotoLbl) dRevPhotoLbl.textContent = t("revPhotoLbl");
     var dRevSub = document.getElementById("btnSubmitDishRev");
     if (dRevSub && !dRevSub.disabled) dRevSub.textContent = t("dishRevSubmitBtn");
+    if (typeof updatePendingPhotoPreview === "function") updatePendingPhotoPreview("dish");
+    if (typeof DISHES !== "undefined" && typeof activeLightboxDishIndex === "number" && activeLightboxDishIndex >= 0 && DISHES[activeLightboxDishIndex] && typeof renderLightboxDishReviews === "function") {
+      renderLightboxDishReviews(DISHES[activeLightboxDishIndex]);
+    }
   }
 
   function setLanguage(lang) {
@@ -8889,9 +9470,15 @@
         var p3 = computePricing(appState.people, 3);
         var nudgeHtml = "";
         if (p3.discountPct > 0 && p3.save > 0) {
-          nudgeHtml = (p3.total >= freeNearT && p2.total < freeNearT)
-            ? t("upsellOfferNear", { save: formatVND(p3.save) })
-            : t("upsellOffer", { save: formatVND(p3.save), pct: p3.discountPct });
+          if (p3.total >= freeAllT && p2.total < freeAllT) {
+            nudgeHtml = t("upsellOfferAll", { save: formatVND(p3.save) });
+          } else if (p2.total >= freeNearT && p3.total < freeAllT) {
+            nudgeHtml = t("upsellOfferNearAlready", { save: formatVND(p3.save), pct: p3.discountPct });
+          } else if (p3.total >= freeNearT && p2.total < freeNearT) {
+            nudgeHtml = t("upsellOfferNear", { save: formatVND(p3.save) });
+          } else {
+            nudgeHtml = t("upsellOffer", { save: formatVND(p3.save), pct: p3.discountPct });
+          }
         } else {
           nudgeHtml = t("upsellGeneric");
         }
@@ -9054,8 +9641,13 @@
       html += '      <div class="dish-title">' + escHtml(dishDisplayName) + '</div>';
       html += '      <div class="dish-meta-row">';
       html += '        <span class="dish-desc">' + escHtml(nutriText) + '</span>';
-      if (revStat.count > 0) {
+      var ordStat = getDishOrderStats(dish);
+      if (revStat.count > 0 && ordStat.total > 0) {
+        html += '        <span class="dish-rating-chip"><span class="dish-rating-chip__star" aria-hidden="true">★</span> ' + escHtml(revStat.avg) + ' (' + revStat.count + ') · ' + escHtml(t("revOrdersStat", { n: ordStat.total })) + '</span>';
+      } else if (revStat.count > 0) {
         html += '        <span class="dish-rating-chip"><span class="dish-rating-chip__star" aria-hidden="true">★</span> ' + escHtml(revStat.avg) + ' (' + revStat.count + ')</span>';
+      } else if (ordStat.total > 0) {
+        html += '        <span class="dish-order-count-badge">' + escHtml(t("revOrdersStat", { n: ordStat.total })) + '</span>';
       }
       if (dietList.length > 0) {
         html += '        <span class="dish-diet-chip">' + escHtml(dietList[0]) + '</span>';
@@ -9175,7 +9767,7 @@
       if (!shipInfo.districtSelected) {
         shipValEl.innerHTML = '<span style="color:#5C534E;font-weight:700;">' + escHtml(t("sumShipSelectHint")) + '</span>';
       } else if (shipInfo.shipFee === 0) {
-        var freeText = (appState.meals === 4 && shipInfo.unlockedFreeAll) ? t("sumShipFreeBoth") : t("sumShipFree");
+        var freeText = (appState.meals === 4) ? t("sumShipFreeBoth") : t("sumShipFree");
         shipValEl.innerHTML = '<span style="color:#15803D;font-weight:800;">' +
           (shipInfo.anchorFee > 0 ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '') +
           escHtml(freeText) + '</span>';
@@ -9622,36 +10214,84 @@
     showToast(t("toastMixSuccess", { n: maxMeals }));
   }
 
+  function getReviewPhotosArray(c) {
+    if (!c) return [];
+    var out = [];
+    if (Array.isArray(c.photos)) {
+      for (var i = 0; i < c.photos.length; i++) {
+        var u = safeMediaUrl(c.photos[i]);
+        if (u && out.indexOf(u) === -1) out.push(u);
+      }
+    }
+    if (!out.length && c.img) {
+      var single = safeMediaUrl(c.img);
+      if (single) out.push(single);
+    }
+    return out.slice(0, 3);
+  }
+
+  var revFilterMode = "all";
+  var dishRevFilterMode = "all";
+
+  function renderRevFilterBarHtml(scope, totalCount, photoCount, activeMode) {
+    if (photoCount < 2) return "";
+    return '' +
+      '<button type="button" class="rev-filter-pill ' + (activeMode !== "photos" ? "is-active" : "") + '" data-rev-filter="all" data-filter-scope="' + scope + '">' +
+        escHtml(t("revFilterAll", { n: totalCount })) +
+      '</button>' +
+      '<button type="button" class="rev-filter-pill ' + (activeMode === "photos" ? "is-active" : "") + '" data-rev-filter="photos" data-filter-scope="' + scope + '">' +
+        escHtml(t("revFilterPhotos", { n: photoCount })) +
+      '</button>';
+  }
+
   function renderLightboxDishReviews(dish) {
     var secEl = document.getElementById("dishRevSection");
     var avgLine = document.getElementById("dishRevAvgLine");
+    var filterEl = document.getElementById("dishRevFilterBar");
     var listEl = document.getElementById("dishRevList");
     if (!secEl || !dish) return;
 
     var stat = getDishReviewsFor(dish);
+    var ordStat = getDishOrderStats(dish);
+    var ordersSuffix = (ordStat && ordStat.total > 0) ? (" · " + t("revOrdersStat", { n: ordStat.total })) : "";
     var dKey = getDishKey(dish);
     if (avgLine) {
       if (stat.count > 0) {
         var sumKey = stat.count === 1 ? "dishRevSummaryOne" : "dishRevSummary";
         avgLine.innerHTML = '<span class="dish-rev-avg-star" aria-hidden="true">★</span> ' +
-          escHtml(t(sumKey, { avg: stat.avg, n: stat.count }));
+          escHtml(t(sumKey, { avg: stat.avg, n: stat.count }) + ordersSuffix);
       } else {
-        avgLine.textContent = t("dishRevNone");
+        avgLine.textContent = t("dishRevNone") + ordersSuffix;
       }
     }
     if (!listEl) return;
     if (!stat.count) {
+      if (filterEl) { filterEl.hidden = true; filterEl.innerHTML = ""; }
       listEl.innerHTML = "";
       return;
     }
+
+    var withPhotos = stat.reviews.filter(function(r) { return getReviewPhotosArray(r).length > 0; });
+    if (withPhotos.length < 2) dishRevFilterMode = "all";
+    if (filterEl) {
+      if (withPhotos.length >= 2) {
+        filterEl.innerHTML = renderRevFilterBarHtml("dish", stat.reviews.length, withPhotos.length, dishRevFilterMode);
+        filterEl.hidden = false;
+      } else {
+        filterEl.innerHTML = "";
+        filterEl.hidden = true;
+      }
+    }
+
+    var activeList = (dishRevFilterMode === "photos" && withPhotos.length >= 2) ? withPhotos : stat.reviews;
     var showAll = (window.__showAllDishReviewsKey === dKey);
-    var limit = showAll ? stat.reviews.length : Math.min(3, stat.reviews.length);
+    var limit = showAll ? activeList.length : Math.min(3, activeList.length);
     var html = "";
     for (var i = 0; i < limit; i++) {
-      html += renderReviewCardHtml(stat.reviews[i], false);
+      html += renderReviewCardHtml(activeList[i], true);
     }
-    if (stat.reviews.length > limit) {
-      var rem = stat.reviews.length - limit;
+    if (activeList.length > limit) {
+      var rem = activeList.length - limit;
       var moreKey = rem === 1 ? "dishRevMoreOne" : "dishRevMore";
       html += '<button type="button" class="btn-show-more-rev" id="btnShowMoreDishReviews">' +
         escHtml(t(moreKey, { n: rem })) + '</button>';
@@ -9757,6 +10397,8 @@
     if (dForm) dForm.classList.remove("is-open");
     if (dToggle) dToggle.setAttribute("aria-expanded", "false");
     window.__showAllDishReviewsKey = "";
+    dishRevFilterMode = "all";
+    if (typeof clearPendingPhotos === "function") clearPendingPhotos("dish");
 
     if (activeLightboxDishIndex >= 0) {
       renderLightboxDishDetails(activeLightboxDishIndex);
@@ -9781,6 +10423,8 @@
 
   function closeLightbox() {
     activeLightboxDishIndex = -1;
+    dishRevFilterMode = "all";
+    if (typeof clearPendingPhotos === "function") clearPendingPhotos("dish");
     var lb = document.getElementById("lightbox");
     if (lb) {
       lb.classList.remove("is-open");
@@ -11393,9 +12037,60 @@
       return;
     }
 
+    var thumbBtn = target.closest(".rev-thumb-btn");
+    if (thumbBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var rawArr = thumbBtn.getAttribute("data-pv-photos") || "[]";
+      var idx = parseInt(thumbBtn.getAttribute("data-pv-idx") || "0", 10) || 0;
+      var cap = thumbBtn.getAttribute("data-pv-cap") || "";
+      try {
+        var parsedPhotos = JSON.parse(rawArr);
+        if (Array.isArray(parsedPhotos) && parsedPhotos.length && typeof openPhotoViewer === "function") {
+          openPhotoViewer(parsedPhotos, idx, cap);
+          return;
+        }
+      } catch (err) {}
+      var innerImg = thumbBtn.querySelector("img");
+      if (innerImg && innerImg.src && typeof openPhotoViewer === "function") {
+        openPhotoViewer([innerImg.src], 0, cap);
+      }
+      return;
+    }
+
+    var rmPhotoBtn = target.closest(".rev-pre-rm");
+    if (rmPhotoBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var rmScope = rmPhotoBtn.getAttribute("data-photo-scope") || "general";
+      var rmIdx = parseInt(rmPhotoBtn.getAttribute("data-photo-idx"), 10);
+      if (typeof removePendingPhoto === "function") removePendingPhoto(rmScope, rmIdx);
+      return;
+    }
+
+    var filterBtn = target.closest("[data-rev-filter]");
+    if (filterBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var fMode = filterBtn.getAttribute("data-rev-filter") === "photos" ? "photos" : "all";
+      var fScope = filterBtn.getAttribute("data-filter-scope") || "general";
+      if (fScope === "dish") {
+        dishRevFilterMode = fMode;
+        window.__showAllDishReviewsKey = "";
+        if (activeLightboxDishIndex >= 0 && DISHES[activeLightboxDishIndex]) {
+          renderLightboxDishReviews(DISHES[activeLightboxDishIndex]);
+        }
+      } else {
+        revFilterMode = fMode;
+        window.__showAllReviews = false;
+        renderCustomerReviews(allComments);
+      }
+      return;
+    }
+
     var revImg = target.closest(".rev-card-img");
-    if (revImg) {
-      showLightbox(revImg.src, t("lbRevPhotoAlt"), "", -1);
+    if (revImg && typeof openPhotoViewer === "function") {
+      openPhotoViewer([revImg.src], 0, t("lbRevPhotoAlt"));
       return;
     }
 
@@ -11847,6 +12542,12 @@
   });
 
   document.addEventListener("keydown", function(e) {
+    var pvDlg = document.getElementById("photoViewerOverlay");
+    if (pvDlg && pvDlg.open) {
+      if (e.key === "ArrowLeft" && typeof stepPhotoViewer === "function") { e.preventDefault(); stepPhotoViewer(-1); }
+      else if (e.key === "ArrowRight" && typeof stepPhotoViewer === "function") { e.preventDefault(); stepPhotoViewer(1); }
+      return;
+    }
     if (e.key === "Escape") {
       var exitDlg = document.getElementById("exitGuardDialog");
       if (exitDlg && exitDlg.open) return;
@@ -11901,32 +12602,358 @@
   /* ================= TIER 2: ADMIN, SUPABASE & REAL REVIEWS SYNC ================= */
 
   var allComments = [];
+  var CULINARY_NICKNAMES = {
+    vi: [
+      "Mẹ Bắp", "Cô Út Bếp Quê", "Anh Tùng Cơm Nhà", "Chị Lan Góc Bếp",
+      "Bé Mỡ", "Bố Sóc", "Chị Hân Thích Nấu", "Bếp Nhỏ Nhà Vy",
+      "Anh Minh Văn Phòng", "Mẹ Cam", "Chị Thảo Cầu Giấy", "Cô Ba Nấu Khéo",
+      "Em Linh Ăn Ngon", "Anh Khôi Chiều Muộn"
+    ],
+    en: [
+      "Hanoi Food Lover", "Chef At Home", "Tay Ho Foodie", "Mama's Table",
+      "Quick Wok Hanoi", "Ba Dinh Home Cook", "Bowl & Chopsticks",
+      "Cozy Kitchen Fan", "Expats Cook VN", "Warm Pot Foodie"
+    ]
+  };
+
+  function pickCulinaryNickname(lang, recentList) {
+    var pool = (lang === "en") ? CULINARY_NICKNAMES.en : CULINARY_NICKNAMES.vi;
+    var recent = {};
+    (Array.isArray(recentList) ? recentList : []).slice(0, 3).forEach(function(item) {
+      var nm = item && item.name ? String(item.name).trim().toLowerCase() : "";
+      if (nm) recent[nm] = true;
+    });
+    var candidates = pool.filter(function(n) { return !recent[n.toLowerCase()]; });
+    var active = candidates.length ? candidates : pool;
+    return active[Math.floor(Math.random() * active.length)];
+  }
+
+  function resolveDisplayReviewerName(rawName, idSeed) {
+    var clean = String(rawName || "").trim();
+    if (clean) return clean;
+    var pool = (currentLang === "en") ? CULINARY_NICKNAMES.en : CULINARY_NICKNAMES.vi;
+    var seed = Math.abs(parseInt(idSeed, 10) || 0);
+    return pool[seed % pool.length];
+  }
+
+  function formatReviewTimestamp(rawTs, rawCreatedAt, lang) {
+    var l = (lang === "en") ? "en" : "vi";
+    var EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var pad2 = function(n) { return String(n).padStart(2, "0"); };
+
+    if (typeof rawTs === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rawTs.trim()) && !rawCreatedAt) {
+      var parts = rawTs.trim().split("-");
+      var y0 = parts[0], m0 = parseInt(parts[1], 10), d0 = parseInt(parts[2], 10);
+      return l === "en" ? (EN_MONTHS[m0 - 1] + " " + d0 + ", " + y0) : (pad2(d0) + "/" + pad2(m0) + "/" + y0);
+    }
+
+    var ms = NaN;
+    if (rawTs !== undefined && rawTs !== null && rawTs !== "" && !isNaN(Number(rawTs))) {
+      var num = Number(rawTs);
+      if (num > 0) ms = (num < 1e11) ? num * 1000 : num;
+    }
+    if (!Number.isFinite(ms) && rawCreatedAt) {
+      var normalizedIso = String(rawCreatedAt).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(normalizedIso)) {
+        var dp = normalizedIso.split("-");
+        return l === "en"
+          ? (EN_MONTHS[parseInt(dp[1], 10) - 1] + " " + parseInt(dp[2], 10) + ", " + dp[0])
+          : (pad2(dp[2]) + "/" + pad2(dp[1]) + "/" + dp[0]);
+      }
+      var parsed = Date.parse(normalizedIso.replace(" ", "T"));
+      if (Number.isFinite(parsed)) ms = parsed;
+    } else if (!Number.isFinite(ms) && typeof rawTs === "string" && rawTs.trim()) {
+      var parsedTs = Date.parse(rawTs.trim().replace(" ", "T"));
+      if (Number.isFinite(parsedTs)) ms = parsedTs;
+    }
+    if (!Number.isFinite(ms)) return "";
+
+    var vn = new Date(ms + 7 * 3600 * 1000);
+    var yy = vn.getUTCFullYear();
+    var mm = vn.getUTCMonth() + 1;
+    var dd = vn.getUTCDate();
+    var hh = pad2(vn.getUTCHours());
+    var mi = pad2(vn.getUTCMinutes());
+    if (l === "en") {
+      return EN_MONTHS[mm - 1] + " " + dd + ", " + yy + " · " + hh + ":" + mi;
+    }
+    return pad2(dd) + "/" + pad2(mm) + "/" + yy + " · " + hh + ":" + mi;
+  }
+
+  function estimateDataUrlBytes(dataUrl) {
+    var idx = String(dataUrl || "").indexOf(",");
+    if (idx === -1) return 0;
+    var b64 = dataUrl.slice(idx + 1);
+    var pad = b64.endsWith("==") ? 2 : (b64.endsWith("=") ? 1 : 0);
+    return Math.max(0, Math.floor((b64.length * 3) / 4) - pad);
+  }
+
+  function compressReviewImage(file) {
+    return new Promise(function(resolve, reject) {
+      if (!file || (file.type && file.type.indexOf("image/") !== 0)) {
+        reject(new Error(t("revPhotoErr")));
+        return;
+      }
+      var processSource = function(srcEl, w, h, cleanup) {
+        try {
+          var maxDim = 1200;
+          var scale = Math.min(1, maxDim / Math.max(w || 1, h || 1));
+          var tw = Math.max(1, Math.round((w || 1) * scale));
+          var th = Math.max(1, Math.round((h || 1) * scale));
+          var canvas = document.createElement("canvas");
+          canvas.width = tw;
+          canvas.height = th;
+          var ctx = canvas.getContext("2d");
+          if (!ctx) { if (cleanup) cleanup(); reject(new Error(t("revPhotoErr"))); return; }
+          ctx.drawImage(srcEl, 0, 0, tw, th);
+          if (cleanup) cleanup();
+
+          var outUrl = canvas.toDataURL("image/webp", 0.80);
+          var outMime = "image/webp";
+          if (outUrl.indexOf("data:image/webp") !== 0) {
+            outUrl = canvas.toDataURL("image/jpeg", 0.82);
+            outMime = "image/jpeg";
+          }
+          var byteLen = estimateDataUrlBytes(outUrl);
+          if (byteLen > 350 * 1024) {
+            outUrl = canvas.toDataURL(outMime, 0.68);
+            byteLen = estimateDataUrlBytes(outUrl);
+          }
+          if (byteLen > 500 * 1024) {
+            reject(new Error(t("revPhotoTooBig")));
+            return;
+          }
+          resolve({ dataUrl: outUrl, mime: outMime, bytes: byteLen });
+        } catch (err) {
+          if (cleanup) cleanup();
+          reject(err || new Error(t("revPhotoErr")));
+        }
+      };
+
+      if (typeof createImageBitmap === "function") {
+        createImageBitmap(file).then(function(bmp) {
+          processSource(bmp, bmp.width, bmp.height, function() {
+            if (typeof bmp.close === "function") try { bmp.close(); } catch (e) {}
+          });
+        }).catch(function() {
+          loadViaImageEl();
+        });
+      } else {
+        loadViaImageEl();
+      }
+
+      function loadViaImageEl() {
+        if (typeof Image === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
+          reject(new Error(t("revPhotoErr")));
+          return;
+        }
+        var objUrl = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function() {
+          processSource(img, img.naturalWidth || img.width, img.naturalHeight || img.height, function() {
+            try { URL.revokeObjectURL(objUrl); } catch (e) {}
+          });
+        };
+        img.onerror = function() {
+          try { URL.revokeObjectURL(objUrl); } catch (e) {}
+          reject(new Error(t("revPhotoErr")));
+        };
+        img.src = objUrl;
+      }
+    });
+  }
+
+  function updatePendingPhotoPreview(scope) {
+    var rawList = (scope === "dish") ? pendingDishPhotos : pendingGeneralPhotos;
+    var list = Array.isArray(rawList) ? rawList : [];
+    var wrap = document.getElementById(scope === "dish" ? "dishRevPhotoPreviews" : "revPhotoPreviews");
+    var cntEl = document.getElementById(scope === "dish" ? "dishRevPhotoName" : "revPhotoName");
+    if (cntEl) {
+      cntEl.textContent = list.length ? t("revPhotoCount", { n: list.length }) : "";
+    }
+    if (!wrap) return;
+    if (!list.length) {
+      wrap.hidden = true;
+      wrap.innerHTML = "";
+      return;
+    }
+    wrap.hidden = false;
+    wrap.innerHTML = list.map(function(item, idx) {
+      return '<div class="rev-pre-item">' +
+        '<img src="' + escAttr(item.previewUrl) + '" alt="Preview ' + (idx + 1) + '" />' +
+        '<button type="button" class="rev-pre-rm" data-photo-scope="' + scope + '" data-photo-idx="' + idx + '" aria-label="Xóa ảnh">×</button>' +
+      '</div>';
+    }).join("");
+  }
+
+  function clearPendingPhotos(scope) {
+    var list = Array.isArray((scope === "dish") ? pendingDishPhotos : pendingGeneralPhotos)
+      ? ((scope === "dish") ? pendingDishPhotos : pendingGeneralPhotos)
+      : [];
+    list.forEach(function(item) {
+      if (item && item.previewUrl && typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
+        try { URL.revokeObjectURL(item.previewUrl); } catch (e) {}
+      }
+    });
+    if (scope === "dish") pendingDishPhotos = [];
+    else pendingGeneralPhotos = [];
+    var inp = document.getElementById(scope === "dish" ? "dishRevPhotoInput" : "revPhotoInput");
+    if (inp) inp.value = "";
+    updatePendingPhotoPreview(scope);
+  }
+
+  function removePendingPhoto(scope, idx) {
+    var list = (scope === "dish") ? pendingDishPhotos : pendingGeneralPhotos;
+    if (idx < 0 || idx >= list.length) return;
+    var removed = list.splice(idx, 1)[0];
+    if (removed && removed.previewUrl && typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
+      try { URL.revokeObjectURL(removed.previewUrl); } catch (e) {}
+    }
+    updatePendingPhotoPreview(scope);
+  }
+
+  function handleMultiPhotoAttach(scope, fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    var list = (scope === "dish") ? pendingDishPhotos : pendingGeneralPhotos;
+    var hitCap = false;
+    files.forEach(function(f) {
+      if (!f || (f.type && f.type.indexOf("image/") !== 0)) return;
+      if (list.length >= 3) { hitCap = true; return; }
+      var url = (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") ? URL.createObjectURL(f) : "";
+      list.push({ file: f, previewUrl: url, name: f.name || "photo" });
+    });
+    if (hitCap) showToast(t("revPhotoMax"), 2800, true);
+    updatePendingPhotoPreview(scope);
+  }
+
+  // ---- Photo Viewer Dialog Controller ----
+  var pvState = { photos: [], index: 0, caption: "", touchX: null };
+  function renderPhotoViewerFrame() {
+    var img = document.getElementById("pvImg");
+    var counter = document.getElementById("pvCounter");
+    var capEl = document.getElementById("pvCaption");
+    var footEl = document.getElementById("pvFooter");
+    var prevBtn = document.getElementById("pvPrevBtn");
+    var nextBtn = document.getElementById("pvNextBtn");
+    if (!pvState.photos.length) return;
+    var safeIdx = Math.max(0, Math.min(pvState.photos.length - 1, pvState.index));
+    pvState.index = safeIdx;
+    if (img) img.src = pvState.photos[safeIdx];
+    if (counter) counter.textContent = (safeIdx + 1) + " / " + pvState.photos.length;
+    if (capEl) capEl.textContent = pvState.caption ? ("· " + pvState.caption) : "";
+    if (footEl) footEl.hidden = false;
+    var multi = pvState.photos.length > 1;
+    if (prevBtn) prevBtn.hidden = !multi;
+    if (nextBtn) nextBtn.hidden = !multi;
+  }
+
+  function stepPhotoViewer(delta) {
+    if (!pvState.photos.length) return;
+    var n = pvState.photos.length;
+    pvState.index = (pvState.index + delta + n) % n;
+    renderPhotoViewerFrame();
+  }
+
+  function openPhotoViewer(photos, startIdx, caption) {
+    var list = (Array.isArray(photos) ? photos : []).map(safeMediaUrl).filter(Boolean);
+    if (!list.length) return;
+    pvState.photos = list;
+    pvState.index = Math.max(0, Math.min(list.length - 1, parseInt(startIdx, 10) || 0));
+    pvState.caption = String(caption || "").trim();
+    renderPhotoViewerFrame();
+    var dlg = document.getElementById("photoViewerOverlay");
+    if (dlg) {
+      if (typeof dlg.showModal === "function") {
+        if (!dlg.open) dlg.showModal();
+      } else {
+        dlg.setAttribute("open", "open");
+      }
+    }
+  }
+
+  function closePhotoViewer() {
+    var dlg = document.getElementById("photoViewerOverlay");
+    if (!dlg) return;
+    if (typeof dlg.close === "function" && dlg.open) dlg.close();
+    else dlg.removeAttribute("open");
+  }
+
+  (function initPhotoViewerBindings() {
+    var dlg = document.getElementById("photoViewerOverlay");
+    var stage = document.getElementById("pvStage");
+    var closeBtn = document.getElementById("pvCloseBtn");
+    var prevBtn = document.getElementById("pvPrevBtn");
+    var nextBtn = document.getElementById("pvNextBtn");
+    if (closeBtn) closeBtn.addEventListener("click", closePhotoViewer);
+    if (prevBtn) prevBtn.addEventListener("click", function(e) { e.stopPropagation(); stepPhotoViewer(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function(e) { e.stopPropagation(); stepPhotoViewer(1); });
+    if (dlg) {
+      dlg.addEventListener("click", function(e) {
+        if (e.target === dlg || e.target === stage) closePhotoViewer();
+      });
+    }
+    if (stage) {
+      stage.addEventListener("touchstart", function(e) {
+        if (e.touches && e.touches[0]) pvState.touchX = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener("touchend", function(e) {
+        if (pvState.touchX == null || !e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - pvState.touchX;
+        pvState.touchX = null;
+        if (Math.abs(dx) >= 45 && pvState.photos.length > 1) {
+          stepPhotoViewer(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+  })();
 
   function renderReviewCardHtml(c, showPhoto) {
     var r = parseInt(c.rating, 10) || 5;
     var starsStr = "★".repeat(r) + "☆".repeat(Math.max(0, 5 - r));
-    var nameStr = (c.name && c.name.trim()) ? c.name.trim() : t("revAnon");
+    var nameStr = resolveDisplayReviewerName(c.name, c.id);
     var initialChar = nameStr.charAt(0).toUpperCase() || "M";
-    var timeStr = "";
-    if (c.ts) {
-      try {
-        timeStr = formatDateLocalized(c.ts, currentLang, "medium");
-      } catch(e) {}
-    }
+    var timeStr = formatReviewTimestamp(c.ts, c.created_at, currentLang);
+    var photos = showPhoto ? getReviewPhotosArray(c) : [];
 
     var h = '<div class="rev-card">';
     h += '  <div class="rev-card-head">';
     h += '    <div class="rev-card-author">';
     h += '      <span class="rev-avatar" aria-hidden="true">' + escHtml(initialChar) + '</span>';
-    h += '      <span class="rev-card-name">' + escHtml(nameStr) + '</span>';
+    h += '      <span class="rev-card-meta-left">';
+    h += '        <span class="rev-card-name">' + escHtml(nameStr) + '</span>';
+    if (c.is_verified) {
+      h += '        <span class="rev-verified-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' + escHtml(t("revVerifiedBadge")) + '</span>';
+    }
+    h += '      </span>';
     h += '    </div>';
     h += '    <span class="rev-card-stars">' + starsStr + '</span>';
     h += '  </div>';
     h += '  <div class="rev-card-text">' + escHtml(c.text) + '</div>';
-    var safeReviewImg = (showPhoto && c.img) ? safeMediaUrl(c.img) : "";
-    if (safeReviewImg) {
-      h += '  <img src="' + escAttr(safeReviewImg) + '" class="rev-card-img" alt="' + escAttr(t("lbRevPhotoAlt")) + '" />';
+
+    if (photos.length) {
+      var photosJsonAttr = escAttr(JSON.stringify(photos));
+      var photoAlt = t("revPhotoAlt", { name: nameStr });
+      h += '  <div class="rev-photo-strip">';
+      photos.forEach(function(pUrl, pIdx) {
+        h += '    <button type="button" class="rev-thumb-btn" data-pv-photos="' + photosJsonAttr + '" data-pv-idx="' + pIdx + '" data-pv-cap="' + escAttr(nameStr) + '" aria-label="' + escAttr(photoAlt) + '">';
+        h += '      <img src="' + escAttr(pUrl) + '" alt="' + escAttr(photoAlt) + '" width="68" height="68" loading="lazy" decoding="async" fetchpriority="low" />';
+        h += '    </button>';
+      });
+      h += '  </div>';
     }
+
+    if (c.owner_reply && String(c.owner_reply).trim()) {
+      var repTime = c.owner_reply_at ? formatReviewTimestamp(null, c.owner_reply_at, currentLang) : "";
+      h += '  <div class="rev-owner-reply">';
+      h += '    <div class="rev-owner-reply__head">';
+      h += '      <span class="rev-owner-reply__badge">' + escHtml(t("revOwnerReplyHead")) + '</span>';
+      if (repTime) h += '      <span class="rev-owner-reply__time">' + escHtml(repTime) + '</span>';
+      h += '    </div>';
+      h += '    <div class="rev-owner-reply__body">' + escHtml(String(c.owner_reply).trim()) + '</div>';
+      h += '  </div>';
+    }
+
     if (timeStr) {
       h += '  <div class="rev-card-time">' + escHtml(timeStr) + '</div>';
     }
@@ -11937,6 +12964,7 @@
   function renderCustomerReviews(comments) {
     var avgEl = document.getElementById("revAvgStars");
     var cntEl = document.getElementById("revCountText");
+    var filterEl = document.getElementById("revFilterBar");
     var listEl = document.getElementById("revList");
     var emptyEl = document.getElementById("revEmptyState");
     if (!listEl) return;
@@ -11948,6 +12976,7 @@
     if (valid.length === 0) {
       if (avgEl) avgEl.textContent = "★ 5.0";
       if (cntEl) cntEl.textContent = t("revNone");
+      if (filterEl) { filterEl.hidden = true; filterEl.innerHTML = ""; }
       if (emptyEl) emptyEl.style.display = "block";
       listEl.innerHTML = '<div style="text-align:center;padding:16px;color:#78716C;font-size:13.5px;">' + escHtml(t("revEmpty")) + '</div>';
       return;
@@ -11958,14 +12987,27 @@
       totalRating += (parseInt(c.rating, 10) || 5);
     });
 
-    var limit = window.__showAllReviews ? valid.length : Math.min(3, valid.length);
-    var html = "";
-    for (var idx = 0; idx < limit; idx++) {
-      html += renderReviewCardHtml(valid[idx], true);
+    var withPhotos = valid.filter(function(c) { return getReviewPhotosArray(c).length > 0; });
+    if (withPhotos.length < 2) revFilterMode = "all";
+    if (filterEl) {
+      if (withPhotos.length >= 2) {
+        filterEl.innerHTML = renderRevFilterBarHtml("general", valid.length, withPhotos.length, revFilterMode);
+        filterEl.hidden = false;
+      } else {
+        filterEl.innerHTML = "";
+        filterEl.hidden = true;
+      }
     }
 
-    if (valid.length > limit) {
-      html += '<button type="button" class="btn-show-more-rev" id="btnShowMoreReviews">' + escHtml(t("revMore", { n: (valid.length - limit) })) + '</button>';
+    var activeList = (revFilterMode === "photos" && withPhotos.length >= 2) ? withPhotos : valid;
+    var limit = window.__showAllReviews ? activeList.length : Math.min(3, activeList.length);
+    var html = "";
+    for (var idx = 0; idx < limit; idx++) {
+      html += renderReviewCardHtml(activeList[idx], true);
+    }
+
+    if (activeList.length > limit) {
+      html += '<button type="button" class="btn-show-more-rev" id="btnShowMoreReviews">' + escHtml(t("revMore", { n: (activeList.length - limit) })) + '</button>';
     }
 
     var avg = (totalRating / valid.length).toFixed(1);
@@ -11973,6 +13015,26 @@
     if (cntEl) cntEl.textContent = t("revCount", { n: valid.length });
     if (emptyEl) emptyEl.style.display = "none";
     listEl.innerHTML = html;
+  }
+
+  function uploadAllPendingPhotos(pendingList) {
+    if (!pendingList || !pendingList.length) return Promise.resolve([]);
+    var chain = Promise.resolve([]);
+    pendingList.slice(0, 3).forEach(function(item) {
+      chain = chain.then(function(acc) {
+        return compressReviewImage(item.file).then(function(comp) {
+          if (typeof sharedStore !== "undefined" && typeof sharedStore.uploadReviewPhoto === "function") {
+            return sharedStore.uploadReviewPhoto(comp.dataUrl).then(function(url) {
+              if (!url) throw new Error("PHOTO_UPLOAD_FAILED");
+              acc.push(url);
+              return acc;
+            });
+          }
+          throw new Error("PHOTO_UPLOAD_FAILED");
+        });
+      });
+    });
+    return chain;
   }
 
   // Handle Per-Dish Review form submission
@@ -11986,10 +13048,12 @@
       var activeStars = document.querySelectorAll("#dishRevStarPicker .star-btn.is-active").length || 5;
       var nameInp = document.getElementById("dishRevName");
       var textInp = document.getElementById("dishRevText");
+      var phoneInp = document.getElementById("dishRevPhone");
       var submitBtn = document.getElementById("btnSubmitDishRev");
 
       var nameVal = nameInp ? nameInp.value.trim() : "";
       var textVal = textInp ? textInp.value.trim() : "";
+      var phoneVal = phoneInp ? phoneInp.value.trim() : "";
       if (textVal.length < 2) {
         showToast(t("dishRevTooShort"), 3000, true);
         if (textInp) textInp.focus();
@@ -12003,15 +13067,20 @@
 
       var dishKey = getDishKey(dish);
       var dishName = dish.name || "";
+      var displayName = nameVal || pickCulinaryNickname(currentLang, getDishReviewsFor(dish).reviews);
 
-      var sendPromise = (typeof sharedStore !== "undefined" && typeof sharedStore.addDishReview === "function")
-        ? sharedStore.addDishReview(dishKey, dishName, activeStars, textVal, nameVal)
-        : Promise.resolve({ ok: true });
-
-      sendPromise.then(function(res) {
-        showToast(t("dishRevThanks"));
+      uploadAllPendingPhotos(pendingDishPhotos).then(function(photoUrls) {
+        if (typeof sharedStore !== "undefined" && typeof sharedStore.addDishReview === "function") {
+          return sharedStore.addDishReview(dishKey, dishName, activeStars, textVal, displayName, photoUrls, phoneVal, currentLang);
+        }
+        return { ok: true, review: { id: Date.now(), dish_key: dishKey, dish_name: dishName, rating: activeStars, text: textVal, name: displayName, ts: Math.floor(Date.now() / 1000), photos: photoUrls } };
+      }).then(function(res) {
+        var finalAuthor = (res && res.review && res.review.name) ? res.review.name : displayName;
+        showToast(t("revThanksNamed", { name: finalAuthor }));
         if (textInp) textInp.value = "";
         if (nameInp) nameInp.value = "";
+        if (phoneInp) phoneInp.value = "";
+        clearPendingPhotos("dish");
         dishRevForm.classList.remove("is-open");
         var toggleBtn = document.getElementById("btnToggleDishRevForm");
         if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
@@ -12048,11 +13117,12 @@
       var activeStars = document.querySelectorAll("#revStarPicker .star-btn.is-active").length || 5;
       var nameInp = document.getElementById("revName");
       var textInp = document.getElementById("revText");
-      var fileInp = document.getElementById("revPhotoInput");
+      var phoneInp = document.getElementById("revPhone");
       var submitBtn = document.getElementById("btnSubmitRev");
 
       var nameVal = nameInp ? nameInp.value.trim() : "";
       var textVal = textInp ? textInp.value.trim() : "";
+      var phoneVal = phoneInp ? phoneInp.value.trim() : "";
       if (!textVal) return;
 
       if (submitBtn) {
@@ -12060,34 +13130,26 @@
         submitBtn.textContent = t("revSendingBtn");
       }
 
-      var selectedFile = (fileInp && fileInp.files && fileInp.files[0]) ? fileInp.files[0] : null;
-      var uploadPromise = Promise.resolve("");
-      if (selectedFile && typeof sharedStore !== "undefined" && typeof sharedStore.uploadImage === "function") {
-        uploadPromise = sharedStore.uploadImage(selectedFile, "").then(function(imgUrl) {
-          if (!imgUrl) throw new Error("PHOTO_UPLOAD_FAILED");
-          return imgUrl;
-        }, function(uploadErr) {
-          var errObj = new Error("PHOTO_UPLOAD_FAILED");
-          errObj.cause = uploadErr;
-          throw errObj;
-        });
-      }
+      var displayName = nameVal || pickCulinaryNickname(currentLang, allComments);
 
-      uploadPromise.then(function(imgUrl) {
+      uploadAllPendingPhotos(pendingGeneralPhotos).then(function(photoUrls) {
         if (typeof sharedStore !== "undefined" && typeof sharedStore.addComment === "function") {
-          return sharedStore.addComment(activeStars, textVal, nameVal, imgUrl);
+          return sharedStore.addComment(activeStars, textVal, displayName, photoUrls, phoneVal, currentLang);
         }
-        return { ok: true };
+        return { ok: true, review: { id: Date.now(), rating: activeStars, text: textVal, name: displayName, ts: Math.floor(Date.now() / 1000), photos: photoUrls } };
       }).then(function(res) {
-        showToast(t("revThanks"));
+        var finalAuthor = (res && res.review && res.review.name) ? res.review.name : displayName;
+        showToast(t("revThanksNamed", { name: finalAuthor }));
         if (textInp) textInp.value = "";
         if (nameInp) nameInp.value = "";
-        if (fileInp) fileInp.value = "";
-        var photoName = document.getElementById("revPhotoName");
-        if (photoName) photoName.textContent = "";
+        if (phoneInp) phoneInp.value = "";
+        clearPendingPhotos("general");
 
         if (res && Array.isArray(res.comments) && res.comments.length) {
           allComments = res.comments;
+          renderCustomerReviews(allComments);
+        } else if (res && res.review) {
+          allComments = [res.review].concat(allComments);
           renderCustomerReviews(allComments);
         } else if (typeof sharedStore !== "undefined" && typeof sharedStore.loadState === "function") {
           sharedStore.loadState().then(function(st) {
@@ -12097,14 +13159,15 @@
             }
           });
         }
+        if (typeof renderSettingsComments === "function") renderSettingsComments();
       }).catch(function(err) {
         var msg = (err && err.message) ? String(err.message) : "";
         if (msg === "PHOTO_UPLOAD_FAILED") {
-          showToast(t("revPhotoErr"));
+          showToast(t("revPhotoErr"), 3500, true);
         } else if (msg === "RATE_LIMITED" || msg.indexOf("429") > -1 || msg.toLowerCase().indexOf("rate") > -1 || msg.toLowerCase().indexOf("chậm") > -1) {
-          showToast(t("revRateLimited"));
+          showToast(t("revRateLimited"), 3500, true);
         } else {
-          showToast(t("revErrPrefix") + (msg || t("revErrRetry")));
+          showToast(t("revErrPrefix") + (msg || t("revErrRetry")), 3500, true);
         }
       }).finally(function() {
         if (submitBtn) {
@@ -12115,18 +13178,19 @@
     });
   }
 
-  // Review Photo upload filename display
+  // Review multi-photo attachment inputs (General + Dish)
   var photoInp = document.getElementById("revPhotoInput");
   if (photoInp) {
     photoInp.addEventListener("change", function() {
-      var photoName = document.getElementById("revPhotoName");
-      if (photoName) {
-        if (photoInp.files && photoInp.files[0]) {
-          photoName.textContent = photoInp.files[0].name;
-        } else {
-          photoName.textContent = "";
-        }
-      }
+      handleMultiPhotoAttach("general", photoInp.files);
+      photoInp.value = "";
+    });
+  }
+  var dishPhotoInp = document.getElementById("dishRevPhotoInput");
+  if (dishPhotoInp) {
+    dishPhotoInp.addEventListener("change", function() {
+      handleMultiPhotoAttach("dish", dishPhotoInp.files);
+      dishPhotoInp.value = "";
     });
   }
 
@@ -12170,6 +13234,20 @@
         }
       }).catch(function(err) {
         console.warn("loadDishReviews warning:", err);
+      });
+    }
+
+    if (typeof sharedStore.loadDishOrderCounts === "function") {
+      sharedStore.loadDishOrderCounts().then(function(counts) {
+        if (counts && typeof counts === "object") {
+          liveDishOrderCounts = counts;
+          renderMenu();
+          if (activeLightboxDishIndex >= 0 && typeof renderLightboxDishDetails === "function") {
+            renderLightboxDishDetails(activeLightboxDishIndex);
+          }
+        }
+      }).catch(function(err) {
+        console.warn("loadDishOrderCounts warning:", err);
       });
     }
 
@@ -12265,7 +13343,7 @@
     var len   = body.length;
     var bytes = new Uint8Array(len);
     for(var i = 0; i < len; i++) bytes[i] = body.charCodeAt(i);
-    var name  = "dish." + (mime.indexOf("png") > -1 ? "png" : "jpg");
+    var name  = "dish." + (mime.indexOf("webp") > -1 ? "webp" : (mime.indexOf("png") > -1 ? "png" : "jpg"));
     if(typeof File !== "undefined") return new File([bytes], name, { type: mime });
     return new Blob([bytes], { type: mime });
   }
@@ -12437,9 +13515,12 @@
     var baseDish = {
       dish_key: dKey,
       name: normalizeLegacyDishName(d && d.name),
+      nameEn: m.nameEn || "",
       emoji: String((d && d.emoji) || "🍽️").slice(0, 8),
       img: String((d && d.img) || "").trim(),
       description: String((d && d.description) || "").trim().slice(0, 200),
+      descEn: m.descEn || "",
+      baseOrderCount: m.baseOrderCount,
       nutrition: nutri,
       kcal: m.kcal,
       protein: m.protein,
@@ -12450,7 +13531,12 @@
       dietTags: m.dietTags,
       hidden: !!m.isHidden
     };
-    baseDish.categories = serializeDishWithMeta(Object.assign({}, d || {}, { dish_key: dKey }), nutri, !m.isHidden);
+    baseDish.categories = serializeDishWithMeta(Object.assign({}, d || {}, {
+      dish_key: dKey,
+      nameEn: m.nameEn,
+      descEn: m.descEn,
+      baseOrderCount: m.baseOrderCount
+    }), nutri, !m.isHidden);
     return baseDish;
   }
 
@@ -12957,6 +14043,16 @@
   // which is exactly the pre-migration behaviour (site keeps working either way).
   var sharedStore = {
 
+    _adminAuthHeaders: function(extra){
+      var h = Object.assign({ "Content-Type": "application/json" }, extra || {});
+      var pin = (typeof getOwnerPin === "function") ? getOwnerPin() : "";
+      var admTok = "";
+      try { admTok = sessionStorage.getItem("mamcom.admin_token") || ""; } catch (e) {}
+      if (pin) h["x-admin-pin"] = pin;
+      if (admTok) h["x-admin-token"] = admTok;
+      return h;
+    },
+
     // ---- meal counter + reviews ----
     // resolves {meals:number, comments:[...]} ; null = keep local defaults
     loadState: function(){
@@ -12965,7 +14061,7 @@
           SUPABASE.from("state").select("value").eq("key","meals").maybeSingle(),
           SUPABASE.from("state").select("value").eq("key","page_views").maybeSingle(),
           SUPABASE.from("comments")
-            .select("id, rating, text, ts, name, img")
+            .select("id, rating, text, ts, name, img, photos, is_verified, owner_reply, owner_reply_at, created_at")
             .eq("is_deleted", false)
             .order("ts", { ascending:false })
             .order("id", { ascending:false })
@@ -12973,19 +14069,39 @@
           var mealsRow = res[0] && res[0].data;
           var pvRow = res[1] && res[1].data;
           var commentsRes = res[2];
+          if (commentsRes && commentsRes.error) throw commentsRes.error;
           var meals = (mealsRow && mealsRow.value != null) ? parseInt(mealsRow.value, 10) : null;
           var pv = (pvRow && pvRow.value != null) ? parseInt(pvRow.value, 10) : 717;
           var comments = ((commentsRes && commentsRes.data) || [])
             .filter(function(c){ return c && c.text && c.text.trim(); })
             .map(function(c){
-              return { id:c.id, rating:c.rating, text:c.text.trim(), ts:c.ts, name:(c.name || "").trim(), img:(c.img || "").trim() };
+              var pArr = Array.isArray(c.photos) && c.photos.length ? c.photos : (c.img ? [c.img] : []);
+              return {
+                id: c.id,
+                rating: c.rating,
+                text: c.text.trim(),
+                ts: c.ts,
+                name: (c.name || "").trim(),
+                img: (c.img || pArr[0] || "").trim(),
+                photos: pArr,
+                is_verified: !!c.is_verified,
+                owner_reply: c.owner_reply || null,
+                owner_reply_at: c.owner_reply_at || null,
+                created_at: c.created_at || null
+              };
             });
           return { meals: meals, page_views: pv, comments: comments };
+        }).catch(function(){
+          return fetch("/api/reviews?kind=comment").then(function(r){ return r.json(); }).then(function(d){
+            return { meals: null, page_views: null, comments: (d && d.comments) || [] };
+          }).catch(function(){ return null; });
         });
       }
-      return fetch("/api/state").then(function(r){
+      return fetch("/api/reviews?kind=comment").then(function(r){
         if(!r.ok) throw new Error(String(r.status));
         return r.json();
+      }).then(function(d){
+        return { meals: null, page_views: null, comments: (d && d.comments) || [] };
       });
     },
 
@@ -13445,71 +14561,85 @@
       });
     },
 
-    // resolves {id, comments}
-    addComment: function(rating, text, name, img){
-      if(USE_SUPABASE){
-        return SUPABASE.functions.invoke("add-comment", {
-          body: { rating: rating, text: text, name: name || "", img: img || "", visitorId: visitorId() }
-        }).then(function(r){
-          if(r.error){
-            var ctx = r.error && r.error.context;
-            if(ctx && typeof ctx.status === "number"){
-              var parseBody = (typeof ctx.clone === "function" ? ctx.clone().json() : (typeof ctx.json === "function" ? ctx.json() : Promise.resolve(null)));
-              return parseBody.catch(function(){ return null; }).then(function(errJson){
-                if(ctx.status === 429 || (errJson && errJson.error && String(errJson.error).indexOf("chậm") > -1)){
-                  throw new Error("RATE_LIMITED");
-                }
-                throw new Error((errJson && errJson.error) || r.error.message || ("HTTP_" + ctx.status));
-              });
-            }
-            throw r.error;
-          }
-          var d = r.data || {};
-          return { id: d.id, comments: d.comments || [] };
-        });
-      }
-      return fetch("/api/comment", {
+    uploadReviewPhoto: function(dataUrl){
+      return fetch("/api/reviews?action=upload-photo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rating: rating, text: text, name: name || "", img: img || "" })
-      }).then(function(r){ return r.json(); });
+        body: JSON.stringify({ image: dataUrl })
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(!r.ok || !d || d.ok === false || !d.url){
+            throw new Error((d && d.error) || ("HTTP_" + r.status));
+          }
+          return d.url;
+        });
+      });
     },
 
-    // resolves the fresh comment list (soft-delete on Postgres for zero data loss)
-    deleteComment: function(id){
-      if(USE_SUPABASE){
-        return SUPABASE.rpc("admin_delete_comment", { p_pin: getOwnerPin(), p_id: id })
-          .then(function(res){
-            if(res.error) throw res.error;
-            return SUPABASE.from("comments").select("id, rating, text, ts, name, img")
-              .eq("is_deleted", false)
-              .order("ts", { ascending:false }).order("id", { ascending:false })
-              .then(function(r){
-                if(r.error) throw r.error;
-                return (r.data || []).map(function(c){
-                  return { id:c.id, rating:c.rating, text:c.text, ts:c.ts, name:c.name || "", img:c.img || "" };
-                });
-              });
-          }).catch(function(){
-            return SUPABASE.from("comments").delete().eq("id", id)
-              .then(function(){
-                return SUPABASE.from("comments").select("id, rating, text, ts, name")
-                  .order("ts", { ascending:false }).order("id", { ascending:false })
-                  .then(function(r){
-                    if(r.error) throw r.error;
-                    return (r.data || []).map(function(c){
-                      return { id:c.id, rating:c.rating, text:c.text, ts:c.ts, name:c.name || "" };
-                    });
-                  });
-              });
-          });
-      }
-      return fetch("/api/comment", {
-        method: "DELETE",
+    loadDishOrderCounts: function(){
+      return fetch("/api/reviews?kind=dish-counts").then(function(r){
+        if(!r.ok) throw new Error(String(r.status));
+        return r.json();
+      }).then(function(d){
+        if(d && d.ok && d.counts && typeof d.counts === "object") return d.counts;
+        throw new Error("NO_COUNTS");
+      }).catch(function(){
+        if(!USE_SUPABASE) return {};
+        return SUPABASE.rpc("get_public_dish_order_counts").then(function(res){
+          if(res.error || !res.data || typeof res.data !== "object") return {};
+          return res.data;
+        }).catch(function(){ return {}; });
+      });
+    },
+
+    // resolves {review, comments} via Vercel serverless /api/reviews (replaces broken Edge Function)
+    addComment: function(rating, text, name, photosOrImg, phone, lang){
+      var photos = Array.isArray(photosOrImg)
+        ? photosOrImg
+        : (typeof photosOrImg === "string" && photosOrImg.trim() ? [photosOrImg.trim()] : []);
+      return fetch("/api/reviews", {
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: id, pin: getOwnerPin() })
-      }).then(function(r){ return r.json(); }).then(function(d){
-        return d.comments || [];
+        body: JSON.stringify({
+          kind: "comment",
+          rating: rating,
+          text: text,
+          name: name || "",
+          photos: photos,
+          phone: phone || "",
+          lang: lang || (typeof currentLang !== "undefined" ? currentLang : "vi"),
+          visitorId: visitorId()
+        })
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(r.status === 429) throw new Error("RATE_LIMITED");
+          if(!r.ok || !d || d.ok === false){
+            throw new Error((d && d.error) || ("HTTP_" + r.status));
+          }
+          return { review: d.review || null, comments: Array.isArray(d.comments) ? d.comments : [] };
+        });
+      });
+    },
+
+    // resolves the fresh comment list (soft-delete on Postgres + purge Storage photos)
+    deleteComment: function(id){
+      return fetch("/api/reviews?kind=comment&id=" + encodeURIComponent(String(id)), {
+        method: "DELETE",
+        headers: sharedStore._adminAuthHeaders(),
+        body: JSON.stringify({ kind: "comment", id: id, pin: getOwnerPin() })
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(!r.ok || !d || d.ok === false){
+            throw new Error((d && d.error) || ("HTTP_" + r.status));
+          }
+          return Array.isArray(d.comments) ? d.comments : [];
+        });
+      }).catch(function(err){
+        if(!USE_SUPABASE || !getOwnerPin()) throw err;
+        return SUPABASE.rpc("admin_delete_comment", { p_pin: getOwnerPin(), p_id: id }).then(function(res){
+          if(res.error) throw new Error(res.error.message || "Không xóa được đánh giá.");
+          return Array.isArray(res.data) ? res.data : [];
+        });
       });
     },
 
@@ -13517,7 +14647,7 @@
     loadDishReviews: function(){
       if(USE_SUPABASE){
         return SUPABASE.from("dish_reviews")
-          .select("id, dish_key, dish_name, rating, text, name, ts")
+          .select("id, dish_key, dish_name, rating, text, name, ts, photos, is_verified, owner_reply, owner_reply_at, created_at")
           .eq("is_deleted", false)
           .order("ts", { ascending:false })
           .order("id", { ascending:false })
@@ -13541,40 +14671,24 @@
         .catch(function(){ return []; });
     },
 
-    addDishReview: function(dishKey, dishName, rating, text, name){
-      if(USE_SUPABASE){
-        return SUPABASE.rpc("add_dish_review", {
-          p_dish_key: dishKey,
-          p_dish_name: dishName || "",
-          p_rating: rating,
-          p_text: text,
-          p_name: name || "",
-          p_visitor_id: visitorId()
-        }).then(function(res){
-          if(res.error){
-            var msg = String(res.error.message || "Không thể gửi đánh giá món.");
-            if(msg.indexOf("RATE_LIMITED") > -1){
-              throw new Error("RATE_LIMITED");
-            }
-            throw new Error(msg);
-          }
-          var d = res.data || {};
-          return { ok: true, review: d.review || null, reviews: Array.isArray(d.reviews) ? d.reviews : null };
-        });
-      }
-      return fetch("/api/dish-reviews", {
+    addDishReview: function(dishKey, dishName, rating, text, name, photos, phone, lang){
+      return fetch("/api/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          kind: "dish",
           dishKey: dishKey,
           dishName: dishName || "",
           rating: rating,
           text: text,
           name: name || "",
+          photos: Array.isArray(photos) ? photos : [],
+          phone: phone || "",
+          lang: lang || (typeof currentLang !== "undefined" ? currentLang : "vi"),
           visitorId: visitorId()
         })
       }).then(function(r){
-        return r.json().then(function(d){
+        return r.json().catch(function(){ return {}; }).then(function(d){
           if(r.status === 429) throw new Error("RATE_LIMITED");
           if(!r.ok || !d || d.ok === false) throw new Error((d && d.error) || ("HTTP_" + r.status));
           return d;
@@ -13582,25 +14696,50 @@
       });
     },
 
+    moderateReview: function(kind, id, payload){
+      var body = Object.assign({ kind: kind, id: id }, payload || {});
+      return fetch("/api/admin/review-action", {
+        method: "POST",
+        headers: sharedStore._adminAuthHeaders(),
+        body: JSON.stringify(body)
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(!r.ok || !d || d.ok === false) throw new Error((d && d.error) || ("HTTP_" + r.status));
+          return d.row || null;
+        });
+      }).catch(function(err){
+        if(!USE_SUPABASE || !getOwnerPin()) throw err;
+        return SUPABASE.rpc("admin_moderate_review", {
+          p_pin: getOwnerPin(),
+          p_kind: kind,
+          p_id: id,
+          p_owner_reply: body.action === "reply" ? String(body.reply || "") : null,
+          p_is_verified: body.action === "verify" ? (body.is_verified === true) : null
+        }).then(function(res){
+          if(res.error) throw new Error(res.error.message || "Không cập nhật được đánh giá.");
+          return res.data || null;
+        });
+      });
+    },
+
     deleteDishReview: function(id){
       var pin = getOwnerPin();
-      if(!pin) return Promise.reject(new Error("Thiếu mã PIN quản trị."));
-      if(USE_SUPABASE){
+      return fetch("/api/dish-reviews?kind=dish&id=" + encodeURIComponent(String(id)), {
+        method: "DELETE",
+        headers: sharedStore._adminAuthHeaders(),
+        body: JSON.stringify({ kind: "dish", id: id, pin: pin })
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(!r.ok || !d || d.ok === false) throw new Error((d && d.error) || ("HTTP_" + r.status));
+          return Array.isArray(d.reviews) ? d.reviews : [];
+        });
+      }).catch(function(err){
+        if(!USE_SUPABASE || !pin) throw err;
         return SUPABASE.rpc("admin_delete_dish_review", { p_pin: pin, p_id: id })
           .then(function(res){
             if(res.error) throw new Error(res.error.message || "Không xóa được đánh giá món.");
             return Array.isArray(res.data) ? res.data : [];
           });
-      }
-      return fetch("/api/dish-reviews", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: id, pin: pin })
-      }).then(function(r){
-        return r.json().then(function(d){
-          if(!r.ok || !d || d.ok === false) throw new Error((d && d.error) || ("HTTP_" + r.status));
-          return Array.isArray(d.reviews) ? d.reviews : [];
-        });
       });
     },
 
@@ -13921,32 +15060,54 @@
         });
     },
 
-    // owner-only: uploads a photo to Storage, returns a public URL (or data URL
-    // in local mode so the pre-migration flow is unchanged)
+    // owner-only: compresses to 1200px WebP, uploads to dish-images Storage via PIN API (or client Storage fallback)
     uploadImage: function(file, fallbackDataUrl){
-      if(!USE_SUPABASE){
-        if(fallbackDataUrl) return Promise.resolve(fallbackDataUrl);
-        return optimizeFeedbackPhotoFile(file).then(readFileAsDataUrl);
-      }
-      return optimizeFeedbackPhotoFile(file).then(function(readyFile){
-        var rawExt = (readyFile && readyFile.name && readyFile.name.indexOf(".") > -1)
-          ? readyFile.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "")
-          : "";
-        var mime = (readyFile && readyFile.type) || "";
-        var ext = (rawExt === "jpg" || rawExt === "jpeg" || rawExt === "png" || rawExt === "webp")
-          ? rawExt
-          : (mime.indexOf("png") > -1 ? "png" : (mime.indexOf("webp") > -1 ? "webp" : "jpg"));
-        var contentType = mime || (ext === "png" ? "image/png" : (ext === "webp" ? "image/webp" : "image/jpeg"));
-        var path = "mamdish-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
-        return SUPABASE.storage.from("dish-images")
-          .upload(path, readyFile, { contentType: contentType, upsert: false })
-          .then(function(res){
-            if(res.error) throw res.error;
-            // supabase-js v2 trả về path trong res.data.path (res.path là undefined).
-            var objectPath = (res.data && res.data.path) || res.path;
-            var pub = SUPABASE.storage.from("dish-images").getPublicUrl(objectPath).data;
-            return pub.publicUrl;
+      var prepareDataUrl = (file && typeof File !== "undefined" && (file instanceof File || file instanceof Blob))
+        ? compressReviewImage(file).then(function(c){ return c.dataUrl; }).catch(function(){ return optimizeFeedbackPhotoFile(file).then(readFileAsDataUrl); })
+        : Promise.resolve(fallbackDataUrl || "");
+
+      return prepareDataUrl.then(function(dataUrl){
+        if(!dataUrl){
+          if(fallbackDataUrl) return fallbackDataUrl;
+          throw new Error("Thiếu dữ liệu ảnh");
+        }
+        return fetch("/api/admin/upload-image", {
+          method: "POST",
+          headers: sharedStore._adminAuthHeaders(),
+          body: JSON.stringify({ image: dataUrl })
+        }).then(function(r){
+          return r.json().catch(function(){ return {}; }).then(function(d){
+            if(!r.ok || !d || !d.url) throw new Error((d && d.error) || ("HTTP_" + r.status));
+            return d.url;
           });
+        }).catch(function(){
+          if(!USE_SUPABASE){
+            if(fallbackDataUrl) return fallbackDataUrl;
+            return dataUrl;
+          }
+          var blobFile = (file && typeof File !== "undefined" && (file instanceof File || file instanceof Blob))
+            ? file
+            : dataUrlToBlob(dataUrl);
+          return optimizeFeedbackPhotoFile(blobFile).then(function(readyFile){
+            var rawExt = (readyFile && readyFile.name && readyFile.name.indexOf(".") > -1)
+              ? readyFile.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "")
+              : "";
+            var mime = (readyFile && readyFile.type) || "";
+            var ext = (rawExt === "jpg" || rawExt === "jpeg" || rawExt === "png" || rawExt === "webp")
+              ? rawExt
+              : (mime.indexOf("png") > -1 ? "png" : (mime.indexOf("webp") > -1 ? "webp" : "jpg"));
+            var contentType = mime || (ext === "png" ? "image/png" : (ext === "webp" ? "image/webp" : "image/jpeg"));
+            var path = "mamdish-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+            return SUPABASE.storage.from("dish-images")
+              .upload(path, readyFile, { contentType: contentType, upsert: false })
+              .then(function(res){
+                if(res.error) throw res.error;
+                var objectPath = (res.data && res.data.path) || res.path;
+                var pub = SUPABASE.storage.from("dish-images").getPublicUrl(objectPath).data;
+                return pub.publicUrl;
+              });
+          });
+        });
       });
     }
   };
@@ -13969,7 +15130,12 @@
   var admDishFormTitle    = document.getElementById("admDishFormTitle");
   var admDishFormClose    = document.getElementById("admDishFormClose");
   var admDishName         = document.getElementById("admDishName");
+  var admDishNameEn       = document.getElementById("admDishNameEn");
   var admDishDesc         = document.getElementById("admDishDesc");
+  var admDishDescEn       = document.getElementById("admDishDescEn");
+  var admDishBaseOrders   = document.getElementById("admDishBaseOrders");
+  var admDishLiveOrdersHint = document.getElementById("admDishLiveOrdersHint");
+  var admDishVisLabel     = document.getElementById("admDishVisLabel");
   var admDishKcal         = document.getElementById("admDishKcal");
   var admDishProtein      = document.getElementById("admDishProtein");
   var admDishCarbs        = document.getElementById("admDishCarbs");
@@ -14849,15 +16015,38 @@
     draftDishImgDataUrl = "";
   }
 
+  function updateAdmDishOrderHint(liveCnt) {
+    if (!admDishLiveOrdersHint) return;
+    var raw = admDishBaseOrders ? parseInt(admDishBaseOrders.value, 10) : 0;
+    var baseV = (Number.isFinite(raw) && raw >= 0) ? raw : 0;
+    var liveV = Math.max(0, parseInt(liveCnt, 10) || 0);
+    admDishLiveOrdersHint.textContent = "Đơn thật từ Supabase: " + liveV + " · Tổng hiển thị: " + (baseV + liveV) + " lượt đặt";
+  }
+
+  function updateAdmDishVisLabel() {
+    if (!admDishVisLabel || !admDishVisible) return;
+    admDishVisLabel.textContent = admDishVisible.checked
+      ? "Đang bán (hiển thị cho khách đặt)"
+      : "Tạm ẩn (Bản nháp — chỉ hiện trong Bếp/Admin)";
+  }
+
+  var editingDishLiveCount = 0;
+
   function openDishForm(idx) {
     if (!admDishForm) return;
     editingDishIndex = typeof idx === "number" ? idx : -1;
     var dish = editingDishIndex >= 0 ? DISHES[editingDishIndex] : null;
-    var meta = dish ? getDishMeta(dish) : { kcal: null, protein: null, carbs: null, fat: null, fiber: null, servingNote: "", dietTags: "", isHidden: false };
+    var meta = dish ? getDishMeta(dish) : { kcal: null, protein: null, carbs: null, fat: null, fiber: null, servingNote: "", dietTags: "", nameEn: "", descEn: "", baseOrderCount: 0, isHidden: false };
+    var ordStat = dish ? getDishOrderStats(dish) : { baseCount: 0, liveCount: 0, total: 0 };
+    editingDishLiveCount = ordStat.liveCount || 0;
 
     if (admDishFormTitle) admDishFormTitle.textContent = dish ? ("Sửa món #" + (editingDishIndex + 1)) : "Thêm món mới";
     if (admDishName) admDishName.value = dish ? (dish.name || "") : "";
+    if (admDishNameEn) admDishNameEn.value = meta.nameEn || "";
     if (admDishDesc) admDishDesc.value = dish ? (dish.description || "") : "";
+    if (admDishDescEn) admDishDescEn.value = meta.descEn || "";
+    if (admDishBaseOrders) admDishBaseOrders.value = String(ordStat.baseCount || 0);
+    updateAdmDishOrderHint(editingDishLiveCount);
     if (admDishKcal) admDishKcal.value = (meta.kcal !== null && meta.kcal !== undefined) ? String(meta.kcal) : "";
     if (admDishProtein) admDishProtein.value = (meta.protein !== null && meta.protein !== undefined) ? String(meta.protein) : "";
     if (admDishCarbs) admDishCarbs.value = (meta.carbs !== null && meta.carbs !== undefined) ? String(meta.carbs) : "";
@@ -14879,6 +16068,7 @@
       }
     }
     if (admDishVisible) admDishVisible.checked = !meta.isHidden;
+    updateAdmDishVisLabel();
     if (admDishFormStatus) {
       admDishFormStatus.style.color = "#574F4A";
       admDishFormStatus.textContent = "";
@@ -14929,13 +16119,16 @@
       var thumbHtml = safeThumbUrl
         ? '<img src="' + escapeAdminHtml(safeThumbUrl) + '" alt="' + escapeAdminHtml(d.name) + '" />'
         : '<span>' + escapeAdminHtml(d.emoji || "🍲") + '</span>';
+      var ordS = getDishOrderStats(d);
+      var statusText = isOn ? "Đang bán" : "Tạm ẩn (Nháp)";
       return '' +
         '<div class="adm-dish-row' + (isOn ? '' : ' is-hidden-dish') + '" data-dish-idx="' + idx + '">' +
           '<div class="adm-dish-thumb">' + thumbHtml + '</div>' +
           '<div class="adm-dish-info">' +
             '<div class="adm-dish-name">' + escapeAdminHtml(d.name) + '</div>' +
             '<div class="adm-dish-sub">' +
-              '<span class="adm-status-pill ' + (isOn ? 'adm-status-pill--on' : 'adm-status-pill--off') + '">' + (isOn ? 'Đang bán' : 'Đang ẩn') + '</span>' +
+              '<span class="adm-status-pill ' + (isOn ? 'adm-status-pill--on' : 'adm-status-pill--off') + '">' + statusText + '</span>' +
+              '<span>' + escapeAdminHtml((ordS.total || 0) + ' lượt đặt') + '</span>' +
               (calText.length ? '<span>' + escapeAdminHtml(calText.join(" · ")) + '</span>' : '') +
             '</div>' +
           '</div>' +
@@ -15404,6 +16597,143 @@
     if (cfgContactFaqStatus) cfgContactFaqStatus.textContent = "";
   }
 
+  function renderAdminModerationRow(item, kind, onRefresh) {
+    var isComment = (kind === "comment");
+    var row = document.createElement("div");
+    row.className = "set__cmt";
+    row.style.display = "block";
+
+    var dishLbl = (!isComment && item.dish_name && item.dish_name.trim())
+      ? ("[" + item.dish_name.trim() + "] ")
+      : (!isComment && item.dish_key ? ("[" + item.dish_key + "] ") : "");
+    var authorLbl = resolveDisplayReviewerName(item.name, item.id);
+    var tsLabel = formatReviewTimestamp(item.ts, item.created_at, "vi") || fmtTs(item.ts);
+    var photos = getReviewPhotosArray(item);
+
+    var headHtml = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+      '<div style="font-size:12.5px;font-weight:800;color:#1F1A17;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+        '<span>' + escHtml(dishLbl + authorLbl) + '</span>' +
+        (item.is_verified ? '<span class="rev-verified-badge">✓ Đã mua hàng</span>' : '') +
+      '</div>' +
+      '<span style="font-size:11px;color:#827872;font-weight:600;">' + escHtml(starStr(item.rating || 0) + (tsLabel ? " · " + tsLabel : "")) + '</span>' +
+    '</div>';
+
+    var bodyHtml = '<div class="set__cmt__txt" style="margin-top:4px;">' + escHtml(item.text || "") + '</div>';
+
+    var thumbsHtml = "";
+    if (photos.length) {
+      thumbsHtml = '<div class="adm-rev-thumbs">' +
+        photos.map(function(u, idx) {
+          return '<img src="' + escAttr(u) + '" data-adm-pv-idx="' + idx + '" alt="Ảnh đánh giá" />';
+        }).join("") +
+      '</div>';
+    }
+
+    var replyPreviewHtml = "";
+    if (item.owner_reply && String(item.owner_reply).trim()) {
+      replyPreviewHtml = '<div class="adm-rev-reply-preview"><strong>Bếp trả lời:</strong> ' + escHtml(String(item.owner_reply).trim()) + '</div>';
+    }
+
+    var actionsHtml = '<div class="adm-rev-actions">' +
+      '<button type="button" class="adm-rev-btn" data-adm-act="toggle-reply">' + (item.owner_reply ? "✏️ Sửa phản hồi" : "💬 Phản hồi") + '</button>' +
+      '<button type="button" class="adm-rev-btn adm-rev-btn--verify ' + (item.is_verified ? "is-on" : "") + '" data-adm-act="toggle-verify">' + (item.is_verified ? "✓ Đã mua hàng" : "✓ Xác thực đã mua") + '</button>' +
+      '<button type="button" class="adm-rev-btn adm-rev-btn--del" data-adm-act="delete">✕ Xóa</button>' +
+    '</div>' +
+    '<div class="adm-rev-reply-box" hidden>' +
+      '<textarea maxlength="600" placeholder="Nhập phản hồi từ Bếp Mâm Cơm...">' + escHtml(item.owner_reply || "") + '</textarea>' +
+      '<div class="adm-rev-reply-btns">' +
+        '<button type="button" class="adm-rev-btn" data-adm-act="cancel-reply">Hủy</button>' +
+        '<button type="button" class="adm-rev-btn" style="background:#261F1B;border-color:#261F1B;color:#FFFFFF;" data-adm-act="save-reply">Lưu phản hồi</button>' +
+      '</div>' +
+    '</div>';
+
+    row.innerHTML = headHtml + bodyHtml + thumbsHtml + replyPreviewHtml + actionsHtml;
+
+    if (photos.length) {
+      row.querySelectorAll(".adm-rev-thumbs img").forEach(function(imgEl) {
+        imgEl.addEventListener("click", function() {
+          var pIdx = parseInt(imgEl.getAttribute("data-adm-pv-idx"), 10) || 0;
+          if (typeof openPhotoViewer === "function") openPhotoViewer(photos, pIdx, authorLbl);
+        });
+      });
+    }
+
+    var replyBox = row.querySelector(".adm-rev-reply-box");
+    var replyTa = replyBox ? replyBox.querySelector("textarea") : null;
+    var toggleReplyBtn = row.querySelector('[data-adm-act="toggle-reply"]');
+    var cancelReplyBtn = row.querySelector('[data-adm-act="cancel-reply"]');
+    var saveReplyBtn = row.querySelector('[data-adm-act="save-reply"]');
+    var verifyBtn = row.querySelector('[data-adm-act="toggle-verify"]');
+    var delBtn = row.querySelector('[data-adm-act="delete"]');
+
+    if (toggleReplyBtn && replyBox) {
+      toggleReplyBtn.addEventListener("click", function() {
+        replyBox.hidden = !replyBox.hidden;
+        if (!replyBox.hidden && replyTa) replyTa.focus();
+      });
+    }
+    if (cancelReplyBtn && replyBox) {
+      cancelReplyBtn.addEventListener("click", function() { replyBox.hidden = true; });
+    }
+    if (saveReplyBtn && replyTa) {
+      saveReplyBtn.addEventListener("click", function() {
+        if (!isOwner()) return;
+        var nextReply = replyTa.value.trim();
+        saveReplyBtn.disabled = true;
+        sharedStore.moderateReview(kind, item.id, { action: "reply", reply: nextReply }).then(function(updated) {
+          item.owner_reply = updated ? updated.owner_reply : (nextReply || null);
+          item.owner_reply_at = updated ? updated.owner_reply_at : (nextReply ? new Date().toISOString() : null);
+          onRefresh();
+          showToast(nextReply ? "✓ Đã lưu phản hồi của Bếp" : "✓ Đã gỡ phản hồi");
+        }).catch(function(err) {
+          saveReplyBtn.disabled = false;
+          showToast("⚠️ Lỗi lưu phản hồi: " + ((err && err.message) || ""), 3500, true);
+        });
+      });
+    }
+    if (verifyBtn) {
+      verifyBtn.addEventListener("click", function() {
+        if (!isOwner()) return;
+        var nextVal = !item.is_verified;
+        verifyBtn.disabled = true;
+        sharedStore.moderateReview(kind, item.id, { action: "verify", is_verified: nextVal }).then(function(updated) {
+          item.is_verified = updated ? !!updated.is_verified : nextVal;
+          onRefresh();
+          showToast(item.is_verified ? "✓ Đã gắn huy hiệu Đã mua hàng" : "Đã bỏ huy hiệu Đã mua hàng");
+        }).catch(function(err) {
+          verifyBtn.disabled = false;
+          showToast("⚠️ Không cập nhật được xác thực: " + ((err && err.message) || ""), 3500, true);
+        });
+      });
+    }
+    if (delBtn) {
+      delBtn.addEventListener("click", function() {
+        var msg = isComment ? "Xóa đánh giá này khỏi trang?" : "Xóa đánh giá món ăn này?";
+        if (!isOwner() || !confirm(msg)) return;
+        delBtn.disabled = true;
+        var delPromise = isComment ? sharedStore.deleteComment(item.id) : sharedStore.deleteDishReview(item.id);
+        delPromise.then(function(nextRows) {
+          if (isComment) {
+            allComments = Array.isArray(nextRows)
+              ? nextRows
+              : allComments.filter(function(x) { return x.id !== item.id; });
+          } else {
+            allDishReviews = Array.isArray(nextRows)
+              ? nextRows
+              : allDishReviews.filter(function(x) { return x.id !== item.id; });
+          }
+          onRefresh();
+          showToast(isComment ? "✓ Đã xóa đánh giá" : "✓ Đã xóa đánh giá món ăn");
+        }).catch(function(err) {
+          delBtn.disabled = false;
+          showToast("⚠️ Không xóa được đánh giá: " + ((err && err.message) || ""), 3500, true);
+        });
+      });
+    }
+
+    return row;
+  }
+
   function renderSettingsComments() {
     if (setCmtCountBadge) setCmtCountBadge.textContent = allComments.length;
     if (!setCmtList || !setCmtEmpty) return;
@@ -15414,40 +16744,10 @@
     }
     setCmtEmpty.hidden = true;
     allComments.forEach(function(c) {
-      var row = document.createElement("div");
-      row.className = "set__cmt";
-      var txt = document.createElement("div");
-      txt.className = "set__cmt__txt";
-      var name = c.name && c.name.trim() ? c.name.trim() + " — " : "";
-      txt.textContent = name + starStr(c.rating || 0) + "  “" + c.text + "”";
-      var meta = document.createElement("div");
-      meta.className = "set__cmt__meta";
-      meta.textContent = fmtTs(c.ts);
-      var del = document.createElement("button");
-      del.type = "button";
-      del.textContent = "✕";
-      del.setAttribute("aria-label", "Xóa đánh giá này");
-      del.addEventListener("click", function() {
-        if (!isOwner() || !confirm("Xóa đánh giá này khỏi trang?")) return;
-        del.disabled = true;
-        sharedStore.deleteComment(c.id).then(function(nextComments) {
-          if (Array.isArray(nextComments)) {
-            allComments = nextComments;
-          } else {
-            allComments = allComments.filter(function(x) { return x.id !== c.id; });
-          }
-          renderSettingsComments();
-          if (typeof renderCustomerReviews === "function") renderCustomerReviews(allComments);
-          showToast("✓ Đã xóa đánh giá");
-        }).catch(function() {
-          del.disabled = false;
-          showToast("⚠️ Không xóa được đánh giá");
-        });
-      });
-      row.appendChild(txt);
-      row.appendChild(meta);
-      row.appendChild(del);
-      setCmtList.appendChild(row);
+      setCmtList.appendChild(renderAdminModerationRow(c, "comment", function() {
+        renderSettingsComments();
+        if (typeof renderCustomerReviews === "function") renderCustomerReviews(allComments);
+      }));
     });
   }
 
@@ -15462,42 +16762,13 @@
     }
     setDishRevEmpty.hidden = true;
     listData.forEach(function(r) {
-      var row = document.createElement("div");
-      row.className = "set__cmt";
-      var txt = document.createElement("div");
-      txt.className = "set__cmt__txt";
-      var dishLbl = (r.dish_name && r.dish_name.trim()) ? r.dish_name.trim() : (r.dish_key || "Món ăn");
-      var authorLbl = (r.name && r.name.trim()) ? (" (" + r.name.trim() + ")") : "";
-      txt.textContent = "[" + dishLbl + "]" + authorLbl + " — " + starStr(r.rating || 0) + "  “" + r.text + "”";
-      var meta = document.createElement("div");
-      meta.className = "set__cmt__meta";
-      meta.textContent = fmtTs(r.ts);
-      var del = document.createElement("button");
-      del.type = "button";
-      del.textContent = "✕";
-      del.setAttribute("aria-label", "Xóa đánh giá món này");
-      del.addEventListener("click", function() {
-        if (!isOwner() || !confirm("Xóa đánh giá món ăn này?")) return;
-        del.disabled = true;
-        sharedStore.deleteDishReview(r.id).then(function(nextRows) {
-          allDishReviews = Array.isArray(nextRows)
-            ? nextRows
-            : allDishReviews.filter(function(x) { return x.id !== r.id; });
-          renderSettingsDishReviews();
-          renderMenu();
-          if (activeLightboxDishIndex >= 0 && DISHES[activeLightboxDishIndex]) {
-            renderLightboxDishReviews(DISHES[activeLightboxDishIndex]);
-          }
-          showToast("✓ Đã xóa đánh giá món ăn");
-        }).catch(function(err) {
-          del.disabled = false;
-          showToast("⚠️ Không xóa được đánh giá món: " + ((err && err.message) || ""), 3500, true);
-        });
-      });
-      row.appendChild(txt);
-      row.appendChild(meta);
-      row.appendChild(del);
-      setDishRevList.appendChild(row);
+      setDishRevList.appendChild(renderAdminModerationRow(r, "dish", function() {
+        renderSettingsDishReviews();
+        renderMenu();
+        if (activeLightboxDishIndex >= 0 && DISHES[activeLightboxDishIndex]) {
+          renderLightboxDishReviews(DISHES[activeLightboxDishIndex]);
+        }
+      }));
     });
   }
 
@@ -15682,11 +16953,23 @@
   if (btnAdminAddDish) btnAdminAddDish.addEventListener("click", function() { openDishForm(-1); });
   if (admDishFormClose) admDishFormClose.addEventListener("click", closeDishForm);
   if (admDishCancelBtn) admDishCancelBtn.addEventListener("click", closeDishForm);
+  if (admDishBaseOrders) {
+    admDishBaseOrders.addEventListener("input", function() {
+      updateAdmDishOrderHint(editingDishLiveCount);
+    });
+  }
+  if (admDishVisible) {
+    admDishVisible.addEventListener("change", updateAdmDishVisLabel);
+  }
   if (admDishFile) {
     admDishFile.addEventListener("change", function() {
       var file = admDishFile.files && admDishFile.files[0];
       if (!file) return;
-      fileToDataUrl(file).then(function(dataUrl) {
+      compressReviewImage(file).then(function(comp) {
+        return comp.dataUrl;
+      }).catch(function() {
+        return fileToDataUrl(file);
+      }).then(function(dataUrl) {
         draftDishImgDataUrl = dataUrl;
         if (admDishImgUrl) admDishImgUrl.value = "";
         if (admDishPreviewImg && admDishPreviewWrap) {
@@ -15745,7 +17028,20 @@
         parsedMacros[mSpec.key] = numV;
       }
 
+      var nameEn = admDishNameEn ? admDishNameEn.value.trim().slice(0, 110) : "";
       var desc = admDishDesc ? admDishDesc.value.trim().slice(0, 200) : "";
+      var descEn = admDishDescEn ? admDishDescEn.value.trim().slice(0, 240) : "";
+      var rawBaseOrders = admDishBaseOrders ? admDishBaseOrders.value.trim() : "";
+      var parsedBaseOrders = rawBaseOrders === "" ? 0 : parseInt(rawBaseOrders, 10);
+      if (rawBaseOrders !== "" && (!Number.isFinite(parsedBaseOrders) || parsedBaseOrders < 0)) {
+        if (admDishFormStatus) {
+          admDishFormStatus.style.color = "#DC2626";
+          admDishFormStatus.textContent = "Số lượt đặt nền phải là số nguyên không âm.";
+        }
+        if (admDishBaseOrders) admDishBaseOrders.focus();
+        return;
+      }
+      parsedBaseOrders = Math.max(0, parsedBaseOrders || 0);
       var servingNoteVal = admDishServingNote ? admDishServingNote.value.trim().slice(0, 120) : "";
       var dietTagsVal = admDishDietTags ? admDishDietTags.value.trim().slice(0, 120) : "";
       var visible = admDishVisible ? admDishVisible.checked : true;
@@ -15780,12 +17076,18 @@
         fiber: parsedMacros.fiber,
         servingNote: servingNoteVal,
         dietTags: dietTagsVal,
+        nameEn: nameEn,
+        descEn: descEn,
+        baseOrderCount: parsedBaseOrders,
         manual: true
       };
 
       baseDish.dish_key = stableKey;
       baseDish.name = name;
+      baseDish.nameEn = nameEn;
       baseDish.description = desc;
+      baseDish.descEn = descEn;
+      baseDish.baseOrderCount = parsedBaseOrders;
       baseDish.img = finalImg;
       baseDish.nutrition = nextNutri;
       baseDish.kcal = nextNutri.kcal;
@@ -16071,5 +17373,19 @@
 
 })();
 </script>
+<dialog id="photoViewerOverlay" class="photo-viewer-dialog" closedby="any" aria-label="Xem ảnh đánh giá">
+  <div class="pv-stage" id="pvStage">
+    <button type="button" class="pv-close" id="pvCloseBtn" aria-label="Đóng">✕</button>
+    <button type="button" class="pv-nav pv-nav--prev" id="pvPrevBtn" aria-label="Ảnh trước">‹</button>
+    <div class="pv-img-wrap">
+      <img class="pv-img" id="pvImg" src="" alt="Ảnh thực tế từ khách hàng" />
+    </div>
+    <button type="button" class="pv-nav pv-nav--next" id="pvNextBtn" aria-label="Ảnh sau">›</button>
+    <div class="pv-footer" id="pvFooter" hidden>
+      <span id="pvCounter">1 / 1</span>
+      <span id="pvCaption"></span>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
