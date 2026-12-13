@@ -1,4 +1,4 @@
-// Vercel Admin Handler: Review Moderation (reply / verify / delete + Storage purge) & Admin Image Upload
+// Vercel Admin Handler: Unified Review Moderation (reply + auto-translation / verify / delete + Storage purge) & Dish Image Upload
 import {
   getSupabaseConfig,
   sbHeaders,
@@ -12,21 +12,56 @@ import {
   buildStorageObjectPath,
   uploadToSupabaseBucket,
   deleteStorageObjectsByUrls,
-  sanitizeReviewRowPublic,
+  sanitizeUnifiedReviewRow,
   invokeReviewEdgeBridge
 } from "./review-utils.js";
+import {
+  detectReviewLang,
+  translateReviewText
+} from "./translation.js";
 
-function getRowPhotoUrls(row) {
-  const urls = [];
-  if (Array.isArray(row?.photos)) {
-    for (const u of row.photos) {
-      if (typeof u === "string" && u.trim()) urls.push(u.trim());
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+const UNIFIED_SELECT = [
+  "id",
+  "author_name",
+  "rating",
+  "content",
+  "lang_orig",
+  "content_vi",
+  "content_en",
+  "dish_keys",
+  "photos",
+  "is_verified",
+  "owner_reply",
+  "owner_reply_vi",
+  "owner_reply_en",
+  "owner_reply_at",
+  "created_at",
+  "has_exact_time"
+].join(",");
+
+async function prepareOwnerReplyTranslation(replyText) {
+  if (!replyText) {
+    return { owner_reply: null, owner_reply_vi: null, owner_reply_en: null, owner_reply_at: null };
+  }
+  const repLang = detectReviewLang(replyText);
+  const otherLang = repLang === "en" ? "vi" : "en";
+  let replyVi = repLang === "vi" ? replyText : null;
+  let replyEn = repLang === "en" ? replyText : null;
+  try {
+    const tr = await translateReviewText(replyText, repLang, otherLang);
+    if (tr?.text) {
+      if (otherLang === "en") replyEn = tr.text;
+      else replyVi = tr.text;
     }
-  }
-  if (typeof row?.img === "string" && row.img.trim()) {
-    urls.push(row.img.trim());
-  }
-  return urls;
+  } catch {}
+  return {
+    owner_reply: replyText,
+    owner_reply_vi: replyVi,
+    owner_reply_en: replyEn,
+    owner_reply_at: new Date().toISOString()
+  };
 }
 
 export async function handleAdminReviewAction(req, res) {
@@ -51,11 +86,9 @@ export async function handleAdminReviewAction(req, res) {
     const action = req.method === "DELETE"
       ? "delete"
       : String(body.action || "").trim().toLowerCase();
-    const kind = String(body.kind || "dish").trim().toLowerCase() === "comment" ? "comment" : "dish";
-    const table = kind === "comment" ? "comments" : "dish_reviews";
-    const id = parseInt(body.id || req.query?.id, 10);
+    const id = String(body.id || req.query?.id || "").trim();
 
-    if (!Number.isFinite(id) || id <= 0) {
+    if (!UUID_RE.test(id)) {
       return res.status(400).json({ ok: false, error: "ID đánh giá không hợp lệ." });
     }
     if (!["reply", "verify", "delete"].includes(action)) {
@@ -63,28 +96,25 @@ export async function handleAdminReviewAction(req, res) {
     }
 
     const sb = getSupabaseConfig();
+    let replyFields = null;
+    if (action === "reply") {
+      const replyText = sanitizeCleanText(body.reply ?? body.owner_reply ?? "", 600);
+      replyFields = await prepareOwnerReplyTranslation(replyText);
+    }
 
     if (sb.hasServiceKey) {
       if (action === "delete") {
-        // 1. Read row first to purge attached Storage photos
         const getRes = await fetch(
-          `${sb.url}/rest/v1/${table}?id=eq.${id}&select=id,photos${kind === "comment" ? ",img" : ""}&limit=1`,
+          `${sb.url}/rest/v1/unified_reviews?id=eq.${encodeURIComponent(id)}&select=id,photos&limit=1`,
           { headers: sbHeaders(sb.serviceKey) }
         );
         const existingRows = getRes.ok ? await getRes.json().catch(() => []) : [];
         const targetRow = Array.isArray(existingRows) ? existingRows[0] : null;
-        const photoUrls = getRowPhotoUrls(targetRow);
+        const photoUrls = Array.isArray(targetRow?.photos) ? targetRow.photos : [];
 
-        const patchPayload = {
-          is_deleted: true,
-          deleted_at: new Date().toISOString(),
-          photos: [],
-          ...(kind === "comment" ? { img: null } : {})
-        };
-        const delRes = await fetch(`${sb.url}/rest/v1/${table}?id=eq.${id}`, {
-          method: "PATCH",
-          headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" }),
-          body: JSON.stringify(patchPayload)
+        const delRes = await fetch(`${sb.url}/rest/v1/unified_reviews?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" })
         });
         if (!delRes.ok) {
           const errTxt = await delRes.text().catch(() => "");
@@ -97,24 +127,19 @@ export async function handleAdminReviewAction(req, res) {
           method: "POST",
           headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" }),
           body: JSON.stringify({
-            action: kind === "comment" ? "admin_delete_comment" : "admin_delete_dish_review",
+            action: "admin_delete_unified_review",
             details: { id, deleted_photos: storageCleanup.deleted, time: new Date().toISOString() }
           })
         }).catch(() => {});
 
-        return res.status(200).json({ ok: true, action, kind, deletedId: id, deletedPhotos: storageCleanup.deleted });
+        return res.status(200).json({ ok: true, action, deletedId: id, deletedPhotos: storageCleanup.deleted });
       }
 
-      const patch = {};
-      if (action === "reply") {
-        const replyText = sanitizeCleanText(body.reply ?? body.owner_reply ?? "", 600);
-        patch.owner_reply = replyText || null;
-        patch.owner_reply_at = replyText ? new Date().toISOString() : null;
-      } else if (action === "verify") {
-        patch.is_verified = body.is_verified === true;
-      }
+      const patch = action === "reply"
+        ? replyFields
+        : { is_verified: body.is_verified === true };
 
-      const updRes = await fetch(`${sb.url}/rest/v1/${table}?id=eq.${id}&is_deleted=eq.false`, {
+      const updRes = await fetch(`${sb.url}/rest/v1/unified_reviews?id=eq.${encodeURIComponent(id)}&select=${UNIFIED_SELECT}`, {
         method: "PATCH",
         headers: sbHeaders(sb.serviceKey, { Prefer: "return=representation" }),
         body: JSON.stringify(patch)
@@ -128,20 +153,19 @@ export async function handleAdminReviewAction(req, res) {
         method: "POST",
         headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" }),
         body: JSON.stringify({
-          action: `admin_review_${action}`,
-          details: { kind, id, time: new Date().toISOString() }
+          action: `admin_unified_review_${action}`,
+          details: { id, time: new Date().toISOString() }
         })
       }).catch(() => {});
 
       return res.status(200).json({
         ok: true,
         action,
-        kind,
-        row: sanitizeReviewRowPublic(updatedRows[0])
+        row: sanitizeUnifiedReviewRow(updatedRows[0])
       });
     }
 
-    // Privileged Edge Bridge fallback (purges Storage + checks PIN cleanly) when SUPABASE_SERVICE_ROLE_KEY is unset on Vercel
+    // Privileged Edge Bridge fallback when SUPABASE_SERVICE_ROLE_KEY is unset on Vercel
     if (!pin) {
       return res.status(401).json({ ok: false, error: "Vui lòng nhập lại mã PIN quản trị." });
     }
@@ -149,57 +173,24 @@ export async function handleAdminReviewAction(req, res) {
       action: "admin-review-action",
       subAction: action,
       pin,
-      kind,
       id,
-      reply: action === "reply" ? sanitizeCleanText(body.reply ?? body.owner_reply ?? "", 600) : undefined,
+      ...(replyFields || {}),
+      reply: replyFields ? replyFields.owner_reply : undefined,
       is_verified: action === "verify" ? (body.is_verified === true) : undefined
     });
-    if (bridgeMod.ok) {
-      if (action === "delete") {
-        return res.status(200).json({ ok: true, action, kind, deletedId: id, deletedPhotos: bridgeMod.data?.deletedPhotos || 0 });
-      }
-      return res.status(200).json({
-        ok: true,
-        action,
-        kind,
-        row: sanitizeReviewRowPublic(bridgeMod.data?.row)
+    if (!bridgeMod.ok) {
+      return res.status(bridgeMod.status >= 400 ? bridgeMod.status : 500).json({
+        ok: false,
+        error: bridgeMod.data?.error || "Không cập nhật được đánh giá."
       });
     }
     if (action === "delete") {
-      const rpcName = kind === "comment" ? "admin_delete_comment" : "admin_delete_dish_review";
-      const rpcRes = await fetch(`${sb.url}/rest/v1/rpc/${rpcName}`, {
-        method: "POST",
-        headers: sbHeaders(sb.key),
-        body: JSON.stringify({ p_pin: pin, p_id: id })
-      });
-      if (!rpcRes.ok) {
-        const d = await rpcRes.json().catch(() => ({}));
-        return res.status(400).json({ ok: false, error: d?.message || "Không xóa được đánh giá." });
-      }
-      return res.status(200).json({ ok: true, action, kind, deletedId: id, deletedPhotos: 0 });
-    }
-
-    const rpcBody = {
-      p_pin: pin,
-      p_kind: kind,
-      p_id: id,
-      p_owner_reply: action === "reply" ? sanitizeCleanText(body.reply ?? body.owner_reply ?? "", 600) : null,
-      p_is_verified: action === "verify" ? (body.is_verified === true) : null
-    };
-    const modRes = await fetch(`${sb.url}/rest/v1/rpc/admin_moderate_review`, {
-      method: "POST",
-      headers: sbHeaders(sb.key),
-      body: JSON.stringify(rpcBody)
-    });
-    const modData = await modRes.json().catch(() => ({}));
-    if (!modRes.ok) {
-      return res.status(400).json({ ok: false, error: modData?.message || "Không cập nhật được đánh giá." });
+      return res.status(200).json({ ok: true, action, deletedId: id, deletedPhotos: bridgeMod.data?.deletedPhotos || 0 });
     }
     return res.status(200).json({
       ok: true,
       action,
-      kind,
-      row: sanitizeReviewRowPublic(modData)
+      row: sanitizeUnifiedReviewRow(bridgeMod.data?.row)
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err?.message || "Server error" });
@@ -253,7 +244,7 @@ export async function handleAdminUploadImage(req, res) {
       objectPath,
       decoded.buffer,
       decoded.mime,
-      true // dish-images permits upload after server PIN check
+      true
     );
 
     if (!uploaded.ok) {

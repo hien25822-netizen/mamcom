@@ -1,5 +1,5 @@
-// Vercel Serverless Function: Reviews (General comments + Dish reviews) & Verified Photo Upload
-// Routed at /api/dish-reviews and /api/reviews (via vercel.json) to stay within Vercel Hobby 12-function cap.
+// Vercel Serverless Function: Unified Reviews (2-Way Home <-> Dish), Bilingual Translation Caching, & Verified Photo Upload
+// Routed at /api/dish-reviews and /api/reviews (via vercel.json) to keep total top-level functions <= 11/12.
 import {
   getSupabaseConfig,
   sbHeaders,
@@ -10,18 +10,24 @@ import {
 } from "./_shared.js";
 import {
   sanitizeCleanText,
+  sanitizeDishKeysList,
   decodeAndValidateBase64Image,
   buildStorageObjectPath,
   uploadToSupabaseBucket,
   deleteStorageObjectsByUrls,
   sanitizeReviewPhotoUrls,
-  checkPhoneVerifiedBuyer,
-  sanitizeReviewRowPublic,
+  sanitizeUnifiedReviewRow,
   invokeReviewEdgeBridge
 } from "./_lib/review-utils.js";
+import {
+  detectReviewLang,
+  translateReviewText
+} from "./_lib/translation.js";
 
 const UPLOAD_RATE_BUCKETS = new Map();
 const SUBMIT_RATE_BUCKETS = new Map();
+const TRANSLATE_RATE_BUCKETS = new Map();
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function checkMemoryRateLimit(map, key, maxHits, windowMs) {
   const now = Date.now();
@@ -43,26 +49,35 @@ function checkMemoryRateLimit(map, key, maxHits, windowMs) {
   return true;
 }
 
-const COMMENT_SELECT = "id,rating,text,ts,name,img,photos,is_verified,owner_reply,owner_reply_at,created_at";
-const DISH_REVIEW_SELECT = "id,dish_key,dish_name,rating,text,name,ts,photos,is_verified,owner_reply,owner_reply_at,created_at";
+const UNIFIED_SELECT = [
+  "id",
+  "author_name",
+  "rating",
+  "content",
+  "lang_orig",
+  "content_vi",
+  "content_en",
+  "dish_keys",
+  "photos",
+  "is_verified",
+  "owner_reply",
+  "owner_reply_vi",
+  "owner_reply_en",
+  "owner_reply_at",
+  "created_at",
+  "has_exact_time"
+].join(",");
 
-async function fetchPublicComments(sb) {
+async function fetchPublicUnifiedReviews(sb, dishKey = "") {
   const readKey = sb.hasServiceKey ? sb.serviceKey : sb.key;
-  const url = `${sb.url}/rest/v1/comments?is_deleted=eq.false&select=${COMMENT_SELECT}&order=ts.desc,id.desc&limit=200`;
+  let url = `${sb.url}/rest/v1/unified_reviews?select=${UNIFIED_SELECT}&order=created_at.desc,id.desc&limit=300`;
+  if (dishKey) {
+    url += `&dish_keys=cs.${encodeURIComponent(JSON.stringify([dishKey]))}`;
+  }
   const r = await fetch(url, { headers: sbHeaders(readKey) });
   if (!r.ok) return [];
   const rows = await r.json().catch(() => []);
-  return Array.isArray(rows) ? rows.map(sanitizeReviewRowPublic) : [];
-}
-
-async function fetchPublicDishReviews(sb, dishKey = "") {
-  const readKey = sb.hasServiceKey ? sb.serviceKey : sb.key;
-  let url = `${sb.url}/rest/v1/dish_reviews?is_deleted=eq.false&select=${DISH_REVIEW_SELECT}&order=ts.desc,id.desc&limit=300`;
-  if (dishKey) url += `&dish_key=eq.${encodeURIComponent(dishKey)}`;
-  const r = await fetch(url, { headers: sbHeaders(readKey) });
-  if (!r.ok) return [];
-  const rows = await r.json().catch(() => []);
-  return Array.isArray(rows) ? rows.map(sanitizeReviewRowPublic) : [];
+  return Array.isArray(rows) ? rows.map(sanitizeUnifiedReviewRow).filter(Boolean) : [];
 }
 
 async function fetchDishOrderCounts(sb) {
@@ -75,6 +90,130 @@ async function fetchDishOrderCounts(sb) {
   if (!r.ok) return {};
   const d = await r.json().catch(() => ({}));
   return d && typeof d === "object" && !Array.isArray(d) ? d : {};
+}
+
+async function handleTranslateReviews(req, res, sb, body) {
+  const ip = getClientIp(req);
+  if (!checkMemoryRateLimit(TRANSLATE_RATE_BUCKETS, `tr:${ip}`, 20, 60000)) {
+    return res.status(429).json({ ok: false, error: "Quá nhiều yêu cầu dịch liên tiếp, vui lòng thử lại sau." });
+  }
+
+  const targetLang = (body.targetLang === "vi" || req.query?.targetLang === "vi") ? "vi" : "en";
+  const rawIds = Array.isArray(body.ids) ? body.ids : [];
+  const cleanIds = [];
+  const seen = new Set();
+  for (const rawId of rawIds) {
+    const s = String(rawId || "").trim();
+    if (UUID_RE.test(s) && !seen.has(s)) {
+      seen.add(s);
+      cleanIds.push(s);
+      if (cleanIds.length >= 10) break;
+    }
+  }
+  if (!cleanIds.length) {
+    return res.status(200).json({ ok: true, engine: "none", translations: {} });
+  }
+
+  const readKey = sb.hasServiceKey ? sb.serviceKey : sb.key;
+  const fetchUrl = `${sb.url}/rest/v1/unified_reviews?id=in.(${cleanIds.join(",")})&select=${UNIFIED_SELECT}`;
+  const rowsRes = await fetch(fetchUrl, { headers: sbHeaders(readKey) });
+  const rows = rowsRes.ok ? await rowsRes.json().catch(() => []) : [];
+  if (!Array.isArray(rows) || !rows.length) {
+    return res.status(200).json({ ok: true, engine: "none", translations: {} });
+  }
+
+  const translations = {};
+  const dbUpdates = [];
+  let usedEngine = "cache";
+
+  await Promise.all(rows.map(async (row) => {
+    const patch = {};
+    const origLang = row.lang_orig === "en" ? "en" : detectReviewLang(row.content);
+    let contentVi = row.content_vi || (origLang === "vi" ? row.content : null);
+    let contentEn = row.content_en || (origLang === "en" ? row.content : null);
+
+    if (targetLang === "en" && !contentEn && row.content) {
+      const tr = await translateReviewText(row.content, origLang, "en");
+      if (tr?.text) {
+        contentEn = tr.text;
+        patch.content_en = tr.text;
+        if (tr.engine !== "identity") usedEngine = tr.engine;
+      }
+    } else if (targetLang === "vi" && !contentVi && row.content) {
+      const tr = await translateReviewText(row.content, origLang, "vi");
+      if (tr?.text) {
+        contentVi = tr.text;
+        patch.content_vi = tr.text;
+        if (tr.engine !== "identity") usedEngine = tr.engine;
+      }
+    }
+
+    let replyVi = row.owner_reply_vi || null;
+    let replyEn = row.owner_reply_en || null;
+    if (row.owner_reply && String(row.owner_reply).trim()) {
+      const repOrigLang = detectReviewLang(row.owner_reply);
+      if (!replyVi && repOrigLang === "vi") {
+        replyVi = String(row.owner_reply).trim();
+        patch.owner_reply_vi = replyVi;
+      }
+      if (!replyEn && repOrigLang === "en") {
+        replyEn = String(row.owner_reply).trim();
+        patch.owner_reply_en = replyEn;
+      }
+      if (targetLang === "en" && !replyEn) {
+        const repTr = await translateReviewText(row.owner_reply, repOrigLang, "en");
+        if (repTr?.text) {
+          replyEn = repTr.text;
+          patch.owner_reply_en = repTr.text;
+          if (repTr.engine !== "identity") usedEngine = repTr.engine;
+        }
+      } else if (targetLang === "vi" && !replyVi) {
+        const repTr = await translateReviewText(row.owner_reply, repOrigLang, "vi");
+        if (repTr?.text) {
+          replyVi = repTr.text;
+          patch.owner_reply_vi = repTr.text;
+          if (repTr.engine !== "identity") usedEngine = repTr.engine;
+        }
+      }
+    }
+
+    translations[row.id] = {
+      lang_orig: origLang,
+      content_vi: contentVi,
+      content_en: contentEn,
+      owner_reply_vi: replyVi,
+      owner_reply_en: replyEn
+    };
+
+    if (Object.keys(patch).length > 0) {
+      dbUpdates.push({ id: row.id, ...patch });
+    }
+  }));
+
+  if (dbUpdates.length > 0) {
+    if (sb.hasServiceKey) {
+      await Promise.all(dbUpdates.map(async (upd) => {
+        const { id, ...fields } = upd;
+        await fetch(`${sb.url}/rest/v1/unified_reviews?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" }),
+          body: JSON.stringify(fields)
+        }).catch(() => {});
+      }));
+    } else {
+      await invokeReviewEdgeBridge(sb, {
+        action: "save-translations",
+        items: dbUpdates
+      }).catch(() => {});
+    }
+  }
+
+  return res.status(200).json({
+    ok: true,
+    engine: usedEngine,
+    persistedCount: dbUpdates.length,
+    translations
+  });
 }
 
 export default async function handler(req, res) {
@@ -90,30 +229,31 @@ export default async function handler(req, res) {
   const queryAction = String(req.query?.action || "").trim().toLowerCase();
 
   try {
-    // --- GET: Comments, Dish Reviews, Combined, or Zero-PII Order Counts ---
+    // --- GET: Unified Reviews OR Order Counts ---
     if (req.method === "GET") {
       if (queryKind === "dish-counts") {
         const counts = await fetchDishOrderCounts(sb);
         return res.status(200).json({ ok: true, counts });
       }
-      if (queryKind === "comment") {
-        const comments = await fetchPublicComments(sb);
-        return res.status(200).json({ ok: true, comments, reviews: comments });
-      }
       if (queryKind === "all") {
-        const [comments, dishReviews, dishOrderCounts] = await Promise.all([
-          fetchPublicComments(sb),
-          fetchPublicDishReviews(sb),
+        const [reviews, dishOrderCounts] = await Promise.all([
+          fetchPublicUnifiedReviews(sb, ""),
           fetchDishOrderCounts(sb)
         ]);
-        return res.status(200).json({ ok: true, comments, dishReviews, dishOrderCounts });
+        return res.status(200).json({
+          ok: true,
+          reviews,
+          comments: reviews,
+          dishReviews: reviews.filter((r) => Array.isArray(r.dish_keys) && r.dish_keys.length > 0),
+          dishOrderCounts
+        });
       }
       const dishKey = sanitizeCleanText(req.query?.dishKey || "", 120);
-      const reviews = await fetchPublicDishReviews(sb, dishKey);
-      return res.status(200).json({ ok: true, reviews });
+      const reviews = await fetchPublicUnifiedReviews(sb, dishKey);
+      return res.status(200).json({ ok: true, reviews, comments: reviews });
     }
 
-    // --- POST: Upload photo (review-photos) OR Submit Comment / Dish Review ---
+    // --- POST: Upload photo, Translate & Cache Reviews, OR Create Unified Review ---
     if (req.method === "POST") {
       const body = parseJsonBody(req);
       const action = queryAction || String(body.action || "").trim().toLowerCase();
@@ -150,7 +290,6 @@ export default async function handler(req, res) {
           });
         }
 
-        // Delegate to privileged Supabase Edge Function (has SUPABASE_SERVICE_ROLE_KEY natively)
         const bridgeRes = await invokeReviewEdgeBridge(sb, {
           action: "upload-photo",
           image: `data:${decoded.mime};base64,${decoded.buffer.toString("base64")}`
@@ -169,25 +308,21 @@ export default async function handler(req, res) {
         });
       }
 
-      // Create Comment or Dish Review
-      const inferredKind = queryKind || String(body.kind || (body.dishKey || body.dish_key ? "dish" : "comment")).trim().toLowerCase();
-      const kind = inferredKind === "comment" ? "comment" : "dish";
+      if (action === "translate_reviews" || action === "translate-reviews") {
+        return handleTranslateReviews(req, res, sb, body);
+      }
 
+      // Create Unified Review (Zero Phone / Zero PII)
       const rating = Math.min(5, Math.max(1, parseInt(body.rating, 10) || 5));
-      const text = sanitizeCleanText(body.text, 600);
+      const text = sanitizeCleanText(body.text ?? body.content, 600);
       if (text.length < 2) {
         return res.status(400).json({ ok: false, error: "Nội dung đánh giá cần ít nhất 2 ký tự." });
       }
 
       const visitorId = sanitizeCleanText(body.visitorId || body.visitor_id || "", 80) || ip;
-      const dishKey = sanitizeCleanText(body.dishKey || body.dish_key || "", 120);
-      const dishName = sanitizeCleanText(body.dishName || body.dish_name || "", 140);
+      const dishKeys = sanitizeDishKeysList(body.dishKeys || body.dish_keys, body.dishKey || body.dish_key || "");
 
-      if (kind === "dish" && !dishKey) {
-        return res.status(400).json({ ok: false, error: "Thiếu mã món ăn (dishKey)." });
-      }
-
-      if (!checkMemoryRateLimit(SUBMIT_RATE_BUCKETS, `sub:${ip}:${kind}:${dishKey || "general"}`, 8, 60000)) {
+      if (!checkMemoryRateLimit(SUBMIT_RATE_BUCKETS, `sub:${ip}`, 8, 60000)) {
         return res.status(429).json({ ok: false, error: "Bạn vừa gửi đánh giá xong, vui lòng đợi một lát trước khi gửi tiếp." });
       }
 
@@ -197,22 +332,34 @@ export default async function handler(req, res) {
       }
       const photos = photoCheck.photos;
 
-      // Preserve empty string "" strictly when customer leaves Name blank — zero generated nicknames
-      const finalName = sanitizeCleanText(body.name, 60);
-      const rawPhone = String(body.phone || body.orderPhone || "").trim();
-      const nowSec = Math.floor(Date.now() / 1000);
+      // Preserve empty string "" strictly when author leaves Name blank — ZERO generated nicknames
+      const authorName = sanitizeCleanText(body.name ?? body.author_name ?? "", 60);
+      const langOrig = detectReviewLang(text);
+      const otherLang = langOrig === "en" ? "vi" : "en";
+
+      let contentVi = langOrig === "vi" ? text : null;
+      let contentEn = langOrig === "en" ? text : null;
+      let translationEngine = "none";
+      try {
+        const trRes = await translateReviewText(text, langOrig, otherLang);
+        if (trRes?.text) {
+          if (otherLang === "en") contentEn = trRes.text;
+          else contentVi = trRes.text;
+          translationEngine = trRes.engine;
+        }
+      } catch {}
 
       if (!sb.hasServiceKey) {
         const bridgeRes = await invokeReviewEdgeBridge(sb, {
           action: "submit-review",
-          kind,
           rating,
           text,
-          name: finalName,
+          name: authorName,
+          dishKeys,
           photos,
-          phone: rawPhone,
-          dishKey,
-          dishName,
+          langOrig,
+          contentVi,
+          contentEn,
           visitorId
         });
         if (!bridgeRes.ok) {
@@ -223,71 +370,75 @@ export default async function handler(req, res) {
           return res.status(bridgeRes.status >= 400 ? bridgeRes.status : 500).json({ ok: false, error: errMsg });
         }
         const d = bridgeRes.data || {};
-        if (kind === "comment") {
-          const comments = Array.isArray(d.comments) ? d.comments.map(sanitizeReviewRowPublic) : await fetchPublicComments(sb);
-          const created = d.review ? sanitizeReviewRowPublic(d.review) : comments[0] || null;
-          return res.status(200).json({ ok: true, kind: "comment", review: created, comments });
-        }
-        const reviews = Array.isArray(d.reviews) ? d.reviews.map(sanitizeReviewRowPublic) : await fetchPublicDishReviews(sb, "");
-        const created = d.review ? sanitizeReviewRowPublic(d.review) : reviews[0] || null;
-        return res.status(200).json({ ok: true, kind: "dish", review: created, reviews });
+        const reviews = Array.isArray(d.reviews)
+          ? d.reviews.map(sanitizeUnifiedReviewRow).filter(Boolean)
+          : await fetchPublicUnifiedReviews(sb, "");
+        const created = sanitizeUnifiedReviewRow(d.review) || reviews[0] || null;
+        return res.status(200).json({
+          ok: true,
+          review: created,
+          reviews,
+          comments: reviews,
+          translationEngine
+        });
       }
 
-      // Direct Service Role execution path
-      const isVerified = await checkPhoneVerifiedBuyer(sb, rawPhone);
-
-      if (kind === "comment") {
-        const payload = {
-          rating,
-          text,
-          name: finalName,
-          ts: nowSec,
-          img: photos[0] || null,
-          photos,
-          is_verified: isVerified
-        };
-
-        const insRes = await fetch(`${sb.url}/rest/v1/comments`, {
-          method: "POST",
-          headers: sbHeaders(sb.serviceKey, { Prefer: "return=representation" }),
-          body: JSON.stringify(payload)
-        });
-        const insData = await insRes.json().catch(() => []);
-        if (!insRes.ok || !Array.isArray(insData) || !insData[0]) {
-          const msg = (insData && insData.message) ? insData.message : "Không thể lưu đánh giá lên hệ thống.";
-          return res.status(500).json({ ok: false, error: msg });
+      // Direct Service Role execution path: check 15s visitor cooldown
+      const nowSec = Math.floor(Date.now() / 1000);
+      const rlRes = await fetch(
+        `${sb.url}/rest/v1/rate_limits?visitor_id=eq.${encodeURIComponent(visitorId)}&select=last_ts&limit=1`,
+        { headers: sbHeaders(sb.serviceKey) }
+      ).catch(() => null);
+      if (rlRes && rlRes.ok) {
+        const rlRows = await rlRes.json().catch(() => []);
+        const lastTs = Number(rlRows?.[0]?.last_ts || 0);
+        if (lastTs > 0 && nowSec - lastTs < 15) {
+          return res.status(429).json({ ok: false, error: "RATE_LIMITED" });
         }
-        const created = sanitizeReviewRowPublic(insData[0]);
-        const comments = await fetchPublicComments(sb);
-        return res.status(200).json({ ok: true, kind: "comment", review: created, comments });
       }
 
       const payload = {
-        dish_key: dishKey,
-        dish_name: dishName || dishKey,
+        author_name: authorName,
         rating,
-        text,
-        name: finalName,
-        ts: nowSec,
+        content: text,
+        lang_orig: langOrig,
+        content_vi: contentVi,
+        content_en: contentEn,
+        dish_keys: dishKeys,
         photos,
-        is_verified: isVerified
+        is_verified: false,
+        has_exact_time: true
       };
-      const insRes = await fetch(`${sb.url}/rest/v1/dish_reviews`, {
+
+      const insRes = await fetch(`${sb.url}/rest/v1/unified_reviews`, {
         method: "POST",
         headers: sbHeaders(sb.serviceKey, { Prefer: "return=representation" }),
         body: JSON.stringify(payload)
       });
       const insData = await insRes.json().catch(() => []);
       if (!insRes.ok || !Array.isArray(insData) || !insData[0]) {
-        const msg = (insData && insData.message) ? insData.message : "Không thể lưu đánh giá món ăn.";
+        const msg = (insData && insData.message) ? insData.message : "Không thể lưu đánh giá lên hệ thống.";
         return res.status(500).json({ ok: false, error: msg });
       }
-      const created = sanitizeReviewRowPublic(insData[0]);
-      const reviews = await fetchPublicDishReviews(sb, "");
-      return res.status(200).json({ ok: true, kind: "dish", review: created, reviews });
+
+      await fetch(`${sb.url}/rest/v1/rate_limits`, {
+        method: "POST",
+        headers: sbHeaders(sb.serviceKey, { Prefer: "resolution=merge-duplicates,return=minimal" }),
+        body: JSON.stringify({ visitor_id: visitorId, last_ts: nowSec })
+      }).catch(() => {});
+
+      const created = sanitizeUnifiedReviewRow(insData[0]);
+      const reviews = await fetchPublicUnifiedReviews(sb, "");
+      return res.status(200).json({
+        ok: true,
+        review: created,
+        reviews,
+        comments: reviews,
+        translationEngine
+      });
     }
 
-    // --- DELETE: Admin Delete Comment or Dish Review + Storage Cleanup ---
+    // --- DELETE: Admin Delete Unified Review + Storage Cleanup ---
     if (req.method === "DELETE") {
       const pin = extractAdminPin(req);
       const auth = await verifyAdminPinServer(pin, req);
@@ -296,45 +447,46 @@ export default async function handler(req, res) {
       }
 
       const body = parseJsonBody(req);
-      const kind = (queryKind || String(body.kind || "dish")).trim().toLowerCase() === "comment" ? "comment" : "dish";
-      const table = kind === "comment" ? "comments" : "dish_reviews";
-      const id = parseInt(req.query?.id || body.id, 10);
-      if (!Number.isFinite(id) || id <= 0) {
+      const id = String(req.query?.id || body.id || "").trim();
+      if (!UUID_RE.test(id)) {
         return res.status(400).json({ ok: false, error: "ID đánh giá không hợp lệ." });
       }
 
       if (sb.hasServiceKey) {
         const getRes = await fetch(
-          `${sb.url}/rest/v1/${table}?id=eq.${id}&select=id,photos${kind === "comment" ? ",img" : ""}&limit=1`,
+          `${sb.url}/rest/v1/unified_reviews?id=eq.${encodeURIComponent(id)}&select=id,photos&limit=1`,
           { headers: sbHeaders(sb.serviceKey) }
         );
         const rows = getRes.ok ? await getRes.json().catch(() => []) : [];
         const target = Array.isArray(rows) ? rows[0] : null;
-        const urls = [];
-        if (Array.isArray(target?.photos)) urls.push(...target.photos);
-        if (target?.img) urls.push(target.img);
+        const urls = Array.isArray(target?.photos) ? target.photos : [];
 
-        const delRes = await fetch(`${sb.url}/rest/v1/${table}?id=eq.${id}`, {
-          method: "PATCH",
-          headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" }),
-          body: JSON.stringify({
-            is_deleted: true,
-            deleted_at: new Date().toISOString(),
-            photos: [],
-            ...(kind === "comment" ? { img: null } : {})
-          })
+        const delRes = await fetch(`${sb.url}/rest/v1/unified_reviews?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" })
         });
         if (!delRes.ok) {
           return res.status(500).json({ ok: false, error: "Không xóa được đánh giá." });
         }
 
         const storageCleanup = await deleteStorageObjectsByUrls(sb, "review-photos", urls);
-        if (kind === "comment") {
-          const comments = await fetchPublicComments(sb);
-          return res.status(200).json({ ok: true, kind, deletedPhotos: storageCleanup.deleted, comments, reviews: comments });
-        }
-        const reviews = await fetchPublicDishReviews(sb, "");
-        return res.status(200).json({ ok: true, kind, deletedPhotos: storageCleanup.deleted, reviews });
+        await fetch(`${sb.url}/rest/v1/audit_logs`, {
+          method: "POST",
+          headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" }),
+          body: JSON.stringify({
+            action: "admin_delete_unified_review",
+            details: { id, deleted_photos: storageCleanup.deleted, time: new Date().toISOString() }
+          })
+        }).catch(() => {});
+
+        const reviews = await fetchPublicUnifiedReviews(sb, "");
+        return res.status(200).json({
+          ok: true,
+          deletedId: id,
+          deletedPhotos: storageCleanup.deleted,
+          reviews,
+          comments: reviews
+        });
       }
 
       if (!pin) {
@@ -344,33 +496,24 @@ export default async function handler(req, res) {
         action: "admin-review-action",
         subAction: "delete",
         pin,
-        kind,
         id
       });
-      if (bridgeDel.ok) {
-        const list = kind === "comment"
-          ? (Array.isArray(bridgeDel.data?.comments) ? bridgeDel.data.comments.map(sanitizeReviewRowPublic) : [])
-          : (Array.isArray(bridgeDel.data?.reviews) ? bridgeDel.data.reviews.map(sanitizeReviewRowPublic) : []);
-        return res.status(200).json(
-          kind === "comment"
-            ? { ok: true, kind, deletedPhotos: bridgeDel.data?.deletedPhotos || 0, comments: list, reviews: list }
-            : { ok: true, kind, deletedPhotos: bridgeDel.data?.deletedPhotos || 0, reviews: list }
-        );
+      if (!bridgeDel.ok) {
+        return res.status(bridgeDel.status >= 400 ? bridgeDel.status : 500).json({
+          ok: false,
+          error: bridgeDel.data?.error || "Không xóa được đánh giá."
+        });
       }
-      const rpcName = kind === "comment" ? "admin_delete_comment" : "admin_delete_dish_review";
-      const rpcRes = await fetch(`${sb.url}/rest/v1/rpc/${rpcName}`, {
-        method: "POST",
-        headers: sbHeaders(sb.key),
-        body: JSON.stringify({ p_pin: pin, p_id: id })
+      const reviews = Array.isArray(bridgeDel.data?.reviews)
+        ? bridgeDel.data.reviews.map(sanitizeUnifiedReviewRow).filter(Boolean)
+        : await fetchPublicUnifiedReviews(sb, "");
+      return res.status(200).json({
+        ok: true,
+        deletedId: id,
+        deletedPhotos: bridgeDel.data?.deletedPhotos || 0,
+        reviews,
+        comments: reviews
       });
-      const rpcData = await rpcRes.json().catch(() => []);
-      if (!rpcRes.ok) {
-        return res.status(400).json({ ok: false, error: rpcData?.message || "Không xóa được đánh giá." });
-      }
-      const list = Array.isArray(rpcData) ? rpcData.map(sanitizeReviewRowPublic) : [];
-      return res.status(200).json(
-        kind === "comment" ? { ok: true, kind, comments: list, reviews: list } : { ok: true, kind, reviews: list }
-      );
     }
 
     return res.status(405).json({ ok: false, error: "Method not allowed" });

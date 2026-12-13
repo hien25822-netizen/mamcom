@@ -1,9 +1,10 @@
-// Shared helpers for Review & Dish Media Uploads, Magic-Bytes validation, Nicknames, and Private Verified-Buyer checks
+// Shared helpers for Unified Review & Dish Media Uploads, Magic-Bytes validation, and Public Sanitization
 import crypto from "node:crypto";
 import { getVietnamNowParts } from "../_shared.js";
 
 export const MAX_REVIEW_PHOTO_BYTES = 512000; // 500 KB (500 * 1024)
 export const MAX_REVIEW_PHOTOS = 3;
+export const MAX_REVIEW_DISH_KEYS = 12;
 
 export async function invokeReviewEdgeBridge(sb, payload) {
   if (!sb || !sb.url || !sb.key) {
@@ -17,6 +18,7 @@ export async function invokeReviewEdgeBridge(sb, payload) {
         apikey: sb.key,
         Authorization: `Bearer ${sb.key}`
       },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify(payload || {})
     });
     const data = await res.json().catch(() => ({}));
@@ -32,6 +34,26 @@ export function sanitizeCleanText(raw, maxLen = 600) {
     .replace(/[\u0001-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .trim()
     .slice(0, maxLen);
+}
+
+export function sanitizeDishKeysList(rawDishKeys, fallbackSingleKey = "") {
+  const input = Array.isArray(rawDishKeys) ? [...rawDishKeys] : [];
+  const fb = sanitizeCleanText(fallbackSingleKey, 120);
+  if (fb && !input.includes(fb)) input.unshift(fb);
+
+  const out = [];
+  const seen = new Set();
+  for (const item of input) {
+    const clean = sanitizeCleanText(item, 120);
+    if (!clean) continue;
+    if (!/^[a-z0-9][a-z0-9_-]*$/i.test(clean)) continue;
+    if (!seen.has(clean)) {
+      seen.add(clean);
+      out.push(clean);
+      if (out.length >= MAX_REVIEW_DISH_KEYS) break;
+    }
+  }
+  return out;
 }
 
 export function detectImageFormat(buf) {
@@ -236,60 +258,44 @@ export function sanitizeReviewPhotoUrls(rawPhotos, sbUrl, legacySingleImg = "") 
   return { ok: true, photos: out };
 }
 
-export function normalizePhoneVN(rawPhone) {
-  let digits = String(rawPhone || "").replace(/\D/g, "");
-  if (!digits) return "";
-  if (digits.startsWith("84") && digits.length >= 10 && digits.length <= 12) {
-    digits = "0" + digits.slice(2);
-  }
-  if (!/^0\d{8,10}$/.test(digits)) return "";
-  return digits;
-}
-
-export async function checkPhoneVerifiedBuyer(sb, rawPhone) {
-  const cleanPhone = normalizePhoneVN(rawPhone);
-  if (!cleanPhone || !sb?.hasServiceKey) return false;
-  try {
-    const res = await fetch(
-      `${sb.url}/rest/v1/orders?select=phone,status&status=in.(confirmed,preparing,prepping,done,completed)&limit=2000`,
-      {
-        headers: {
-          apikey: sb.serviceKey,
-          Authorization: `Bearer ${sb.serviceKey}`,
-          "Content-Type": "application/json"
-        }
-      }
-    );
-    if (!res.ok) return false;
-    const rows = await res.json().catch(() => []);
-    if (!Array.isArray(rows)) return false;
-    return rows.some((r) => normalizePhoneVN(r?.phone) === cleanPhone);
-  } catch {
-    return false;
-  }
-}
-
-export function sanitizeReviewRowPublic(row) {
-  const rawPhotos = Array.isArray(row?.photos)
+export function sanitizeUnifiedReviewRow(row) {
+  if (!row || typeof row !== "object") return null;
+  const rawPhotos = Array.isArray(row.photos)
     ? row.photos.filter((u) => typeof u === "string" && /^https?:\/\//i.test(u.trim())).map((u) => u.trim())
     : [];
-  if (!rawPhotos.length && typeof row?.img === "string" && /^https?:\/\//i.test(row.img.trim())) {
+  if (!rawPhotos.length && typeof row.img === "string" && /^https?:\/\//i.test(row.img.trim())) {
     rawPhotos.push(row.img.trim());
   }
-  const out = {
-    id: row?.id,
-    rating: Math.min(5, Math.max(1, parseInt(row?.rating, 10) || 5)),
-    text: String(row?.text || ""),
-    name: String(row?.name || ""),
-    ts: Number(row?.ts) || 0,
-    img: rawPhotos[0] || null,
+
+  const authorName = String(row.author_name ?? row.name ?? "").trim();
+  const content = String(row.content ?? row.text ?? "").trim();
+  const langOrig = row.lang_orig === "en" ? "en" : "vi";
+  const dishKeys = sanitizeDishKeysList(row.dish_keys, row.dish_key || "");
+  const createdMs = row.created_at ? Date.parse(String(row.created_at).replace(" ", "T")) : NaN;
+  const tsSec = Number.isFinite(Number(row.ts)) && Number(row.ts) > 0
+    ? Number(row.ts)
+    : (Number.isFinite(createdMs) ? Math.floor(createdMs / 1000) : 0);
+
+  return {
+    id: row.id,
+    author_name: authorName,
+    name: authorName,
+    rating: Math.min(5, Math.max(1, parseInt(row.rating, 10) || 5)),
+    content,
+    text: content,
+    lang_orig: langOrig,
+    content_vi: row.content_vi ? String(row.content_vi) : (langOrig === "vi" ? content : null),
+    content_en: row.content_en ? String(row.content_en) : (langOrig === "en" ? content : null),
+    dish_keys: dishKeys,
     photos: rawPhotos.slice(0, MAX_REVIEW_PHOTOS),
-    is_verified: Boolean(row?.is_verified),
-    owner_reply: row?.owner_reply ? String(row.owner_reply) : null,
-    owner_reply_at: row?.owner_reply_at || null,
-    created_at: row?.created_at || null
+    img: rawPhotos[0] || null,
+    is_verified: Boolean(row.is_verified),
+    owner_reply: row.owner_reply ? String(row.owner_reply) : null,
+    owner_reply_vi: row.owner_reply_vi ? String(row.owner_reply_vi) : null,
+    owner_reply_en: row.owner_reply_en ? String(row.owner_reply_en) : null,
+    owner_reply_at: row.owner_reply_at || null,
+    created_at: row.created_at || (tsSec > 0 ? new Date(tsSec * 1000).toISOString() : null),
+    has_exact_time: row.has_exact_time !== false,
+    ts: tsSec
   };
-  if (row?.dish_key !== undefined) out.dish_key = String(row.dish_key || "");
-  if (row?.dish_name !== undefined) out.dish_name = String(row.dish_name || "");
-  return out;
 }

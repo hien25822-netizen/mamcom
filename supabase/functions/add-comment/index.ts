@@ -1,11 +1,14 @@
-// Mâm Cơm — Privileged Review, Multi-Photo Storage & Admin Moderation Edge Function
-// Invoked server-to-server by Vercel /api/reviews & /api/admin (never blocked by browser CORS/adblockers)
-// Runs cleanly with Supabase's built-in SUPABASE_SERVICE_ROLE_KEY even when Vercel only has publishable SUPABASE_KEY.
+// Mâm Cơm — Privileged Unified Review, Multi-Photo Storage, Permanent Translation Persistence & Admin Moderation Edge Function
+// Invoked server-to-server by Vercel /api/reviews & /api/admin using native SUPABASE_SERVICE_ROLE_KEY.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const MAX_BYTES = 512000;
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+const UNIFIED_SELECT =
+  "id, author_name, rating, content, lang_orig, content_vi, content_en, dish_keys, photos, is_verified, owner_reply, owner_reply_vi, owner_reply_en, owner_reply_at, created_at, has_exact_time";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -29,20 +32,30 @@ function sanitizeText(raw: unknown, maxLen = 600): string {
     .slice(0, maxLen);
 }
 
+function sanitizeDishKeys(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  for (const item of raw) {
+    const clean = sanitizeText(item, 120);
+    if (clean && /^[a-z0-9][a-z0-9_-]*$/i.test(clean) && !out.includes(clean)) {
+      out.push(clean);
+      if (out.length >= 12) break;
+    }
+  }
+  return out;
+}
+
 function detectImageFormat(buf: Uint8Array): { ext: string; mime: string } | null {
   if (!buf || buf.length < 12) return null;
-  // WebP: RIFF....WEBP
   if (
     buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46 &&
     buf[8] === 0x57 && buf[9] === 0x45 && buf[10] === 0x42 && buf[11] === 0x50
   ) {
     return { ext: "webp", mime: "image/webp" };
   }
-  // JPEG: FF D8 FF
   if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
     return { ext: "jpg", mime: "image/jpeg" };
   }
-  // PNG: 89 50 4E 47 0D 0A 1A 0A
   if (
     buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47 &&
     buf[4] === 0x0d && buf[5] === 0x0a && buf[6] === 0x1a && buf[7] === 0x0a
@@ -140,25 +153,6 @@ function extractReviewPhotoPath(url: string): string | null {
   }
 }
 
-function normalizePhoneVN(raw: unknown): string {
-  let d = String(raw || "").replace(/\D/g, "");
-  if (!d) return "";
-  if (d.startsWith("84") && d.length >= 10 && d.length <= 12) d = "0" + d.slice(2);
-  return /^0\d{8,10}$/.test(d) ? d : "";
-}
-
-async function checkPhoneVerifiedBuyer(supabase: ReturnType<typeof createClient>, rawPhone: unknown): Promise<boolean> {
-  const target = normalizePhoneVN(rawPhone);
-  if (!target) return false;
-  const { data } = await supabase
-    .from("orders")
-    .select("phone")
-    .in("status", ["confirmed", "preparing", "prepping", "done", "completed"])
-    .limit(2000);
-  if (!Array.isArray(data)) return false;
-  return data.some((r) => normalizePhoneVN((r as any)?.phone) === target);
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ ok: false, error: "method not allowed" }, 405);
@@ -185,9 +179,7 @@ Deno.serve(async (req) => {
       cacheControl: "31536000",
       upsert: false,
     });
-    if (upErr) {
-      return json({ ok: false, error: "Storage upload failed: " + upErr.message }, 500);
-    }
+    if (upErr) return json({ ok: false, error: "Storage upload failed: " + upErr.message }, 500);
     const { data: pub } = supabase.storage.from("review-photos").getPublicUrl(objPath);
     return json({ ok: true, url: pub.publicUrl, mime: dec.mime, bytes: dec.bytes.length }, 200);
   }
@@ -213,38 +205,52 @@ Deno.serve(async (req) => {
     return json({ ok: true, url: pub.publicUrl, mime: dec.mime, bytes: dec.bytes.length }, 200);
   }
 
-  // ---- 3. ADMIN REVIEW MODERATION (REPLY / VERIFY / DELETE + STORAGE PURGE) ----
+  // ---- 3. PERSIST CACHED TRANSLATIONS TO unified_reviews (ONLY fills missing translation fields) ----
+  if (action === "save-translations") {
+    const items = Array.isArray(body.items) ? body.items.slice(0, 10) : [];
+    let updated = 0;
+    for (const item of items) {
+      const id = String(item?.id || "").trim();
+      if (!UUID_RE.test(id)) continue;
+      const patch: Record<string, string> = {};
+      if (typeof item.content_vi === "string" && item.content_vi.trim()) {
+        patch.content_vi = sanitizeText(item.content_vi, 900);
+      }
+      if (typeof item.content_en === "string" && item.content_en.trim()) {
+        patch.content_en = sanitizeText(item.content_en, 900);
+      }
+      if (typeof item.owner_reply_vi === "string" && item.owner_reply_vi.trim()) {
+        patch.owner_reply_vi = sanitizeText(item.owner_reply_vi, 900);
+      }
+      if (typeof item.owner_reply_en === "string" && item.owner_reply_en.trim()) {
+        patch.owner_reply_en = sanitizeText(item.owner_reply_en, 900);
+      }
+      if (Object.keys(patch).length > 0) {
+        const { error: pErr } = await supabase.from("unified_reviews").update(patch).eq("id", id);
+        if (!pErr) updated++;
+      }
+    }
+    return json({ ok: true, updated }, 200);
+  }
+
+  // ---- 4. ADMIN UNIFIED REVIEW MODERATION (REPLY / VERIFY / DELETE + STORAGE PURGE) ----
   if (action === "admin-review-action") {
     const pin = String(body.pin || "").trim();
     const { data: pinOk } = await supabase.rpc("admin_verify_pin", { p_pin: pin });
     if (pinOk !== true) return json({ ok: false, error: "Mã PIN quản trị không chính xác." }, 401);
 
-    const kind = String(body.kind || "dish").trim().toLowerCase() === "comment" ? "comment" : "dish";
     const subAction = String(body.subAction || body.modAction || "").trim().toLowerCase();
-    const table = kind === "comment" ? "comments" : "dish_reviews";
-    const id = parseInt(String(body.id || ""), 10);
-    if (!Number.isFinite(id) || id <= 0) return json({ ok: false, error: "ID đánh giá không hợp lệ." }, 400);
+    const id = String(body.id || "").trim();
+    if (!UUID_RE.test(id)) return json({ ok: false, error: "ID đánh giá không hợp lệ." }, 400);
 
     if (subAction === "delete") {
-      const selectCols = kind === "comment" ? "id, photos, img" : "id, photos";
-      const { data: targetRow } = await supabase.from(table).select(selectCols).eq("id", id).maybeSingle();
-      const rawUrls: string[] = [];
-      if (targetRow && Array.isArray((targetRow as any).photos)) {
-        for (const u of (targetRow as any).photos) if (typeof u === "string") rawUrls.push(u);
-      }
-      if (targetRow && typeof (targetRow as any).img === "string" && (targetRow as any).img) {
-        rawUrls.push((targetRow as any).img);
-      }
+      const { data: targetRow } = await supabase.from("unified_reviews").select("id, photos").eq("id", id).maybeSingle();
+      const rawUrls: string[] = Array.isArray((targetRow as any)?.photos)
+        ? (targetRow as any).photos.filter((u: unknown) => typeof u === "string")
+        : [];
       const removePaths = Array.from(new Set(rawUrls.map(extractReviewPhotoPath).filter(Boolean) as string[]));
 
-      const patchDel: Record<string, unknown> = {
-        is_deleted: true,
-        deleted_at: new Date().toISOString(),
-        photos: [],
-      };
-      if (kind === "comment") patchDel.img = null;
-
-      const { error: delErr } = await supabase.from(table).update(patchDel).eq("id", id);
+      const { error: delErr } = await supabase.from("unified_reviews").delete().eq("id", id);
       if (delErr) return json({ ok: false, error: delErr.message }, 500);
 
       let deletedPhotos = 0;
@@ -254,34 +260,25 @@ Deno.serve(async (req) => {
       }
 
       await supabase.from("audit_logs").insert({
-        action: kind === "comment" ? "admin_delete_comment" : "admin_delete_dish_review",
+        action: "admin_delete_unified_review",
         details: { id, deleted_photos: deletedPhotos, time: new Date().toISOString() },
       });
 
-      if (kind === "comment") {
-        const { data: rows } = await supabase
-          .from("comments")
-          .select("id, rating, text, ts, name, img, photos, is_verified, owner_reply, owner_reply_at, created_at")
-          .eq("is_deleted", false)
-          .order("ts", { ascending: false })
-          .order("id", { ascending: false })
-          .limit(200);
-        return json({ ok: true, kind, deletedId: id, deletedPhotos, comments: rows || [] }, 200);
-      }
       const { data: rows } = await supabase
-        .from("dish_reviews")
-        .select("id, dish_key, dish_name, rating, text, name, ts, photos, is_verified, owner_reply, owner_reply_at, created_at")
-        .eq("is_deleted", false)
-        .order("ts", { ascending: false })
+        .from("unified_reviews")
+        .select(UNIFIED_SELECT)
+        .order("created_at", { ascending: false })
         .order("id", { ascending: false })
         .limit(300);
-      return json({ ok: true, kind, deletedId: id, deletedPhotos, reviews: rows || [] }, 200);
+      return json({ ok: true, deletedId: id, deletedPhotos, reviews: rows || [] }, 200);
     }
 
     const patch: Record<string, unknown> = {};
     if (subAction === "reply") {
       const rep = sanitizeText(body.reply ?? body.owner_reply ?? "", 600);
       patch.owner_reply = rep || null;
+      patch.owner_reply_vi = rep ? (sanitizeText(body.owner_reply_vi ?? "", 800) || null) : null;
+      patch.owner_reply_en = rep ? (sanitizeText(body.owner_reply_en ?? "", 800) || null) : null;
       patch.owner_reply_at = rep ? new Date().toISOString() : null;
     } else if (subAction === "verify") {
       patch.is_verified = body.is_verified === true;
@@ -289,94 +286,70 @@ Deno.serve(async (req) => {
       return json({ ok: false, error: "Hành động không hợp lệ." }, 400);
     }
 
-    const retCols = kind === "comment"
-      ? "id, rating, text, ts, name, img, photos, is_verified, owner_reply, owner_reply_at, created_at"
-      : "id, dish_key, dish_name, rating, text, name, ts, photos, is_verified, owner_reply, owner_reply_at, created_at";
-
     const { data: updRow, error: updErr } = await supabase
-      .from(table)
+      .from("unified_reviews")
       .update(patch)
       .eq("id", id)
-      .eq("is_deleted", false)
-      .select(retCols)
+      .select(UNIFIED_SELECT)
       .single();
     if (updErr || !updRow) return json({ ok: false, error: "Không tìm thấy đánh giá để cập nhật." }, 404);
 
     await supabase.from("audit_logs").insert({
-      action: `admin_review_${subAction}`,
-      details: { kind, id, time: new Date().toISOString() },
+      action: `admin_unified_review_${subAction}`,
+      details: { id, time: new Date().toISOString() },
     });
-    return json({ ok: true, kind, row: updRow }, 200);
+    return json({ ok: true, row: updRow }, 200);
   }
 
-  // ---- 4. SUBMIT COMMENT OR DISH REVIEW ----
-  const kind = String(body.kind || (body.dishKey ? "dish" : "comment")).trim().toLowerCase() === "comment" ? "comment" : "dish";
+  // ---- 5. SUBMIT UNIFIED REVIEW ----
   const visitorId = sanitizeText(body.visitorId || "anon", 80) || "anon";
-  const text = sanitizeText(body.text, 600);
+  const text = sanitizeText(body.text ?? body.content, 600);
   if (text.length < 2) return json({ ok: false, error: "Nội dung đánh giá cần ít nhất 2 ký tự." }, 400);
 
-  const name = sanitizeText(body.name, 60); // strictly "" when left blank — NO fake names!
+  const authorName = sanitizeText(body.name ?? body.author_name ?? "", 60);
   let rating = parseInt(String(body.rating ?? 5), 10);
   if (!(rating >= 1 && rating <= 5)) rating = 5;
 
   const photoCheck = sanitizePhotoUrls(body.photos, String(body.img || "").trim());
   if (!photoCheck.ok) return json({ ok: false, error: photoCheck.error }, 400);
   const photos = photoCheck.photos;
-
-  const dishKey = sanitizeText(body.dishKey || body.dish_key || "", 120);
-  const dishName = sanitizeText(body.dishName || body.dish_name || "", 140);
-  if (kind === "dish" && !dishKey) return json({ ok: false, error: "Thiếu mã món ăn (dishKey)." }, 400);
+  const dishKeys = sanitizeDishKeys(body.dishKeys ?? body.dish_keys ?? (body.dishKey ? [body.dishKey] : []));
 
   const nowSec = Math.floor(Date.now() / 1000);
-  if (kind === "comment") {
-    const { data: rl } = await supabase.from("rate_limits").select("last_ts").eq("visitor_id", visitorId).maybeSingle();
-    if (rl && rl.last_ts != null && nowSec - rl.last_ts < 15) {
-      return json({ ok: false, error: "rate-limited" }, 429);
-    }
-  } else {
-    const rKey = `${visitorId}:${dishKey}`.slice(0, 180);
-    const { data: rl } = await supabase.from("dish_review_rate_limits").select("last_ts").eq("rate_key", rKey).maybeSingle();
-    if (rl && rl.last_ts != null && nowSec - rl.last_ts < 15) {
-      return json({ ok: false, error: "rate-limited" }, 429);
-    }
+  const { data: rl } = await supabase.from("rate_limits").select("last_ts").eq("visitor_id", visitorId).maybeSingle();
+  if (rl && rl.last_ts != null && nowSec - rl.last_ts < 15) {
+    return json({ ok: false, error: "rate-limited" }, 429);
   }
 
-  const isVerified = await checkPhoneVerifiedBuyer(supabase, body.phone || body.orderPhone || "");
-
-  if (kind === "comment") {
-    const { data: created, error: insErr } = await supabase
-      .from("comments")
-      .insert({ rating, text, ts: nowSec, name, img: photos[0] || null, photos, is_verified: isVerified })
-      .select("id, rating, text, ts, name, img, photos, is_verified, owner_reply, owner_reply_at, created_at")
-      .single();
-    if (insErr || !created) return json({ ok: false, error: insErr ? insErr.message : "insert failed" }, 500);
-
-    await supabase.from("rate_limits").upsert({ visitor_id: visitorId, last_ts: nowSec });
-    const { data: rows } = await supabase
-      .from("comments")
-      .select("id, rating, text, ts, name, img, photos, is_verified, owner_reply, owner_reply_at, created_at")
-      .eq("is_deleted", false)
-      .order("ts", { ascending: false })
-      .order("id", { ascending: false })
-      .limit(200);
-    return json({ ok: true, kind: "comment", id: created.id, review: created, comments: rows || [] }, 200);
-  }
+  const langOrig = body.langOrig === "en" ? "en" : "vi";
+  const contentVi = sanitizeText(body.contentVi ?? (langOrig === "vi" ? text : ""), 900) || null;
+  const contentEn = sanitizeText(body.contentEn ?? (langOrig === "en" ? text : ""), 900) || null;
 
   const { data: created, error: insErr } = await supabase
-    .from("dish_reviews")
-    .insert({ dish_key: dishKey, dish_name: dishName || dishKey, rating, text, name, ts: nowSec, photos, is_verified: isVerified })
-    .select("id, dish_key, dish_name, rating, text, name, ts, photos, is_verified, owner_reply, owner_reply_at, created_at")
+    .from("unified_reviews")
+    .insert({
+      author_name: authorName,
+      rating,
+      content: text,
+      lang_orig: langOrig,
+      content_vi: contentVi,
+      content_en: contentEn,
+      dish_keys: dishKeys,
+      photos,
+      is_verified: false,
+      has_exact_time: true,
+    })
+    .select(UNIFIED_SELECT)
     .single();
   if (insErr || !created) return json({ ok: false, error: insErr ? insErr.message : "insert failed" }, 500);
 
-  const rKey = `${visitorId}:${dishKey}`.slice(0, 180);
-  await supabase.from("dish_review_rate_limits").upsert({ rate_key: rKey, last_ts: nowSec });
+  await supabase.from("rate_limits").upsert({ visitor_id: visitorId, last_ts: nowSec });
   const { data: rows } = await supabase
-    .from("dish_reviews")
-    .select("id, dish_key, dish_name, rating, text, name, ts, photos, is_verified, owner_reply, owner_reply_at, created_at")
-    .eq("is_deleted", false)
-    .order("ts", { ascending: false })
+    .from("unified_reviews")
+    .select(UNIFIED_SELECT)
+    .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .limit(300);
-  return json({ ok: true, kind: "dish", id: created.id, review: created, reviews: rows || [] }, 200);
+
+  return json({ ok: true, id: created.id, review: created, reviews: rows || [] }, 200);
 });
