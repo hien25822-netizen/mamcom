@@ -4,7 +4,7 @@ import siteConfigHandler from "./_lib/site-config.js";
 import ordersStatusHandler from "./_lib/orders-status.js";
 import verifyPinHandler from "./_lib/verify-pin.js";
 import changePinHandler from "./_lib/change-pin.js";
-import { handlePrepBom, handlePrepShipCost, handlePrepOrders } from "./_lib/prep-finance.js";
+import { handlePrepBom, handlePrepShipCost, handlePrepOrders, handleSyncSheetsRecipes } from "./_lib/prep-finance.js";
 import { handleAdminReviewAction, handleAdminUploadImage } from "./_lib/reviews-admin.js";
 
 function resolveAction(req) {
@@ -17,6 +17,7 @@ function resolveAction(req) {
   if (urlPath.endsWith("/prep-bom")) return "prep-bom";
   if (urlPath.endsWith("/prep-ship-cost")) return "prep-ship-cost";
   if (urlPath.endsWith("/prep-orders")) return "prep-orders";
+  if (urlPath.endsWith("/sync-sheets-recipes") || urlPath.endsWith("/sync_sheets_recipes")) return "sync_sheets_recipes";
   if (urlPath.endsWith("/verify-pin")) return "verify-pin";
   if (urlPath.endsWith("/change-pin")) return "change-pin";
   if (urlPath.endsWith("/review-action")) return "review-action";
@@ -32,6 +33,7 @@ export default async function handler(req, res) {
   if (action === "prep-bom") return handlePrepBom(req, res);
   if (action === "prep-ship-cost") return handlePrepShipCost(req, res);
   if (action === "prep-orders") return handlePrepOrders(req, res);
+  if (action === "sync_sheets_recipes" || action === "sync-sheets-recipes") return handleSyncSheetsRecipes(req, res);
   if (action === "verify-pin") return verifyPinHandler(req, res);
   if (action === "change-pin") return changePinHandler(req, res);
   if (action === "review-action") return handleAdminReviewAction(req, res);

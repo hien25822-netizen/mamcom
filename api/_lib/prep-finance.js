@@ -65,8 +65,26 @@ function normalizeBomPayload(raw) {
     }
   }
 
+  let appsScriptUrl = "";
+  if (typeof src.appsScriptUrl === "string") {
+    const su = src.appsScriptUrl.trim().slice(0, 500);
+    if (/^https:\/\/script\.google\.com\/macros\//i.test(su)) {
+      appsScriptUrl = su;
+    }
+  }
+
+  const sheetsSnapshot = (src.sheetsSnapshot && typeof src.sheetsSnapshot === "object" && !Array.isArray(src.sheetsSnapshot))
+    ? {
+        updatedAt: String(src.sheetsSnapshot.updatedAt || "").slice(0, 40),
+        recipes: Array.isArray(src.sheetsSnapshot.recipes) ? src.sheetsSnapshot.recipes.slice(0, 40) : [],
+        catalog: (src.sheetsSnapshot.catalog && typeof src.sheetsSnapshot.catalog === "object") ? src.sheetsSnapshot.catalog : {},
+        dailyTracking: (src.sheetsSnapshot.dailyTracking && typeof src.sheetsSnapshot.dailyTracking === "object") ? src.sheetsSnapshot.dailyTracking : {},
+        dataCoverage: (src.sheetsSnapshot.dataCoverage && typeof src.sheetsSnapshot.dataCoverage === "object") ? src.sheetsSnapshot.dataCoverage : null
+      }
+    : null;
+
   return {
-    version: 1,
+    version: 2,
     dishes,
     fixedCosts: {
       packagingPerServing: Math.round(sanitizeNumber(fc.packagingPerServing, 0, 500000, 5000)),
@@ -78,6 +96,8 @@ function normalizeBomPayload(raw) {
       zone2: Math.round(sanitizeNumber(asc.zone2, 0, 500000, 55000))
     },
     googleSheetsUrl,
+    appsScriptUrl,
+    sheetsSnapshot,
     checkedMarket,
     updatedAt: new Date().toISOString()
   };
@@ -281,5 +301,108 @@ export async function handlePrepOrders(req, res) {
     return res.status(500).json({ ok: false, error: "Không tải được danh sách đơn hàng" });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err?.message || "Server error" });
+  }
+}
+
+export async function handleSyncSheetsRecipes(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Admin-Pin, X-Admin-Token");
+  res.setHeader("Cache-Control", "no-store");
+
+  if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method !== "GET" && req.method !== "POST") {
+    return res.status(405).json({ ok: false, error: "Method not allowed" });
+  }
+
+  const pin = extractAdminPin(req);
+  const auth = await verifyAdminPinServer(pin, req);
+  if (!auth.ok) {
+    return res.status(auth.status || 401).json({ ok: false, error: auth.error });
+  }
+
+  const sb = getSupabaseConfig();
+  const body = parseJsonBody(req);
+  const webhookSecret = String(process.env.GOOGLE_SHEETS_WEBHOOK_SECRET || "").trim();
+
+  // Load current bom_v1 first so we can preserve fields & fall back to saved appsScriptUrl if env missing
+  let existingBom = {};
+  try {
+    if (sb.hasServiceKey) {
+      const r = await fetch(`${sb.url}/rest/v1/prep_finance?select=value&key=eq.bom_v1&limit=1`, { headers: sbHeaders(sb.serviceKey) });
+      const rows = r.ok ? await r.json().catch(() => []) : [];
+      if (Array.isArray(rows) && rows[0]?.value) existingBom = rows[0].value;
+    } else if (pin) {
+      const rpcRes = await fetch(`${sb.url}/rest/v1/rpc/admin_get_prep_finance`, {
+        method: "POST", headers: sbHeaders(sb.key), body: JSON.stringify({ p_pin: pin, p_key: "bom_v1" })
+      });
+      const data = rpcRes.ok ? await rpcRes.json().catch(() => null) : null;
+      if (data && typeof data === "object") existingBom = data;
+    }
+  } catch {}
+
+  const envUrl = String(process.env.GOOGLE_SHEETS_WEBHOOK_URL || "").trim();
+  const clientUrl = typeof body.scriptUrl === "string" ? body.scriptUrl.trim() : "";
+  const candidateUrl = envUrl || clientUrl || String(existingBom.appsScriptUrl || "").trim();
+
+  if (!candidateUrl || !/^https:\/\/script\.google\.com\/macros\//i.test(candidateUrl)) {
+    return res.status(200).json({
+      ok: false,
+      configured: false,
+      error: "Chưa cấu hình GOOGLE_SHEETS_WEBHOOK_URL trên Vercel. Vẫn dùng dữ liệu 6 công thức & hóa đơn thật mặc định."
+    });
+  }
+  if (!webhookSecret) {
+    return res.status(200).json({
+      ok: false,
+      configured: false,
+      error: "Chưa cấu hình GOOGLE_SHEETS_WEBHOOK_SECRET trên Vercel."
+    });
+  }
+
+  try {
+    const syncUrl = new URL(candidateUrl);
+    syncUrl.searchParams.set("secret", webhookSecret);
+    const resp = await fetch(syncUrl.toString(), {
+      method: "GET",
+      redirect: "follow",
+      signal: AbortSignal.timeout(9000)
+    });
+    if (!resp.ok) {
+      return res.status(502).json({ ok: false, error: `Apps Script trả HTTP ${resp.status}` });
+    }
+    const remoteJson = await resp.json().catch(() => null);
+    if (!remoteJson || remoteJson.ok === false) {
+      return res.status(400).json({ ok: false, error: remoteJson?.error || "Sai WEBHOOK_SECRET hoặc Apps Script chưa cập nhật doGet()" });
+    }
+
+    const nextBom = normalizeBomPayload(Object.assign({}, existingBom, {
+      appsScriptUrl: candidateUrl,
+      sheetsSnapshot: {
+        updatedAt: remoteJson.updatedAt || new Date().toISOString(),
+        recipes: Array.isArray(remoteJson.recipes) ? remoteJson.recipes : [],
+        catalog: (remoteJson.catalog && typeof remoteJson.catalog === "object") ? remoteJson.catalog : {},
+        dailyTracking: (remoteJson.dailyTracking && typeof remoteJson.dailyTracking === "object") ? remoteJson.dailyTracking : {},
+        dataCoverage: remoteJson.dataCoverage || null
+      }
+    }));
+
+    if (sb.hasServiceKey) {
+      await fetch(`${sb.url}/rest/v1/prep_finance?on_conflict=key`, {
+        method: "POST",
+        headers: sbHeaders(sb.serviceKey, { Prefer: "resolution=merge-duplicates,return=minimal" }),
+        body: JSON.stringify({ key: "bom_v1", value: nextBom, updated_at: new Date().toISOString() })
+      }).catch(() => {});
+    } else if (pin) {
+      await fetch(`${sb.url}/rest/v1/rpc/admin_save_prep_finance`, {
+        method: "POST",
+        headers: sbHeaders(sb.key),
+        body: JSON.stringify({ p_pin: pin, p_key: "bom_v1", p_value: nextBom })
+      }).catch(() => {});
+    }
+
+    return res.status(200).json({ ok: true, configured: true, snapshot: nextBom.sheetsSnapshot, bom: nextBom });
+  } catch (err) {
+    return res.status(502).json({ ok: false, error: err?.message || "Không kết nối được Apps Script" });
   }
 }

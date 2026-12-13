@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>MÂM CƠM · Bếp Sơ Chế &amp; Đóng Đơn</title>
+  <title>MÂM CƠM · Bếp Vận Hành (Gia vị · Chợ · Sơ chế · Đóng đơn)</title>
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -39,11 +39,7 @@
       --trust-green: #15803D;
     }
 
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
       background-color: var(--bg-page);
       color: var(--ink-primary);
@@ -52,31 +48,26 @@
       margin: 0;
       padding-bottom: 48px;
     }
-
-    input, select, textarea {
-      font-size: 16px;
-    }
+    input, select, textarea { font-size: 16px; }
 
     .touch-tap {
       min-height: 44px;
       touch-action: manipulation;
       transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
     }
-    .touch-tap:active {
-      transform: scale(0.97);
-    }
+    .touch-tap:active { transform: scale(0.97); }
 
     .prep-check-box {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
       border: 2px solid #D6CCC2;
       background: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #FFFFFF;
       transition: all 0.15s ease;
@@ -90,7 +81,7 @@
       border: 1px solid #EAE0D5;
       border-radius: 22px;
       padding: 0;
-      width: min(94vw, 760px);
+      width: min(92vw, 460px);
       max-height: 90vh;
       background: #FFFFFF;
       color: #1F1A17;
@@ -98,42 +89,26 @@
       margin: auto;
       overflow: hidden;
     }
-    dialog.prep-dialog.is-sm {
-      width: min(92vw, 440px);
-    }
     dialog.prep-dialog::backdrop {
       background: rgba(31, 26, 23, 0.62);
       backdrop-filter: blur(4px);
     }
-    .prep-dialog-scroll {
-      max-height: calc(90vh - 68px);
-      overflow-y: auto;
-    }
-
-    .hidden-panel {
-      display: none !important;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .prep-dialog-scroll { max-height: calc(90vh - 68px); overflow-y: auto; }
+    .hidden-panel { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen bg-[#FAF6F0] text-[#1F1A17] antialiased">
 
   <!-- ============================================================ -->
-  <!-- ĐÚNG 2 THANH ĐIỀU HƯỚNG DUY NHẤT: BAR 1 (ĐỈNH) + BAR 2 (3 TAB) -->
+  <!-- TOP HEADER + 4 TAB QUY TRÌNH BẾP                             -->
   <!-- ============================================================ -->
   <header class="sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#EAE0D5]">
-    <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-2.5 space-y-2.5">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-2.5 space-y-2">
 
-      <!-- BAR 1: TOP BAR (Logo + Ngày 1 chạm + 3 nút gọn) -->
+      <!-- ROW 1: Logo · Chọn ngày duy nhất · Mở Sheets · Đồng bộ · Khóa -->
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <!-- Trái: Brand -->
         <a href="/" class="inline-flex items-center gap-2 shrink-0" title="Về trang chủ Mâm Cơm">
           <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" style="border-radius:0;display:block;flex-shrink:0;">
             <rect width="36" height="36" fill="#0B0A0A"/>
@@ -143,8 +118,8 @@
           <span class="font-extrabold text-sm sm:text-[15px] tracking-tight text-[#1F1A17] whitespace-nowrap">MÂM CƠM · BẾP</span>
         </a>
 
-        <!-- Giữa: Chọn ngày 1 chạm (duy nhất 1 bộ lọc ngày) -->
-        <div class="relative flex items-center gap-1.5 order-3 sm:order-2 w-full sm:w-auto justify-start sm:justify-center overflow-x-auto no-scrollbar" id="dateBar">
+        <!-- Bộ chọn ngày duy nhất -->
+        <div class="relative flex items-center gap-1.5 order-3 sm:order-2 w-full sm:w-auto overflow-x-auto no-scrollbar" id="dateBar">
           <button type="button" id="btnDateMode-today" onclick="setDateFilterMode('today')"
             class="touch-tap px-3 py-1.5 rounded-xl text-xs font-bold border bg-white text-[#5C534E] border-[#EAE0D5] whitespace-nowrap">
             Hôm nay (<span id="countDateToday">0</span>)
@@ -161,24 +136,24 @@
           </button>
         </div>
 
-        <!-- Phải: 3 nút gọn (Sheets · Định lượng · Khóa) -->
+        <!-- Nút tiện ích: Mở Sheets · Đồng bộ · Khóa -->
         <div class="flex items-center gap-1.5 shrink-0 order-2 sm:order-3">
           <button type="button" id="btnOpenSheets" onclick="handleOpenSheetsClick()"
-            class="touch-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#EAE0D5] hover:border-[#261F1B] text-xs font-bold text-[#15803D] inline-flex items-center gap-1 whitespace-nowrap">
-            <span>📊</span><span class="hidden xs:inline sm:inline">Sheets</span>
+            class="touch-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#EAE0D5] hover:border-[#15803D] text-xs font-bold text-[#15803D] inline-flex items-center gap-1 whitespace-nowrap">
+            <span>📊</span><span class="hidden sm:inline">Mở Sheets</span><span class="sm:hidden">Sheets</span>
           </button>
-          <button type="button" id="btnOpenBomModal" onclick="openBomSettingsModal()"
+          <button type="button" id="btnSyncSheets" onclick="syncSheetsRecipesNow()"
             class="touch-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#EAE0D5] hover:border-[#261F1B] text-xs font-bold text-[#1F1A17] inline-flex items-center gap-1 whitespace-nowrap">
-            <span>⚙️</span><span class="hidden sm:inline">Định lượng</span>
+            <span>🔄</span><span class="hidden sm:inline">Đồng bộ Sheets</span><span class="sm:hidden">Đồng bộ</span>
           </button>
           <button type="button" id="btnLockPrep" onclick="lockPrepGate('Đã khóa màn hình bếp.')"
             class="touch-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#EAE0D5] hover:border-[#D9261C] text-xs font-bold text-[#5C534E] hover:text-[#D9261C] inline-flex items-center gap-1 whitespace-nowrap" title="Khóa Bếp">
-            <span>🔒</span><span class="hidden sm:inline">Khóa</span>
+            <span>🔒</span>
           </button>
         </div>
       </div>
 
-      <!-- Popover Chọn ngày / Ngày sắp tới -->
+      <!-- Popover Chọn ngày -->
       <div id="datePickerPopover" class="hidden-panel bg-white border border-[#EAE0D5] rounded-2xl shadow-lg p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <label for="orderDateInput" class="text-xs font-bold text-[#5C534E]">Chọn ngày giao cụ thể:</label>
@@ -188,209 +163,154 @@
         <div class="pt-2 border-t border-[#F1EAE2] flex items-center justify-between gap-2">
           <button type="button" id="btnDateMode-upcoming" onclick="setDateFilterMode('upcoming')"
             class="touch-tap px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FAF6F0] border border-[#DDD2C6] text-[#1F1A17] hover:border-[#261F1B]">
-            Xem tất cả đơn sắp tới (<span id="countDateUpcoming">0</span>)
+            Tất cả đơn sắp tới (<span id="countDateUpcoming">0</span>)
           </button>
           <button type="button" onclick="closeDatePickerPopover()" class="text-xs font-bold text-[#827872] px-2 py-1">Đóng</button>
         </div>
       </div>
 
-      <!-- BAR 2: 3 TAB CHÍNH TO, RÕ, DỄ BẤM 1 TAY -->
-      <nav aria-label="Quy trình bếp" class="grid grid-cols-3 gap-1.5 bg-[#EFE7DC] p-1 rounded-2xl border border-[#E5DBCF]">
+      <!-- BANNER 1 DÒNG: NGÀY · SỐ ĐƠN · THU · COGS THẬT · ĐỘ PHỦ GIÁ THẬT -->
+      <div id="opsSummaryBanner" class="px-3 py-2 rounded-xl bg-white border border-[#EAE0D5] text-xs font-semibold text-[#5C534E] flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span>Đang tải số liệu thật...</span>
+      </div>
+
+      <!-- ROW 2: 4 TAB VẬN HÀNH BẾP THỰC TẾ -->
+      <nav aria-label="Quy trình vận hành bếp" class="grid grid-cols-4 gap-1 bg-[#EFE7DC] p-1 rounded-2xl border border-[#E5DBCF]">
+        <button type="button" id="tabBtn-evening" onclick="switchTab('evening')"
+          class="touch-tap rounded-xl px-1.5 py-2 text-[11.5px] sm:text-[13px] font-bold text-center flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 bg-[#261F1B] text-white shadow-sm">
+          <span>1. 🌙</span><span>Gia vị (Tối)</span>
+        </button>
         <button type="button" id="tabBtn-market" onclick="switchTab('market')"
-          class="touch-tap rounded-xl px-2 py-2.5 text-[13px] sm:text-sm font-extrabold text-center flex items-center justify-center gap-1 bg-[#261F1B] text-white shadow-sm">
-          <span>1.</span><span>🛒</span><span>Đi chợ</span>
+          class="touch-tap rounded-xl px-1.5 py-2 text-[11.5px] sm:text-[13px] font-bold text-center flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 text-[#5C534E] hover:text-[#1F1A17]">
+          <span>2. 🛒</span><span>Đi chợ (Sáng)</span>
         </button>
         <button type="button" id="tabBtn-prep" onclick="switchTab('prep')"
-          class="touch-tap rounded-xl px-2 py-2.5 text-[13px] sm:text-sm font-bold text-center flex items-center justify-center gap-1 text-[#5C534E] hover:text-[#1F1A17]">
-          <span>2.</span><span>🔪</span><span>Sơ chế</span>
+          class="touch-tap rounded-xl px-1.5 py-2 text-[11.5px] sm:text-[13px] font-bold text-center flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 text-[#5C534E] hover:text-[#1F1A17]">
+          <span>3. 🔪</span><span>Sơ chế &amp; Túi</span>
         </button>
         <button type="button" id="tabBtn-pack" onclick="switchTab('pack')"
-          class="touch-tap rounded-xl px-2 py-2.5 text-[13px] sm:text-sm font-bold text-center flex items-center justify-center gap-1 text-[#5C534E] hover:text-[#1F1A17]">
-          <span>3.</span><span>📦</span><span>Đóng</span>
-          <span id="packTabProgress" class="text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-black/10">0/0</span>
+          class="touch-tap rounded-xl px-1.5 py-2 text-[11.5px] sm:text-[13px] font-bold text-center flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 text-[#5C534E] hover:text-[#1F1A17]">
+          <span>4. 📦</span><span>Đóng (<span id="packTabProgress">0/0</span>)</span>
         </button>
       </nav>
     </div>
   </header>
 
   <!-- ============================================================ -->
-  <!-- NỘI DUNG CHÍNH (3 MÀN HÌNH TỐI GIẢN) -->
+  <!-- NỘI DUNG 4 TAB CHÍNH                                         -->
   <!-- ============================================================ -->
-  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-3.5 space-y-4">
 
-    <!-- TAB 1: ĐI CHỢ -->
-    <section id="panel-market" class="space-y-4">
+    <!-- TAB 1: GIA VỊ (TỐI) -->
+    <section id="panel-evening" class="space-y-3.5">
+      <div class="bg-white rounded-2xl border border-[#EAE0D5] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wide text-[#827872]">Tối nay đóng gói gia vị (1 thìa = 5ml)</div>
+          <div class="text-sm sm:text-base font-extrabold text-[#1F1A17]" id="eveningSummaryText">0 gói</div>
+        </div>
+        <div id="eveningBagTotals" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+      <div id="eveningPacketsContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: ĐI CHỢ (SÁNG) -->
+    <section id="panel-market" class="space-y-3.5 hidden-panel">
       <div class="bg-white rounded-2xl border border-[#EAE0D5] px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
         <div class="min-w-0">
-          <div class="text-xs font-bold uppercase tracking-wide text-[#827872]" id="marketDayBadge">Ngày hôm nay</div>
-          <div class="text-sm sm:text-base font-extrabold text-[#1F1A17]" id="marketDaySummary">0 đơn · 0 suất</div>
+          <div class="text-xs font-bold uppercase tracking-wide text-[#827872]" id="marketDayBadge">Đi chợ sáng</div>
+          <div class="text-sm sm:text-base font-extrabold text-[#1F1A17]" id="marketDaySummary">0 nguyên liệu</div>
+          <div class="text-xs text-[#5C534E] mt-0.5" id="marketRealCostNote"></div>
         </div>
         <button type="button" id="btnCopyMarket" onclick="copyDailyMarketList()"
           class="touch-tap px-3.5 py-2 rounded-xl bg-[#261F1B] hover:bg-[#3A302A] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-sm">
           <span>📋</span><span>Copy danh sách đi chợ</span>
         </button>
       </div>
-
       <div id="marketGroupsContainer" class="space-y-4"></div>
     </section>
 
-    <!-- TAB 2: SƠ CHẾ -->
+    <!-- TAB 3: SƠ CHẾ & CHIA TÚI -->
     <section id="panel-prep" class="space-y-4 hidden-panel">
-      <div class="bg-white rounded-2xl border border-[#EAE0D5] px-4 py-3 shadow-sm flex items-center justify-between gap-2">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wide text-[#827872]" id="prepDayBadge">Sơ chế theo món</div>
-          <div class="text-sm sm:text-base font-extrabold text-[#1F1A17]" id="prepDaySummary">0 món cần làm</div>
-        </div>
-        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF5F5] text-[#D9261C] border border-[#FECACA]">
-          Chú ý phần 200g THỊT
-        </span>
+      <!-- Trạm 1 -> Trạm 2 -->
+      <div class="space-y-2">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#15803D] px-1">Trạm 1 · Rau củ &amp; Gia vị tươi (rửa · nhặt · cân trước)</h2>
+        <div id="stationProduceContainer" class="bg-white rounded-2xl border border-[#EAE0D5] shadow-sm divide-y divide-[#F1EAE2] overflow-hidden"></div>
       </div>
 
-      <!-- Khối A: Chia từng món -->
-      <div class="space-y-2.5">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#5C534E] px-1">Khối A · Chia nguyên liệu theo món</h2>
-        <div id="prepDishesContainer" class="space-y-3"></div>
+      <div class="space-y-2">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#D9261C] px-1">Trạm 2 · Thịt &amp; Trứng (cân · lọc · chia túi riêng)</h2>
+        <div id="stationMeatContainer" class="bg-white rounded-2xl border border-[#EAE0D5] shadow-sm divide-y divide-[#F1EAE2] overflow-hidden"></div>
       </div>
 
-      <!-- Khối B: Sốt cần pha -->
+      <!-- Bảng chia túi từng món theo 6 sheet riêng (150g vs 200g THỊT) -->
       <div class="space-y-2.5 pt-1">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#5C534E] px-1">Khối B · Sốt cần pha trong ngày</h2>
-        <div id="prepSaucesContainer" class="space-y-2.5"></div>
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#5C534E]">Chia túi từng món (theo 6 sheet riêng)</h2>
+          <span class="text-[11px] font-bold text-[#D9261C]">Tách riêng 150g &amp; 200g THỊT</span>
+        </div>
+        <div id="prepDishBagsContainer" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- TAB 3: ĐÓNG ĐƠN -->
+    <!-- TAB 4: ĐÓNG ĐƠN (THEO GIỜ & TUYẾN) -->
     <section id="panel-pack" class="space-y-3.5 hidden-panel">
       <div class="bg-white rounded-2xl border border-[#EAE0D5] px-4 py-3 shadow-sm space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div class="text-sm sm:text-base font-extrabold text-[#1F1A17]" id="packProgressLabel">Đã đóng xong: 0 / 0 đơn</div>
-          <span class="text-xs font-bold text-[#827872]" id="packDayBadge">Sắp xếp sớm → muộn</span>
+          <span class="text-xs font-bold text-[#827872]" id="packDayBadge">Sắp xếp theo giờ &amp; tuyến</span>
         </div>
         <div class="w-full h-2.5 bg-[#EFE7DC] rounded-full overflow-hidden">
           <div id="packProgressBarFill" class="h-full bg-[#15803D] transition-all duration-300" style="width: 0%;"></div>
         </div>
       </div>
-
       <div id="packOrdersContainer" class="space-y-3"></div>
     </section>
 
   </main>
 
   <!-- ============================================================ -->
-  <!-- PIN AUTH GATE (GIỮ NGUYÊN CƠ CHẾ BẢO MẬT ADMIN PIN) -->
+  <!-- PIN AUTH GATE (CHỈ CHỦ CÓ PIN MỚI ĐƯỢC VÀO BẾP)              -->
   <!-- ============================================================ -->
   <div id="prepPinGate" class="fixed inset-0 z-[99999] items-center justify-center p-4 bg-[#1F1A17]/80 backdrop-blur-md transition-all duration-300" style="display: none; z-index: 99999; pointer-events: none;">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-[#EAE0D5]">
-      <div class="w-16 h-16 bg-[#0B0A0A] text-[#FFFF55] border-2 border-[#D9261C] flex items-center justify-center mx-auto mb-4 text-xl font-black shadow-sm" style="border-radius:0;">
-        MC
-      </div>
-      <h3 class="text-xl font-extrabold text-[#1F1A17] mb-1">Mâm Cơm · Bếp Sơ Chế</h3>
-      <p class="text-xs text-[#5C534E] mb-5">Nhập mã PIN Quản trị để mở lịch Đi chợ, Sơ chế và Đóng đơn hàng ngày.</p>
+      <div class="w-16 h-16 bg-[#0B0A0A] text-[#FFFF55] border-2 border-[#D9261C] flex items-center justify-center mx-auto mb-4 text-xl font-black shadow-sm" style="border-radius:0;">MC</div>
+      <h3 class="text-xl font-extrabold text-[#1F1A17] mb-1">Mâm Cơm · Bếp Vận Hành</h3>
+      <p class="text-xs text-[#5C534E] mb-5">Nhập mã PIN Quản trị để mở quy trình Gia vị, Đi chợ, Sơ chế &amp; Đóng đơn.</p>
 
       <form id="prepPinForm" onsubmit="event.preventDefault(); verifyPrepPin();" class="space-y-3">
         <input type="password" id="prepPinInput" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off"
           class="w-full text-center text-3xl tracking-widest font-mono font-bold py-3 px-4 rounded-2xl border-2 border-[#EAE0D5] focus:border-[#D9261C] focus:outline-none">
         <p id="prepPinError" class="text-xs text-[#D9261C] font-semibold min-h-[18px]"></p>
-
         <button type="submit" id="btnSubmitPrepPin" class="touch-tap w-full py-3 px-4 rounded-2xl bg-[#D9261C] hover:bg-[#B91C1C] text-white font-bold text-sm shadow-lg cursor-pointer">
           Mở khóa Bếp
         </button>
-
-        <a href="/" class="block text-xs font-semibold text-[#827872] hover:text-[#1F1A17] pt-1">
-          ← Quay lại trang chủ Mâm Cơm
-        </a>
+        <a href="/" class="block text-xs font-semibold text-[#827872] hover:text-[#1F1A17] pt-1">← Quay lại trang chủ Mâm Cơm</a>
       </form>
     </div>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- MODAL 1: ⚙️ ĐỊNH LƯỢNG (BOM & CÔNG THỨC & LINK SHEETS) -->
-  <!-- ============================================================ -->
-  <dialog id="bomSettingsModal" class="prep-dialog" aria-labelledby="bomModalTitle">
-    <div class="px-4 sm:px-5 py-3.5 bg-[#FAF6F0] border-b border-[#EAE0D5] flex items-center justify-between gap-2">
-      <div>
-        <h2 id="bomModalTitle" class="text-base sm:text-lg font-extrabold text-[#1F1A17]">⚙️ Định lượng BOM &amp; Cài đặt</h2>
-        <p class="text-xs text-[#5C534E]">Chỉnh định lượng từng món, hao hụt (Yield %) và liên kết Google Sheets.</p>
-      </div>
-      <button type="button" onclick="closeModalById('bomSettingsModal')" class="touch-tap w-10 h-10 rounded-full bg-white border border-[#EAE0D5] font-bold text-[#5C534E]">✕</button>
-    </div>
-
-    <div class="prep-dialog-scroll p-4 sm:p-5 space-y-5">
-      <!-- Google Sheets Link -->
-      <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D5] space-y-2">
-        <label for="modalSheetsUrlInp" class="block text-xs font-extrabold text-[#1F1A17] uppercase">📊 Link Google Sheets Sổ Tài Chính</label>
-        <div class="flex flex-wrap gap-2">
-          <input type="url" id="modalSheetsUrlInp" placeholder="https://docs.google.com/spreadsheets/d/..."
-            class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-[#DDD2C6] bg-white text-sm" />
-          <button type="button" onclick="saveGoogleSheetsUrlFromInput('modalSheetsUrlInp')"
-            class="touch-tap px-4 py-2 rounded-xl bg-[#15803D] text-white font-bold text-xs sm:text-sm">Lưu link</button>
-        </div>
-      </div>
-
-      <!-- Chi phí cố định BOM -->
-      <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D5] space-y-2">
-        <div class="text-xs font-extrabold text-[#1F1A17] uppercase">Chi phí đóng gói mặc định (dùng tính giá vốn trong BOM)</div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div>
-            <label for="bomPackagingPerServing" class="block text-[11px] font-bold text-[#5C534E] mb-1">Hộp/Tem/Găng tay (đ/suất)</label>
-            <input type="number" id="bomPackagingPerServing" min="0" step="500" onchange="onBomFixedCostChange()"
-              class="w-full px-3 py-1.5 rounded-xl border border-[#DDD2C6] bg-white font-mono text-sm font-bold" />
-          </div>
-          <div>
-            <label for="bomBagPerTrip" class="block text-[11px] font-bold text-[#5C534E] mb-1">Túi giữ nhiệt + đá (đ/chuyến)</label>
-            <input type="number" id="bomBagPerTrip" min="0" step="500" onchange="onBomFixedCostChange()"
-              class="w-full px-3 py-1.5 rounded-xl border border-[#DDD2C6] bg-white font-mono text-sm font-bold" />
-          </div>
-          <div>
-            <label for="bomLaborPerServing" class="block text-[11px] font-bold text-[#5C534E] mb-1">Nhân công sơ chế (đ/suất)</label>
-            <input type="number" id="bomLaborPerServing" min="0" step="500" onchange="onBomFixedCostChange()"
-              class="w-full px-3 py-1.5 rounded-xl border border-[#DDD2C6] bg-white font-mono text-sm font-bold" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Nút Lưu BOM -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="bomSaveStatus" class="text-xs font-bold min-h-[18px]"></div>
-        <button type="button" id="btnSaveBomConfig" onclick="saveBomConfigToServer()"
-          class="touch-tap px-4 py-2.5 rounded-xl bg-[#D9261C] hover:bg-[#B91C1C] text-white font-bold text-xs sm:text-sm shadow-sm">
-          💾 Lưu BOM lên Supabase
-        </button>
-      </div>
-
-      <!-- Danh sách BOM từng món -->
-      <div id="bomDishesContainer" class="space-y-3.5"></div>
-    </div>
-  </dialog>
-
-  <!-- ============================================================ -->
-  <!-- MODAL 2: 📊 GOOGLE SHEETS (KHI CHƯA GẮN LINK) -->
-  <!-- ============================================================ -->
-  <dialog id="sheetsUrlModal" class="prep-dialog is-sm" aria-labelledby="sheetsModalTitle">
+  <!-- MODAL GẮN LINK GOOGLE SHEETS / APPS SCRIPT (GỌN NHẸ) -->
+  <dialog id="sheetsUrlModal" class="prep-dialog" aria-labelledby="sheetsModalTitle">
     <div class="px-4 py-3.5 bg-[#FAF6F0] border-b border-[#EAE0D5] flex items-center justify-between">
-      <h2 id="sheetsModalTitle" class="text-base font-extrabold text-[#1F1A17]">📊 Gắn link Google Sheets Tài chính</h2>
+      <h2 id="sheetsModalTitle" class="text-base font-extrabold text-[#1F1A17]">📊 Kết nối Google Sheets &amp; Apps Script</h2>
       <button type="button" onclick="closeModalById('sheetsUrlModal')" class="w-9 h-9 rounded-full bg-white border border-[#EAE0D5] font-bold text-[#5C534E]">✕</button>
     </div>
     <div class="p-4 space-y-3">
-      <p class="text-xs text-[#5C534E]">Dán link bảng tính Google Sheets (tab <b>Don_Hang</b> &amp; <b>P&amp;L</b>). Lần sau bấm nút <b>📊 Sheets</b> ở góc trên sẽ mở thẳng sổ ngay.</p>
-      <input type="url" id="quickSheetsUrlInp" placeholder="https://docs.google.com/spreadsheets/d/..."
-        class="w-full px-3 py-2.5 rounded-xl border border-[#DDD2C6] bg-[#FAF6F0] text-sm" />
+      <div>
+        <label for="quickSheetsUrlInp" class="block text-xs font-bold text-[#1F1A17] mb-1">Link Google Sheets ("Định lượng Mâm Cơm")</label>
+        <input type="url" id="quickSheetsUrlInp" placeholder="https://docs.google.com/spreadsheets/d/..."
+          class="w-full px-3 py-2 rounded-xl border border-[#DDD2C6] bg-[#FAF6F0] text-sm" />
+      </div>
+      <div>
+        <label for="quickScriptUrlInp" class="block text-xs font-bold text-[#1F1A17] mb-1">Link Web App Apps Script (tuỳ chọn nếu chưa gắn env Vercel)</label>
+        <input type="url" id="quickScriptUrlInp" placeholder="https://script.google.com/macros/s/.../exec"
+          class="w-full px-3 py-2 rounded-xl border border-[#DDD2C6] bg-[#FAF6F0] text-sm" />
+      </div>
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" onclick="closeModalById('sheetsUrlModal')" class="touch-tap px-3.5 py-2 rounded-xl border border-[#EAE0D5] text-xs font-bold text-[#5C534E]">Đóng</button>
         <button type="button" onclick="saveAndOpenQuickSheets()" class="touch-tap px-4 py-2 rounded-xl bg-[#15803D] text-white text-xs font-bold">Lưu &amp; Mở Sheets ↗</button>
       </div>
     </div>
-  </dialog>
-
-  <!-- ============================================================ -->
-  <!-- MODAL 3: 📖 XEM CÁCH NẤU & SƠ CHẾ NHANH -->
-  <!-- ============================================================ -->
-  <dialog id="recipeQuickModal" class="prep-dialog is-sm" aria-labelledby="recipeQuickTitle">
-    <div class="px-4 py-3.5 bg-[#FAF6F0] border-b border-[#EAE0D5] flex items-center justify-between gap-2">
-      <h2 id="recipeQuickTitle" class="text-sm sm:text-base font-extrabold text-[#1F1A17]">📖 Cách sơ chế &amp; nấu</h2>
-      <button type="button" onclick="closeModalById('recipeQuickModal')" class="w-9 h-9 rounded-full bg-white border border-[#EAE0D5] font-bold text-[#5C534E]">✕</button>
-    </div>
-    <div id="recipeQuickBody" class="prep-dialog-scroll p-4 space-y-3 text-sm"></div>
   </dialog>
 
   <script>
@@ -404,174 +324,167 @@
       ? _sbLib.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
       : null;
 
-    const FALLBACK_RECIPE_DEFS = {
-      'MC01': {
-        name: 'Thịt rang cháy cạnh & Canh rau muống dầm sấu',
-        code: 'MC01',
-        description: 'Thịt ba chỉ heo thái con chì rang xém cạnh cùng canh rau muống luộc dầm sấu.',
-        sauceFormula: '35ml sốt mắm tiêu / suất',
-        ingredients: [
-          { name: 'Thịt ba chỉ heo', quantity: 185, unit: 'g', prep: 'Thái con chì vừa ăn' },
-          { name: 'Rau muống ngọn', quantity: 200, unit: 'g', prep: 'Nhặt ngọn tươi rửa sạch' },
-          { name: 'Hành tím & sấu/gia vị tươi', quantity: 25, unit: 'g', prep: 'Đóng túi nhỏ kèm sấu' }
+    const SPOON_TO_ML = 5;
+
+    // 100% BỘ 6 CÔNG THỨC THẬT (THEO 6 SHEET RIÊNG + SẤU MASTER_MEALKIT + RAU DỀN MC04)
+    const REAL_RECIPES_DEFAULT = [
+      {
+        code: "MC01",
+        name: "Thịt rang cháy cạnh & Canh rau muống dầm sấu",
+        aliases: ["thit rang chay canh", "canh rau muong dam sau"],
+        rows: [
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 1 - Thịt", item: "Thịt ba chỉ", isMainMeat: true, unit: "g", q: [150, 300, 450, 600] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Hành lá", isMainMeat: false, unit: "g", q: [15, 30, 45, 60] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Rau muống", isMainMeat: false, unit: "g", q: [100, 200, 300, 400] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Hành tím", isMainMeat: false, unit: "g", q: [10, 20, 30, 40] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Ớt", isMainMeat: false, unit: "Quả", q: [1, 2, 3, 4] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Sấu", isMainMeat: false, unit: "Quả", q: [2, 2, 3, 3] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gói rang thịt", item: "Nước mắm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gói rang thịt", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] }
         ]
       },
-      'MC02': {
-        name: 'Thịt băm trứng rang hành & Canh rau cải',
-        code: 'MC02',
-        description: 'Thịt nạc vai xay rang trứng hành lá kèm canh rau cải ngọt nấu gừng.',
-        ingredients: [
-          { name: 'Thịt nạc vai xay', quantity: 145, unit: 'g', prep: 'Xay vừa nạc 8 mỡ 2' },
-          { name: 'Trứng gà ta', quantity: 2, unit: 'quả', prep: 'Chọn trứng sạch vỏ nguyên vẹn' },
-          { name: 'Rau cải ngọt & hành gừng', quantity: 210, unit: 'g', prep: 'Cắt khúc 4-5cm, hành thái nhỏ' }
+      {
+        code: "MC02",
+        name: "Thịt băm trứng rang hành & Canh rau cải",
+        aliases: ["thit bam trung rang hanh", "canh rau cai"],
+        rows: [
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 1 - Thịt", item: "Thịt băm", isMainMeat: true, unit: "g", q: [150, 300, 450, 600] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Hành lá", isMainMeat: false, unit: "g", q: [15, 30, 45, 60] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Rau cải", isMainMeat: false, unit: "g", q: [100, 200, 300, 400] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Hành tím", isMainMeat: false, unit: "g", q: [10, 20, 30, 40] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Ớt", isMainMeat: false, unit: "Quả", q: [1, 2, 3, 4] },
+          { step: "Sáng", bagType: "Giấy báo", bagCode: "Gói 3 - Trứng", item: "Trứng", isMainMeat: false, unit: "Quả", q: [1, 2, 3, 4] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gia vị rang thịt", item: "Nước mắm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gia vị rang thịt", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] }
         ]
       },
-      'MC03': {
-        name: 'Thịt viên sốt mắm tỏi & Canh bắp cải luộc',
-        code: 'MC03',
-        description: 'Thịt viên nặn sẵn kèm gói ướp + sốt mắm tỏi và canh bắp cải luộc.',
-        marinade: '1 hạt nêm + 1 mắm + hành lá + hành tím + tiêu',
-        sauceFormula: '40ml sốt mắm tỏi / suất (1,5 mắm + 1 đường + 1 nước + tương ớt)',
-        ingredients: [
-          { name: 'Thịt nạc băm viên', quantity: 185, unit: 'g', prep: 'Nặn viên tròn đều 30g' },
-          { name: 'Bắp cải trắng', quantity: 160, unit: 'g', prep: 'Thái miếng vừa luộc' },
-          { name: 'Hành tím, tỏi, gừng', quantity: 30, unit: 'g', prep: 'Băm nhỏ hành tỏi, đập dập gừng' }
+      {
+        code: "MC03",
+        name: "Thịt viên sốt mắm tỏi & Canh bắp cải luộc",
+        aliases: ["thit vien sot mam toi", "canh bap cai luoc"],
+        rows: [
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 1 - Thịt", item: "Thịt băm", isMainMeat: true, unit: "g", q: [150, 300, 450, 600] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Bắp cải", isMainMeat: false, unit: "g", q: [150, 300, 450, 600] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Hành lá", isMainMeat: false, unit: "g", q: [10, 20, 30, 40] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Hành tím", isMainMeat: false, unit: "g", q: [10, 20, 30, 40] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Tỏi", isMainMeat: false, unit: "g", q: [15, 30, 45, 60] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gói ướp thịt", item: "Nước mắm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gói ướp thịt", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(2) Gói sốt thịt", item: "Nước mắm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(2) Gói sốt thịt", item: "Đường", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(2) Gói sốt thịt", item: "Tương ớt", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(2) Gói sốt thịt", item: "Nước lọc", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] }
         ]
       },
-      'MC04': {
-        name: 'Gà chiên mắm & Canh chua thịt băm',
-        code: 'MC04',
-        description: 'Gà má đùi chiên sốt mắm tỏi kèm canh chua dọc mùng thịt băm.',
-        sauceFormula: '40ml sốt mắm tỏi chiên gà / suất',
-        ingredients: [
-          { name: 'Gà má đùi lọc cắt miếng', quantity: 200, unit: 'g', prep: 'Cắt miếng vừa ăn ~3cm' },
-          { name: 'Thịt nạc băm nấu canh', quantity: 45, unit: 'g', prep: 'Chia gói riêng nấu canh chua' },
-          { name: 'Cà chua, dứa, dọc mùng', quantity: 180, unit: 'g', prep: 'Cắt miếng sẵn, dọc mùng bóp muối rửa sạch' }
+      {
+        code: "MC04",
+        name: "Gà chiên mắm & Canh rau dền",
+        aliases: ["ga chien mam", "canh rau den", "canh chua thit bam", "ga chien mam canh chua thit bam"],
+        rows: [
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 1 - Thịt gà", item: "Má đùi gà", isMainMeat: true, unit: "g", q: [150, 300, 450, 600] },
+          { step: "Sáng", bagType: "Túi chân không to", bagCode: "Túi 2 - Rau dền & Gia vị tươi", item: "Tỏi", isMainMeat: false, unit: "g", q: [15, 30, 45, 60] },
+          { step: "Sáng", bagType: "Túi chân không to", bagCode: "Túi 2 - Rau dền & Gia vị tươi", item: "Rau dền", isMainMeat: false, unit: "g", q: [100, 200, 300, 400] },
+          { step: "Sáng", bagType: "Túi chân không to", bagCode: "Túi 2 - Rau dền & Gia vị tươi", item: "Ớt", isMainMeat: false, unit: "Quả", q: [1, 2, 3, 4] },
+          { step: "Sáng", bagType: "Túi chân không to", bagCode: "Túi 2 - Rau dền & Gia vị tươi", item: "Hành tím", isMainMeat: false, unit: "g", q: [10, 20, 30, 40] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gói sốt gà", item: "Nước mắm", isMainMeat: false, unit: "thìa", q: [1.5, 2, 2.5, 3] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gói sốt gà", item: "Đường", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gói sốt gà", item: "Tương ớt", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(1) Gói sốt gà", item: "Nước lọc", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(2) Gói ướp thịt", item: "Gia vị (Bột canh)", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(2) Gói ướp thịt", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(3) Gói nêm canh", item: "Gia vị (Bột canh)", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(3) Gói nêm canh", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(3) Gói nêm canh", item: "Nước mắm", isMainMeat: false, unit: "thìa", q: [2, 2.5, 3, 3.5] }
         ]
       },
-      'MC05': {
-        name: 'Gà xào nấm & Canh cải cúc thịt băm',
-        code: 'MC05',
-        description: 'Thịt gà phi lê xào nấm đùi gà/nấm hương cùng canh cải cúc thịt băm.',
-        ingredients: [
-          { name: 'Ức / đùi gà phi lê', quantity: 175, unit: 'g', prep: 'Thái lát vừa xào' },
-          { name: 'Thịt nạc băm nấu canh', quantity: 45, unit: 'g', prep: 'Chia túi riêng nấu canh' },
-          { name: 'Nấm đùi gà / nấm hương tươi', quantity: 95, unit: 'g', prep: 'Rửa sạch thái lát chéo' },
-          { name: 'Rau cải cúc (tần ô)', quantity: 170, unit: 'g', prep: 'Nhặt ngọn non để ráo' }
+      {
+        code: "MC05",
+        name: "Gà xào nấm & Canh cải cúc thịt băm",
+        aliases: ["ga xao nam", "canh cai cuc thit bam"],
+        rows: [
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 1 - Thịt", item: "Má đùi gà", isMainMeat: true, unit: "g", q: [150, 300, 450, 600] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 1 - Thịt", item: "Thịt băm", isMainMeat: false, unit: "g", q: [20, 40, 60, 80] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Nấm", item: "Nấm hương tươi", isMainMeat: false, unit: "g", q: [20, 40, 60, 80] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Nấm", item: "Hành tím", isMainMeat: false, unit: "g", q: [10, 20, 30, 40] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Nấm", item: "Cải cúc ngọt", isMainMeat: false, unit: "g", q: [100, 200, 300, 400] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(1) Gói ướp gà", item: "Nước mắm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(1) Gói ướp gà", item: "Dầu hào", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(1) Gói ướp gà", item: "Đường", isMainMeat: false, unit: "thìa", q: [0.5, 1, 1.5, 2] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(1) Gói ướp gà", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói xào gà", item: "Xì dầu", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói xào gà", item: "Dầu hào", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói xào gà", item: "Tương ớt", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói xào gà", item: "Đường", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói xào gà", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(3) Gói ướp thịt", item: "Gia vị (Bột canh)", isMainMeat: false, unit: "thìa", q: [0.5, 1, 1.5, 2] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(3) Gói ướp thịt", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [0.5, 1, 1.5, 2] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(4) Gói nêm canh", item: "Gia vị (Bột canh)", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(4) Gói nêm canh", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không nhỏ", bagCode: "(4) Gói nêm canh", item: "Nước mắm", isMainMeat: false, unit: "thìa", q: [2, 2.5, 3, 3.5] }
         ]
       },
-      'MC06': {
-        name: 'Gà om nấm & Rau muống xào tỏi',
-        code: 'MC06',
-        description: 'Gà má đùi om nấm đông cô tươi kèm rau muống xào tỏi.',
-        sauceFormula: '45ml sốt om nấm & tỏi băm / suất',
-        ingredients: [
-          { name: 'Gà má đùi chặt miếng', quantity: 190, unit: 'g', prep: 'Chặt miếng om vừa ăn' },
-          { name: 'Nấm đông cô tươi', quantity: 75, unit: 'g', prep: 'Cắt chân khía hoa' },
-          { name: 'Rau muống ngọn non', quantity: 200, unit: 'g', prep: 'Nhặt ngọn rửa sạch ráo nước' }
+      {
+        code: "MC06",
+        name: "Gà om nấm & Rau muống xào tỏi",
+        aliases: ["ga om nam", "rau muong xao toi"],
+        rows: [
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 1 - Thịt & Nấm", item: "Má đùi gà", isMainMeat: true, unit: "g", q: [150, 300, 450, 600] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 1 - Thịt & Nấm", item: "Nấm hương tươi", isMainMeat: false, unit: "g", q: [40, 80, 120, 160] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Hành tím", isMainMeat: false, unit: "g", q: [10, 20, 30, 40] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Sấu", isMainMeat: false, unit: "Quả", q: [2, 2, 3, 3] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Tỏi", isMainMeat: false, unit: "g", q: [10, 20, 30, 40] },
+          { step: "Sáng", bagType: "Túi thực phẩm", bagCode: "Túi 2 - Rau & Gia vị tươi", item: "Rau muống", isMainMeat: false, unit: "g", q: [100, 200, 300, 400] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(1) Gói ướp gà", item: "Nước tương", isMainMeat: false, unit: "thìa", q: [2, 2.5, 3, 3.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(1) Gói ướp gà", item: "Dầu hào", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(1) Gói ướp gà", item: "Hạt nêm", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(1) Gói ướp gà", item: "Đường", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói om nấm", item: "Nước tương", isMainMeat: false, unit: "thìa", q: [2, 2.5, 3, 3.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói om nấm", item: "Dầu hào", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói om nấm", item: "Tương ớt", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] },
+          { step: "Tối", bagType: "Túi chân không to", bagCode: "(2) Gói om nấm", item: "Đường", isMainMeat: false, unit: "thìa", q: [1, 1.5, 2, 2.5] }
         ]
       }
-    };
-
-    const YIELD_PRESETS = [
-      { label: 'Thịt 92%', val: 92 },
-      { label: 'Cá 72%', val: 72 },
-      { label: 'Rau 65%', val: 65 },
-      { label: 'Củ 82%', val: 82 },
-      { label: '100%', val: 100 }
     ];
 
-    const DEFAULT_BOM_SEED = {
-      fixedCosts: { packagingPerServing: 5000, insulatedBagPerTrip: 5000, laborPerServing: 0 },
-      assumedShipCosts: { zone1: 28000, zone2: 55000 },
-      googleSheetsUrl: '',
-      checkedMarket: {},
-      dishes: [
-        {
-          key: 'thit-rang-chay-canh-canh-rau-muong-dam-sau',
-          code: 'MC01',
-          name: 'Thịt rang cháy cạnh & Canh rau muống dầm sấu',
-          ingredients: [
-            { id: 'mc01-1', name: 'Thịt ba chỉ heo', category: 'Thịt & Cá', finishedQty: 185, unit: 'g', yieldPct: 92, marketPrice: 135000 },
-            { id: 'mc01-2', name: 'Rau muống ngọn', category: 'Rau củ', finishedQty: 200, unit: 'g', yieldPct: 65, marketPrice: 22000 },
-            { id: 'mc01-3', name: 'Hành tím & sấu/gia vị tươi', category: 'Gia vị & Sốt', finishedQty: 25, unit: 'g', yieldPct: 82, marketPrice: 45000 },
-            { id: 'mc01-4', name: 'Sốt mắm tiêu Mâm Cơm', category: 'Gia vị & Sốt', finishedQty: 35, unit: 'ml', yieldPct: 100, marketPrice: 65000 }
-          ]
-        },
-        {
-          key: 'thit-bam-trung-rang-hanh-canh-rau-cai',
-          code: 'MC02',
-          name: 'Thịt băm trứng rang hành & Canh rau cải',
-          ingredients: [
-            { id: 'mc02-1', name: 'Thịt nạc vai xay', category: 'Thịt & Cá', finishedQty: 145, unit: 'g', yieldPct: 92, marketPrice: 130000 },
-            { id: 'mc02-2', name: 'Trứng gà ta', category: 'Thịt & Cá', finishedQty: 2, unit: 'quả', yieldPct: 100, marketPrice: 3500 },
-            { id: 'mc02-3', name: 'Rau cải ngọt & hành gừng', category: 'Rau củ', finishedQty: 210, unit: 'g', yieldPct: 65, marketPrice: 25000 }
-          ]
-        },
-        {
-          key: 'thit-vien-sot-mam-toi-canh-bap-cai-luoc',
-          code: 'MC03',
-          name: 'Thịt viên sốt mắm tỏi & Canh bắp cải luộc',
-          ingredients: [
-            { id: 'mc03-1', name: 'Thịt nạc băm viên', category: 'Thịt & Cá', finishedQty: 185, unit: 'g', yieldPct: 92, marketPrice: 130000 },
-            { id: 'mc03-2', name: 'Bắp cải trắng', category: 'Rau củ', finishedQty: 160, unit: 'g', yieldPct: 82, marketPrice: 20000 },
-            { id: 'mc03-3', name: 'Hành tím, tỏi, gừng', category: 'Gia vị & Sốt', finishedQty: 30, unit: 'g', yieldPct: 82, marketPrice: 48000 },
-            { id: 'mc03-4', name: 'Gói ướp & sốt mắm tỏi', category: 'Gia vị & Sốt', finishedQty: 40, unit: 'ml', yieldPct: 100, marketPrice: 68000 }
-          ]
-        },
-        {
-          key: 'ga-chien-mam-canh-chua-thit-bam',
-          code: 'MC04',
-          name: 'Gà chiên mắm & Canh chua thịt băm',
-          ingredients: [
-            { id: 'mc04-1', name: 'Gà má đùi lọc cắt miếng', category: 'Thịt & Cá', finishedQty: 200, unit: 'g', yieldPct: 92, marketPrice: 105000 },
-            { id: 'mc04-2', name: 'Thịt nạc băm nấu canh', category: 'Thịt & Cá', finishedQty: 45, unit: 'g', yieldPct: 92, marketPrice: 130000 },
-            { id: 'mc04-3', name: 'Cà chua, dứa, dọc mùng', category: 'Rau củ', finishedQty: 180, unit: 'g', yieldPct: 65, marketPrice: 30000 },
-            { id: 'mc04-4', name: 'Sốt mắm tỏi chiên gà', category: 'Gia vị & Sốt', finishedQty: 40, unit: 'ml', yieldPct: 100, marketPrice: 70000 }
-          ]
-        },
-        {
-          key: 'ga-xao-nam-canh-cai-cuc-thit-bam',
-          code: 'MC05',
-          name: 'Gà xào nấm & Canh cải cúc thịt băm',
-          ingredients: [
-            { id: 'mc05-1', name: 'Ức / đùi gà phi lê', category: 'Thịt & Cá', finishedQty: 175, unit: 'g', yieldPct: 92, marketPrice: 112000 },
-            { id: 'mc05-2', name: 'Thịt nạc băm nấu canh', category: 'Thịt & Cá', finishedQty: 45, unit: 'g', yieldPct: 92, marketPrice: 130000 },
-            { id: 'mc05-3', name: 'Nấm đùi gà / nấm hương tươi', category: 'Rau củ', finishedQty: 95, unit: 'g', yieldPct: 82, marketPrice: 75000 },
-            { id: 'mc05-4', name: 'Rau cải cúc (tần ô)', category: 'Rau củ', finishedQty: 170, unit: 'g', yieldPct: 65, marketPrice: 28000 }
-          ]
-        },
-        {
-          key: 'ga-om-nam-rau-muong-xao-toi',
-          code: 'MC06',
-          name: 'Gà om nấm & Rau muống xào tỏi',
-          ingredients: [
-            { id: 'mc06-1', name: 'Gà má đùi chặt miếng', category: 'Thịt & Cá', finishedQty: 190, unit: 'g', yieldPct: 92, marketPrice: 105000 },
-            { id: 'mc06-2', name: 'Nấm đông cô tươi', category: 'Rau củ', finishedQty: 75, unit: 'g', yieldPct: 82, marketPrice: 82000 },
-            { id: 'mc06-3', name: 'Rau muống ngọn non', category: 'Rau củ', finishedQty: 200, unit: 'g', yieldPct: 65, marketPrice: 22000 },
-            { id: 'mc06-4', name: 'Sốt om nấm & tỏi băm', category: 'Gia vị & Sốt', finishedQty: 45, unit: 'ml', yieldPct: 100, marketPrice: 68000 }
-          ]
-        }
-      ]
+    // CHỈ NẠP ĐÚNG 6 GIÁ HÓA ĐƠN THẬT TỪ TRANG TÍNH 11 — TUYỆT ĐỐI KHÔNG BỊA GIÁ THỨ 7
+    const REAL_PRICES_DEFAULT = {
+      "Thịt băm":       { name: "Thịt băm",       category: "Thịt",          stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: true,  yieldPct: 1,          unitPriceRecipe: 50000 / 484 },
+      "Thịt ba chỉ":    { name: "Thịt ba chỉ",    category: "Thịt",          stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: true,  yieldPct: 1,          unitPriceRecipe: 56000 / 410 },
+      "Má đùi gà":      { name: "Má đùi gà",      category: "Thịt",          stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: true,  yieldPct: 446 / 536,  unitPriceRecipe: 51000 / 446 },
+      "Cải cúc ngọt":   { name: "Cải cúc ngọt",   category: "Rau củ",        stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: true,  yieldPct: 1,          unitPriceRecipe: 12000 / 420 },
+      "Rau muống":      { name: "Rau muống",      category: "Rau củ",        stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: true,  yieldPct: 1,          unitPriceRecipe: 8000 / 400 },
+      "Tỏi":            { name: "Tỏi",            category: "Gia vị tươi",   stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: true,  yieldPct: 1,          unitPriceRecipe: 5000 / 100 },
+      "Nước lọc":       { name: "Nước lọc",       category: "Nước uống/Lọc", stockUnit: "ml",  recipeUnit: "thìa", convFactor: 5, hasRealPrice: true,  yieldPct: 1,          unitPriceRecipe: 0 },
+      "Trứng":          { name: "Trứng",          category: "Thịt",          stockUnit: "Quả", recipeUnit: "Quả", convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 },
+      "Rau cải":        { name: "Rau cải",        category: "Rau củ",        stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 },
+      "Rau dền":        { name: "Rau dền",        category: "Rau củ",        stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 },
+      "Bắp cải":        { name: "Bắp cải",        category: "Rau củ",        stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 },
+      "Nấm hương tươi": { name: "Nấm hương tươi", category: "Rau củ",        stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 },
+      "Hành lá":        { name: "Hành lá",        category: "Gia vị tươi",   stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 },
+      "Hành tím":       { name: "Hành tím",       category: "Gia vị tươi",   stockUnit: "g",   recipeUnit: "g",   convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 },
+      "Ớt":             { name: "Ớt",             category: "Gia vị tươi",   stockUnit: "Quả", recipeUnit: "Quả", convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 },
+      "Sấu":            { name: "Sấu",            category: "Gia vị tươi",   stockUnit: "Quả", recipeUnit: "Quả", convFactor: 1, hasRealPrice: false, yieldPct: 1,          unitPriceRecipe: 0 }
     };
 
+    const LS_CHECKED_PREP = 'mamcom_prep_stage_done_v3';
+    const LS_PACKED_BATCHES = 'mamcom_prep_packed_batches_v3';
+
     let state = {
-      activeTab: 'market',       // 'market' | 'prep' | 'pack'
-      dateFilterMode: 'today',   // 'today' | 'tomorrow' | 'custom' | 'upcoming'
+      activeTab: 'evening',
+      dateFilterMode: 'today',
       currentDate: '',
       dateAutoSelected: false,
       allOrders: [],
       allBatches: [],
-      menuDishes: [],
-      recipes: [],
-      bomData: null
+      recipesCatalog: REAL_RECIPES_DEFAULT,
+      priceCatalog: REAL_PRICES_DEFAULT,
+      dailyTracking: {},
+      dataCoverage: null,
+      bomMeta: { googleSheetsUrl: '', appsScriptUrl: '', checkedMarket: {} }
     };
 
-    const LS_CHECKED_PREP = 'mamcom_prep_stage_done_v2';
-    const LS_PACKED_BATCHES = 'mamcom_prep_packed_batches_v2';
-
     // ------------------------------------------------------------
-    // DATE & STRING HELPERS
+    // UTILS
     // ------------------------------------------------------------
     function getTodayYMD() {
       const d = new Date();
@@ -586,29 +499,26 @@
 
     function stripPrepDiacritics(str) {
       return String(str || '')
-        .replace(/đ/g, 'd')
-        .replace(/Đ/g, 'd')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/\s+/g, ' ')
-        .trim();
+        .replace(/đ/g, 'd').replace(/Đ/g, 'd')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/\s+/g, ' ').trim();
     }
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function fmtVnd(n) {
+      return Math.round(Number(n) || 0).toLocaleString('vi-VN') + 'đ';
     }
 
     function formatDateVN(ymd) {
       if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return String(ymd || '');
-      const parts = ymd.split('-');
-      return `${parts[2]}/${parts[1]}`;
+      const p = ymd.split('-');
+      return `${p[2]}/${p[1]}`;
     }
 
     function formatDateFullLabel(ymd) {
@@ -624,7 +534,7 @@
       }
     }
 
-    function parseFlexibleYmd(rawStr, fallbackCreatedIso) {
+    function parseFlexibleYmd(rawStr, fallbackIso) {
       const raw = String(rawStr || '').trim();
       const lower = raw.toLowerCase();
       if (lower === 'hôm nay' || lower === 'today') return getTodayYMD();
@@ -638,9 +548,7 @@
         const mo = enMonths[enM[1].slice(0, 3).toLowerCase()];
         const dd = parseInt(enM[2], 10);
         const yr = enM[3] ? parseInt(enM[3], 10) : new Date().getFullYear();
-        if (mo && dd >= 1 && dd <= 31) {
-          return `${yr}-${String(mo).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
-        }
+        if (mo && dd >= 1 && dd <= 31) return `${yr}-${String(mo).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
       }
 
       const m = raw.match(/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?/);
@@ -650,299 +558,91 @@
         const yr = m[3] ? (m[3].length === 2 ? '20' + m[3] : m[3]) : String(new Date().getFullYear());
         return `${yr}-${mm}-${dd}`;
       }
-
-      if (fallbackCreatedIso && /^\d{4}-\d{2}-\d{2}/.test(String(fallbackCreatedIso))) {
-        return String(fallbackCreatedIso).slice(0, 10);
-      }
+      if (fallbackIso && /^\d{4}-\d{2}-\d{2}/.test(String(fallbackIso))) return String(fallbackIso).slice(0, 10);
       return '';
+    }
+
+    function resolveDistrictRoute(districtName) {
+      const norm = stripPrepDiacritics(districtName);
+      if (!norm) return { code: '', label: '', pillCls: '' };
+      if (/hai ba trung|hoan kiem|dong da|ba dinh|hoang mai/.test(norm)) {
+        return { code: 'Tuyến 1', label: 'Trung tâm', pillCls: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+      }
+      if (/cau giay|thanh xuan|tay ho/.test(norm)) {
+        return { code: 'Tuyến 2', label: 'Tây · Bắc', pillCls: 'bg-sky-50 text-sky-800 border-sky-200' };
+      }
+      if (/long bien|gia lam/.test(norm)) {
+        return { code: 'Tuyến 3', label: 'Phía Đông', pillCls: 'bg-amber-50 text-amber-800 border-amber-200' };
+      }
+      return { code: 'Tuyến 4', label: 'Hà Đông · Xa', pillCls: 'bg-purple-50 text-purple-800 border-purple-200' };
     }
 
     function parseTimeSortMinutes(timeStr) {
       const m = String(timeStr || '').match(/(\d{1,2})[:h](\d{2})/i);
-      if (!m) return 9999;
-      return (parseInt(m[1], 10) * 60) + parseInt(m[2], 10);
+      return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 9999;
     }
 
-    function formatTimeRangeCompact(timeStr) {
-      return String(timeStr || '17:30 - 18:30').replace(/\s*-\s*/g, ' – ').trim();
-    }
+    function hasExtraMeatTag(name) { return /\[200g\s*th[ịi]t\]/i.test(String(name || '')); }
+    function stripExtraMeatTag(name) { return String(name || '').replace(/\s*\[200g\s*th[ịi]t\]/gi, '').trim(); }
 
-    function hasExtraMeatTag(name) {
-      return /\[200g\s*th[ịi]t\]/i.test(String(name || ''));
-    }
-
-    function stripExtraMeatTag(name) {
-      return String(name || '').replace(/\s*\[200g\s*th[ịi]t\]/gi, '').trim();
-    }
-
-    function parseCustomerNameAndNote(rawNote, fallbackPhone) {
+    function parseCustomerNameAndNote(rawNote) {
       const txt = String(rawNote || '').trim();
       const isEn = /\[EN\]/i.test(txt);
       const clean = txt.replace(/\s*\[EN\]\s*/gi, '').trim();
       const m = clean.match(/^Khách:\s*([^·|\n]+?)(?:\s*[·|]\s*(.*))?$/i);
-      if (m) {
-        return {
-          name: (m[1] || '').trim() || 'Khách',
-          note: (m[2] || '').trim(),
-          isEn
-        };
-      }
-      return {
-        name: fallbackPhone ? 'Khách' : 'Khách',
-        note: clean,
-        isEn
-      };
+      if (m) return { name: (m[1] || '').trim() || 'Khách', note: (m[2] || '').trim(), isEn };
+      return { name: 'Khách', note: clean, isEn };
     }
 
-    // ------------------------------------------------------------
-    // BOM, CANONICAL MARKET NAMES & SMART ROUNDING
-    // ------------------------------------------------------------
-    function deepCloneBom(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
-    function isPrimaryGramMeatIngredient(ing) {
-      const name = String((ing && ing.name) || '').toLowerCase();
-      const cat = String((ing && ing.category) || '').toLowerCase();
-      const unit = String((ing && ing.unit) || '').trim().toLowerCase();
-      if (!(unit === 'g' || unit === 'gr' || unit === 'gram')) return false;
-      if (/trứng|đậu phụ/i.test(name)) return false;
-      return cat.indexOf('thịt') !== -1 || /th[ịi]t|ba ch[ỉi]|g[àa]|s[ươờ]n|c[áa]|t[ôo]m|b[òo]|n[ạa]c|má đùi|phi lê/i.test(name);
-    }
-
-    function findPrimaryMeatIngIdx(ingList) {
-      let bestIdx = -1;
-      let bestQty = -1;
-      for (let i = 0; i < (ingList || []).length; i++) {
-        if (!isPrimaryGramMeatIngredient(ingList[i])) continue;
-        const q = Number(ingList[i].finishedQty !== undefined ? ingList[i].finishedQty : ingList[i].quantity) || 0;
-        if (q > bestQty) {
-          bestQty = q;
-          bestIdx = i;
-        }
-      }
-      return bestIdx;
-    }
-
-    function calcIngredientRawAndCost(ing) {
-      const fin = Math.max(0, Number(ing.finishedQty) || 0);
-      const yPct = Math.min(100, Math.max(1, Number(ing.yieldPct) || 100));
-      const raw = fin / (yPct / 100);
-      const unit = String(ing.unit || 'g').trim().toLowerCase();
-      const price = Math.max(0, Number(ing.marketPrice) || 0);
-      const factor = (unit === 'g' || unit === 'gr' || unit === 'gram' || unit === 'ml') ? (raw / 1000) : raw;
-      return { finishedQty: fin, yieldPct: yPct, rawQty: raw, cost: Math.round(factor * price) };
-    }
-
-    function isHomemadeSauceIngredient(ing) {
-      const rawName = String((ing && ing.name) || '').trim();
-      const norm = stripPrepDiacritics(rawName);
-      const cat = stripPrepDiacritics((ing && ing.category) || '');
-      const unit = String((ing && ing.unit) || '').trim().toLowerCase();
-      if (/sot pha san|nuoc sot/i.test(cat)) return true;
-      if (/^(sot|goi uop|goi gia vi uop|tui sot)/.test(norm)) return true;
-      if (/sot mam tieu|goi uop & sot|sot om nam|sot mam toi|sot mam chien ga|sot om ga/.test(norm)) return true;
-      if (unit === 'ml' && /sot|uop/.test(norm)) return true;
-      return false;
-    }
-
-    function getCanonicalMarketSpec(rawName, unit, category) {
-      const orig = String(rawName || '').trim();
-      const norm = stripPrepDiacritics(orig);
-      const normCat = stripPrepDiacritics(category || '');
-      let canonName = orig;
-      let group = 'produce';
-
-      // 1. Canonical Thịt & Đạm vs Rau củ & Đồ tươi (ưu tiên category Rau củ trước để không bắt nhầm 'Cà chua' -> 'cá')
-      const isVegCat = /\b(rau|cu|nam|trai cay)\b/.test(normCat);
-      const isMeatCat = /\b(thit|hai san)\b/.test(normCat) || normCat === 'thit & ca';
-
-      if (/thit.*(bam|xay)/.test(norm) || norm === 'thit bam') {
-        canonName = 'Thịt nạc vai băm';
-        group = 'protein';
-      } else if (/ba chi/.test(norm)) {
-        canonName = 'Thịt ba chỉ heo';
-        group = 'protein';
-      } else if (/ga ma dui|uc\s*\/\s*dui ga/.test(norm)) {
-        canonName = 'Má đùi gà';
-        group = 'protein';
-      } else if (/\buc ga\b/.test(norm) && !/dui ga/.test(norm)) {
-        canonName = 'Ức gà';
-        group = 'protein';
-      } else if (/trung ga/.test(norm)) {
-        canonName = 'Trứng gà ta';
-        group = 'protein';
-      } else if (isMeatCat) {
-        group = 'protein';
-      } else if (!isVegCat && !/\b(ca chua|ca rot|ca tim|ca phe|ca phao)\b/.test(norm) && /\b(thit|suon|tom|cua|muc|bo|heo|lon|ga|vit|trung|ca)\b/.test(norm)) {
-        group = 'protein';
-      }
-
-      // 2. Canonical Rau củ & Đồ tươi
-      if (/rau muong/.test(norm)) {
-        canonName = 'Rau muống';
-        group = 'produce';
-      } else if (/nam dong co/.test(norm)) {
-        canonName = 'Nấm đông cô tươi';
-        group = 'produce';
-      } else if (/nam dui ga.*nam huong/.test(norm)) {
-        canonName = 'Nấm đùi gà & nấm hương tươi';
-        group = 'produce';
-      } else if (/bap cai trang/.test(norm)) {
-        canonName = 'Bắp cải trắng';
-        group = 'produce';
-      } else if (/cai cuc|tan o/.test(norm)) {
-        canonName = 'Rau cải cúc (tần ô)';
-        group = 'produce';
-      }
-
-      const key = `${stripPrepDiacritics(canonName)}|${String(unit || 'g').trim().toLowerCase()}`;
-      return { key, canonName, group };
-    }
-
-    // Làm tròn thông minh: không bao giờ hiển thị số lẻ kiểu 1846.2 g
-    function formatMarketQty(qty, unit) {
+    function formatSmartMarketQty(qty, unit) {
       const n = Math.max(0, Number(qty) || 0);
       const u = String(unit || 'g').trim().toLowerCase();
-
       if (u === 'g' || u === 'gr' || u === 'gram') {
-        if (n >= 1000) {
-          const roundedKg = Math.ceil((n / 1000) / 0.05) * 0.05;
-          const cleanKg = Number(roundedKg.toFixed(2));
-          return `${cleanKg} kg`;
-        }
-        const roundedG = Math.max(10, Math.ceil(n / 10) * 10);
-        return `${roundedG}g`;
+        if (n >= 1000) return `${Number((Math.ceil((n / 1000) / 0.05) * 0.05).toFixed(2))} kg`;
+        return `${Math.max(10, Math.ceil(n / 10) * 10)}g`;
       }
-
       if (u === 'ml') {
-        if (n >= 1000) {
-          const roundedL = Math.ceil((n / 1000) / 0.05) * 0.05;
-          return `${Number(roundedL.toFixed(2))} lít`;
-        }
-        const roundedMl = Math.max(10, Math.ceil(n / 10) * 10);
-        return `${roundedMl} ml`;
+        if (n >= 1000) return `${Number((Math.ceil((n / 1000) / 0.05) * 0.05).toFixed(2))} lít`;
+        return `${Math.max(10, Math.ceil(n / 10) * 10)} ml`;
       }
-
       return `${Math.max(1, Math.ceil(n))} ${unit || ''}`.trim();
     }
 
-    function formatFinishedPrepQty(qty, unit) {
-      const n = Math.max(0, Number(qty) || 0);
-      const u = String(unit || 'g').trim().toLowerCase();
-      if (u === 'g' || u === 'gr' || u === 'gram') {
-        if (n >= 1000) {
-          const kgVal = Number((Math.round((n / 1000) * 20) / 20).toFixed(2));
-          return `${kgVal} kg`;
+    function matchRecipeForDish(dishName) {
+      const clean = stripPrepDiacritics(stripExtraMeatTag(dishName)).replace(/&/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!clean) return null;
+      const list = state.recipesCatalog || REAL_RECIPES_DEFAULT;
+      let best = null;
+      let bestScore = 0;
+      for (let i = 0; i < list.length; i++) {
+        const rec = list[i];
+        const rClean = stripPrepDiacritics(rec.name).replace(/&/g, ' ').replace(/\s+/g, ' ').trim();
+        if (rClean === clean) return rec;
+        const candidates = [rClean].concat(rec.aliases || []);
+        for (let j = 0; j < candidates.length; j++) {
+          const c = stripPrepDiacritics(candidates[j]).trim();
+          if (!c) continue;
+          if (clean.indexOf(c) !== -1 || c.indexOf(clean) !== -1) {
+            if (c.length > bestScore) { bestScore = c.length; best = rec; }
+          }
         }
-        return `${Math.round(n)}g`;
       }
-      if (u === 'ml') {
-        if (n >= 1000) {
-          return `${Number((Math.round((n / 1000) * 20) / 20).toFixed(2))} lít`;
-        }
-        return `${Math.round(n)} ml`;
-      }
-      return `${Math.round(n)} ${unit || ''}`.trim();
+      return best;
     }
 
-    function ensureBomDataInitialized(rawRemote) {
-      const base = deepCloneBom(DEFAULT_BOM_SEED);
-      if (rawRemote && typeof rawRemote === 'object') {
-        if (rawRemote.fixedCosts && typeof rawRemote.fixedCosts === 'object') {
-          base.fixedCosts = {
-            packagingPerServing: Math.max(0, Number(rawRemote.fixedCosts.packagingPerServing) || 0),
-            insulatedBagPerTrip: Math.max(0, Number(rawRemote.fixedCosts.insulatedBagPerTrip) || 0),
-            laborPerServing: Math.max(0, Number(rawRemote.fixedCosts.laborPerServing) || 0)
-          };
-        }
-        if (rawRemote.assumedShipCosts && typeof rawRemote.assumedShipCosts === 'object') {
-          base.assumedShipCosts = Object.assign({}, base.assumedShipCosts, rawRemote.assumedShipCosts);
-        }
-        if (typeof rawRemote.googleSheetsUrl === 'string') {
-          base.googleSheetsUrl = rawRemote.googleSheetsUrl.trim();
-        }
-        if (rawRemote.checkedMarket && typeof rawRemote.checkedMarket === 'object') {
-          base.checkedMarket = Object.assign({}, rawRemote.checkedMarket);
-        }
-        if (Array.isArray(rawRemote.dishes) && rawRemote.dishes.length > 0) {
-          base.dishes = rawRemote.dishes.map((d, idx) => ({
-            key: String(d.key || ('dish-' + idx)),
-            code: String(d.code || ('MC0' + (idx + 1))),
-            name: String(d.name || 'Món ăn'),
-            ingredients: Array.isArray(d.ingredients) ? d.ingredients.map((ing, ii) => ({
-              id: String(ing.id || ('ing-' + idx + '-' + ii)),
-              name: String(ing.name || 'Nguyên liệu'),
-              category: String(ing.category || 'Khác'),
-              finishedQty: Math.max(0, Number(ing.finishedQty) || 0),
-              unit: String(ing.unit || 'g'),
-              yieldPct: Math.min(100, Math.max(1, Number(ing.yieldPct) || 100)),
-              marketPrice: Math.max(0, Number(ing.marketPrice) || 0)
-            })) : []
-          }));
-        }
-      }
-      state.bomData = base;
-      syncMenuDishesIntoBom();
-      try { localStorage.setItem('mamcom_prep_bom_cache_v1', JSON.stringify(state.bomData)); } catch (e) {}
-      return state.bomData;
-    }
-
-    function syncMenuDishesIntoBom() {
-      if (!state.bomData || !Array.isArray(state.bomData.dishes) || !Array.isArray(state.menuDishes)) return;
-      state.menuDishes.forEach((d, idx) => {
-        if (!d || !d.name || d.hidden === true) return;
-        if (findBomForDishName(d.name)) return;
-        const slug = String(d.dish_key || stripPrepDiacritics(d.name).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('dish-' + idx));
-        if (state.bomData.dishes.some(b => b.key === slug)) return;
-        state.bomData.dishes.push({
-          key: slug,
-          code: 'MC' + String(state.bomData.dishes.length + 1).padStart(2, '0'),
-          name: String(d.name).trim(),
-          ingredients: [
-            { id: 'ing-' + slug.slice(0, 10) + '-1', name: 'Nguyên liệu chính', category: 'Thịt & Cá', finishedQty: 150, unit: 'g', yieldPct: 92, marketPrice: 120000 }
-          ]
-        });
-      });
-    }
-
-    function findBomForDishName(dishName) {
-      if (!state.bomData || !Array.isArray(state.bomData.dishes)) return null;
-      const normTarget = stripPrepDiacritics(stripExtraMeatTag(dishName).replace(/&/g, 'va'));
-      if (!normTarget) return null;
-      for (let i = 0; i < state.bomData.dishes.length; i++) {
-        const b = state.bomData.dishes[i];
-        const bNorm = stripPrepDiacritics(String(b.name || '').replace(/&/g, 'va'));
-        if (bNorm === normTarget) return b;
-      }
-      const kws = [
-        { k: 'chay canh', code: 'MC01' },
-        { k: 'trung rang', code: 'MC02' },
-        { k: 'thit bam trung', code: 'MC02' },
-        { k: 'thit vien', code: 'MC03' },
-        { k: 'ga chien mam', code: 'MC04' },
-        { k: 'ga xao nam', code: 'MC05' },
-        { k: 'ga om nam', code: 'MC06' }
-      ];
-      for (let j = 0; j < kws.length; j++) {
-        if (normTarget.indexOf(kws[j].k) !== -1) {
-          const byCode = state.bomData.dishes.find(x => x.code === kws[j].code);
-          if (byCode) return byCode;
-        }
+    function getPriceEntry(itemName) {
+      const cat = state.priceCatalog || REAL_PRICES_DEFAULT;
+      if (cat[itemName]) return cat[itemName];
+      const norm = stripPrepDiacritics(itemName);
+      const keys = Object.keys(cat);
+      for (let i = 0; i < keys.length; i++) {
+        if (stripPrepDiacritics(keys[i]) === norm) return cat[keys[i]];
       }
       return null;
     }
 
-    function findRecipeDefForDishName(dishName) {
-      const clean = stripPrepDiacritics(stripExtraMeatTag(dishName).replace(/&/g, 'va'));
-      const bom = findBomForDishName(dishName);
-      if (bom && FALLBACK_RECIPE_DEFS[bom.code]) return FALLBACK_RECIPE_DEFS[bom.code];
-      const byName = Object.values(FALLBACK_RECIPE_DEFS).find(d => stripPrepDiacritics(d.name.replace(/&/g, 'va')) === clean);
-      return byName || null;
-    }
-
     // ------------------------------------------------------------
-    // ADMIN PIN AUTH & TOKEN SYNC (GIỮ NGUYÊN CƠ CHẾ HIỆN TẠI)
+    // ADMIN PIN AUTH
     // ------------------------------------------------------------
     let inMemoryOwnerPin = '';
     let inMemoryAdminToken = '';
@@ -964,52 +664,24 @@
     }
 
     function hidePrepGate() {
-      const pinGate = document.getElementById('prepPinGate');
-      if (pinGate) {
-        pinGate.classList.remove('flex');
-        pinGate.classList.add('hidden');
-        pinGate.style.setProperty('display', 'none', 'important');
-        pinGate.style.setProperty('pointer-events', 'none', 'important');
-      }
+      const g = document.getElementById('prepPinGate');
+      if (g) { g.style.setProperty('display', 'none', 'important'); g.style.setProperty('pointer-events', 'none', 'important'); }
     }
-
     function showPrepGate() {
-      const pinGate = document.getElementById('prepPinGate');
-      if (pinGate) {
-        pinGate.classList.remove('hidden');
-        pinGate.classList.add('flex');
-        pinGate.style.setProperty('display', 'flex', 'important');
-        pinGate.style.setProperty('pointer-events', 'auto', 'important');
-      }
+      const g = document.getElementById('prepPinGate');
+      if (g) { g.style.setProperty('display', 'flex', 'important'); g.style.setProperty('pointer-events', 'auto', 'important'); }
     }
 
     async function checkPrepAuth() {
       try {
         localStorage.removeItem('mamcom.ownerPin.session');
-        localStorage.removeItem('mamcom.ownerPin.v1');
-        localStorage.removeItem('mamcom.ownerPin.seed.v1');
-        localStorage.removeItem('mamcom_owner_pin');
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.has('pin')) {
-          window.history.replaceState({}, '', window.location.pathname);
-        }
+        if (urlParams.has('pin')) window.history.replaceState({}, '', window.location.pathname);
       } catch (e) {}
-
       let isAuthed = false;
-      const tok = getAdminToken();
-      try {
-        isAuthed = Boolean(tok) || (sessionStorage.getItem('mamcom_prep_authed') === '1' && Boolean(getOwnerPin()));
-      } catch (e) {}
-
-      if (isAuthed) {
-        hidePrepGate();
-        return true;
-      }
+      try { isAuthed = Boolean(getAdminToken()) || (sessionStorage.getItem('mamcom_prep_authed') === '1' && Boolean(getOwnerPin())); } catch (e) {}
+      if (isAuthed) { hidePrepGate(); return true; }
       showPrepGate();
-      setTimeout(() => {
-        const pinInp = document.getElementById('prepPinInput');
-        if (pinInp) { try { pinInp.focus(); } catch (e) {} }
-      }, 120);
       return false;
     }
 
@@ -1018,13 +690,7 @@
       const errEl = document.getElementById('prepPinError');
       const btn = document.getElementById('btnSubmitPrepPin');
       const pin = pinInp ? pinInp.value.trim() : '';
-
-      if (!pin) {
-        if (errEl) errEl.textContent = 'Vui lòng nhập mã PIN!';
-        if (pinInp) pinInp.focus();
-        return;
-      }
-
+      if (!pin) { if (errEl) errEl.textContent = 'Vui lòng nhập mã PIN!'; return; }
       if (btn) { btn.disabled = true; btn.innerText = 'Đang kiểm tra...'; }
       if (errEl) errEl.textContent = '';
 
@@ -1032,9 +698,7 @@
         let isOk = false;
         try {
           const res = await fetch('/api/verify-pin', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pin })
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin })
           });
           if (res.status === 429) {
             if (btn) { btn.disabled = false; btn.innerText = 'Mở khóa Bếp'; }
@@ -1049,14 +713,14 @@
               try { sessionStorage.setItem('mamcom.admin_token', inMemoryAdminToken); } catch (e) {}
             }
           }
-        } catch (apiErr) {}
+        } catch (e) {}
 
         if (!isOk && supabase && typeof supabase.rpc === 'function') {
           const { data, error } = await supabase.rpc('admin_verify_pin', { p_pin: pin });
           if (!error && data === true) isOk = true;
         }
-
         if (btn) { btn.disabled = false; btn.innerText = 'Mở khóa Bếp'; }
+
         if (isOk) {
           inMemoryOwnerPin = pin;
           state.dateAutoSelected = false;
@@ -1076,35 +740,26 @@
     function lockPrepGate(reason) {
       inMemoryOwnerPin = '';
       inMemoryAdminToken = '';
-      try {
-        sessionStorage.removeItem('mamcom_prep_authed');
-        sessionStorage.removeItem('mamcom.admin_token');
-      } catch (e) {}
+      try { sessionStorage.removeItem('mamcom_prep_authed'); sessionStorage.removeItem('mamcom.admin_token'); } catch (e) {}
       showPrepGate();
-      const pinInp = document.getElementById('prepPinInput');
       const errEl = document.getElementById('prepPinError');
       if (errEl) errEl.textContent = reason || '';
-      if (pinInp) {
-        pinInp.value = '';
-        setTimeout(() => { pinInp.focus(); }, 120);
-      }
     }
 
     // ------------------------------------------------------------
-    // ORDER FETCHING, BATCH SPLITTING & SMART DEFAULT DATE
+    // LOAD ORDERS & SHEETS SNAPSHOT
     // ------------------------------------------------------------
-    function getDeletedOrderIds() {
-      try {
-        const raw = localStorage.getItem('mamcom_deleted_order_ids_v1');
-        if (!raw) return new Set();
-        const arr = JSON.parse(raw);
-        return new Set(Array.isArray(arr) ? arr : []);
-      } catch (e) {
-        return new Set();
+    function applySheetsSnapshot(snap) {
+      if (!snap || typeof snap !== 'object') return;
+      if (Array.isArray(snap.recipes) && snap.recipes.length > 0) state.recipesCatalog = snap.recipes;
+      if (snap.catalog && typeof snap.catalog === 'object' && Object.keys(snap.catalog).length > 0) {
+        state.priceCatalog = Object.assign({}, REAL_PRICES_DEFAULT, snap.catalog);
       }
+      if (snap.dailyTracking && typeof snap.dailyTracking === 'object') state.dailyTracking = snap.dailyTracking;
+      if (snap.dataCoverage) state.dataCoverage = snap.dataCoverage;
     }
 
-    function parseBatchDishList(rawDishes, servings) {
+    function parseBatchDishList(rawDishes, people) {
       const list = [];
       (Array.isArray(rawDishes) ? rawDishes : []).forEach(d => {
         const s = typeof d === 'string' ? d.trim() : ((d && d.name) ? String(d.name).trim() : '');
@@ -1117,7 +772,7 @@
             dishName: cleanRaw,
             cleanDishName: stripExtraMeatTag(cleanRaw),
             isExtraMeat: hasExtraMeatTag(cleanRaw),
-            servings: servings || 1
+            people: people || 1
           });
         }
       });
@@ -1129,48 +784,47 @@
       (ordersList || []).forEach(o => {
         if (!o || !o.id) return;
         const st = String(o.status || '').toLowerCase();
-        if (!(st === 'confirmed' || st === 'paid' || st === 'preparing' || st === 'prepping' || st === 'done' || st === 'completed')) {
-          return;
-        }
-        const servings = Math.max(1, parseInt(o.people || o.servings, 10) || 1);
-        const custParsed = parseCustomerNameAndNote(o.note || o.special_notes || '', o.phone || o.customer_phone);
+        if (!(st === 'confirmed' || st === 'paid' || st === 'preparing' || st === 'prepping' || st === 'done' || st === 'completed')) return;
 
+        const people = Math.max(1, parseInt(o.people || o.servings, 10) || 1);
+        const cust = parseCustomerNameAndNote(o.note || o.special_notes || '');
         const structuredSrc = (Array.isArray(o.schedule) && o.schedule.some(x => x && typeof x === 'object' && Array.isArray(x.dishes)))
           ? o.schedule
-          : (Array.isArray(o.products) && o.products.some(x => x && typeof x === 'object' && Array.isArray(x.dishes)))
-            ? o.products
-            : (Array.isArray(o.meals) && o.meals.some(x => x && typeof x === 'object' && Array.isArray(x.dishes)) ? o.meals : null);
+          : (Array.isArray(o.products) && o.products.some(x => x && typeof x === 'object' && Array.isArray(x.dishes))
+              ? o.products
+              : (Array.isArray(o.meals) && o.meals.some(x => x && typeof x === 'object' && Array.isArray(x.dishes)) ? o.meals : null));
 
         if (structuredSrc && structuredSrc.length >= 1) {
           const isSplit = structuredSrc.length >= 2 || structuredSrc.some(b => /đợt\s*2|batch\s*2/i.test(String((b && b.day) || '')));
+          const proRev = Math.round((Number(o.total) || 0) / structuredSrc.length);
           structuredSrc.forEach((b, bIdx) => {
             const bYmd = parseFlexibleYmd(b && b.day, o.created_at) || parseFlexibleYmd(o.delivery_date || o.date, o.created_at);
             const bTime = String((b && b.time) || o.delivery_time || o.time || '17:30 - 18:30').trim();
-            const items = parseBatchDishList(b && b.dishes, servings);
+            const items = parseBatchDishList(b && b.dishes, people);
             if (!items.length) return;
-            const batchNum = bIdx + 1;
             batches.push({
-              batchId: `${o.id}__b${batchNum}`,
+              batchId: `${o.id}__b${bIdx + 1}`,
               orderId: String(o.id),
-              batchNum,
+              batchNum: bIdx + 1,
               batchCount: isSplit ? structuredSrc.length : 1,
               deliveryYmd: bYmd,
               deliveryTime: bTime,
               sortMinutes: parseTimeSortMinutes(bTime),
-              servings,
-              customerName: custParsed.name,
-              customerNote: custParsed.note,
-              isEn: custParsed.isEn,
+              people,
+              proRatedRev: proRev,
+              customerName: cust.name,
+              customerNote: cust.note,
+              isEn: cust.isEn,
               phone: String(o.phone || o.customer_phone || '').trim(),
               district: String(o.district || '').trim(),
+              routeInfo: resolveDistrictRoute(o.district),
               address: String(o.address || '').trim(),
               orderStatus: st,
               items
             });
           });
         } else {
-          const flatDishes = Array.isArray(o.products) ? o.products : [];
-          const items = parseBatchDishList(flatDishes, servings);
+          const items = parseBatchDishList(Array.isArray(o.products) ? o.products : [], people);
           if (!items.length) return;
           const bYmd = parseFlexibleYmd(o.delivery_date || o.date, o.created_at);
           const bTime = String(o.delivery_time || o.time || '17:30 - 18:30').trim();
@@ -1182,68 +836,40 @@
             deliveryYmd: bYmd,
             deliveryTime: bTime,
             sortMinutes: parseTimeSortMinutes(bTime),
-            servings,
-            customerName: custParsed.name,
-            customerNote: custParsed.note,
-            isEn: custParsed.isEn,
+            people,
+            proRatedRev: Number(o.total) || 0,
+            customerName: cust.name,
+            customerNote: cust.note,
+            isEn: cust.isEn,
             phone: String(o.phone || o.customer_phone || '').trim(),
             district: String(o.district || '').trim(),
+            routeInfo: resolveDistrictRoute(o.district),
             address: String(o.address || '').trim(),
             orderStatus: st,
             items
           });
         }
       });
-
-      batches.sort((a, b) => {
-        if (a.deliveryYmd !== b.deliveryYmd) {
-          return String(a.deliveryYmd).localeCompare(String(b.deliveryYmd));
-        }
-        return a.sortMinutes - b.sortMinutes;
-      });
+      batches.sort((a, b) => a.deliveryYmd !== b.deliveryYmd ? String(a.deliveryYmd).localeCompare(String(b.deliveryYmd)) : a.sortMinutes - b.sortMinutes);
       return batches;
     }
 
     function chooseSmartDefaultDate(allBatches) {
       const today = getTodayYMD();
       const tomorrow = getTomorrowYMD();
-      const todayCount = allBatches.filter(b => b.deliveryYmd === today).length;
-      if (todayCount > 0) {
-        state.dateFilterMode = 'today';
-        state.currentDate = today;
-        return;
-      }
-      const tomorrowCount = allBatches.filter(b => b.deliveryYmd === tomorrow).length;
-      if (tomorrowCount > 0) {
-        state.dateFilterMode = 'tomorrow';
-        state.currentDate = tomorrow;
-        return;
-      }
-      const nextUpcoming = allBatches
-        .map(b => b.deliveryYmd)
-        .filter(ymd => ymd && ymd >= today)
-        .sort()[0];
-      if (nextUpcoming) {
-        state.dateFilterMode = 'custom';
-        state.currentDate = nextUpcoming;
-        return;
-      }
-      state.dateFilterMode = 'today';
-      state.currentDate = today;
+      if (allBatches.some(b => b.deliveryYmd === today)) { state.dateFilterMode = 'today'; state.currentDate = today; return; }
+      if (allBatches.some(b => b.deliveryYmd === tomorrow)) { state.dateFilterMode = 'tomorrow'; state.currentDate = tomorrow; return; }
+      const nextUp = allBatches.map(b => b.deliveryYmd).filter(d => d && d >= today).sort()[0];
+      if (nextUp) { state.dateFilterMode = 'custom'; state.currentDate = nextUp; return; }
+      state.dateFilterMode = 'today'; state.currentDate = today;
     }
 
     function getActiveBatches() {
       const today = getTodayYMD();
       const tomorrow = getTomorrowYMD();
-      if (state.dateFilterMode === 'today') {
-        return state.allBatches.filter(b => b.deliveryYmd === today);
-      }
-      if (state.dateFilterMode === 'tomorrow') {
-        return state.allBatches.filter(b => b.deliveryYmd === tomorrow);
-      }
-      if (state.dateFilterMode === 'upcoming') {
-        return state.allBatches.filter(b => !b.deliveryYmd || b.deliveryYmd >= today);
-      }
+      if (state.dateFilterMode === 'today') return state.allBatches.filter(b => b.deliveryYmd === today);
+      if (state.dateFilterMode === 'tomorrow') return state.allBatches.filter(b => b.deliveryYmd === tomorrow);
+      if (state.dateFilterMode === 'upcoming') return state.allBatches.filter(b => !b.deliveryYmd || b.deliveryYmd >= today);
       return state.allBatches.filter(b => b.deliveryYmd === state.currentDate);
     }
 
@@ -1255,92 +881,799 @@
     }
 
     function getActiveDateDisplayLabel() {
-      if (state.dateFilterMode === 'upcoming') return 'Tất cả đơn sắp tới';
-      return formatDateFullLabel(getActiveDateScopeKey());
+      return state.dateFilterMode === 'upcoming' ? 'Tất cả đơn sắp tới' : formatDateFullLabel(getActiveDateScopeKey());
     }
 
     async function refreshData() {
-      if (!supabase) {
-        if (!state.bomData) ensureBomDataInitialized(null);
+      const pin = getOwnerPin();
+      const tok = getAdminToken();
+      if (pin || tok) {
+        try {
+          const bomRes = await fetch('/api/admin/prep-bom', { method: 'GET', headers: getAdminAuthHeaders() });
+          if (bomRes.status === 401) { lockPrepGate('Vui lòng nhập mã PIN để đồng bộ Bếp.'); return; }
+          const bomJson = await bomRes.json().catch(() => null);
+          const remoteBom = (bomJson && bomJson.ok) ? (bomJson.bom || bomJson.data) : null;
+          if (remoteBom && typeof remoteBom === 'object') {
+            state.bomMeta.googleSheetsUrl = remoteBom.googleSheetsUrl || '';
+            state.bomMeta.appsScriptUrl = remoteBom.appsScriptUrl || '';
+            state.bomMeta.checkedMarket = remoteBom.checkedMarket || {};
+            if (remoteBom.sheetsSnapshot) applySheetsSnapshot(remoteBom.sheetsSnapshot);
+          }
+        } catch (e) {}
+      }
+
+      let rawOrders = [];
+      if (pin || tok) {
+        try {
+          const ordRes = await fetch('/api/admin/prep-orders', { method: 'GET', headers: getAdminAuthHeaders() });
+          if (ordRes.ok) {
+            const ordJson = await ordRes.json().catch(() => null);
+            if (ordJson && ordJson.ok && Array.isArray(ordJson.orders)) rawOrders = ordJson.orders;
+          }
+        } catch (e) {}
+      }
+      if (!rawOrders.length && supabase && typeof supabase.rpc === 'function') {
+        try {
+          const { data } = await supabase.rpc('get_kitchen_prep_orders');
+          if (Array.isArray(data) && data.length) rawOrders = data;
+        } catch (e) {}
+      }
+
+      state.allOrders = rawOrders || [];
+      state.allBatches = buildDeliveryBatches(state.allOrders);
+      if (!state.dateAutoSelected) {
+        chooseSmartDefaultDate(state.allBatches);
+        state.dateAutoSelected = true;
+      }
+      renderAllViews();
+    }
+
+    async function syncSheetsRecipesNow() {
+      const btn = document.getElementById('btnSyncSheets');
+      if (btn) btn.disabled = true;
+      showPrepToast('🔄 Đang đồng bộ công thức & giá thật từ Google Sheets...');
+      try {
+        const res = await fetch('/api/admin?action=sync_sheets_recipes', {
+          method: 'POST',
+          headers: getAdminAuthHeaders(),
+          body: JSON.stringify({ scriptUrl: state.bomMeta.appsScriptUrl || '' })
+        });
+        if (res.status === 401) { lockPrepGate('Phiên hết hạn — nhập lại PIN.'); return; }
+        const json = await res.json().catch(() => ({}));
+        if (!json.ok) {
+          showPrepToast(json.error || 'Chưa cấu hình webhook Google Sheets.');
+          return;
+        }
+        if (json.snapshot) applySheetsSnapshot(json.snapshot);
         renderAllViews();
+        showPrepToast('✓ Đã đồng bộ công thức & hóa đơn thật từ Sheets!');
+      } catch (err) {
+        showPrepToast('⚠️ Lỗi đồng bộ Sheets: ' + ((err && err.message) || err));
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // ------------------------------------------------------------
+    // CORE AGGREGATION (EXACT 6-SHEET BAGS + REAL-ONLY COSTS)
+    // ------------------------------------------------------------
+    function buildOpsAggregation(batches) {
+      const eveningMap = {};
+      const marketMap = {};
+      const stationProduceMap = {};
+      const stationMeatMap = {};
+      const dishPrepMap = {};
+
+      let totalRevenue = 0;
+      let totalRealNlCogs = 0;
+      const usedRealItems = {};
+      const usedAllItems = {};
+
+      batches.forEach(batch => {
+        totalRevenue += Number(batch.proRatedRev) || 0;
+        const pIdx = Math.min(4, Math.max(1, batch.people || 1)) - 1;
+        const extraScale = batch.people > 4 ? (batch.people / 4) : 1;
+
+        batch.batchBagsSummary = { tp: 0, ckTo: 0, ckNho: 0, bao: 0 };
+        batch.batchRealNlCogs = 0;
+        batch.batchHasMissingPrice = false;
+
+        (batch.items || []).forEach(it => {
+          const rec = matchRecipeForDish(it.cleanDishName);
+          if (!rec) return;
+
+          const dishGroupKey = `${rec.code}|${batch.people}`;
+          if (!dishPrepMap[dishGroupKey]) {
+            dishPrepMap[dishGroupKey] = {
+              dishCode: rec.code,
+              dishName: rec.name,
+              people: batch.people,
+              stdMeals: 0,
+              extraMeals: 0,
+              bagsByVariant: { std: {}, extra: {} }
+            };
+          }
+          if (it.isExtraMeat) dishPrepMap[dishGroupKey].extraMeals++;
+          else dishPrepMap[dishGroupKey].stdMeals++;
+
+          const variantKey = it.isExtraMeat ? 'extra' : 'std';
+          const perOrderBagSeen = {};
+
+          rec.rows.forEach(row => {
+            const baseQty = (Number(row.q[pIdx]) || 0) * extraScale;
+            const bonus = (it.isExtraMeat && row.isMainMeat) ? (50 * batch.people) : 0;
+            const totalQty = baseQty + bonus;
+            const priceEntry = getPriceEntry(row.item);
+
+            if (row.item !== 'Nước lọc') {
+              usedAllItems[row.item] = true;
+              if (priceEntry && priceEntry.hasRealPrice) usedRealItems[row.item] = true;
+            }
+
+            if (priceEntry && priceEntry.hasRealPrice) {
+              const cVal = totalQty * (priceEntry.unitPriceRecipe || 0);
+              totalRealNlCogs += cVal;
+              batch.batchRealNlCogs += cVal;
+            } else if (row.item !== 'Nước lọc') {
+              batch.batchHasMissingPrice = true;
+            }
+
+            // Count per-order unique bags for Tab 4 checklist
+            const bUnique = `${row.bagType}|${row.bagCode}`;
+            if (!perOrderBagSeen[bUnique]) {
+              perOrderBagSeen[bUnique] = true;
+              const btLow = stripPrepDiacritics(row.bagType);
+              if (btLow.indexOf('thuc pham') !== -1) batch.batchBagsSummary.tp++;
+              else if (btLow.indexOf('chan khong to') !== -1) batch.batchBagsSummary.ckTo++;
+              else if (btLow.indexOf('chan khong nho') !== -1 || btLow.indexOf('chan khong be') !== -1) batch.batchBagsSummary.ckNho++;
+              else if (btLow.indexOf('giay bao') !== -1) batch.batchBagsSummary.bao++;
+            }
+
+            if (row.step === 'Tối') {
+              const evKey = `${rec.code}|${batch.people}N|${row.bagCode}|${row.bagType}`;
+              if (!eveningMap[evKey]) {
+                eveningMap[evKey] = {
+                  key: evKey,
+                  dishName: rec.name,
+                  people: batch.people,
+                  bagType: row.bagType,
+                  bagCode: row.bagCode,
+                  isCkTo: stripPrepDiacritics(row.bagType).indexOf('to') !== -1,
+                  count: 0,
+                  items: {}
+                };
+              }
+              if (!eveningMap[evKey].items[row.item]) {
+                eveningMap[evKey].items[row.item] = { name: row.item, qty: totalQty, unit: row.unit };
+              }
+            } else {
+              // Sáng: Market raw qty (yield adjusted) + Prep Station 1 (Produce) / Station 2 (Meat & Egg) + Dish bags
+              const yPct = (priceEntry && priceEntry.yieldPct > 0 && priceEntry.yieldPct <= 1) ? priceEntry.yieldPct : 1;
+              const rawMarketQty = totalQty / yPct;
+              const catName = (priceEntry && priceEntry.category) || 'Rau củ';
+              const isProtein = catName === 'Thịt' || /thit|ga|trung/.test(stripPrepDiacritics(row.item));
+
+              const mKey = `${row.item}|${row.unit}`;
+              if (!marketMap[mKey]) {
+                marketMap[mKey] = {
+                  key: mKey,
+                  name: row.item,
+                  group: isProtein ? 'protein' : 'produce',
+                  unit: row.unit,
+                  netQty: 0,
+                  rawQty: 0,
+                  hasRealPrice: Boolean(priceEntry && priceEntry.hasRealPrice),
+                  unitPriceRecipe: (priceEntry && priceEntry.unitPriceRecipe) || 0
+                };
+              }
+              marketMap[mKey].netQty += totalQty;
+              marketMap[mKey].rawQty += rawMarketQty;
+
+              // Prep stations (Trạm 1 Produce vs Trạm 2 Meat)
+              const stTarget = isProtein ? stationMeatMap : stationProduceMap;
+              if (!stTarget[mKey]) {
+                stTarget[mKey] = { key: mKey, name: row.item, unit: row.unit, finishedQty: 0 };
+              }
+              stTarget[mKey].finishedQty += totalQty;
+
+              // Exact bag structure for Tab 3 (6 sheet riêng)
+              const bagKey = `${row.bagType} · ${row.bagCode}`;
+              if (!dishPrepMap[dishGroupKey].bagsByVariant[variantKey][bagKey]) {
+                dishPrepMap[dishGroupKey].bagsByVariant[variantKey][bagKey] = { bagType: row.bagType, bagCode: row.bagCode, lines: [] };
+              }
+              const uSep = (row.unit === 'g' || row.unit === 'ml') ? '' : ' ';
+              dishPrepMap[dishGroupKey].bagsByVariant[variantKey][bagKey].lines.push(`${row.item}: ${totalQty}${uSep}${row.unit}`);
+            }
+          });
+
+          // Increment evening packet count once per ordered meal
+          const evSeenDish = {};
+          rec.rows.forEach(row => {
+            if (row.step !== 'Tối') return;
+            const ek = `${rec.code}|${batch.people}N|${row.bagCode}|${row.bagType}`;
+            if (!evSeenDish[ek]) {
+              evSeenDish[ek] = true;
+              eveningMap[ek].count++;
+            }
+          });
+
+          // Track evening sauces note per dish card
+          const evBags = [];
+          const seenEvB = {};
+          rec.rows.forEach(row => {
+            if (row.step !== 'Tối') return;
+            const bLbl = `${row.bagType}: ${row.bagCode}`;
+            if (!seenEvB[bLbl]) { seenEvB[bLbl] = true; evBags.push(bLbl); }
+          });
+          dishPrepMap[dishGroupKey].eveningBags = evBags;
+        });
+      });
+
+      const realCnt = Object.keys(usedRealItems).length;
+      const totCnt = Object.keys(usedAllItems).length;
+      return {
+        eveningRows: Object.values(eveningMap),
+        marketProteinRows: Object.values(marketMap).filter(x => x.group === 'protein').sort((a, b) => a.name.localeCompare(b.name, 'vi')),
+        marketProduceRows: Object.values(marketMap).filter(x => x.group !== 'protein').sort((a, b) => a.name.localeCompare(b.name, 'vi')),
+        stationProduceRows: Object.values(stationProduceMap).sort((a, b) => a.name.localeCompare(b.name, 'vi')),
+        stationMeatRows: Object.values(stationMeatMap).sort((a, b) => a.name.localeCompare(b.name, 'vi')),
+        dishPrepRows: Object.values(dishPrepMap),
+        totalRevenue: Math.round(totalRevenue),
+        totalRealNlCogs: Math.round(totalRealNlCogs),
+        coverage: { real: realCnt, total: totCnt, pct: totCnt > 0 ? Math.round((realCnt / totCnt) * 100) : 100 }
+      };
+    }
+
+    // ------------------------------------------------------------
+    // RENDERERS (BANNER + 4 TABS)
+    // ------------------------------------------------------------
+    function renderAllViews() {
+      updateDateNavUI();
+      const batches = getActiveBatches();
+      const agg = buildOpsAggregation(batches);
+      renderOpsBanner(batches, agg);
+      renderEveningTab(batches, agg);
+      renderMarketTab(batches, agg);
+      renderPrepTab(batches, agg);
+      renderPackTab(batches);
+    }
+
+    function renderOpsBanner(batches, agg) {
+      const el = document.getElementById('opsSummaryBanner');
+      if (!el) return;
+      const scopeDate = getActiveDateScopeKey();
+      const totalMams = batches.reduce((s, b) => s + (b.items || []).length, 0);
+      const cogsPct = agg.totalRevenue > 0 ? Math.round((agg.totalRealNlCogs / agg.totalRevenue) * 100) : 0;
+      const trackDay = state.dailyTracking[scopeDate];
+      const covBadgeCls = agg.coverage.pct >= 100
+        ? 'bg-[#ECFDF3] text-[#15803D] border-[#BBF7D0]'
+        : 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]';
+
+      el.innerHTML = `
+        <span class="font-extrabold text-[#1F1A17]">📅 ${escapeHtml(getActiveDateDisplayLabel())}</span>
+        <span>·</span>
+        <span><b>${batches.length}</b> đơn (<b>${totalMams}</b> mâm)</span>
+        <span>·</span>
+        <span>Thu: <b class="text-[#1F1A17]">${fmtVnd(agg.totalRevenue)}</b></span>
+        <span>·</span>
+        <span>COGS thật: <b class="text-[#D9261C]">${fmtVnd(agg.totalRealNlCogs)}</b> (${cogsPct}%)</span>
+        <span class="px-2 py-0.5 rounded-full border text-[11px] font-bold ${covBadgeCls}">
+          Giá thật: ${agg.coverage.real}/${agg.coverage.total} NL (${agg.coverage.pct}%)
+        </span>
+        ${trackDay && trackDay.buyTotal > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#F4EDE4] text-[#1F1A17] text-[11px] font-bold">Đã chi chợ: ${fmtVnd(trackDay.buyTotal)}</span>` : ''}
+      `;
+    }
+
+    function renderEveningTab(batches, agg) {
+      const sumEl = document.getElementById('eveningSummaryText');
+      const bagTotalsEl = document.getElementById('eveningBagTotals');
+      const container = document.getElementById('eveningPacketsContainer');
+      const rows = agg.eveningRows;
+      let ckTo = 0;
+      let ckNho = 0;
+      let totalPackets = 0;
+      rows.forEach(r => {
+        totalPackets += r.count;
+        if (r.isCkTo) ckTo += r.count;
+        else ckNho += r.count;
+      });
+      if (sumEl) sumEl.textContent = `${totalPackets} gói gia vị cần đóng`;
+      if (bagTotalsEl) {
+        bagTotalsEl.innerHTML = `
+          <span class="px-2.5 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-xs font-extrabold">${ckTo} Túi CK To</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#FAF6F0] border border-[#EAE0D5] text-[#5C534E] text-xs font-extrabold">${ckNho} Túi CK Nhỏ</span>
+        `;
+      }
+      if (!container) return;
+      if (!rows.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-[#EAE0D5] p-8 text-center text-xs text-[#827872]">Chưa có gói gia vị nào cho ${escapeHtml(getActiveDateDisplayLabel().toLowerCase())}.</div>`;
         return;
       }
 
-      try {
-        try {
-          const { data: dishData } = await supabase.from('dishes').select('*');
-          if (Array.isArray(dishData)) state.menuDishes = dishData;
-        } catch (e) {}
+      const prepState = getLocalMap(LS_CHECKED_PREP);
+      const scope = getActiveDateScopeKey();
+      container.innerHTML = rows.map(ev => {
+        const chkKey = `${scope}::evening::${ev.key}`;
+        const isDone = Boolean(prepState[chkKey]);
+        const ingLines = Object.values(ev.items).map(it => {
+          const ml = it.unit === 'thìa' ? (it.qty * SPOON_TO_ML) : it.qty;
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-[#EAE0D5] text-xs">
+            <b class="text-[#1F1A17]">${escapeHtml(it.name)}:</b>
+            <span class="font-mono font-extrabold text-[#D9261C]">${it.qty} thìa</span>
+            <span class="text-[11px] text-[#827872]">(${ml}ml)</span>
+          </span>`;
+        }).join('');
 
-        try {
-          const { data: recData } = await supabase.from('prep_recipes').select('*').order('code');
-          if (Array.isArray(recData)) state.recipes = recData;
-        } catch (e) {}
+        return `
+          <div class="bg-white rounded-2xl border ${isDone ? 'border-[#BBF7D0] opacity-65' : 'border-[#EAE0D5]'} p-4 shadow-sm flex items-start justify-between gap-3">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md ${ev.isCkTo ? 'bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A]' : 'bg-[#F4EDE4] text-[#5C534E]'} text-[11px] font-extrabold">${escapeHtml(ev.bagType)}</span>
+                <span class="text-sm font-extrabold text-[#1F1A17] ${isDone ? 'line-through' : ''}">${escapeHtml(ev.bagCode)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[#261F1B] text-white text-xs font-extrabold font-mono">${ev.people}N · ×${ev.count} gói</span>
+              </div>
+              <div class="text-xs font-semibold text-[#5C534E]">${escapeHtml(ev.dishName)}</div>
+              <div class="flex flex-wrap gap-1.5">${ingLines}</div>
+            </div>
+            <button type="button" data-prep-check="${escapeHtml(chkKey)}" class="touch-tap shrink-0 flex flex-col items-center gap-1 px-2 py-1">
+              <span class="prep-check-box ${isDone ? 'is-checked' : ''}">${isDone ? '✓' : ''}</span>
+              <span class="text-[10px] font-bold ${isDone ? 'text-[#15803D]' : 'text-[#827872]'}">${isDone ? 'Xong' : 'Chưa'}</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
 
-        const pin = getOwnerPin();
-        const tok = getAdminToken();
-        if (pin || tok) {
-          try {
-            const bomRes = await fetch('/api/admin/prep-bom', { method: 'GET', headers: getAdminAuthHeaders() });
-            if (bomRes.status === 401) {
-              lockPrepGate('Vui lòng nhập mã PIN để đồng bộ dữ liệu Bếp.');
-              return;
-            }
-            const bomJson = await bomRes.json().catch(() => null);
-            const remoteBom = (bomJson && bomJson.ok) ? (bomJson.bom || bomJson.data) : null;
-            if (remoteBom && typeof remoteBom === 'object') ensureBomDataInitialized(remoteBom);
-          } catch (e) {}
-        }
-        if (!state.bomData) {
-          let cachedBom = null;
-          try {
-            const rawB = localStorage.getItem('mamcom_prep_bom_cache_v1');
-            if (rawB) cachedBom = JSON.parse(rawB);
-          } catch (e) {}
-          ensureBomDataInitialized(cachedBom);
-        }
+    function renderMarketTab(batches, agg) {
+      const badge = document.getElementById('marketDayBadge');
+      const sum = document.getElementById('marketDaySummary');
+      const costNote = document.getElementById('marketRealCostNote');
+      const container = document.getElementById('marketGroupsContainer');
+      const allM = agg.marketProteinRows.concat(agg.marketProduceRows);
 
-        let rawOrders = [];
-        if (pin || tok) {
-          try {
-            const ordRes = await fetch('/api/admin/prep-orders', { method: 'GET', headers: getAdminAuthHeaders() });
-            if (ordRes.ok) {
-              const ordJson = await ordRes.json().catch(() => null);
-              if (ordJson && ordJson.ok && Array.isArray(ordJson.orders)) {
-                rawOrders = ordJson.orders;
-              }
-            }
-          } catch (e) {}
-        }
-        if (rawOrders.length === 0 && typeof supabase.rpc === 'function') {
-          try {
-            const { data: kOrders } = await supabase.rpc('get_kitchen_prep_orders');
-            if (Array.isArray(kOrders) && kOrders.length) rawOrders = kOrders;
-          } catch (e) {}
-        }
-        if (rawOrders.length === 0 && pin && typeof supabase.rpc === 'function') {
-          try {
-            const { data: rOrders } = await supabase.rpc('admin_get_orders', { p_pin: pin });
-            if (Array.isArray(rOrders) && rOrders.length) rawOrders = rOrders;
-          } catch (e) {}
-        }
+      let knownCost = 0;
+      let missingCount = 0;
+      allM.forEach(r => {
+        if (r.hasRealPrice) knownCost += Math.round(r.netQty * r.unitPriceRecipe);
+        else missingCount++;
+      });
 
-        const deletedIds = getDeletedOrderIds();
-        const cleanOrders = (rawOrders || []).filter(o => o && o.id && !deletedIds.has(String(o.id)));
-        state.allOrders = cleanOrders;
-        state.allBatches = buildDeliveryBatches(cleanOrders);
-
-        if (!state.dateAutoSelected) {
-          chooseSmartDefaultDate(state.allBatches);
-          state.dateAutoSelected = true;
-        }
-
-        renderAllViews();
-      } catch (err) {
-        console.error('Error refreshing prep data:', err);
-        if (!state.bomData) ensureBomDataInitialized(null);
-        renderAllViews();
+      if (badge) badge.textContent = getActiveDateDisplayLabel();
+      if (sum) sum.textContent = `${allM.length} mặt hàng tươi (${batches.length} đơn)`;
+      if (costNote) {
+        costNote.textContent = allM.length
+          ? (`Dự chi từ hóa đơn thật đã có: ${fmtVnd(knownCost)}` + (missingCount > 0 ? ` · Còn ${missingCount} món chưa có hóa đơn thật` : ' · Đủ 100% giá thật'))
+          : '';
       }
+
+      window.__lastCleanMarketExport = { batches, agg, knownCost };
+      if (!container) return;
+      if (!allM.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-[#EAE0D5] p-8 text-center text-xs text-[#827872]">Chưa có nguyên liệu nào cần đi chợ cho ${escapeHtml(getActiveDateDisplayLabel().toLowerCase())}.</div>`;
+        return;
+      }
+
+      const scope = getActiveDateScopeKey();
+      const checkedMap = state.bomMeta.checkedMarket || {};
+      const renderGroup = (title, rows) => {
+        if (!rows.length) return '';
+        const listHtml = rows.map(r => {
+          const chkKey = `${scope}::${r.key}`;
+          const isChecked = Boolean(checkedMap[chkKey]);
+          const qtyStr = formatSmartMarketQty(r.rawQty, r.unit);
+          const lineCost = r.hasRealPrice ? Math.round(r.netQty * r.unitPriceRecipe) : 0;
+          const priceMeta = r.hasRealPrice
+            ? `<span class="text-[11px] font-semibold text-[#15803D]">~${fmtVnd(lineCost)}</span>`
+            : `<span class="text-[10.5px] font-semibold text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] px-1.5 py-0.5 rounded">⏳ Chưa có hóa đơn</span>`;
+          return `
+            <button type="button" data-market-key="${escapeHtml(chkKey)}"
+              class="touch-tap w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#FAF6F0]/60 ${isChecked ? 'opacity-50' : ''}">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="prep-check-box ${isChecked ? 'is-checked' : ''}">${isChecked ? '✓' : ''}</span>
+                <span class="min-w-0">
+                  <span class="block text-[15px] font-bold text-[#1F1A17] ${isChecked ? 'line-through' : ''}">${escapeHtml(r.name)}</span>
+                  <span class="block mt-0.5">${priceMeta}</span>
+                </span>
+              </span>
+              <span class="text-base font-extrabold font-mono text-[#1F1A17] whitespace-nowrap shrink-0">${escapeHtml(qtyStr)}</span>
+            </button>
+          `;
+        }).join('');
+        return `
+          <div class="bg-white rounded-2xl border border-[#EAE0D5] shadow-sm overflow-hidden">
+            <div class="px-4 py-2.5 bg-[#FAF6F0] border-b border-[#EAE0D5] flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1F1A17]">${title}</span>
+              <span class="text-[11px] font-bold text-[#827872]">${rows.length} món</span>
+            </div>
+            <div class="divide-y divide-[#F1EAE2]">${listHtml}</div>
+          </div>
+        `;
+      };
+
+      container.innerHTML = renderGroup('🥩 THỊT &amp; TRỨNG', agg.marketProteinRows) + renderGroup('🥬 RAU CỦ &amp; GIA VỊ TƯƠI', agg.marketProduceRows);
+    }
+
+    function renderPrepTab(batches, agg) {
+      const prepState = getLocalMap(LS_CHECKED_PREP);
+      const scope = getActiveDateScopeKey();
+
+      const renderStationList = (containerId, rows, stationCode, emptyTxt) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        if (!rows.length) { el.innerHTML = `<div class="p-4 text-center text-xs text-[#827872]">${emptyTxt}</div>`; return; }
+        el.innerHTML = rows.map(r => {
+          const chkKey = `${scope}::${stationCode}::${r.key}`;
+          const isDone = Boolean(prepState[chkKey]);
+          return `
+            <button type="button" data-prep-check="${escapeHtml(chkKey)}"
+              class="touch-tap w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left ${isDone ? 'opacity-50' : ''}">
+              <span class="flex items-center gap-3">
+                <span class="prep-check-box ${isDone ? 'is-checked' : ''}">${isDone ? '✓' : ''}</span>
+                <span class="text-sm font-bold text-[#1F1A17] ${isDone ? 'line-through' : ''}">${escapeHtml(r.name)}</span>
+              </span>
+              <span class="text-sm font-extrabold font-mono text-[#1F1A17]">${escapeHtml(formatSmartMarketQty(r.finishedQty, r.unit))}</span>
+            </button>
+          `;
+        }).join('');
+      };
+
+      renderStationList('stationProduceContainer', agg.stationProduceRows, 'st1', 'Chưa có rau củ cần rửa.');
+      renderStationList('stationMeatContainer', agg.stationMeatRows, 'st2', 'Chưa có thịt cần cân chia.');
+
+      const dishWrap = document.getElementById('prepDishBagsContainer');
+      if (!dishWrap) return;
+      if (!agg.dishPrepRows.length) {
+        dishWrap.innerHTML = `<div class="bg-white rounded-2xl border border-[#EAE0D5] p-6 text-center text-xs text-[#827872]">Chưa có món nào trong ngày này.</div>`;
+        return;
+      }
+
+      dishWrap.innerHTML = agg.dishPrepRows.map(d => {
+        const renderVariantBags = (bagsObj, isExtra) => {
+          const bagList = Object.values(bagsObj || {});
+          if (!bagList.length) return '';
+          return `
+            <div class="rounded-xl p-3 border ${isExtra ? 'bg-[#FFF5F5] border-[#FECACA]' : 'bg-[#FAF6F0] border-[#F1EAE2]'} space-y-1.5">
+              <div class="text-xs font-extrabold ${isExtra ? 'text-[#D9261C]' : 'text-[#5C534E]'}">
+                ${isExtra ? `🔴 ${d.extraMeals} mâm · 200g THỊT (+50g/người)` : `✓ ${d.stdMeals} mâm · 150g tiêu chuẩn`} · Gói ${d.people}N
+              </div>
+              <div class="space-y-1">
+                ${bagList.map(bg => `
+                  <div class="text-xs text-[#1F1A17]">
+                    <span class="font-extrabold text-[#261F1B]">[${escapeHtml(bg.bagType)} · ${escapeHtml(bg.bagCode)}]</span>
+                    ${escapeHtml(bg.lines.join(' · '))}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        };
+
+        return `
+          <div class="bg-white rounded-2xl border border-[#EAE0D5] p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-[15px] font-extrabold text-[#1F1A17]">${escapeHtml(d.dishName)}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#261F1B] text-white text-xs font-extrabold">${d.stdMeals + d.extraMeals} mâm (${d.people}N)</span>
+            </div>
+            ${d.stdMeals > 0 ? renderVariantBags(d.bagsByVariant.std, false) : ''}
+            ${d.extraMeals > 0 ? renderVariantBags(d.bagsByVariant.extra, true) : ''}
+            ${d.eveningBags && d.eveningBags.length ? `<div class="text-[11px] text-[#5C534E]">🌙 Kèm túi gia vị tối: <b>${escapeHtml(d.eveningBags.join(' · '))}</b></div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPackTab(batches) {
+      const progressLbl = document.getElementById('packProgressLabel');
+      const progressFill = document.getElementById('packProgressBarFill');
+      const tabBadge = document.getElementById('packTabProgress');
+      const container = document.getElementById('packOrdersContainer');
+
+      const totalCount = batches.length;
+      const packedCount = batches.filter(b => isBatchPacked(b)).length;
+      const pct = totalCount > 0 ? Math.round((packedCount / totalCount) * 100) : 0;
+
+      if (progressLbl) progressLbl.textContent = `Đã đóng xong: ${packedCount} / ${totalCount} đơn`;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (tabBadge) tabBadge.textContent = `${packedCount}/${totalCount}`;
+
+      if (!container) return;
+      if (!batches.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-[#EAE0D5] p-8 text-center text-xs text-[#827872]">Không có đơn cần đóng cho ${escapeHtml(getActiveDateDisplayLabel().toLowerCase())}.</div>`;
+        return;
+      }
+
+      container.innerHTML = batches.map(b => {
+        const packed = isBatchPacked(b);
+        const displayAddr = (b.district && b.address && !stripPrepDiacritics(b.address).includes(stripPrepDiacritics(b.district)))
+          ? `${b.district} — ${b.address}` : (b.address || b.district || '');
+        const bs = b.batchBagsSummary || { tp: 0, ckTo: 0, ckNho: 0, bao: 0 };
+        const bagChips = [
+          bs.tp ? `${bs.tp} Túi TP` : '',
+          bs.ckTo ? `${bs.ckTo} CK To` : '',
+          bs.ckNho ? `${bs.ckNho} CK Nhỏ` : '',
+          bs.bao ? `${bs.bao} Giấy báo` : '',
+          '1 Tờ CT & Tem',
+          '1 Túi giữ nhiệt'
+        ].filter(Boolean).join(' · ');
+
+        const itemsHtml = b.items.map(it => `
+          <li class="flex items-start justify-between gap-2 text-sm text-[#1F1A17]">
+            <span>• ${escapeHtml(it.cleanDishName)}</span>
+            ${it.isExtraMeat
+              ? '<span class="shrink-0 px-2 py-0.5 rounded-md bg-[#D9261C] text-white text-[11px] font-extrabold">🥩 200g THỊT</span>'
+              : '<span class="shrink-0 text-xs font-semibold text-[#827872]">150g</span>'}
+          </li>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-2xl border ${packed ? 'border-[#BBF7D0] opacity-75' : 'border-[#EAE0D5]'} shadow-sm p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F1EAE2]">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-[#261F1B] text-white text-xs font-extrabold font-mono">🕒 ${escapeHtml(b.deliveryTime)}</span>
+                ${b.routeInfo && b.routeInfo.code ? `<span class="px-2 py-0.5 rounded-full border text-[11px] font-extrabold ${b.routeInfo.pillCls}">${escapeHtml(b.routeInfo.code)}</span>` : ''}
+                <button type="button" data-copy-val="${escapeHtml(b.orderId)}" data-copy-msg="Đã copy #${escapeHtml(b.orderId)}"
+                  class="px-2 py-1 rounded-lg bg-[#FAF6F0] border border-[#EAE0D5] font-mono text-xs font-bold text-[#1F1A17]">#${escapeHtml(b.orderId)}</button>
+                ${b.batchCount >= 2 ? `<span class="px-2 py-0.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-[11px] font-extrabold">Đợt ${b.batchNum}/${b.batchCount}</span>` : ''}
+                ${state.dateFilterMode === 'upcoming' && b.deliveryYmd ? `<span class="px-2 py-0.5 rounded-full bg-[#F4EDE4] text-[#5C534E] text-[11px] font-bold">${escapeHtml(formatDateVN(b.deliveryYmd))}</span>` : ''}
+              </div>
+              <button type="button" data-pack-batch="${escapeHtml(b.batchId)}" data-pack-order="${escapeHtml(b.orderId)}"
+                class="touch-tap px-3.5 py-1.5 rounded-xl border font-extrabold text-xs ${packed ? 'bg-[#15803D] border-[#15803D] text-white' : 'bg-white border-[#DDD2C6] text-[#1F1A17]'}">
+                ${packed ? '✓ Đã đóng xong' : '☐ Đánh dấu đã đóng'}
+              </button>
+            </div>
+
+            <div class="space-y-1.5 text-sm">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-[#1F1A17]">👤 ${escapeHtml(b.customerName)}</span>
+                ${b.isEn ? '<span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">EN Recipe</span>' : ''}
+                ${b.phone ? `<button type="button" data-copy-val="${escapeHtml(b.phone)}" data-copy-msg="📞 Đã copy SĐT: ${escapeHtml(b.phone)}"
+                  class="px-2.5 py-0.5 rounded-lg bg-[#FAF6F0] border border-[#EAE0D5] font-mono text-xs font-bold text-[#1F1A17]">📞 ${escapeHtml(b.phone)}</button>` : ''}
+              </div>
+              ${displayAddr ? `<div><button type="button" data-copy-val="${escapeHtml(displayAddr)}" data-copy-msg="📍 Đã copy địa chỉ"
+                class="text-left text-xs text-[#5C534E] hover:text-[#1F1A17]">📍 <span class="underline decoration-dotted">${escapeHtml(displayAddr)}</span></button></div>` : ''}
+            </div>
+
+            <div class="bg-[#FAF6F0] rounded-xl border border-[#F1EAE2] p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold uppercase text-[#5C534E]">
+                <span>Gói ${b.people} người</span>
+                <span class="normal-case"><b class="uppercase text-[#5C534E]">COGS thật:</b> <b class="text-[#1F1A17]">${fmtVnd(b.batchRealNlCogs)}</b>${b.batchHasMissingPrice ? ' <span class="text-[#92400E] font-bold">(còn NL thiếu hóa đơn)</span>' : ''}</span>
+              </div>
+              <ul class="space-y-1">${itemsHtml}</ul>
+              <div class="pt-1.5 border-t border-[#EAE0D5] text-[11px] font-bold text-[#5C534E]">
+                🎒 Túi cần cho đơn này: ${escapeHtml(bagChips)}
+              </div>
+            </div>
+
+            ${b.customerNote ? `<div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-3 py-2 text-xs font-bold text-[#92400E]">📝 Lưu ý: ${escapeHtml(b.customerNote)}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ------------------------------------------------------------
+    // INTERACTIONS, TABS, CHECKLISTS & SHEETS URL
+    // ------------------------------------------------------------
+    function getLocalMap(key) {
+      try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : {}; } catch (e) { return {}; }
+    }
+
+    function toggleLocalPrepCheckKey(fullKey) {
+      const m = getLocalMap(LS_CHECKED_PREP);
+      if (m[fullKey]) delete m[fullKey]; else m[fullKey] = true;
+      try { localStorage.setItem(LS_CHECKED_PREP, JSON.stringify(m)); } catch (e) {}
+      renderAllViews();
+    }
+
+    async function toggleMarketRow(chkKey) {
+      if (!state.bomMeta.checkedMarket) state.bomMeta.checkedMarket = {};
+      if (state.bomMeta.checkedMarket[chkKey]) delete state.bomMeta.checkedMarket[chkKey];
+      else state.bomMeta.checkedMarket[chkKey] = true;
+      renderAllViews();
+      try {
+        await fetch('/api/admin/prep-bom', {
+          method: 'POST', headers: getAdminAuthHeaders(), body: JSON.stringify({ bom: state.bomMeta })
+        });
+      } catch (e) {}
+    }
+
+    function isBatchPacked(batch) {
+      const map = getLocalMap(LS_PACKED_BATCHES);
+      if (map[batch.batchId] !== undefined) return Boolean(map[batch.batchId]);
+      return batch.orderStatus === 'done' || batch.orderStatus === 'completed';
+    }
+
+    async function toggleBatchPacked(batchId, orderId) {
+      const map = getLocalMap(LS_PACKED_BATCHES);
+      const b = state.allBatches.find(x => x.batchId === batchId);
+      const cur = b ? isBatchPacked(b) : Boolean(map[batchId]);
+      map[batchId] = !cur;
+      try { localStorage.setItem(LS_PACKED_BATCHES, JSON.stringify(map)); } catch (e) {}
+      renderAllViews();
+
+      if (orderId && supabase && typeof supabase.rpc === 'function') {
+        const sibs = state.allBatches.filter(x => x.orderId === String(orderId));
+        const allPacked = sibs.length > 0 && sibs.every(x => isBatchPacked(x));
+        try { await supabase.rpc('set_kitchen_order_status', { p_order_id: orderId, p_status: allPacked ? 'done' : 'confirmed' }); } catch (e) {}
+      }
+    }
+
+    function copyDailyMarketList() {
+      const snap = window.__lastCleanMarketExport;
+      if (!snap || (!snap.agg.marketProteinRows.length && !snap.agg.marketProduceRows.length)) {
+        showPrepToast('Chưa có nguyên liệu nào để copy.');
+        return;
+      }
+      const lines = [`🛒 ĐI CHỢ SÁNG MÂM CƠM — ${getActiveDateDisplayLabel()} (${snap.batches.length} đơn)`];
+      if (snap.agg.marketProteinRows.length) {
+        lines.push('', '🥩 THỊT & TRỨNG');
+        snap.agg.marketProteinRows.forEach(r => {
+          const pTag = r.hasRealPrice ? ` (~${fmtVnd(r.netQty * r.unitPriceRecipe)})` : ' (chưa có giá)';
+          lines.push(`• ${r.name}: ${formatSmartMarketQty(r.rawQty, r.unit)}${pTag}`);
+        });
+      }
+      if (snap.agg.marketProduceRows.length) {
+        lines.push('', '🥬 RAU CỦ & GIA VỊ TƯƠI');
+        snap.agg.marketProduceRows.forEach(r => {
+          const pTag = r.hasRealPrice ? ` (~${fmtVnd(r.netQty * r.unitPriceRecipe)})` : ' (chưa có giá)';
+          lines.push(`• ${r.name}: ${formatSmartMarketQty(r.rawQty, r.unit)}${pTag}`);
+        });
+      }
+      copyTextWithToast(lines.join('\n'), '📋 Đã copy danh sách đi chợ!');
+    }
+
+    function switchTab(tabName) {
+      const target = (tabName === 'market' || tabName === 'prep' || tabName === 'pack') ? tabName : 'evening';
+      state.activeTab = target;
+      ['evening', 'market', 'prep', 'pack'].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (panel) panel.classList.toggle('hidden-panel', t !== target);
+        if (btn) {
+          btn.className = (t === target)
+            ? 'touch-tap rounded-xl px-1.5 py-2 text-[11.5px] sm:text-[13px] font-extrabold text-center flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 bg-[#261F1B] text-white shadow-sm'
+            : 'touch-tap rounded-xl px-1.5 py-2 text-[11.5px] sm:text-[13px] font-bold text-center flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 text-[#5C534E] hover:text-[#1F1A17]';
+        }
+      });
+    }
+
+    function setDateFilterMode(mode, customYmd) {
+      state.dateFilterMode = mode || 'today';
+      if (mode === 'today') state.currentDate = getTodayYMD();
+      else if (mode === 'tomorrow') state.currentDate = getTomorrowYMD();
+      else if (mode === 'custom' && customYmd) state.currentDate = customYmd;
+      closeDatePickerPopover();
+      renderAllViews();
+    }
+
+    function toggleDatePickerPopover() {
+      const pop = document.getElementById('datePickerPopover');
+      if (!pop) return;
+      if (pop.classList.contains('hidden-panel')) {
+        renderUpcomingDatePills();
+        pop.classList.remove('hidden-panel');
+      } else pop.classList.add('hidden-panel');
+    }
+    function closeDatePickerPopover() {
+      const pop = document.getElementById('datePickerPopover');
+      if (pop) pop.classList.add('hidden-panel');
+    }
+
+    function renderUpcomingDatePills() {
+      const wrap = document.getElementById('upcomingDatesList');
+      if (!wrap) return;
+      const today = getTodayYMD();
+      const map = {};
+      state.allBatches.forEach(b => { if (b.deliveryYmd && b.deliveryYmd >= today) map[b.deliveryYmd] = (map[b.deliveryYmd] || 0) + 1; });
+      const keys = Object.keys(map).sort();
+      wrap.innerHTML = keys.length
+        ? keys.map(ymd => `<button type="button" data-prep-custom-date="${escapeHtml(ymd)}"
+            class="touch-tap px-2.5 py-1 rounded-xl text-xs font-bold border bg-[#FAF6F0] text-[#1F1A17] border-[#EAE0D5]">${escapeHtml(formatDateFullLabel(ymd))} (${map[ymd]})</button>`).join('')
+        : '<span class="text-xs text-[#827872]">Chưa có đơn sắp tới.</span>';
+    }
+
+    function updateDateNavUI() {
+      const today = getTodayYMD();
+      const tomorrow = getTomorrowYMD();
+      const tCnt = state.allBatches.filter(b => b.deliveryYmd === today).length;
+      const mCnt = state.allBatches.filter(b => b.deliveryYmd === tomorrow).length;
+      const uCnt = state.allBatches.filter(b => !b.deliveryYmd || b.deliveryYmd >= today).length;
+
+      document.getElementById('countDateToday').textContent = String(tCnt);
+      document.getElementById('countDateTomorrow').textContent = String(mCnt);
+      document.getElementById('countDateUpcoming').textContent = String(uCnt);
+
+      const activeCls = 'touch-tap px-3 py-1.5 rounded-xl text-xs font-extrabold border bg-[#261F1B] text-white border-[#261F1B] shadow-sm whitespace-nowrap';
+      const idleCls = 'touch-tap px-3 py-1.5 rounded-xl text-xs font-bold border bg-white text-[#5C534E] border-[#EAE0D5] whitespace-nowrap';
+      document.getElementById('btnDateMode-today').className = state.dateFilterMode === 'today' ? activeCls : idleCls;
+      document.getElementById('btnDateMode-tomorrow').className = state.dateFilterMode === 'tomorrow' ? activeCls : idleCls;
+
+      const bPick = document.getElementById('btnOpenDateMenu');
+      const pLbl = document.getElementById('datePickerBtnLabel');
+      if (state.dateFilterMode === 'custom' && state.currentDate) {
+        bPick.className = activeCls + ' inline-flex items-center gap-1';
+        pLbl.textContent = formatDateVN(state.currentDate);
+      } else if (state.dateFilterMode === 'upcoming') {
+        bPick.className = activeCls + ' inline-flex items-center gap-1';
+        pLbl.textContent = `Sắp tới (${uCnt})`;
+      } else {
+        bPick.className = idleCls + ' inline-flex items-center gap-1';
+        pLbl.textContent = 'Chọn ngày';
+      }
+      const inp = document.getElementById('orderDateInput');
+      if (inp && state.currentDate) inp.value = state.currentDate;
+    }
+
+    function openDialogById(id) {
+      const d = document.getElementById(id);
+      if (!d) return;
+      if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); } else d.setAttribute('open', 'open');
+    }
+    function closeModalById(id) {
+      const d = document.getElementById(id);
+      if (!d) return;
+      if (typeof d.close === 'function' && d.open) d.close(); else d.removeAttribute('open');
+    }
+
+    function handleOpenSheetsClick() {
+      const url = String(state.bomMeta.googleSheetsUrl || '').trim();
+      if (url && /^https:\/\/docs\.google\.com\/spreadsheets\//i.test(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      document.getElementById('quickSheetsUrlInp').value = url;
+      document.getElementById('quickScriptUrlInp').value = state.bomMeta.appsScriptUrl || '';
+      openDialogById('sheetsUrlModal');
+    }
+
+    async function saveAndOpenQuickSheets() {
+      const sUrl = document.getElementById('quickSheetsUrlInp').value.trim();
+      const aUrl = document.getElementById('quickScriptUrlInp').value.trim();
+      if (sUrl && !/^https:\/\/docs\.google\.com\/spreadsheets\//i.test(sUrl)) {
+        showPrepToast('⚠️ Link Google Sheets phải là https://docs.google.com/spreadsheets/...');
+        return;
+      }
+      if (aUrl && !/^https:\/\/script\.google\.com\/macros\//i.test(aUrl)) {
+        showPrepToast('⚠️ Link Apps Script phải là https://script.google.com/macros/...');
+        return;
+      }
+      state.bomMeta.googleSheetsUrl = sUrl;
+      state.bomMeta.appsScriptUrl = aUrl;
+      try {
+        await fetch('/api/admin/prep-bom', { method: 'POST', headers: getAdminAuthHeaders(), body: JSON.stringify({ bom: state.bomMeta }) });
+      } catch (e) {}
+      closeModalById('sheetsUrlModal');
+      showPrepToast('✓ Đã lưu link Sheets!');
+      if (sUrl) window.open(sUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function showPrepToast(msg) {
+      let t = document.getElementById('globalPrepToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'globalPrepToast';
+        t.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[#261F1B] text-white text-xs font-bold shadow-xl pointer-events-none transition-all duration-200 opacity-0';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(t.__tm);
+      t.__tm = setTimeout(() => { t.style.opacity = '0'; }, 2600);
+    }
+
+    function copyTextWithToast(text, successMsg) {
+      const str = String(text || '');
+      if (!str) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showPrepToast(successMsg)).catch(() => fallbackCopy(str, successMsg));
+      } else fallbackCopy(str, successMsg);
+    }
+    function fallbackCopy(str, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        showPrepToast(successMsg);
+      } catch (e) { prompt('Copy:', str); }
     }
 
     function setupRealtime() {
@@ -1352,944 +1685,38 @@
       } catch (e) {}
     }
 
-    // ------------------------------------------------------------
-    // DATE SELECTOR CONTROLS
-    // ------------------------------------------------------------
-    function setDateFilterMode(mode, customYmd) {
-      state.dateFilterMode = mode || 'today';
-      if (mode === 'today') state.currentDate = getTodayYMD();
-      else if (mode === 'tomorrow') state.currentDate = getTomorrowYMD();
-      else if (mode === 'custom' && customYmd) state.currentDate = customYmd;
-
-      const dateInp = document.getElementById('orderDateInput');
-      if (dateInp && state.currentDate) dateInp.value = state.currentDate;
-      closeDatePickerPopover();
-      renderAllViews();
-    }
-
-    function toggleDatePickerPopover() {
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (target && typeof target.closest === 'function') {
+        const customDateBtn = target.closest('[data-prep-custom-date]');
+        if (customDateBtn) { setDateFilterMode('custom', customDateBtn.getAttribute('data-prep-custom-date')); return; }
+        const marketBtn = target.closest('[data-market-key]');
+        if (marketBtn) { toggleMarketRow(marketBtn.getAttribute('data-market-key')); return; }
+        const prepBtn = target.closest('[data-prep-check]');
+        if (prepBtn) { toggleLocalPrepCheckKey(prepBtn.getAttribute('data-prep-check')); return; }
+        const packBtn = target.closest('[data-pack-batch]');
+        if (packBtn) { toggleBatchPacked(packBtn.getAttribute('data-pack-batch'), packBtn.getAttribute('data-pack-order')); return; }
+        const copyBtn = target.closest('[data-copy-val]');
+        if (copyBtn) { copyTextWithToast(copyBtn.getAttribute('data-copy-val'), copyBtn.getAttribute('data-copy-msg') || '📋 Đã copy!'); return; }
+      }
       const pop = document.getElementById('datePickerPopover');
-      if (!pop) return;
-      const willOpen = pop.classList.contains('hidden-panel');
-      if (willOpen) {
-        renderUpcomingDatePills();
-        pop.classList.remove('hidden-panel');
-      } else {
-        pop.classList.add('hidden-panel');
+      const btn = document.getElementById('btnOpenDateMenu');
+      if (pop && !pop.classList.contains('hidden-panel') && !pop.contains(target) && (!btn || !btn.contains(target))) {
+        closeDatePickerPopover();
       }
-    }
-
-    function closeDatePickerPopover() {
-      const pop = document.getElementById('datePickerPopover');
-      if (pop) pop.classList.add('hidden-panel');
-    }
-
-    function renderUpcomingDatePills() {
-      const wrap = document.getElementById('upcomingDatesList');
-      if (!wrap) return;
-      const today = getTodayYMD();
-      const map = {};
-      state.allBatches.forEach(b => {
-        if (!b.deliveryYmd || b.deliveryYmd < today) return;
-        map[b.deliveryYmd] = (map[b.deliveryYmd] || 0) + 1;
-      });
-      const keys = Object.keys(map).sort();
-      if (!keys.length) {
-        wrap.innerHTML = '<span class="text-xs text-[#827872]">Chưa có đơn sắp tới nào.</span>';
-        return;
-      }
-      wrap.innerHTML = keys.map(ymd => {
-        const active = (state.dateFilterMode === 'custom' && state.currentDate === ymd) ||
-          (state.dateFilterMode === 'today' && ymd === getTodayYMD()) ||
-          (state.dateFilterMode === 'tomorrow' && ymd === getTomorrowYMD());
-        return `<button type="button" data-prep-custom-date="${escapeHtml(ymd)}"
-          class="touch-tap px-2.5 py-1 rounded-xl text-xs font-bold border ${active ? 'bg-[#261F1B] text-white border-[#261F1B]' : 'bg-[#FAF6F0] text-[#1F1A17] border-[#EAE0D5]'}">
-          ${escapeHtml(formatDateFullLabel(ymd))} (${map[ymd]})
-        </button>`;
-      }).join('');
-    }
-
-    function updateDateNavUI() {
-      const today = getTodayYMD();
-      const tomorrow = getTomorrowYMD();
-      const todayCount = state.allBatches.filter(b => b.deliveryYmd === today).length;
-      const tomorrowCount = state.allBatches.filter(b => b.deliveryYmd === tomorrow).length;
-      const upcomingCount = state.allBatches.filter(b => !b.deliveryYmd || b.deliveryYmd >= today).length;
-
-      const elToday = document.getElementById('countDateToday');
-      const elTom = document.getElementById('countDateTomorrow');
-      const elUp = document.getElementById('countDateUpcoming');
-      if (elToday) elToday.textContent = String(todayCount);
-      if (elTom) elTom.textContent = String(tomorrowCount);
-      if (elUp) elUp.textContent = String(upcomingCount);
-
-      const mode = state.dateFilterMode;
-      const activeCls = 'touch-tap px-3 py-1.5 rounded-xl text-xs font-extrabold border bg-[#261F1B] text-white border-[#261F1B] shadow-sm whitespace-nowrap';
-      const idleCls = 'touch-tap px-3 py-1.5 rounded-xl text-xs font-bold border bg-white text-[#5C534E] border-[#EAE0D5] hover:text-[#1F1A17] whitespace-nowrap';
-
-      const bToday = document.getElementById('btnDateMode-today');
-      const bTom = document.getElementById('btnDateMode-tomorrow');
-      const bPick = document.getElementById('btnOpenDateMenu');
-      const pickLbl = document.getElementById('datePickerBtnLabel');
-
-      if (bToday) bToday.className = (mode === 'today') ? activeCls : idleCls;
-      if (bTom) bTom.className = (mode === 'tomorrow') ? activeCls : idleCls;
-
-      if (mode === 'custom' && state.currentDate) {
-        if (bPick) bPick.className = activeCls + ' inline-flex items-center gap-1';
-        if (pickLbl) pickLbl.textContent = formatDateVN(state.currentDate);
-      } else if (mode === 'upcoming') {
-        if (bPick) bPick.className = activeCls + ' inline-flex items-center gap-1';
-        if (pickLbl) pickLbl.textContent = `Sắp tới (${upcomingCount})`;
-      } else {
-        if (bPick) bPick.className = idleCls + ' inline-flex items-center gap-1';
-        if (pickLbl) pickLbl.textContent = 'Chọn ngày';
-      }
-
-      const inp = document.getElementById('orderDateInput');
-      if (inp && state.currentDate) inp.value = state.currentDate;
-    }
-
-    // ------------------------------------------------------------
-    // TAB 1: ĐI CHỢ (CONSOLIDATED MARKET LIST - NO HOMEMADE SAUCES)
-    // ------------------------------------------------------------
-    function buildMarketAndPrepAggregation(batches) {
-      const marketMap = {};
-      const dishMap = {};
-      const sauceMap = {};
-
-      batches.forEach(batch => {
-        (batch.items || []).forEach(it => {
-          const cleanName = it.cleanDishName || stripExtraMeatTag(it.dishName);
-          const dishKey = stripPrepDiacritics(cleanName) || 'dish';
-          const bomDish = findBomForDishName(cleanName);
-          const ingredients = (bomDish && Array.isArray(bomDish.ingredients)) ? bomDish.ingredients : [];
-          const pMeatIdx = it.isExtraMeat ? findPrimaryMeatIngIdx(ingredients) : -1;
-          const serv = it.servings || 1;
-
-          // Aggregate Dish Prep Card (Khối A Tab 2)
-          if (!dishMap[dishKey]) {
-            dishMap[dishKey] = {
-              dishKey,
-              dishName: cleanName,
-              code: (bomDish && bomDish.code) || '',
-              stdServings: 0,
-              extraServings: 0,
-              totalServings: 0,
-              solidFinTotals: {}
-            };
-          }
-          dishMap[dishKey].totalServings += serv;
-          if (it.isExtraMeat) dishMap[dishKey].extraServings += serv;
-          else dishMap[dishKey].stdServings += serv;
-
-          ingredients.forEach((ing, iIdx) => {
-            const adjFinished = Number(ing.finishedQty || 0) + (it.isExtraMeat && iIdx === pMeatIdx ? 50 : 0);
-            const unit = ing.unit || 'g';
-
-            // Check if Homemade Sauce -> Route ONLY to Khối B Sốt cần pha (NEVER Đi chợ)
-            if (isHomemadeSauceIngredient(ing)) {
-              const sNorm = stripPrepDiacritics(ing.name);
-              const sKey = `${sNorm}|${unit.toLowerCase()}`;
-              if (!sauceMap[sKey]) {
-                const rec = findRecipeDefForDishName(cleanName);
-                sauceMap[sKey] = {
-                  sauceKey: sKey,
-                  name: ing.name,
-                  dishName: cleanName,
-                  unit,
-                  totalQty: 0,
-                  servings: 0,
-                  formula: (rec && (rec.marinade || rec.sauceFormula)) ? [rec.marinade, rec.sauceFormula].filter(Boolean).join(' · ') : ''
-                };
-              }
-              sauceMap[sKey].totalQty += adjFinished * serv;
-              sauceMap[sKey].servings += serv;
-              return;
-            }
-
-            // Solid finished prep amount for Dish Card Line 3
-            const prepSolidKey = `${stripPrepDiacritics(ing.name)}|${unit.toLowerCase()}`;
-            if (!dishMap[dishKey].solidFinTotals[prepSolidKey]) {
-              dishMap[dishKey].solidFinTotals[prepSolidKey] = { name: ing.name, unit, totalFinished: 0 };
-            }
-            dishMap[dishKey].solidFinTotals[prepSolidKey].totalFinished += adjFinished * serv;
-
-            // Raw market quantity for Tab 1 (Consolidated canonical market name!)
-            const calc = calcIngredientRawAndCost(Object.assign({}, ing, { finishedQty: adjFinished }));
-            const canon = getCanonicalMarketSpec(ing.name, unit, ing.category);
-            if (!marketMap[canon.key]) {
-              marketMap[canon.key] = {
-                marketKey: canon.key,
-                name: canon.canonName,
-                group: canon.group,
-                unit,
-                rawTotal: 0
-              };
-            }
-            marketMap[canon.key].rawTotal += calc.rawQty * serv;
-          });
-        });
-      });
-
-      const allMarket = Object.values(marketMap);
-      const proteinRows = allMarket.filter(m => m.group === 'protein').sort((a, b) => a.name.localeCompare(b.name, 'vi'));
-      const produceRows = allMarket.filter(m => m.group !== 'protein').sort((a, b) => a.name.localeCompare(b.name, 'vi'));
-
-      return {
-        proteinRows,
-        produceRows,
-        dishPrepRows: Object.values(dishMap),
-        sauceRows: Object.values(sauceMap)
-      };
-    }
-
-    function renderMarketTab(batches, agg) {
-      const dayLbl = document.getElementById('marketDayBadge');
-      const sumLbl = document.getElementById('marketDaySummary');
-      const container = document.getElementById('marketGroupsContainer');
-      const totalServings = batches.reduce((s, b) => s + (b.items.length * (b.servings || 1)), 0);
-
-      if (dayLbl) dayLbl.textContent = getActiveDateDisplayLabel();
-      if (sumLbl) sumLbl.textContent = `${batches.length} chuyến giao · ${totalServings} suất`;
-
-      window.__lastCleanMarketExport = { batches, agg };
-      if (!container) return;
-
-      if (!batches.length) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-[#EAE0D5] p-8 text-center space-y-1.5">
-            <div class="text-2xl">🛒</div>
-            <div class="text-sm font-extrabold text-[#1F1A17]">Chưa có đơn nào cần đi chợ cho ${escapeHtml(getActiveDateDisplayLabel().toLowerCase())}</div>
-            <p class="text-xs text-[#827872]">Khi có đơn mới thanh toán xong, danh sách thịt &amp; rau củ sẽ tự tổng hợp tại đây.</p>
-          </div>
-        `;
-        return;
-      }
-
-      const scopeKey = getActiveDateScopeKey();
-      const checkedMap = (state.bomData && state.bomData.checkedMarket) || {};
-
-      const renderGroupCard = (title, rows) => {
-        if (!rows.length) return '';
-        const rowsHtml = rows.map(r => {
-          const chkKey = `${scopeKey}::${r.marketKey}`;
-          const isChecked = Boolean(checkedMap[chkKey]);
-          const qtyStr = formatMarketQty(r.rawTotal, r.unit);
-          return `
-            <button type="button" data-market-key="${escapeHtml(chkKey)}"
-              class="touch-tap w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#FAF6F0]/60 transition-colors ${isChecked ? 'opacity-50' : ''}">
-              <span class="flex items-center gap-3 min-w-0">
-                <span class="prep-check-box ${isChecked ? 'is-checked' : ''}">${isChecked ? '✓' : ''}</span>
-                <span class="text-[15px] font-bold text-[#1F1A17] ${isChecked ? 'line-through' : ''}">${escapeHtml(r.name)}</span>
-              </span>
-              <span class="text-base font-extrabold font-mono text-[#1F1A17] whitespace-nowrap shrink-0">${escapeHtml(qtyStr)}</span>
-            </button>
-          `;
-        }).join('');
-
-        return `
-          <div class="bg-white rounded-2xl border border-[#EAE0D5] shadow-sm overflow-hidden">
-            <div class="px-4 py-2.5 bg-[#FAF6F0] border-b border-[#EAE0D5] flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1F1A17]">${title}</span>
-              <span class="text-[11px] font-bold text-[#827872]">${rows.length} món</span>
-            </div>
-            <div class="divide-y divide-[#F1EAE2]">${rowsHtml}</div>
-          </div>
-        `;
-      };
-
-      container.innerHTML =
-        renderGroupCard('🥩 Thịt &amp; Đạm', agg.proteinRows) +
-        renderGroupCard('🥬 Rau củ &amp; Đồ tươi', agg.produceRows);
-    }
-
-    async function toggleMarketRow(chkKey) {
-      if (!state.bomData) ensureBomDataInitialized(null);
-      if (!state.bomData.checkedMarket) state.bomData.checkedMarket = {};
-      if (state.bomData.checkedMarket[chkKey]) delete state.bomData.checkedMarket[chkKey];
-      else state.bomData.checkedMarket[chkKey] = true;
-      renderAllViews();
-      try {
-        localStorage.setItem('mamcom_prep_bom_cache_v1', JSON.stringify(state.bomData));
-        await fetch('/api/admin/prep-bom', {
-          method: 'POST',
-          headers: getAdminAuthHeaders(),
-          body: JSON.stringify({ bom: state.bomData })
-        });
-      } catch (e) {}
-    }
-
-    function copyDailyMarketList() {
-      const snap = window.__lastCleanMarketExport;
-      if (!snap || (!snap.agg.proteinRows.length && !snap.agg.produceRows.length)) {
-        showPrepToast('Chưa có nguyên liệu nào để copy.');
-        return;
-      }
-      const lines = [`🛒 ĐI CHỢ MÂM CƠM — ${getActiveDateDisplayLabel()} (${snap.batches.length} đơn)`];
-      if (snap.agg.proteinRows.length) {
-        lines.push('', '🥩 THỊT & ĐẠM');
-        snap.agg.proteinRows.forEach(r => lines.push(`• ${r.name}: ${formatMarketQty(r.rawTotal, r.unit)}`));
-      }
-      if (snap.agg.produceRows.length) {
-        lines.push('', '🥬 RAU CỦ & ĐỒ TƯƠI');
-        snap.agg.produceRows.forEach(r => lines.push(`• ${r.name}: ${formatMarketQty(r.rawTotal, r.unit)}`));
-      }
-      copyTextWithToast(lines.join('\n'), '📋 Đã copy danh sách đi chợ!');
-    }
-
-    // ------------------------------------------------------------
-    // TAB 2: SƠ CHẾ (CHIA TỪNG MÓN + SỐT CẦN PHA)
-    // ------------------------------------------------------------
-    function getLocalPrepMap(lsKey) {
-      try {
-        const raw = localStorage.getItem(lsKey);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function toggleLocalPrepCheck(scope, itemKey) {
-      const fullKey = `${getActiveDateScopeKey()}::${scope}::${itemKey}`;
-      const map = getLocalPrepMap(LS_CHECKED_PREP);
-      if (map[fullKey]) delete map[fullKey];
-      else map[fullKey] = true;
-      try { localStorage.setItem(LS_CHECKED_PREP, JSON.stringify(map)); } catch (e) {}
-      renderAllViews();
-    }
-
-    function renderPrepTab(batches, agg) {
-      const badge = document.getElementById('prepDayBadge');
-      const sum = document.getElementById('prepDaySummary');
-      const dishesWrap = document.getElementById('prepDishesContainer');
-      const saucesWrap = document.getElementById('prepSaucesContainer');
-
-      if (badge) badge.textContent = getActiveDateDisplayLabel();
-      if (sum) sum.textContent = `${agg.dishPrepRows.length} món cần sơ chế`;
-
-      const prepState = getLocalPrepMap(LS_CHECKED_PREP);
-      const scopeDate = getActiveDateScopeKey();
-
-      if (dishesWrap) {
-        if (!agg.dishPrepRows.length) {
-          dishesWrap.innerHTML = `<div class="bg-white rounded-2xl border border-[#EAE0D5] p-6 text-center text-xs text-[#827872]">Chưa có món nào cần sơ chế trong ngày này.</div>`;
-        } else {
-          dishesWrap.innerHTML = agg.dishPrepRows.map(d => {
-            const chkId = `${scopeDate}::dish::${d.dishKey}`;
-            const isDone = Boolean(prepState[chkId]);
-            const solidText = Object.values(d.solidFinTotals)
-              .map(s => `${s.name}: ${formatFinishedPrepQty(s.totalFinished, s.unit)}`)
-              .join(' · ');
-            return `
-              <div class="bg-white rounded-2xl border ${isDone ? 'border-[#BBF7D0] bg-[#ECFDF3]/40' : 'border-[#EAE0D5]'} p-4 shadow-sm flex items-start justify-between gap-3 transition-all">
-                <div class="space-y-2 min-w-0 flex-1 ${isDone ? 'opacity-60' : ''}">
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <h3 class="text-[15px] font-extrabold text-[#1F1A17] ${isDone ? 'line-through' : ''}">${escapeHtml(d.dishName)}</h3>
-                    <span class="px-2.5 py-0.5 rounded-full bg-[#261F1B] text-white text-xs font-extrabold whitespace-nowrap">${d.totalServings} suất</span>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    ${d.stdServings > 0 ? `<span class="px-2.5 py-0.5 rounded-lg bg-[#F4EDE4] border border-[#E5DBCF] text-[#5C534E] text-xs font-bold">${d.stdServings} phần · 150g</span>` : ''}
-                    ${d.extraServings > 0 ? `<span class="px-2.5 py-0.5 rounded-lg bg-[#FFF5F5] border border-[#D9261C] text-[#D9261C] text-xs font-extrabold">${d.extraServings} phần · 🥩 200g THỊT</span>` : ''}
-                  </div>
-
-                  <p class="text-xs text-[#5C534E] leading-relaxed">${escapeHtml(solidText || 'Theo định lượng tiêu chuẩn')}</p>
-
-                  <div>
-                    <button type="button" data-recipe-dish="${escapeHtml(d.dishName)}"
-                      class="text-xs font-bold text-[#15803D] hover:underline">📖 Xem cách nấu &amp; sơ chế</button>
-                  </div>
-                </div>
-
-                <button type="button" data-prep-scope="dish" data-prep-key="${escapeHtml(d.dishKey)}"
-                  class="touch-tap shrink-0 flex flex-col items-center gap-1 px-2 py-1 rounded-xl" aria-label="Đánh dấu đã sơ chế xong">
-                  <span class="prep-check-box ${isDone ? 'is-checked' : ''}">${isDone ? '✓' : ''}</span>
-                  <span class="text-[10px] font-bold ${isDone ? 'text-[#15803D]' : 'text-[#827872]'}">${isDone ? 'Xong' : 'Chưa'}</span>
-                </button>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      if (saucesWrap) {
-        if (!agg.sauceRows.length) {
-          saucesWrap.innerHTML = `<div class="bg-white rounded-2xl border border-[#EAE0D5] p-5 text-center text-xs text-[#827872]">Không có mẻ sốt cần pha trong ngày này.</div>`;
-        } else {
-          saucesWrap.innerHTML = agg.sauceRows.map(s => {
-            const chkId = `${scopeDate}::sauce::${s.sauceKey}`;
-            const isDone = Boolean(prepState[chkId]);
-            return `
-              <div class="bg-white rounded-2xl border ${isDone ? 'border-[#BBF7D0] bg-[#ECFDF3]/40' : 'border-[#EAE0D5]'} p-3.5 shadow-sm flex items-center justify-between gap-3">
-                <div class="min-w-0 space-y-1 ${isDone ? 'opacity-60' : ''}">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-sm font-extrabold text-[#1F1A17] ${isDone ? 'line-through' : ''}">${escapeHtml(s.name)}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-[#FAF6F0] border border-[#EAE0D5] font-mono text-xs font-extrabold text-[#D9261C]">${escapeHtml(formatMarketQty(s.totalQty, s.unit))}</span>
-                  </div>
-                  <div class="text-xs text-[#5C534E]">${s.servings} túi · ${escapeHtml(s.dishName)}${s.formula ? (' · ' + escapeHtml(s.formula)) : ''}</div>
-                </div>
-                <button type="button" data-prep-scope="sauce" data-prep-key="${escapeHtml(s.sauceKey)}"
-                  class="touch-tap shrink-0 px-3 py-1.5 rounded-xl border ${isDone ? 'bg-[#15803D] border-[#15803D] text-white' : 'bg-white border-[#DDD2C6] text-[#5C534E]'} text-xs font-bold whitespace-nowrap">
-                  ${isDone ? '✓ Đã pha xong' : '☐ Pha xong'}
-                </button>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-    }
-
-    // ------------------------------------------------------------
-    // TAB 3: ĐÓNG ĐƠN (THEO KHUNG GIỜ SỚM -> MUỘN)
-    // ------------------------------------------------------------
-    function isBatchPacked(batch) {
-      const map = getLocalPrepMap(LS_PACKED_BATCHES);
-      if (map[batch.batchId] !== undefined) return Boolean(map[batch.batchId]);
-      return batch.orderStatus === 'done' || batch.orderStatus === 'completed';
-    }
-
-    async function toggleBatchPacked(batchId, orderId, batchCount) {
-      const map = getLocalPrepMap(LS_PACKED_BATCHES);
-      const batch = state.allBatches.find(b => b.batchId === batchId);
-      const currentlyPacked = batch ? isBatchPacked(batch) : Boolean(map[batchId]);
-      const nextPacked = !currentlyPacked;
-      map[batchId] = nextPacked;
-      try { localStorage.setItem(LS_PACKED_BATCHES, JSON.stringify(map)); } catch (e) {}
-
-      renderAllViews();
-
-      // Sync single-batch or fully packed multi-batch order status cleanly to Supabase RPC
-      if (orderId) {
-        const siblingBatches = state.allBatches.filter(b => b.orderId === String(orderId));
-        const allSiblingsPacked = siblingBatches.length > 0 && siblingBatches.every(b => isBatchPacked(b));
-        const nextOrderStatus = allSiblingsPacked ? 'done' : 'confirmed';
-        if (supabase && typeof supabase.rpc === 'function') {
-          try {
-            await supabase.rpc('set_kitchen_order_status', { p_order_id: orderId, p_status: nextOrderStatus });
-          } catch (e) {
-            const pin = getOwnerPin();
-            if (pin) {
-              try {
-                await supabase.rpc('admin_set_order_status', { p_pin: pin, p_order_id: orderId, p_status: nextOrderStatus });
-              } catch (e2) {}
-            }
-          }
-        }
-      }
-    }
-
-    function renderPackTab(batches) {
-      const progressLbl = document.getElementById('packProgressLabel');
-      const progressFill = document.getElementById('packProgressBarFill');
-      const dayBadge = document.getElementById('packDayBadge');
-      const tabBadge = document.getElementById('packTabProgress');
-      const container = document.getElementById('packOrdersContainer');
-
-      const totalCount = batches.length;
-      const packedCount = batches.filter(b => isBatchPacked(b)).length;
-      const pct = totalCount > 0 ? Math.round((packedCount / totalCount) * 100) : 0;
-
-      if (progressLbl) progressLbl.textContent = `Đã đóng xong: ${packedCount} / ${totalCount} đơn`;
-      if (progressFill) progressFill.style.width = `${pct}%`;
-      if (dayBadge) dayBadge.textContent = `${getActiveDateDisplayLabel()} · Sớm → muộn`;
-      if (tabBadge) tabBadge.textContent = `${packedCount}/${totalCount}`;
-
-      if (!container) return;
-      if (!batches.length) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-[#EAE0D5] p-8 text-center space-y-1.5">
-            <div class="text-2xl">📦</div>
-            <div class="text-sm font-extrabold text-[#1F1A17]">Không có đơn cần đóng cho ${escapeHtml(getActiveDateDisplayLabel().toLowerCase())}</div>
-            <p class="text-xs text-[#827872]">Chọn ngày khác ở thanh trên để kiểm tra lịch giao.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = batches.map(b => {
-        const packed = isBatchPacked(b);
-        const displayAddr = (b.district && b.address && !stripPrepDiacritics(b.address).includes(stripPrepDiacritics(b.district)))
-          ? `${b.district} — ${b.address}`
-          : (b.address || b.district || '');
-
-        const itemsHtml = b.items.map(it => `
-          <li class="flex items-start justify-between gap-2 text-sm text-[#1F1A17]">
-            <span>• ${escapeHtml(it.cleanDishName)}</span>
-            ${it.isExtraMeat
-              ? '<span class="shrink-0 px-2 py-0.5 rounded-md bg-[#D9261C] text-white text-[11px] font-extrabold tracking-tight">🥩 200g THỊT</span>'
-              : '<span class="shrink-0 text-xs font-semibold text-[#827872]">150g</span>'}
-          </li>
-        `).join('');
-
-        return `
-          <article class="bg-white rounded-2xl border ${packed ? 'border-[#BBF7D0] opacity-75' : 'border-[#EAE0D5]'} shadow-sm p-4 space-y-3 transition-all">
-            <!-- Header: Khung giờ + Mã đơn + Đợt + Nút Đóng -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F1EAE2]">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg bg-[#261F1B] text-white text-xs font-extrabold font-mono whitespace-nowrap">
-                  🕒 ${escapeHtml(formatTimeRangeCompact(b.deliveryTime))}
-                </span>
-                <button type="button" data-copy-val="${escapeHtml(b.orderId)}" data-copy-msg="Đã copy mã #${escapeHtml(b.orderId)}"
-                  class="px-2 py-1 rounded-lg bg-[#FAF6F0] border border-[#EAE0D5] font-mono text-xs font-bold text-[#1F1A17] hover:border-[#261F1B]">
-                  #${escapeHtml(b.orderId)}
-                </button>
-                ${b.batchCount >= 2 ? `<span class="px-2 py-0.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-[11px] font-extrabold">Đợt ${b.batchNum}/${b.batchCount}</span>` : ''}
-                ${state.dateFilterMode === 'upcoming' && b.deliveryYmd ? `<span class="px-2 py-0.5 rounded-full bg-[#F4EDE4] text-[#5C534E] text-[11px] font-bold">${escapeHtml(formatDateVN(b.deliveryYmd))}</span>` : ''}
-              </div>
-
-              <button type="button" data-pack-batch="${escapeHtml(b.batchId)}" data-pack-order="${escapeHtml(b.orderId)}"
-                class="touch-tap px-3.5 py-1.5 rounded-xl border font-extrabold text-xs whitespace-nowrap ${packed ? 'bg-[#15803D] border-[#15803D] text-white' : 'bg-white border-[#DDD2C6] text-[#1F1A17] hover:border-[#261F1B]'}">
-                ${packed ? '✓ Đã đóng xong' : '☐ Đánh dấu đã đóng'}
-              </button>
-            </div>
-
-            <!-- Thông tin giao hàng 1-chạm copy -->
-            <div class="space-y-1.5 text-sm">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-[#1F1A17]">👤 ${escapeHtml(b.customerName)}</span>
-                ${b.isEn ? '<span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">EN Recipe</span>' : ''}
-                ${b.phone ? `<button type="button" data-copy-val="${escapeHtml(b.phone)}" data-copy-msg="📞 Đã copy SĐT: ${escapeHtml(b.phone)}"
-                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#FAF6F0] border border-[#EAE0D5] font-mono text-xs font-bold text-[#1F1A17] hover:border-[#261F1B]">📞 ${escapeHtml(b.phone)}</button>` : ''}
-              </div>
-              ${displayAddr ? `
-                <div>
-                  <button type="button" data-copy-val="${escapeHtml(displayAddr)}" data-copy-msg="📍 Đã copy địa chỉ giao hàng"
-                    class="text-left text-xs sm:text-[13px] text-[#5C534E] hover:text-[#1F1A17] inline-flex items-start gap-1">
-                    <span>📍</span><span class="underline decoration-dotted underline-offset-2">${escapeHtml(displayAddr)}</span>
-                  </button>
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- Danh sách món -->
-            <div class="bg-[#FAF6F0] rounded-xl border border-[#F1EAE2] p-3 space-y-1.5">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#5C534E]">Gói ${b.servings} người</div>
-              <ul class="space-y-1.5">${itemsHtml}</ul>
-            </div>
-
-            ${b.customerNote ? `
-              <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-3 py-2 text-xs font-bold text-[#92400E]">
-                📝 Lưu ý: ${escapeHtml(b.customerNote)}
-              </div>
-            ` : ''}
-          </article>
-        `;
-      }).join('');
-    }
-
-    // ------------------------------------------------------------
-    // TAB NAVIGATION & UTILITY MODALS
-    // ------------------------------------------------------------
-    function switchTab(tabName) {
-      const target = (tabName === 'prep' || tabName === 'pack') ? tabName : 'market';
-      state.activeTab = target;
-
-      ['market', 'prep', 'pack'].forEach(t => {
-        const panel = document.getElementById(`panel-${t}`);
-        const btn = document.getElementById(`tabBtn-${t}`);
-        if (panel) panel.classList.toggle('hidden-panel', t !== target);
-        if (btn) {
-          btn.className = (t === target)
-            ? 'touch-tap rounded-xl px-2 py-2.5 text-[13px] sm:text-sm font-extrabold text-center flex items-center justify-center gap-1 bg-[#261F1B] text-white shadow-sm'
-            : 'touch-tap rounded-xl px-2 py-2.5 text-[13px] sm:text-sm font-bold text-center flex items-center justify-center gap-1 text-[#5C534E] hover:text-[#1F1A17]';
-        }
-      });
-    }
-
-    function renderAllViews() {
-      if (!state.bomData) ensureBomDataInitialized(null);
-      updateDateNavUI();
-      const batches = getActiveBatches();
-      const agg = buildMarketAndPrepAggregation(batches);
-      renderMarketTab(batches, agg);
-      renderPrepTab(batches, agg);
-      renderPackTab(batches);
-    }
-
-    function openDialogById(id) {
-      const dlg = document.getElementById(id);
-      if (!dlg) return;
-      if (typeof dlg.showModal === 'function') {
-        if (!dlg.open) dlg.showModal();
-      } else {
-        dlg.setAttribute('open', 'open');
-      }
-    }
-
-    function closeModalById(id) {
-      const dlg = document.getElementById(id);
-      if (!dlg) return;
-      if (typeof dlg.close === 'function' && dlg.open) dlg.close();
-      else dlg.removeAttribute('open');
-    }
-
-    function handleOpenSheetsClick() {
-      if (!state.bomData) ensureBomDataInitialized(null);
-      const url = String((state.bomData && state.bomData.googleSheetsUrl) || '').trim();
-      if (url && /^https:\/\/docs\.google\.com\/spreadsheets\//i.test(url)) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-        return;
-      }
-      const inp = document.getElementById('quickSheetsUrlInp');
-      if (inp) inp.value = url;
-      openDialogById('sheetsUrlModal');
-    }
-
-    async function saveAndOpenQuickSheets() {
-      const ok = await saveGoogleSheetsUrlFromInput('quickSheetsUrlInp');
-      if (ok) {
-        const url = state.bomData.googleSheetsUrl;
-        closeModalById('sheetsUrlModal');
-        if (url) window.open(url, '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    async function saveGoogleSheetsUrlFromInput(inputId) {
-      const inp = document.getElementById(inputId);
-      const val = inp ? inp.value.trim() : '';
-      if (val && !/^https:\/\/(docs|script)\.google\.com\//i.test(val)) {
-        showPrepToast('⚠️ Dán link https://docs.google.com/spreadsheets/... hợp lệ!');
-        return false;
-      }
-      if (!state.bomData) ensureBomDataInitialized(null);
-      state.bomData.googleSheetsUrl = val;
-      const modalInp = document.getElementById('modalSheetsUrlInp');
-      const quickInp = document.getElementById('quickSheetsUrlInp');
-      if (modalInp && inputId !== 'modalSheetsUrlInp') modalInp.value = val;
-      if (quickInp && inputId !== 'quickSheetsUrlInp') quickInp.value = val;
-      await saveBomConfigToServer();
-      return true;
-    }
-
-    function openRecipeQuickModal(dishName) {
-      const rec = findRecipeDefForDishName(dishName);
-      const bom = findBomForDishName(dishName);
-      const titleEl = document.getElementById('recipeQuickTitle');
-      const bodyEl = document.getElementById('recipeQuickBody');
-      if (titleEl) titleEl.textContent = `📖 ${dishName}`;
-      if (bodyEl) {
-        const desc = (rec && rec.description) || 'Sơ chế sạch, chia đúng khẩu phần từng hộp.';
-        const ingRows = (bom && bom.ingredients ? bom.ingredients : (rec && rec.ingredients) || []).map(ing => `
-          <li class="flex justify-between gap-2 py-1.5 border-b border-[#F1EAE2] text-xs">
-            <span class="font-semibold text-[#1F1A17]">${escapeHtml(ing.name)}</span>
-            <span class="font-mono font-bold text-[#5C534E]">${escapeHtml(String(ing.finishedQty !== undefined ? ing.finishedQty : ing.quantity))} ${escapeHtml(ing.unit || 'g')} / suất</span>
-          </li>
-        `).join('');
-        bodyEl.innerHTML = `
-          <p class="text-xs text-[#5C534E] bg-[#FAF6F0] p-3 rounded-xl border border-[#EAE0D5]">${escapeHtml(desc)}</p>
-          ${rec && rec.marinade ? `<div class="text-xs"><b class="text-[#1F1A17]">Gia vị ướp:</b> ${escapeHtml(rec.marinade)}</div>` : ''}
-          ${rec && rec.sauceFormula ? `<div class="text-xs"><b class="text-[#D9261C]">Công thức sốt:</b> ${escapeHtml(rec.sauceFormula)}</div>` : ''}
-          <div>
-            <div class="text-xs font-extrabold uppercase text-[#827872] mb-1">Định lượng 1 suất chuẩn (150g thịt)</div>
-            <ul>${ingRows}</ul>
-          </div>
-        `;
-      }
-      openDialogById('recipeQuickModal');
-    }
-
-    // ------------------------------------------------------------
-    // BOM MODAL EDITOR (PRESERVING DB SCHEMA & CALCULATIONS)
-    // ------------------------------------------------------------
-    function openBomSettingsModal() {
-      if (!state.bomData) ensureBomDataInitialized(null);
-      renderBomModalContent();
-      openDialogById('bomSettingsModal');
-    }
-
-    function renderBomModalContent() {
-      const bom = state.bomData;
-      if (!bom) return;
-      const fc = bom.fixedCosts || DEFAULT_BOM_SEED.fixedCosts;
-
-      const sInp = document.getElementById('modalSheetsUrlInp');
-      const elPack = document.getElementById('bomPackagingPerServing');
-      const elBag = document.getElementById('bomBagPerTrip');
-      const elLabor = document.getElementById('bomLaborPerServing');
-      if (sInp && document.activeElement !== sInp) sInp.value = bom.googleSheetsUrl || '';
-      if (elPack && document.activeElement !== elPack) elPack.value = fc.packagingPerServing;
-      if (elBag && document.activeElement !== elBag) elBag.value = fc.insulatedBagPerTrip;
-      if (elLabor && document.activeElement !== elLabor) elLabor.value = fc.laborPerServing;
-
-      const container = document.getElementById('bomDishesContainer');
-      if (!container) return;
-
-      container.innerHTML = (bom.dishes || []).map((dish, dIdx) => {
-        let rawTotalCost = 0;
-        const rowsHtml = (dish.ingredients || []).map((ing, iIdx) => {
-          const calc = calcIngredientRawAndCost(ing);
-          rawTotalCost += calc.cost;
-          const presetBtns = YIELD_PRESETS.map(p => {
-            const on = Math.round(Number(ing.yieldPct)) === p.val;
-            return `<button type="button" onclick="setBomIngredientYield(${dIdx},${iIdx},${p.val})"
-              class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${on ? 'bg-[#261F1B] text-white border-[#261F1B]' : 'bg-white text-[#5C534E] border-[#DDD2C6]'}">${escapeHtml(p.label)}</button>`;
-          }).join('');
-          return `
-            <tr class="border-t border-[#F1EAE2] align-top">
-              <td class="py-2 pr-1.5 min-w-[140px]">
-                <input type="text" value="${escapeHtml(ing.name)}" onchange="updateBomField(${dIdx},${iIdx},'name',this.value)"
-                  class="w-full px-2 py-1 rounded-lg border border-[#DDD2C6] text-xs font-semibold" />
-              </td>
-              <td class="py-2 pr-1.5 w-28">
-                <select onchange="updateBomField(${dIdx},${iIdx},'category',this.value)" class="w-full px-1.5 py-1 rounded-lg border border-[#DDD2C6] text-xs font-semibold">
-                  ${['Thịt & Cá', 'Rau củ', 'Gia vị & Sốt', 'Khác'].map(c => `<option value="${c}" ${ing.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-                </select>
-              </td>
-              <td class="py-2 pr-1.5 w-24">
-                <div class="flex items-center gap-1">
-                  <input type="number" min="0" step="5" value="${Number(ing.finishedQty) || 0}" onchange="updateBomField(${dIdx},${iIdx},'finishedQty',this.value)"
-                    class="w-16 px-1.5 py-1 rounded-lg border border-[#DDD2C6] font-mono text-xs font-bold" />
-                  <span class="text-[11px] font-bold text-[#5C534E]">${escapeHtml(ing.unit || 'g')}</span>
-                </div>
-              </td>
-              <td class="py-2 pr-1.5 min-w-[140px]">
-                <div class="flex items-center gap-1 mb-1">
-                  <input type="number" min="1" max="100" value="${Math.round(Number(ing.yieldPct) || 100)}" onchange="updateBomField(${dIdx},${iIdx},'yieldPct',this.value)"
-                    class="w-14 px-1.5 py-1 rounded-lg border border-[#DDD2C6] font-mono text-xs font-bold" />
-                  <span class="text-[11px] text-[#5C534E]">%</span>
-                </div>
-                <div class="flex flex-wrap gap-1">${presetBtns}</div>
-              </td>
-              <td class="py-2 pr-1.5 w-28">
-                <input type="number" min="0" step="1000" value="${Number(ing.marketPrice) || 0}" onchange="updateBomField(${dIdx},${iIdx},'marketPrice',this.value)"
-                  class="w-24 px-1.5 py-1 rounded-lg border border-[#DDD2C6] font-mono text-xs font-bold" />
-              </td>
-              <td class="py-2 text-right">
-                <button type="button" onclick="removeBomIngredient(${dIdx},${iIdx})" class="px-2 py-1 rounded-lg text-xs font-bold text-[#D9261C] hover:bg-red-50">✕</button>
-              </td>
-            </tr>
-          `;
-        }).join('');
-
-        return `
-          <div class="rounded-2xl border border-[#EAE0D5] overflow-hidden">
-            <div class="px-3.5 py-2.5 bg-[#FAF6F0] border-b border-[#EAE0D5] flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-[#261F1B] text-white font-mono text-[11px] font-bold">${escapeHtml(dish.code)}</span>
-                <span class="font-extrabold text-xs sm:text-sm text-[#1F1A17]">${escapeHtml(dish.name)}</span>
-              </div>
-              <span class="text-xs font-extrabold font-mono text-[#D9261C]">Vốn NL: ${rawTotalCost.toLocaleString('vi-VN')} đ/suất</span>
-            </div>
-            <div class="p-3 overflow-x-auto bg-white">
-              <table class="w-full min-w-[540px] text-left">
-                <thead class="text-[10px] font-extrabold text-[#827872] uppercase">
-                  <tr>
-                    <th class="pb-1.5">Nguyên liệu</th>
-                    <th class="pb-1.5">Nhóm</th>
-                    <th class="pb-1.5">Định lượng</th>
-                    <th class="pb-1.5">Yield %</th>
-                    <th class="pb-1.5">Giá chợ</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>${rowsHtml}</tbody>
-              </table>
-              <div class="pt-2">
-                <button type="button" onclick="addBomIngredient(${dIdx})"
-                  class="px-3 py-1 rounded-xl bg-[#FAF6F0] border border-[#DDD2C6] text-xs font-bold text-[#1F1A17] hover:border-[#261F1B]">
-                  + Thêm nguyên liệu
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function onBomFixedCostChange() {
-      if (!state.bomData) return;
-      state.bomData.fixedCosts = {
-        packagingPerServing: Math.max(0, Number(document.getElementById('bomPackagingPerServing')?.value) || 0),
-        insulatedBagPerTrip: Math.max(0, Number(document.getElementById('bomBagPerTrip')?.value) || 0),
-        laborPerServing: Math.max(0, Number(document.getElementById('bomLaborPerServing')?.value) || 0)
-      };
-      renderBomModalContent();
-    }
-
-    function updateBomField(dIdx, iIdx, field, val) {
-      if (!state.bomData || !state.bomData.dishes[dIdx] || !state.bomData.dishes[dIdx].ingredients[iIdx]) return;
-      const ing = state.bomData.dishes[dIdx].ingredients[iIdx];
-      if (field === 'finishedQty' || field === 'marketPrice') ing[field] = Math.max(0, Number(val) || 0);
-      else if (field === 'yieldPct') ing[field] = Math.min(100, Math.max(1, Number(val) || 100));
-      else ing[field] = String(val || '').trim();
-      renderBomModalContent();
-      renderAllViews();
-    }
-
-    function setBomIngredientYield(dIdx, iIdx, yieldVal) {
-      updateBomField(dIdx, iIdx, 'yieldPct', yieldVal);
-    }
-
-    function addBomIngredient(dIdx) {
-      if (!state.bomData || !state.bomData.dishes[dIdx]) return;
-      state.bomData.dishes[dIdx].ingredients.push({
-        id: 'ing_' + Date.now().toString(36),
-        name: 'Nguyên liệu mới',
-        category: 'Rau củ',
-        finishedQty: 100,
-        unit: 'g',
-        yieldPct: 82,
-        marketPrice: 30000
-      });
-      renderBomModalContent();
-      renderAllViews();
-    }
-
-    function removeBomIngredient(dIdx, iIdx) {
-      if (!state.bomData || !state.bomData.dishes[dIdx]) return;
-      state.bomData.dishes[dIdx].ingredients.splice(iIdx, 1);
-      renderBomModalContent();
-      renderAllViews();
-    }
-
-    async function saveBomConfigToServer() {
-      const btn = document.getElementById('btnSaveBomConfig');
-      const statusEl = document.getElementById('bomSaveStatus');
-      if (!state.bomData) return;
-      if (btn) btn.disabled = true;
-      if (statusEl) { statusEl.style.color = '#5C534E'; statusEl.textContent = 'Đang lưu lên Supabase...'; }
-      try { localStorage.setItem('mamcom_prep_bom_cache_v1', JSON.stringify(state.bomData)); } catch (e) {}
-
-      try {
-        const res = await fetch('/api/admin/prep-bom', {
-          method: 'POST',
-          headers: getAdminAuthHeaders(),
-          body: JSON.stringify({ bom: state.bomData })
-        });
-        if (res.status === 401) {
-          lockPrepGate('Phiên hết hạn — vui lòng nhập lại mã PIN.');
-          return;
-        }
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || !json.ok) throw new Error(json.error || ('HTTP ' + res.status));
-        if (json.bom || json.data) ensureBomDataInitialized(json.bom || json.data);
-        if (statusEl) { statusEl.style.color = '#15803D'; statusEl.textContent = '✓ Đã lưu định lượng lên hệ thống!'; }
-        showPrepToast('✓ Đã lưu bảng định lượng!');
-        renderAllViews();
-      } catch (err) {
-        if (statusEl) { statusEl.style.color = '#D9261C'; statusEl.textContent = '⚠️ Lỗi lưu BOM: ' + ((err && err.message) || err); }
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    // ------------------------------------------------------------
-    // TOAST & CLIPBOARD HELPERS
-    // ------------------------------------------------------------
-    function showPrepToast(msg) {
-      let toast = document.getElementById('globalPrepToast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'globalPrepToast';
-        toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[#261F1B] text-white text-xs font-bold shadow-xl pointer-events-none transition-all duration-200 opacity-0';
-        document.body.appendChild(toast);
-      }
-      toast.textContent = msg;
-      toast.style.opacity = '1';
-      clearTimeout(toast.__t);
-      toast.__t = setTimeout(() => { toast.style.opacity = '0'; }, 2400);
-    }
-
-    function copyTextWithToast(text, successMsg) {
-      const str = String(text || '');
-      if (!str) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(str).then(() => showPrepToast(successMsg)).catch(() => fallbackCopy(str, successMsg));
-      } else {
-        fallbackCopy(str, successMsg);
-      }
-    }
-
-    function fallbackCopy(str, successMsg) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = str;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showPrepToast(successMsg);
-      } catch (e) {
-        prompt('Copy nội dung:', str);
-      }
-    }
-
-    // ------------------------------------------------------------
-    // BOOTSTRAP
-    // ------------------------------------------------------------
-    function bindGlobalModalAndInputEvents() {
-      const dateInput = document.getElementById('orderDateInput');
-      if (dateInput) {
-        dateInput.addEventListener('change', (e) => {
-          if (e.target.value) setDateFilterMode('custom', e.target.value);
-        });
-      }
-      document.querySelectorAll('dialog.prep-dialog').forEach(dlg => {
-        dlg.addEventListener('click', (e) => {
-          if (e.target === dlg) closeModalById(dlg.id);
-        });
-      });
-      document.addEventListener('click', (e) => {
-        const target = e.target;
-        if (target && typeof target.closest === 'function') {
-          const customDateBtn = target.closest('[data-prep-custom-date]');
-          if (customDateBtn) {
-            setDateFilterMode('custom', customDateBtn.getAttribute('data-prep-custom-date'));
-            return;
-          }
-          const marketBtn = target.closest('[data-market-key]');
-          if (marketBtn) {
-            toggleMarketRow(marketBtn.getAttribute('data-market-key'));
-            return;
-          }
-          const prepBtn = target.closest('[data-prep-scope][data-prep-key]');
-          if (prepBtn) {
-            toggleLocalPrepCheck(prepBtn.getAttribute('data-prep-scope'), prepBtn.getAttribute('data-prep-key'));
-            return;
-          }
-          const packBtn = target.closest('[data-pack-batch]');
-          if (packBtn) {
-            toggleBatchPacked(packBtn.getAttribute('data-pack-batch'), packBtn.getAttribute('data-pack-order'));
-            return;
-          }
-          const recipeBtn = target.closest('[data-recipe-dish]');
-          if (recipeBtn) {
-            openRecipeQuickModal(recipeBtn.getAttribute('data-recipe-dish'));
-            return;
-          }
-          const copyBtn = target.closest('[data-copy-val]');
-          if (copyBtn) {
-            copyTextWithToast(copyBtn.getAttribute('data-copy-val'), copyBtn.getAttribute('data-copy-msg') || '📋 Đã copy!');
-            return;
-          }
-        }
-        const pop = document.getElementById('datePickerPopover');
-        const btn = document.getElementById('btnOpenDateMenu');
-        if (!pop || pop.classList.contains('hidden-panel')) return;
-        if (!pop.contains(e.target) && (!btn || !btn.contains(e.target))) {
-          closeDatePickerPopover();
-        }
-      });
-    }
+    });
 
     async function initPrepApp() {
       state.currentDate = getTodayYMD();
-      bindGlobalModalAndInputEvents();
+      const di = document.getElementById('orderDateInput');
+      if (di) di.addEventListener('change', (e) => { if (e.target.value) setDateFilterMode('custom', e.target.value); });
+      document.querySelectorAll('dialog.prep-dialog').forEach(dlg => dlg.addEventListener('click', (e) => { if (e.target === dlg) closeModalById(dlg.id); }));
       setupRealtime();
-      const authed = await checkPrepAuth();
-      if (authed) {
-        await refreshData();
-      }
+      if (await checkPrepAuth()) await refreshData();
     }
 
-    if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', initPrepApp);
-    } else {
-      initPrepApp();
-    }
+    if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', initPrepApp);
+    else initPrepApp();
   </script>
 </body>
 </html>
