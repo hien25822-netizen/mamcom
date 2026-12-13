@@ -311,6 +311,11 @@
     display: block;
     box-shadow: 0 0 0 0.5px rgba(30, 25, 23, 0.16);
   }
+  @media (max-width: 559px) {
+    .dish-proof-ord-extra {
+      display: none;
+    }
+  }
   @media (max-width: 400px) {
     .lang-btn {
       padding: 4px 6px;
@@ -999,6 +1004,11 @@
     font-weight: 700;
     color: #3F3834;
   }
+  @media (max-width: 559px) {
+    .dish-proof-ord-extra {
+      display: none;
+    }
+  }
   @media (max-width: 400px) {
     .pkg-total-line {
       letter-spacing: -0.025em;
@@ -1299,6 +1309,69 @@
     transform: scale(0.97);
   }
 
+  .dish-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 2px 0 12px;
+    margin-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dish-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .dish-filter-chip {
+    appearance: none;
+    flex-shrink: 0;
+    border: 1px solid #EAE0D5;
+    background: #FFFFFF;
+    color: #3F3733;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dish-filter-chip:hover {
+    border-color: #261F1B;
+    color: #1F1A17;
+  }
+  .dish-filter-chip:active {
+    transform: scale(0.97);
+  }
+  .dish-filter-chip.is-active {
+    background: #261F1B;
+    border-color: #261F1B;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(38, 31, 27, 0.18);
+  }
+  .dish-filter-count {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.78;
+    font-variant-numeric: tabular-nums;
+  }
+  .dish-filter-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 22px 14px;
+    background: #FAF6F0;
+    border: 1px dashed #DDD2C6;
+    border-radius: 14px;
+    font-size: 13px;
+    color: #5C534E;
+  }
+
   .dish-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1436,36 +1509,69 @@
       font-size: 13px;
     }
   }
-  .dish-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 3px 6px;
-    min-height: 1.4em;
-  }
-  .dish-desc {
+  .dish-macro-line {
     font-size: 11px;
+    font-weight: 600;
     color: #78716C;
     line-height: 1.35;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 100%;
+    margin-bottom: 5px;
   }
-  .dish-rating-chip {
+  .dish-macro-line.is-200g {
+    color: #15803D;
+    font-weight: 700;
+  }
+  .dish-proof-row {
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+  .dish-proof-btn {
+    appearance: none;
+    width: 100%;
+    background: #FAF6F0;
+    border: 1px solid #EDE5DC;
+    border-radius: 8px;
+    padding: 4px 6px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    color: #574F4A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+  .dish-proof-btn:hover {
+    border-color: #D6C9BB;
+    background: #F4EDE4;
+  }
+  .dish-proof-btn.has-reviews {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #1F1A17;
+  }
+  .dish-proof-left {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: #FEF3C7;
-    border: 1px solid #FDE68A;
-    color: #1F1A17;
-    font-size: 10.5px;
-    font-weight: 800;
-    line-height: 1.3;
+    gap: 3px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .dish-proof-link {
+    color: #B45309;
+    font-weight: 800;
+    font-size: 10px;
     flex-shrink: 0;
+    white-space: nowrap;
   }
   .dish-rating-chip__star {
     color: #D97706;
@@ -1473,17 +1579,32 @@
   .dish-diet-chip {
     display: inline-flex;
     align-items: center;
-    padding: 1px 6px;
+    padding: 1px 5px;
     border-radius: 999px;
     background: #ECFDF3;
     color: #15803D;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1.3;
+    font-size: 9px;
+    font-weight: 800;
     white-space: nowrap;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+  @media (max-width: 559px) {
+    .dish-proof-ord-extra {
+      display: none;
+    }
+  }
+  @media (max-width: 400px) {
+    .dish-proof-btn {
+      padding: 3.5px 5px;
+      font-size: 9.5px;
+    }
+    .dish-proof-link {
+      font-size: 9.5px;
+    }
+    .dish-diet-chip {
+      font-size: 8.5px;
+      padding: 1px 4px;
+    }
   }
   .dish-action {
     margin-top: auto;
@@ -1557,13 +1678,134 @@
     text-align: center;
   }
 
-  /* ================= STEP 3: PHIẾU HÓA ĐƠN & FORM NHẬP ================= */
-  .order-summary-box {
+  /* ================= STEP 3: PROGRESSIVE CHECKOUT & PHIẾU THANH TOÁN ================= */
+  .checkout-compact-summary {
     background: #FAF6F0;
-    border: 1.5px dashed #DFD5C9;
+    border: 1px solid #EAE0D5;
     border-radius: 14px;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+  }
+  .checkout-compact-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .checkout-compact-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .checkout-compact-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1F1A17;
+    line-height: 1.35;
+  }
+  .checkout-compact-meat-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .checkout-compact-toggle {
+    appearance: none;
+    background: #FFFFFF;
+    border: 1px solid #DDD2C6;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #261F1B;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.16s ease;
+  }
+  .checkout-compact-toggle:hover {
+    border-color: #261F1B;
+  }
+  .compact-chevron {
+    transition: transform 0.2s ease;
+  }
+  .checkout-compact-toggle[aria-expanded="true"] .compact-chevron {
+    transform: rotate(180deg);
+  }
+  .compact-dishes-drawer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #DFD5C9;
+  }
+  .compact-dishes-drawer[hidden] {
+    display: none;
+  }
+  .compact-edit-dishes-btn {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 4px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #D9261C;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .checkout-section-group {
+    margin-bottom: 18px;
+  }
+  .checkout-group-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1F1A17;
+    letter-spacing: -0.01em;
+    padding-bottom: 8px;
+    margin: 0 0 12px;
+    border-bottom: 1px solid #F1EAE2;
+  }
+  .checkout-row-2col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 560px) {
+    .checkout-row-2col {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+  }
+  .order-summary-box,
+  .checkout-final-card {
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    border-radius: 16px;
     padding: 14px 16px;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
+  }
+  .summary-inline-save-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    font-size: 11px;
+    font-weight: 800;
+    vertical-align: middle;
+    white-space: nowrap;
   }
   .summary-row-top {
     display: flex;
@@ -1580,7 +1822,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .summary-dish-chip {
     font-size: 12px;
@@ -2006,20 +2248,21 @@
     color: #1F1A17;
   }
   .cutoff-reassurance {
-    margin-top: 8px;
-    padding: 8px 11px;
-    border-radius: 10px;
-    background: #FAF6F0;
-    border: 1px solid #EAE0D5;
-    color: #5C534E;
+    margin-top: 6px;
+    padding: 2px 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    color: #78716C;
     font-size: 12px;
     line-height: 1.45;
     font-weight: 500;
   }
   .cutoff-reassurance.is-past {
-    background: #FFFBEB;
-    border-color: #FDE68A;
-    color: #78350F;
+    background: transparent;
+    border: none;
+    color: #B45309;
+    font-weight: 600;
   }
 
   .btn-submit-order {
@@ -2103,12 +2346,14 @@
   .sticky-meta-price-row {
     display: flex;
     align-items: center;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 3px 6px;
   }
   .sticky-meta-price {
     font-size: 18px;
     font-weight: 900;
     color: #DA241C;
+    white-space: nowrap;
   }
   .sticky-freeship-pill {
     font-size: 10.5px;
@@ -2117,6 +2362,7 @@
     background: #ECFDF3;
     padding: 2px 7px;
     border-radius: 99px;
+    white-space: nowrap;
   }
   .btn-sticky-action {
     height: 42px;
@@ -3085,16 +3331,35 @@
     position: relative;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
   }
+  .lightbox-img-wrap {
+    width: 100%;
+    background: #FAF6F0;
+    overflow: hidden;
+  }
   .lightbox-img {
     width: 100%;
     max-height: 75vh;
     object-fit: contain;
-    background: #161413;
+    background: #FAF6F0;
     display: block;
     transform: none !important;
   }
+  .lightbox-backdrop.is-dish-detail .lightbox-img-wrap {
+    height: 220px;
+    background: #FAF6F0;
+  }
+  @media (max-width: 559px) {
+    .lightbox-backdrop.is-dish-detail .lightbox-img-wrap {
+      height: 190px;
+    }
+  }
   .lightbox-backdrop.is-dish-detail .lightbox-img {
-    max-height: 235px;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 62%;
+    background: #FAF6F0;
   }
   .lightbox-content {
     padding: 14px 16px 18px;
@@ -3102,12 +3367,14 @@
   }
   .lightbox-backdrop.is-dish-detail .lightbox-content {
     text-align: left;
+    padding: 14px 16px 14px;
   }
   .lightbox-title {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 800;
     color: #1E1917;
-    margin-bottom: 4px;
+    margin: 0 0 6px;
+    line-height: 1.3;
   }
   .lightbox-desc {
     font-size: 13.5px;
@@ -3126,15 +3393,176 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.65);
-    color: #FFFFFF;
-    border: none;
-    font-size: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #1F1A17;
+    border: 1px solid rgba(31, 26, 23, 0.10);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    font-size: 17px;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 10;
+  }
+  .lb-quick-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #5C534E;
+  }
+  .lb-quick-rev-link {
+    appearance: none;
+    border: none;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: #1F1A17;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .lb-quick-tag-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: #5C534E;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .lb-tabs-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    margin-bottom: 12px;
+  }
+  .lb-tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #78716C;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.16s ease;
+  }
+  .lb-tab-btn.is-active {
+    background: #FFFFFF;
+    color: #1F1A17;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(31, 26, 23, 0.08);
+  }
+  .lb-tab-pane[hidden] {
+    display: none;
+  }
+  .lb-portion-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .lb-portion-btn {
+    appearance: none;
+    border: 1.5px solid #EAE0D5;
+    background: #FFFFFF;
+    color: #3F3733;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 8px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.16s ease;
+  }
+  .lb-portion-btn.is-active {
+    background: #261F1B;
+    border-color: #261F1B;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(38, 31, 27, 0.16);
+  }
+  .lb-portion-btn.is-200.is-active {
+    background: #15803D;
+    border-color: #15803D;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(21, 128, 61, 0.18);
+  }
+  .macro-delta-tag {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #15803D;
+    margin-top: 2px;
+  }
+  .lb-review-preview-card {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+  }
+  .lb-review-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1F1A17;
+  }
+  .lb-review-preview-quote {
+    font-size: 12.5px;
+    color: #3F3733;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .lb-review-preview-btn {
+    appearance: none;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #DDD2C6;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    color: #261F1B;
+    cursor: pointer;
+    text-align: center;
+  }
+  .lb-review-preview-btn:hover {
+    border-color: #261F1B;
+  }
+  .lb-sticky-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 8;
+    background: #FFFFFF;
+    border-top: 1px solid #EFE7DD;
+    padding: 11px 16px;
+    box-shadow: 0 -6px 18px rgba(31, 26, 23, 0.06);
+  }
+  .lb-sticky-footer .btn-lightbox-add {
+    margin-top: 0;
   }
 
   /* ================= TOAST NOTIFICATION ================= */
@@ -5071,9 +5499,9 @@
     line-height: 1.4;
   }
   .dish-rev-section {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid #F1EAE2;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
     text-align: left;
   }
   .dish-rev-head {
@@ -5112,6 +5540,88 @@
     font-size: 12.5px;
     font-weight: 800;
     color: #1E1917;
+  }
+  .adm-tag-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .adm-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #DDD2C6;
+    font-size: 12px;
+    font-weight: 700;
+    color: #3F3733;
+    cursor: pointer;
+    user-select: none;
+  }
+  .adm-tag-pill input {
+    accent-color: #261F1B;
+    margin: 0;
+  }
+  .adm-paste-box {
+    background: #FFFFFF;
+    border: 1px dashed #D6CCC2;
+    border-radius: 10px;
+    padding: 10px;
+    display: grid;
+    gap: 7px;
+  }
+  .adm-ing-list {
+    display: grid;
+    gap: 6px;
+  }
+  .adm-ing-row {
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
+    border-radius: 10px;
+    padding: 7px 8px;
+    display: grid;
+    gap: 6px;
+  }
+  .adm-ing-top {
+    display: grid;
+    grid-template-columns: 1fr 78px auto;
+    gap: 6px;
+    align-items: center;
+  }
+  .adm-ing-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: #5C534E;
+  }
+  .adm-ing-unknown {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 7px 8px;
+    display: grid;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .adm-ing-unknown-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .adm-delta-preview {
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #15803D;
   }
   .lightbox-box-contents {
     margin-top: 10px;
@@ -5799,13 +6309,15 @@
           <!-- Khay Tuần trực quan render động -->
         </div>
 
+        <div class="dish-filter-bar" id="dishFilterBar" role="tablist" aria-label="Lọc món ăn"></div>
+
         <div class="dish-grid" id="dishGrid">
-          <!-- 6 Món ăn được render ngay lập tức -->
+          <!-- Món ăn được render ngay lập tức -->
         </div>
         <p class="menu-footnote">*Ước tính cho 1 phần ăn, chưa gồm cơm trắng.</p>
         </section>
 
-        <!-- BƯỚC 3: NHẬN HÀNG & THANH TOÁN (PHIẾU TÓM TẮT DUY NHẤT) -->
+        <!-- BƯỚC 3: PROGRESSIVE CHECKOUT GỌN LOGIC -->
         <section class="wizard-panel" id="orderForm">
         <div class="wizard-subnav" style="margin-bottom:10px;">
           <button type="button" class="btn-wizard-back" id="btnStep3Back">← Đổi món</button>
@@ -5816,168 +6328,188 @@
           <p class="step-sub">Mâm Cơm sơ chế tươi và giao tận nhà đúng giờ hẹn.</p>
         </div>
 
-        <div class="order-summary-box" id="orderSummaryBox">
-          <div class="summary-row-top">
-            <div class="summary-pkg-title" id="summaryPkgTitle">Gói 3 bữa cho 2 người (6 suất)</div>
-            <div style="font-size:11.5px;font-weight:700;color:#15803D;background:#ECFDF3;padding:2px 8px;border-radius:99px;white-space:nowrap;flex-shrink:0;" id="summaryFreeshipBadge">100% Freeship</div>
+        <!-- Khối 0: Thanh Tóm tắt Đơn Thu Gọn (mặc định đóng) -->
+        <div class="checkout-compact-summary" id="checkoutCompactSummary">
+          <div class="checkout-compact-top">
+            <div class="checkout-compact-left">
+              <span class="checkout-compact-title" id="summaryPkgTitle">Gói 3 bữa · 2 người (6 suất)</span>
+              <span class="checkout-compact-meat-pill" id="summaryCompactMeatPill" hidden>+0 bữa 200g</span>
+            </div>
+            <button type="button" class="checkout-compact-toggle" id="btnToggleCompactDishes" aria-expanded="false" aria-controls="compactDishesDrawer">
+              <span id="compactDishesToggleText">Xem 3 món</span>
+              <svg class="compact-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
           </div>
-          <div class="summary-dishes-chips" id="summaryDishesChips"></div>
-          <div class="summary-alert-missing" id="summaryAlertMissing">
+          <div class="summary-alert-missing" id="summaryAlertMissing" style="display:none;margin-top:8px;margin-bottom:0;">
             ⚠️ Bạn chưa chọn đủ 3 bữa (hiện có 0/3). Hãy bấm "+ Chọn món" ở Bước 2 nhé!
           </div>
-          <div class="summary-line" id="summaryScheduleRow">
-            <span id="summaryScheduleLbl">Lịch giao</span>
-            <span id="summaryScheduleVal" style="font-weight:700;color:#1E1917;text-align:right;">Ngày mai</span>
-          </div>
-          <div class="summary-line">
-            <span id="sumUnitLabel">Đơn giá (150g thịt/người)</span>
-            <span id="summaryUnitVal" style="font-weight:700;color:#1E1917;">64.000đ/người/bữa</span>
-          </div>
-          <div class="summary-line" id="summaryExtraMeatRow" style="display:none;">
-            <span id="summaryExtraMeatLbl">Nâng lên 200g thịt</span>
-            <span id="summaryExtraMeatVal" style="color:#15803D;font-weight:800;">+0đ</span>
-          </div>
-          <div class="summary-line" id="summarySaveRow">
-            <span>Tiết kiệm</span>
-            <span id="summarySaveVal" style="color:#15803D;font-weight:700;">30.000đ</span>
-          </div>
-          <div class="summary-line">
-            <span id="sumShipRowLabel">Phí vận chuyển</span>
-            <span id="summaryShipVal" style="color:#15803D;font-weight:700;">0đ (Miễn phí)</span>
-          </div>
-          <div class="summary-line is-total">
-            <span>Tổng thanh toán</span>
-            <span class="summary-total-val" id="summaryTotalVal">318.000đ</span>
+          <div class="compact-dishes-drawer" id="compactDishesDrawer" hidden>
+            <div class="summary-dishes-chips" id="summaryDishesChips"></div>
+            <button type="button" class="compact-edit-dishes-btn" id="btnCompactEditDishes">Đổi món</button>
           </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="cName">Họ tên của bạn <span class="req-star">*</span></label>
-          <input type="text" class="form-input" id="cName" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" required />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="cPhone">Số điện thoại (Zalo) nhận hàng *</label>
-          <input type="tel" class="form-input" id="cPhone" inputmode="tel" placeholder="VD: 0912 345 678" autocomplete="tel" required />
+        <!-- Khối 1: 1. Thông tin & Địa chỉ nhận hàng -->
+        <div class="checkout-section-group" id="checkoutGroupRecipient">
+          <h3 class="checkout-group-title" id="checkoutGroup1Title">1. Thông tin &amp; Địa chỉ nhận hàng</h3>
+          <div class="checkout-row-2col">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="cName">Họ tên của bạn <span class="req-star">*</span></label>
+              <input type="text" class="form-input" id="cName" name="full_name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" enterkeyhint="next" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="cPhone">Số điện thoại (Zalo) nhận hàng *</label>
+              <input type="tel" class="form-input" id="cPhone" name="phone" inputmode="tel" placeholder="VD: 0912 345 678" autocomplete="tel" enterkeyhint="next" required />
+            </div>
+          </div>
           <div class="first-order-badge" id="firstOrderStatusBadge" hidden></div>
+
+          <div class="form-group" id="districtGroup" style="margin-top:12px;">
+            <label class="form-label" for="cDistrict" id="lblDistrict">Quận / Huyện nhận hàng tại Hà Nội <span class="req-star">*</span></label>
+            <select class="form-select" id="cDistrict" name="district" required aria-describedby="cDistrictError cDistrictLive">
+              <option value="" disabled selected>— Chọn quận / huyện nhận hàng —</option>
+              <optgroup id="districtOptZone1" label="Khu vực gần bếp (Đồng giá 20.000đ/lần · Miễn phí lần đầu khách mới)">
+                <option value="Hai Bà Trưng">Hai Bà Trưng</option>
+                <option value="Hoàn Kiếm">Hoàn Kiếm</option>
+                <option value="Đống Đa">Đống Đa</option>
+                <option value="Hoàng Mai">Hoàng Mai</option>
+                <option value="Ba Đình">Ba Đình</option>
+              </optgroup>
+              <optgroup id="districtOptZone2" label="Khu vực xa hơn (Đồng giá 30.000đ/lần · Miễn phí lần đầu khách mới)">
+                <option value="Thanh Xuân">Thanh Xuân</option>
+                <option value="Cầu Giấy">Cầu Giấy</option>
+                <option value="Tây Hồ">Tây Hồ</option>
+                <option value="Long Biên">Long Biên</option>
+                <option value="Hà Đông">Hà Đông</option>
+                <option value="Nam Từ Liêm">Nam Từ Liêm</option>
+                <option value="Bắc Từ Liêm">Bắc Từ Liêm</option>
+                <option value="Gia Lâm">Gia Lâm</option>
+                <option value="Thanh Trì">Thanh Trì</option>
+                <option value="Khác (Hà Nội)">Quận / huyện khác (Hà Nội)</option>
+              </optgroup>
+            </select>
+            <div class="form-field-err" id="cDistrictError" hidden></div>
+            <span class="visually-hidden" id="cDistrictLive" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cAddress">Địa chỉ chi tiết (số nhà, ngõ, tòa nhà) *</label>
+            <input type="text" class="form-input" id="cAddress" name="address" placeholder="Số nhà, ngõ, phố, quận (Hà Nội)" autocomplete="street-address" enterkeyhint="next" required />
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <button type="button" class="btn-toggle-note" id="btnToggleNote">+ Thêm ghi chú cho bếp (không hành, ít cay...)</button>
+            <div id="cNoteWrap" style="display:none;">
+              <label class="form-label" for="cNote" style="display:block;margin-bottom:6px;">Ghi chú thêm (nếu có)</label>
+              <input type="text" class="form-input" id="cNote" name="note" placeholder="Ví dụ: Không ăn hành, bớt cay, giao lên tầng 3..." />
+            </div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="cDate">Ngày nhận hàng *</label>
-          <div class="quick-date-row" id="quickDateRow">
-            <button type="button" class="quick-date-pill is-active" data-quick-date="tomorrow" id="btnDateTomorrow">Ngày mai</button>
-            <button type="button" class="quick-date-pill quick-date-pill--custom" data-quick-date="custom" id="btnDateCustom">
-              <svg class="date-cal-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span id="btnDateCustomLabel">Chọn ngày khác</span>
-            </button>
+        <!-- Khối 2: 2. Thời gian giao hàng -->
+        <div class="checkout-section-group" id="checkoutGroupSchedule">
+          <h3 class="checkout-group-title" id="checkoutGroup2Title">2. Thời gian giao hàng</h3>
+          <div class="form-group">
+            <label class="form-label" for="cDate">Ngày nhận hàng *</label>
+            <div class="quick-date-row" id="quickDateRow">
+              <button type="button" class="quick-date-pill is-active" data-quick-date="tomorrow" id="btnDateTomorrow">Ngày mai</button>
+              <button type="button" class="quick-date-pill quick-date-pill--custom" data-quick-date="custom" id="btnDateCustom">
+                <svg class="date-cal-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="btnDateCustomLabel">Chọn ngày khác</span>
+              </button>
+            </div>
+            <div class="custom-date-wrap" id="customDateWrap" style="display:none;">
+              <div class="custom-date-card">
+                <span class="custom-date-card__text" id="customDateText">Chọn ngày giao</span>
+                <span class="batch2-date-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span id="customDateBtnLbl">Đổi ngày</span>
+                  <input type="date" id="cDate" aria-label="Chọn ngày nhận hàng" required />
+                </span>
+              </div>
+            </div>
+            <div class="cutoff-reassurance" id="cutoffReassuranceBox" hidden></div>
           </div>
-          <div class="custom-date-wrap" id="customDateWrap" style="display:none;">
-            <div class="custom-date-card">
-              <span class="custom-date-card__text" id="customDateText">Chọn ngày giao</span>
+
+          <div class="form-group">
+            <label class="form-label" id="lblTimeSlot">Khung giờ nhận *</label>
+            <div class="time-pills-grid" id="timePillsGrid">
+              <button type="button" class="time-pill" data-time-slot="10:30 – 11:30">10:30 – 11:30</button>
+              <button type="button" class="time-pill" data-time-slot="11:30 – 12:30">11:30 – 12:30</button>
+              <button type="button" class="time-pill" data-time-slot="16:30 – 17:30">16:30 – 17:30</button>
+              <button type="button" class="time-pill" data-time-slot="17:30 – 18:30">17:30 – 18:30</button>
+              <button type="button" class="time-pill" data-time-slot="18:30 – 19:30">18:30 – 19:30</button>
+              <button type="button" class="time-pill" data-time-slot="19:30 – 20:30">19:30 – 20:30</button>
+            </div>
+            <input type="hidden" id="cTime" />
+          </div>
+
+          <div class="batch2-card" id="trip2NoticeBox" style="display:none;">
+            <div class="batch2-card__top">
+              <div class="batch2-card__title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                <span id="trip2TitleText">Giao tươi đợt 2 (2 bữa sau)</span>
+              </div>
+              <span class="batch2-card__badge" id="trip2BadgeText">Giao đợt 2 · 2 bữa sau</span>
+            </div>
+            <div class="batch2-card__bottom">
+              <div class="batch2-card__date" id="trip2DateText">Chủ nhật, 06/12/2026</div>
               <span class="batch2-date-btn">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span id="customDateBtnLbl">Đổi ngày</span>
-                <input type="date" id="cDate" aria-label="Chọn ngày nhận hàng" required />
+                <span id="cDate2BtnLbl">Đổi ngày</span>
+                <input type="date" id="cDate2" aria-label="Đổi ngày giao đợt 2" />
               </span>
             </div>
-          </div>
-          <div class="cutoff-reassurance" id="cutoffReassuranceBox" hidden></div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" id="lblTimeSlot">Khung giờ nhận *</label>
-          <div class="time-pills-grid" id="timePillsGrid">
-            <button type="button" class="time-pill" data-time-slot="10:30 – 11:30">10:30 – 11:30</button>
-            <button type="button" class="time-pill" data-time-slot="11:30 – 12:30">11:30 – 12:30</button>
-            <button type="button" class="time-pill" data-time-slot="16:30 – 17:30">16:30 – 17:30</button>
-            <button type="button" class="time-pill" data-time-slot="17:30 – 18:30">17:30 – 18:30</button>
-            <button type="button" class="time-pill" data-time-slot="18:30 – 19:30">18:30 – 19:30</button>
-            <button type="button" class="time-pill" data-time-slot="19:30 – 20:30">19:30 – 20:30</button>
-          </div>
-          <input type="hidden" id="cTime" />
-        </div>
-
-        <div class="batch2-card" id="trip2NoticeBox" style="display:none;">
-          <div class="batch2-card__top">
-            <div class="batch2-card__title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-              <span id="trip2TitleText">Giao tươi đợt 2 (2 bữa sau)</span>
+            <div class="batch2-card__time-row">
+              <div class="batch2-card__time-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="batch2-card__time-val" id="trip2TimeText">11:30 – 12:30</span>
+                <span class="batch2-card__time-tag" id="trip2TimeTag">(Giống Đợt 1)</span>
+              </div>
+              <button type="button" class="batch2-date-btn batch2-time-btn" id="btnToggleBatch2Time" aria-expanded="false" aria-controls="batch2TimePicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="btnBatch2TimeLbl">Đổi giờ</span>
+              </button>
             </div>
-            <span class="batch2-card__badge" id="trip2BadgeText">Freeship</span>
-          </div>
-          <div class="batch2-card__bottom">
-            <div class="batch2-card__date" id="trip2DateText">Chủ nhật, 06/12/2026</div>
-            <span class="batch2-date-btn">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span id="cDate2BtnLbl">Đổi ngày</span>
-              <input type="date" id="cDate2" aria-label="Đổi ngày giao đợt 2" />
-            </span>
-          </div>
-          <div class="batch2-card__time-row">
-            <div class="batch2-card__time-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span class="batch2-card__time-val" id="trip2TimeText">11:30 – 12:30</span>
-              <span class="batch2-card__time-tag" id="trip2TimeTag">(Giống Đợt 1)</span>
-            </div>
-            <button type="button" class="batch2-date-btn batch2-time-btn" id="btnToggleBatch2Time" aria-expanded="false" aria-controls="batch2TimePicker">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span id="btnBatch2TimeLbl">Đổi giờ</span>
-            </button>
-          </div>
-          <div class="batch2-time-picker" id="batch2TimePicker" inert>
-            <div class="batch2-time-picker__clip">
-              <div class="batch2-time-picker__body">
-                <div class="batch2-time-grid" id="batch2TimeGrid"></div>
+            <div class="batch2-time-picker" id="batch2TimePicker" inert>
+              <div class="batch2-time-picker__clip">
+                <div class="batch2-time-picker__body">
+                  <div class="batch2-time-grid" id="batch2TimeGrid"></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="form-group" id="districtGroup">
-          <label class="form-label" for="cDistrict" id="lblDistrict">Quận / Huyện nhận hàng tại Hà Nội <span class="req-star">*</span></label>
-          <select class="form-select" id="cDistrict" required aria-describedby="cDistrictError cDistrictLive">
-            <option value="" disabled selected>— Chọn quận / huyện nhận hàng —</option>
-            <optgroup id="districtOptZone1" label="Khu vực gần bếp (Đồng giá 20.000đ/lần · Miễn phí lần đầu khách mới)">
-              <option value="Hai Bà Trưng">Hai Bà Trưng</option>
-              <option value="Hoàn Kiếm">Hoàn Kiếm</option>
-              <option value="Đống Đa">Đống Đa</option>
-              <option value="Hoàng Mai">Hoàng Mai</option>
-              <option value="Ba Đình">Ba Đình</option>
-            </optgroup>
-            <optgroup id="districtOptZone2" label="Khu vực xa hơn (Đồng giá 30.000đ/lần · Miễn phí lần đầu khách mới)">
-              <option value="Thanh Xuân">Thanh Xuân</option>
-              <option value="Cầu Giấy">Cầu Giấy</option>
-              <option value="Tây Hồ">Tây Hồ</option>
-              <option value="Long Biên">Long Biên</option>
-              <option value="Hà Đông">Hà Đông</option>
-              <option value="Nam Từ Liêm">Nam Từ Liêm</option>
-              <option value="Bắc Từ Liêm">Bắc Từ Liêm</option>
-              <option value="Gia Lâm">Gia Lâm</option>
-              <option value="Thanh Trì">Thanh Trì</option>
-              <option value="Khác (Hà Nội)">Quận / huyện khác (Hà Nội)</option>
-            </optgroup>
-          </select>
-          <div class="form-field-err" id="cDistrictError" hidden></div>
-          <span class="visually-hidden" id="cDistrictLive" aria-live="polite"></span>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="cAddress">Địa chỉ nhận hàng tại Hà Nội *</label>
-          <input type="text" class="form-input" id="cAddress" placeholder="Số nhà, ngõ, phố, quận (Hà Nội)" autocomplete="street-address" required />
-        </div>
-
-        <div class="form-group">
-          <button type="button" class="btn-toggle-note" id="btnToggleNote">+ Thêm ghi chú cho bếp (không hành, ít cay...)</button>
-          <div id="cNoteWrap" style="display:none;">
-            <label class="form-label" for="cNote" style="display:block;margin-bottom:6px;">Ghi chú thêm (nếu có)</label>
-            <input type="text" class="form-input" id="cNote" placeholder="Ví dụ: Không ăn hành, bớt cay, giao lên tầng 3..." />
+        <!-- Khối 3: 3. Chi tiết thanh toán (Ngay trên nút CTA đỏ) -->
+        <div class="checkout-section-group" id="checkoutGroupPayment" style="margin-bottom:0;">
+          <h3 class="checkout-group-title" id="checkoutGroup3Title">3. Chi tiết thanh toán</h3>
+          <div class="order-summary-box checkout-final-card" id="orderSummaryBox">
+            <div class="summary-line">
+              <span id="summaryPackagePriceLbl">Gói 3 bữa × 2 người (150g thịt/người)</span>
+              <span style="text-align:right;font-weight:700;color:#1F1A17;white-space:nowrap;">
+                <span id="summaryPackagePriceVal">384.000đ</span><span class="summary-inline-save-badge" id="summaryInlineSaveBadge" hidden>Đã giảm 30.000đ</span>
+              </span>
+            </div>
+            <div class="summary-line" id="summaryExtraMeatRow" style="display:none;">
+              <span id="summaryExtraMeatLbl">Nâng lên 200g thịt</span>
+              <span id="summaryExtraMeatVal" style="color:#15803D;font-weight:800;">+0đ</span>
+            </div>
+            <div class="summary-line">
+              <span id="sumShipRowLabel">Phí giao hàng</span>
+              <span id="summaryShipVal" style="color:#15803D;font-weight:700;">0đ</span>
+            </div>
+            <div class="summary-line is-total">
+              <span>Tổng thanh toán</span>
+              <span class="summary-total-val" id="summaryTotalVal">384.000đ</span>
+            </div>
           </div>
-        </div>
 
-        <button type="button" class="btn-submit-order" id="btnOpenVietQR">
-          Thanh toán chuyển khoản · <span id="btnSubmitPrice">318.000đ</span>
-        </button>
-        <p class="micro-trust-line">🔒 Xác nhận tự động mọi ngân hàng · Hoàn tiền ngay nếu thiếu món hoặc chưa tươi</p>
+          <button type="button" class="btn-submit-order" id="btnOpenVietQR">
+            Thanh toán chuyển khoản · <span id="btnSubmitPrice">384.000đ</span>
+          </button>
+          <p class="micro-trust-line">🔒 Xác nhận tự động mọi ngân hàng · Hoàn tiền ngay nếu thiếu món hoặc chưa tươi</p>
+        </div>
         </section>
       </div>
 
@@ -6381,62 +6913,79 @@
   </div>
 </dialog>
 
-<!-- 4. LIGHTBOX PREVIEW -->
+<!-- 4. LIGHTBOX PREVIEW (2 TABS + MACRO ĐỘNG 150G/200G + STICKY FOOTER) -->
 <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxName">
   <div class="lightbox-box">
     <button type="button" class="lightbox-close-x" id="lightboxClose" data-close-modal aria-label="Đóng">✕</button>
-    <img id="lightboxImg" class="lightbox-img" src="" alt="Ảnh món ăn" />
+    <div class="lightbox-img-wrap" id="lightboxImgWrap">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Ảnh món ăn" />
+    </div>
     <div class="lightbox-content">
       <h3 class="lightbox-title" id="lightboxName">Tên món</h3>
-      <div class="lightbox-nutri" id="lightboxNutri"></div>
-      <div id="lightboxMacroWrap" style="display:none;"></div>
-      <p class="lightbox-desc" id="lightboxDesc">Mô tả món ăn</p>
-      <div class="lightbox-box-contents" id="lightboxBoxContents" style="display:none;">
-        <strong>Trong hộp có sẵn:</strong> Thịt/cá sơ chế &amp; cân định lượng · Rau củ nhặt rửa sạch · Gói gia vị nêm chuẩn · Thẻ công thức nấu 15 phút
+      <div class="lb-quick-summary" id="lbQuickSummaryRow" style="display:none;"></div>
+      <div class="lb-tabs-bar" id="lbTabsBar" role="tablist" style="display:none;">
+        <button type="button" class="lb-tab-btn is-active" id="btnLbTabInfo" data-lb-tab="info" role="tab" aria-selected="true">🥗 Thông tin món</button>
+        <button type="button" class="lb-tab-btn" id="btnLbTabReviews" data-lb-tab="reviews" role="tab" aria-selected="false">⭐ Đánh giá (0)</button>
       </div>
-      <div class="lb-extra-meat-card" id="lightboxExtraMeatBox" style="display:none;"></div>
-      <button type="button" class="btn-lightbox-add" id="btnLightboxAddDish">+ Thêm mâm này vào thực đơn</button>
 
-      <div class="dish-rev-section" id="dishRevSection" style="display:none;">
-        <div class="dish-rev-head">
-          <div>
-            <h4 class="dish-rev-title" id="dishRevHeading">Đánh giá món này</h4>
-            <div class="dish-rev-avg" id="dishRevAvgLine">Chưa có đánh giá nào</div>
-          </div>
-          <button type="button" class="btn-toggle-rev" id="btnToggleDishRevForm" aria-expanded="false">✍️ Viết đánh giá</button>
+      <!-- TAB 1: THÔNG TIN & DINH DƯỠNG ĐỘNG -->
+      <div class="lb-tab-pane" id="lbTabInfoPane">
+        <div id="lightboxExtraMeatBox" style="display:none;"></div>
+        <div class="lightbox-nutri" id="lightboxNutri"></div>
+        <div id="lightboxMacroWrap" style="display:none;"></div>
+        <p class="lightbox-desc" id="lightboxDesc">Mô tả món ăn</p>
+        <div class="lightbox-box-contents" id="lightboxBoxContents" style="display:none;">
+          <strong>Trong hộp có sẵn:</strong> Thịt/cá sơ chế &amp; cân định lượng · Rau củ nhặt rửa sạch · Gói gia vị nêm chuẩn · Thẻ công thức nấu 15 phút
         </div>
-
-        <form class="rev-form" id="dishRevForm" aria-labelledby="dishRevFormTitle">
-          <div id="dishRevFormTitle" style="font-weight:700;font-size:13.5px;margin-bottom:8px;">Gửi đánh giá cho món này:</div>
-          <div class="rev-stars-picker" id="dishRevStarPicker" role="group" aria-label="Chọn số sao">
-            <button type="button" class="star-btn is-active" data-star="1" aria-label="1 sao">★</button>
-            <button type="button" class="star-btn is-active" data-star="2" aria-label="2 sao">★</button>
-            <button type="button" class="star-btn is-active" data-star="3" aria-label="3 sao">★</button>
-            <button type="button" class="star-btn is-active" data-star="4" aria-label="4 sao">★</button>
-            <button type="button" class="star-btn is-active" data-star="5" aria-label="5 sao">★</button>
-          </div>
-          <input type="text" class="rev-input" id="dishRevName" maxlength="60" placeholder="Tên của bạn (không bắt buộc)" />
-          <textarea class="rev-textarea" id="dishRevText" minlength="2" maxlength="600" placeholder="Cảm nhận của bạn về món ăn này (tối thiểu 2 ký tự)..." required></textarea>
-          <div class="rev-phone-wrap">
-            <input type="tel" class="rev-input" id="dishRevPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="SĐT đã đặt hàng (không bắt buộc — hiện nhãn Đã đặt Mâm Cơm)" />
-            <div class="rev-phone-hint" id="dishRevPhoneHint">Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.</div>
-          </div>
-          <div class="rev-upload-wrap">
-            <div class="rev-form-row">
-              <label class="rev-upload-label" for="dishRevPhotoInput">
-                <span id="dishRevPhotoLbl">📷 Thêm ảnh chụp thực tế (tối đa 3 ảnh)</span>
-                <input type="file" id="dishRevPhotoInput" accept="image/*" multiple style="display:none;" />
-                <span id="dishRevPhotoName" style="font-weight:400;color:#78716C;font-size:12px;"></span>
-              </label>
-              <button type="submit" class="btn-submit-rev" id="btnSubmitDishRev">Gửi đánh giá</button>
-            </div>
-            <div class="rev-upload-previews" id="dishRevPhotoPreviews" hidden></div>
-          </div>
-        </form>
-
-        <div class="rev-filter-bar" id="dishRevFilterBar" hidden></div>
-        <div class="rev-list" id="dishRevList"></div>
+        <div class="lb-review-preview-card" id="lbReviewPreviewBox" style="display:none;"></div>
       </div>
+
+      <!-- TAB 2: ĐÁNH GIÁ MÓN NÀY -->
+      <div class="lb-tab-pane" id="lbTabReviewsPane" hidden>
+        <div class="dish-rev-section" id="dishRevSection" style="display:none;">
+          <div class="dish-rev-head">
+            <div>
+              <h4 class="dish-rev-title" id="dishRevHeading">Đánh giá món này</h4>
+              <div class="dish-rev-avg" id="dishRevAvgLine">Chưa có đánh giá nào</div>
+            </div>
+            <button type="button" class="btn-toggle-rev" id="btnToggleDishRevForm" aria-expanded="false">✍️ Viết đánh giá</button>
+          </div>
+
+          <form class="rev-form" id="dishRevForm" aria-labelledby="dishRevFormTitle">
+            <div id="dishRevFormTitle" style="font-weight:700;font-size:13.5px;margin-bottom:8px;">Gửi đánh giá cho món này:</div>
+            <div class="rev-stars-picker" id="dishRevStarPicker" role="group" aria-label="Chọn số sao">
+              <button type="button" class="star-btn is-active" data-star="1" aria-label="1 sao">★</button>
+              <button type="button" class="star-btn is-active" data-star="2" aria-label="2 sao">★</button>
+              <button type="button" class="star-btn is-active" data-star="3" aria-label="3 sao">★</button>
+              <button type="button" class="star-btn is-active" data-star="4" aria-label="4 sao">★</button>
+              <button type="button" class="star-btn is-active" data-star="5" aria-label="5 sao">★</button>
+            </div>
+            <input type="text" class="rev-input" id="dishRevName" maxlength="60" placeholder="Tên của bạn (không bắt buộc)" />
+            <textarea class="rev-textarea" id="dishRevText" minlength="2" maxlength="600" placeholder="Cảm nhận của bạn về món ăn này (tối thiểu 2 ký tự)..." required></textarea>
+            <div class="rev-phone-wrap">
+              <input type="tel" class="rev-input" id="dishRevPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="SĐT đã đặt hàng (không bắt buộc — hiện nhãn Đã đặt Mâm Cơm)" />
+              <div class="rev-phone-hint" id="dishRevPhoneHint">Số điện thoại chỉ dùng đối chiếu đơn hàng và không bao giờ hiển thị công khai.</div>
+            </div>
+            <div class="rev-upload-wrap">
+              <div class="rev-form-row">
+                <label class="rev-upload-label" for="dishRevPhotoInput">
+                  <span id="dishRevPhotoLbl">📷 Thêm ảnh chụp thực tế (tối đa 3 ảnh)</span>
+                  <input type="file" id="dishRevPhotoInput" accept="image/*" multiple style="display:none;" />
+                  <span id="dishRevPhotoName" style="font-weight:400;color:#78716C;font-size:12px;"></span>
+                </label>
+                <button type="submit" class="btn-submit-rev" id="btnSubmitDishRev">Gửi đánh giá</button>
+              </div>
+              <div class="rev-upload-previews" id="dishRevPhotoPreviews" hidden></div>
+            </div>
+          </form>
+
+          <div class="rev-filter-bar" id="dishRevFilterBar" hidden></div>
+          <div class="rev-list" id="dishRevList"></div>
+        </div>
+      </div>
+    </div>
+    <div class="lb-sticky-footer" id="lbStickyFooter" style="display:none;">
+      <button type="button" class="btn-lightbox-add" id="btnLightboxAddDish">+ Thêm mâm này vào thực đơn</button>
     </div>
   </div>
 </div>
@@ -6561,8 +7110,38 @@
             <label class="set__label" for="admDishDescEn">Mô tả tiếng Anh (tùy chọn)</label>
             <textarea class="adm-textarea" id="admDishDescEn" rows="2" maxlength="240" placeholder="English description: savory pork, crisp greens, sauce packet..."></textarea>
           </div>
+          <div>
+            <label class="set__label">Nhóm phân loại (Filter Tags trên bước chọn món)</label>
+            <div class="adm-tag-checks" id="admDishFilterTagChecks"></div>
+            <input type="text" class="adm-input" id="admDishCustomFilterTags" maxlength="120" placeholder="Tag lọc thêm (tùy chọn, cách dấu phẩy — VD: Eat Clean, Ít calo)" />
+          </div>
           <div class="adm-nutri-box">
-            <div class="adm-nutri-box-title">Thông số dinh dưỡng (1 khẩu phần)</div>
+            <div class="adm-nutri-box-title">Thông số dinh dưỡng &amp; Máy tính Nguyên liệu (1 khẩu phần sống)</div>
+            <div class="adm-paste-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:12px;font-weight:800;color:#1F1A17;">📋 Dán nhanh từ Google Sheets / Excel</span>
+                <label style="font-size:11.5px;font-weight:700;color:#5C534E;display:inline-flex;align-items:center;gap:5px;">
+                  Chia cho:
+                  <select id="admPasteDivisor" class="adm-input" style="width:auto;height:30px;padding:0 8px;font-size:12px;">
+                    <option value="1">1 người (nguyên)</option>
+                    <option value="2" selected>2 người (tự chia đôi)</option>
+                    <option value="3">3 người (÷ 3)</option>
+                    <option value="4">4 người (÷ 4)</option>
+                  </select>
+                </label>
+              </div>
+              <textarea class="adm-textarea" id="admPasteIngText" rows="3" placeholder="Copy 2-3 cột từ Sheets hoặc gõ từng dòng:&#10;Thịt ba chỉ	300	g&#10;Rau muống	200	g&#10;Sấu	2	quả"></textarea>
+              <button type="button" class="btn-adm-primary" id="btnAdmParseIngredients" style="padding:7px 12px;font-size:12px;">⚡ Phân tích &amp; Tự tính dinh dưỡng</button>
+            </div>
+
+            <div class="adm-ing-list" id="admIngRowsWrap"></div>
+            <datalist id="admNutriDatalist"></datalist>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="adm-icon-btn" id="btnAdmAddIngRow" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;">+ Thêm dòng nguyên liệu</button>
+              <button type="button" class="adm-icon-btn" id="btnAdmRecalcIng" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;">↻ Tính lại tổng</button>
+            </div>
+            <div class="adm-delta-preview" id="admUpgradeDeltaPreview" hidden></div>
+
             <div class="adm-field-grid2">
               <div>
                 <label class="set__label" for="admDishKcal">Calo (kcal)</label>
@@ -6590,8 +7169,8 @@
               <input type="text" class="adm-input" id="admDishServingNote" maxlength="120" placeholder="1 khẩu phần · Chưa tính cơm trắng" />
             </div>
             <div>
-              <label class="set__label" for="admDishDietTags">Nhãn chế độ (cách nhau dấu phẩy, tùy chọn)</label>
-              <input type="text" class="adm-input" id="admDishDietTags" maxlength="120" placeholder="VD: Giàu đạm, Eat Clean, Ít béo" />
+              <label class="set__label" for="admDishDietTags">Nhãn chế độ (tự gợi ý hoặc tự sửa, cách nhau dấu phẩy)</label>
+              <input type="text" class="adm-input" id="admDishDietTags" maxlength="120" placeholder="VD: Giàu đạm, Ít tinh bột, Cân bằng" />
             </div>
           </div>
           <div>
@@ -7172,7 +7751,8 @@
         q: "Đặt nhiều bữa có lợi gì?",
         a: "Gói 3 hoặc 4 bữa giúp bạn tiết kiệm đến 112.000đ/đơn (từ 62.000đ hoặc 59.000đ/người/bữa với 150g thịt sạch, có thể nâng lên 200g thịt). Khách mới được miễn phí lần giao đầu tiên (giảm đến 30.000đ); các lần sau chỉ đồng giá 20.000đ (gần bếp) hoặc 30.000đ (xa hơn)."
       }
-    ]
+    ],
+    customNutritionDb: []
   };
 
   function isIsoDateFormat(s) {
@@ -7318,6 +7898,9 @@
       var cid = String(raw.analytics.clarityId || "").trim();
       if (/^[a-z0-9_-]{4,40}$/i.test(cid)) base.analytics.clarityId = cid;
     }
+    if (Array.isArray(raw.customNutritionDb)) {
+      base.customNutritionDb = raw.customNutritionDb.filter(function(x) { return x && x.name; });
+    }
     var legacyFaq3AList = [
       "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (đều Freeship) để đồ luôn tươi.",
       "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (ưu đãi Freeship nội thành hoặc trợ ship xa chỉ từ 20k/chuyến) để đồ luôn tươi."
@@ -7370,17 +7953,59 @@
 
   function detectDistrictFromAddress(addressText, cfgShip) {
     var normAddr = stripVnDiacritics(addressText);
-    if (!normAddr || normAddr.length < 4) return "";
+    if (!normAddr || normAddr.length < 3) return "";
+    // Chuẩn hóa dấu câu để bắt đúng kể cả "Hoàng Mai, Hà Nội" hay "hoang mai"
+    var cleanAddr = (" " + normAddr.replace(/[^a-z0-9]+/g, " ") + " ").replace(/\s+/g, " ");
     var sCfg = cfgShip || getShippingConfig();
     var allDist = (sCfg.zone1Districts || []).concat(sCfg.zone2Districts || []);
-    for (var i = 0; i < allDist.length; i++) {
-      var dName = String(allDist[i] || "").trim();
+    // Ưu tiên tên dài hơn trước để "Nam Từ Liêm" / "Bắc Từ Liêm" không nhầm
+    var sorted = allDist.slice().sort(function(a, b) { return String(b).length - String(a).length; });
+    for (var i = 0; i < sorted.length; i++) {
+      var dName = String(sorted[i] || "").trim();
       var dNorm = stripVnDiacritics(dName);
       if (!dNorm) continue;
-      if (normAddr.indexOf(dNorm) !== -1) return dName;
+      if (cleanAddr.indexOf(" " + dNorm + " ") !== -1 || normAddr.indexOf(dNorm) !== -1) {
+        return dName;
+      }
     }
-    if (normAddr.indexOf("hbt") !== -1) return "Hai Bà Trưng";
+    if (cleanAddr.indexOf(" hbt ") !== -1 || cleanAddr.indexOf(" hai ba trung ") !== -1) return "Hai Bà Trưng";
+    if (cleanAddr.indexOf(" nam tu liem ") !== -1 || cleanAddr.indexOf(" ntl ") !== -1) return "Nam Từ Liêm";
+    if (cleanAddr.indexOf(" bac tu liem ") !== -1 || cleanAddr.indexOf(" btl ") !== -1) return "Bắc Từ Liêm";
+    if (cleanAddr.indexOf(" ha dong ") !== -1) return "Hà Đông";
+    if (cleanAddr.indexOf(" hoang mai ") !== -1) return "Hoàng Mai";
+    if (cleanAddr.indexOf(" dong da ") !== -1) return "Đống Đa";
+    if (cleanAddr.indexOf(" hoan kiem ") !== -1) return "Hoàn Kiếm";
+    if (cleanAddr.indexOf(" ba dinh ") !== -1) return "Ba Đình";
+    if (cleanAddr.indexOf(" thanh xuan ") !== -1) return "Thanh Xuân";
+    if (cleanAddr.indexOf(" cau giay ") !== -1) return "Cầu Giấy";
+    if (cleanAddr.indexOf(" tay ho ") !== -1) return "Tây Hồ";
+    if (cleanAddr.indexOf(" long bien ") !== -1) return "Long Biên";
+    if (cleanAddr.indexOf(" gia lam ") !== -1) return "Gia Lâm";
+    if (cleanAddr.indexOf(" thanh tri ") !== -1) return "Thanh Trì";
     return "";
+  }
+  function autoDetectDistrictFromAddress(addressText, cfgShip) {
+    return detectDistrictFromAddress(addressText, cfgShip);
+  }
+  function applyAutoDetectedDistrictIfNeeded(forceWhenBlank) {
+    var addrEl = document.getElementById("cAddress");
+    var addrStr = String((addrEl ? addrEl.value : "") || appState.address || "").trim();
+    if (!addrStr) return "";
+    var distEl = document.getElementById("cDistrict");
+    var curVal = String((distEl ? distEl.value : "") || appState.district || "").trim();
+    if (forceWhenBlank && curVal) return curVal;
+    if (!forceWhenBlank && appState.districtManual && curVal) return curVal;
+    var guessed = autoDetectDistrictFromAddress(addrStr);
+    if (!guessed) return "";
+    appState.district = guessed;
+    if (typeof populateDistrictSelectOptions === "function") populateDistrictSelectOptions();
+    if (distEl) {
+      distEl.value = guessed;
+      distEl.classList.remove("is-error", "is-shake");
+    }
+    var dErr = document.getElementById("cDistrictError");
+    if (dErr) dErr.hidden = true;
+    return guessed;
   }
 
   function calcShippingMetrics(subtotal, mealsCount, districtName, isFirstOrderOpt, cfgShipOpt) {
@@ -7597,6 +8222,436 @@
     return (n !== null && !isNaN(n) && isFinite(n) && n >= 0) ? n : null;
   }
 
+  var CATALOG_FILTER_TAGS = [
+    { key: "Thịt heo", en: "Pork" },
+    { key: "Thịt gà", en: "Chicken" },
+    { key: "Thịt bò", en: "Beef" },
+    { key: "Tôm", en: "Shrimp" },
+    { key: "Cá", en: "Fish" },
+    { key: "Cơm nhà", en: "Home-style" },
+    { key: "Cơm Á", en: "Asian" },
+    { key: "Healthy", en: "Healthy" },
+    { key: "Gym", en: "High-Protein / Gym" }
+  ];
+
+  // Bảng thành phần dinh dưỡng chuẩn trên 100g nguyên liệu sống sau sơ chế (Viện Dinh Dưỡng VN / USDA)
+  var NUTRITION_DB_PER_100G = [
+    // --- NHÓM THỊT / HẢI SẢN / ĐẠM CHÍNH ---
+    { id: "thit-ba-chi", name: "Thịt ba chỉ", en: "Pork belly", kcal: 390, protein: 15, carbs: 0, fat: 36, fiber: 0, isProtein: true, categoryTag: "Thịt heo", unitGrams: { mieng: 40 }, aliases: ["ba chi", "thit ba roi", "ba roi", "ba chi heo", "ba chi lon", "pork belly"] },
+    { id: "thit-bam", name: "Thịt băm (nạc vai)", en: "Minced pork shoulder", kcal: 215, protein: 18.5, carbs: 0, fat: 15, fiber: 0, isProtein: true, categoryTag: "Thịt heo", aliases: ["thit bam", "nac vai", "thit vai", "thit lon bam", "thit heo bam", "thit vien", "minced pork", "ground pork"] },
+    { id: "thit-nac-than", name: "Thịt nạc thăn heo", en: "Pork tenderloin", kcal: 143, protein: 21, carbs: 0, fat: 6.5, fiber: 0, isProtein: true, categoryTag: "Thịt heo", aliases: ["nac than", "thit than", "nac lon", "nac heo", "thit nac", "pork loin", "pork tenderloin"] },
+    { id: "thit-nac-mong", name: "Thịt nạc mông / đùi heo", en: "Pork leg lean", kcal: 158, protein: 20, carbs: 0, fat: 8.5, fiber: 0, isProtein: true, categoryTag: "Thịt heo", aliases: ["nac mong", "thit dui heo", "thit chan gio"] },
+    { id: "suon-non-heo", name: "Sườn non heo", en: "Pork ribs", kcal: 277, protein: 16.5, carbs: 0, fat: 23, fiber: 0, isProtein: true, categoryTag: "Thịt heo", aliases: ["suon non", "suon heo", "suon lon", "suon sun", "pork ribs"] },
+    { id: "cot-let-heo", name: "Thịt cốt lết heo", en: "Pork chop", kcal: 195, protein: 19.5, carbs: 0, fat: 12.5, fiber: 0, isProtein: true, categoryTag: "Thịt heo", aliases: ["cot let", "suon cot let", "pork chop"] },
+    { id: "ma-dui-ga", name: "Má đùi gà (lọc xương)", en: "Boneless chicken thigh", kcal: 175, protein: 19.5, carbs: 0, fat: 10.5, fiber: 0, isProtein: true, categoryTag: "Thịt gà", aliases: ["ma dui ga", "dui ga", "thit ga", "ga loc xuong", "ga ta", "chicken thigh", "chicken leg"] },
+    { id: "uc-ga", name: "Ức gà phi lê", en: "Chicken breast", kcal: 120, protein: 22.5, carbs: 0, fat: 2.6, fiber: 0, isProtein: true, categoryTag: "Thịt gà", aliases: ["uc ga", "uc ga phi le", "chicken breast"] },
+    { id: "canh-ga", name: "Cánh gà", en: "Chicken wing", kcal: 203, protein: 18.3, carbs: 0, fat: 13.8, fiber: 0, isProtein: true, categoryTag: "Thịt gà", aliases: ["canh ga", "chicken wing"] },
+    { id: "thit-bo-than", name: "Thịt bò thăn / bắp bò", en: "Beef tenderloin / shank", kcal: 145, protein: 21.5, carbs: 0, fat: 6, fiber: 0, isProtein: true, categoryTag: "Thịt bò", aliases: ["thit bo", "bo than", "than bo", "bap bo", "bo xao", "beef", "beef tenderloin"] },
+    { id: "ba-chi-bo", name: "Ba chỉ bò", en: "Beef belly", kcal: 290, protein: 16, carbs: 0, fat: 25, fiber: 0, isProtein: true, categoryTag: "Thịt bò", aliases: ["ba chi bo", "bo ba chi", "gam bo", "beef belly"] },
+    { id: "tom-boc-non", name: "Tôm bóc nõn", en: "Peeled shrimp", kcal: 85, protein: 20, carbs: 0.2, fat: 0.5, fiber: 0, isProtein: true, categoryTag: "Tôm", unitGrams: { con: 14 }, aliases: ["tom", "tom su", "tom non", "tom tuoi", "tom bóc non", "shrimp", "prawn"] },
+    { id: "ca-hoi", name: "Cá hồi phi lê", en: "Salmon fillet", kcal: 208, protein: 20, carbs: 0, fat: 13, fiber: 0, isProtein: true, categoryTag: "Cá", aliases: ["ca hoi", "salmon"] },
+    { id: "ca-saba", name: "Cá saba Nhật", en: "Japanese Saba mackerel", kcal: 205, protein: 19, carbs: 0, fat: 13.9, fiber: 0, isProtein: true, categoryTag: "Cá", aliases: ["ca saba", "saba", "ca saba nhat", "saba mackerel"] },
+    { id: "ca-basa", name: "Cá basa phi lê", en: "Basa fish fillet", kcal: 105, protein: 15, carbs: 0, fat: 4.5, fiber: 0, isProtein: true, categoryTag: "Cá", aliases: ["ca basa", "ca loc", "ca tra", "basa"] },
+    { id: "ca-thu", name: "Cá thu", en: "Mackerel", kcal: 189, protein: 19, carbs: 0, fat: 12, fiber: 0, isProtein: true, categoryTag: "Cá", aliases: ["ca thu", "mackerel"] },
+    { id: "muc-ong", name: "Mực ống tươi", en: "Fresh squid", kcal: 92, protein: 15.6, carbs: 3.1, fat: 1.4, fiber: 0, isProtein: true, categoryTag: "Tôm", aliases: ["muc", "muc ong", "muc tuoi", "squid"] },
+    // --- TRỨNG / ĐẬU ---
+    { id: "trung-ga", name: "Trứng gà", en: "Chicken egg", kcal: 143, protein: 12.6, carbs: 0.7, fat: 9.5, fiber: 0, isProtein: false, unitGrams: { qua: 55, trai: 55 }, aliases: ["trung", "trung ga", "egg"] },
+    { id: "trung-cut", name: "Trứng cút", en: "Quail egg", kcal: 158, protein: 13, carbs: 0.4, fat: 11, fiber: 0, isProtein: false, unitGrams: { qua: 10 }, aliases: ["trung cut", "quail egg"] },
+    { id: "dau-phu", name: "Đậu phụ trắng", en: "Firm tofu", kcal: 76, protein: 8, carbs: 1.9, fat: 4.8, fiber: 0.3, isProtein: false, unitGrams: { bia: 120, mieng: 120 }, aliases: ["dau phu", "dau hu", "dau non", "tofu"] },
+    // --- RAU XANH, RAU THƠM & NẤM ---
+    { id: "rau-muong", name: "Rau muống", en: "Water spinach", kcal: 28, protein: 3.2, carbs: 4.1, fat: 0.3, fiber: 2.1, aliases: ["rau muong", "morning glory", "water spinach"] },
+    { id: "cai-cuc", name: "Rau cải cúc", en: "Crown daisy greens", kcal: 22, protein: 2.1, carbs: 3.6, fat: 0.3, fiber: 2.0, aliases: ["cai cuc", "tan o", "rau cai cuc", "crown daisy"] },
+    { id: "cai-ngot", name: "Rau cải ngọt", en: "Sweet mustard greens", kcal: 17, protein: 1.8, carbs: 3.0, fat: 0.2, fiber: 1.8, aliases: ["rau cai", "cai ngot", "cai xanh", "cai be xanh", "mustard greens"] },
+    { id: "cai-thia", name: "Rau cải thìa", en: "Bok choy", kcal: 13, protein: 1.5, carbs: 2.2, fat: 0.2, fiber: 1.0, aliases: ["cai thia", "cai chip", "bok choy"] },
+    { id: "cai-thao", name: "Cải thảo", en: "Napa cabbage", kcal: 16, protein: 1.5, carbs: 3.2, fat: 0.2, fiber: 1.2, aliases: ["cai thao", "napa cabbage"] },
+    { id: "bap-cai", name: "Bắp cải", en: "Green cabbage", kcal: 25, protein: 1.3, carbs: 5.8, fat: 0.1, fiber: 2.5, aliases: ["bap cai", "rau bap cai", "cabbage"] },
+    { id: "sup-lo-xanh", name: "Súp lơ xanh", en: "Broccoli", kcal: 34, protein: 2.8, carbs: 6.6, fat: 0.4, fiber: 2.6, aliases: ["sup lo", "sup lo xanh", "bong cai xanh", "broccoli"] },
+    { id: "sup-lo-trang", name: "Súp lơ trắng", en: "Cauliflower", kcal: 25, protein: 1.9, carbs: 5.0, fat: 0.3, fiber: 2.0, aliases: ["sup lo trang", "bong cai trang", "cauliflower"] },
+    { id: "dau-que", name: "Đậu cô ve / Đậu que", en: "Green beans", kcal: 31, protein: 1.8, carbs: 7.0, fat: 0.2, fiber: 2.7, aliases: ["dau que", "dau co ve", "green beans"] },
+    { id: "dau-bap", name: "Đậu bắp", en: "Okra", kcal: 33, protein: 1.9, carbs: 7.5, fat: 0.2, fiber: 3.2, aliases: ["dau bap", "okra"] },
+    { id: "dau-ha-lan", name: "Đậu Hà Lan", en: "Snow peas", kcal: 42, protein: 2.8, carbs: 7.5, fat: 0.2, fiber: 2.6, aliases: ["dau ha lan", "snow peas"] },
+    { id: "ca-chua", name: "Cà chua", en: "Tomato", kcal: 18, protein: 0.9, carbs: 3.9, fat: 0.2, fiber: 1.2, unitGrams: { qua: 100, trai: 100 }, aliases: ["ca chua", "tomato"] },
+    { id: "dua", name: "Dứa tươi", en: "Pineapple", kcal: 50, protein: 0.5, carbs: 13.1, fat: 0.1, fiber: 1.4, unitGrams: { qua: 500, lat: 30, khoanh: 40 }, aliases: ["dua", "thom", "dua tuoi", "pineapple"] },
+    { id: "gia-do", name: "Giá đỗ", en: "Bean sprouts", kcal: 30, protein: 3.0, carbs: 5.9, fat: 0.2, fiber: 1.8, aliases: ["gia do", "gia", "bean sprouts"] },
+    { id: "bi-xanh", name: "Bí xanh / Bí đao", en: "Winter melon", kcal: 13, protein: 0.4, carbs: 3.0, fat: 0.2, fiber: 2.9, unitGrams: { khoanh: 60 }, aliases: ["bi xanh", "bi dao", "winter melon"] },
+    { id: "bi-do", name: "Bí đỏ", en: "Pumpkin", kcal: 26, protein: 1.0, carbs: 6.5, fat: 0.1, fiber: 0.5, aliases: ["bi do", "bi ngo", "pumpkin"] },
+    { id: "muop-huong", name: "Mướp hương", en: "Luffa gourd", kcal: 20, protein: 1.2, carbs: 4.3, fat: 0.2, fiber: 1.6, unitGrams: { qua: 180 }, aliases: ["muop", "muop huong", "bau", "luffa"] },
+    { id: "su-su", name: "Su su", en: "Chayote", kcal: 19, protein: 0.8, carbs: 4.5, fat: 0.1, fiber: 1.7, unitGrams: { qua: 220 }, aliases: ["su su", "chayote"] },
+    { id: "ca-rot", name: "Cà rốt", en: "Carrot", kcal: 41, protein: 0.9, carbs: 9.6, fat: 0.2, fiber: 2.8, unitGrams: { cu: 90 }, aliases: ["ca rot", "carrot"] },
+    { id: "khoai-tay", name: "Khoai tây", en: "Potato", kcal: 77, protein: 2.0, carbs: 17.5, fat: 0.1, fiber: 2.2, unitGrams: { cu: 130 }, aliases: ["khoai tay", "potato"] },
+    { id: "khoai-lang", name: "Khoai lang", en: "Sweet potato", kcal: 86, protein: 1.6, carbs: 20.1, fat: 0.1, fiber: 3.0, unitGrams: { cu: 150 }, aliases: ["khoai lang", "sweet potato"] },
+    { id: "hanh-tay", name: "Hành tây", en: "Onion", kcal: 40, protein: 1.1, carbs: 9.3, fat: 0.1, fiber: 1.7, unitGrams: { cu: 110, nua: 55 }, aliases: ["hanh tay", "onion"] },
+    { id: "cu-cai-trang", name: "Củ cải trắng", en: "Daikon radish", kcal: 18, protein: 0.6, carbs: 4.1, fat: 0.1, fiber: 1.6, unitGrams: { cu: 200 }, aliases: ["cu cai", "cu cai trang", "radish", "daikon"] },
+    { id: "dua-chuot", name: "Dưa chuột", en: "Cucumber", kcal: 15, protein: 0.7, carbs: 3.6, fat: 0.1, fiber: 0.5, unitGrams: { qua: 120 }, aliases: ["dua chuot", "dua leo", "cucumber"] },
+    { id: "ca-tim", name: "Cà tím", en: "Eggplant", kcal: 25, protein: 1.0, carbs: 5.9, fat: 0.2, fiber: 3.0, unitGrams: { qua: 140 }, aliases: ["ca tim", "eggplant"] },
+    { id: "ot-chuong", name: "Ớt chuông", en: "Bell pepper", kcal: 26, protein: 1.0, carbs: 6.0, fat: 0.3, fiber: 2.1, unitGrams: { qua: 120 }, aliases: ["ot chuong", "bell pepper"] },
+    { id: "mang-tay", name: "Măng tây", en: "Asparagus", kcal: 20, protein: 2.2, carbs: 3.9, fat: 0.1, fiber: 2.1, aliases: ["mang tay", "asparagus"] },
+    { id: "ngo-ngot", name: "Ngô ngọt (hạt)", en: "Sweet corn", kcal: 86, protein: 3.3, carbs: 18.7, fat: 1.4, fiber: 2.0, unitGrams: { bap: 140 }, aliases: ["ngo", "bap ngo", "ngo ngot", "sweet corn"] },
+    { id: "rau-mong-toi", name: "Rau mồng tơi", en: "Malabar spinach", kcal: 19, protein: 1.8, carbs: 3.4, fat: 0.3, fiber: 2.1, aliases: ["mong toi", "rau mong toi", "rau day"] },
+    { id: "nam-huong", name: "Nấm hương tươi", en: "Fresh shiitake mushroom", kcal: 34, protein: 2.2, carbs: 6.8, fat: 0.5, fiber: 2.5, unitGrams: { cai: 12 }, aliases: ["nam huong", "nam dong co", "shiitake"] },
+    { id: "nam-dui-ga", name: "Nấm đùi gà", en: "King oyster mushroom", kcal: 35, protein: 2.9, carbs: 6.0, fat: 0.4, fiber: 2.3, unitGrams: { cay: 45 }, aliases: ["nam dui ga", "nam", "king oyster mushroom"] },
+    { id: "nam-kim-cham", name: "Nấm kim châm", en: "Enoki mushroom", kcal: 37, protein: 2.7, carbs: 7.8, fat: 0.3, fiber: 2.7, unitGrams: { goi: 150 }, aliases: ["nam kim cham", "enoki"] },
+    { id: "kim-chi", name: "Kim chi cải thảo", en: "Napa cabbage kimchi", kcal: 18, protein: 1.2, carbs: 3.2, fat: 0.3, fiber: 1.6, aliases: ["kim chi", "kimchi"] },
+    { id: "rong-bien", name: "Rong biển khô", en: "Dried seaweed", kcal: 45, protein: 5.8, carbs: 9.0, fat: 0.4, fiber: 3.6, unitGrams: { la: 3, goi: 5 }, aliases: ["rong bien", "rong bien kho", "seaweed", "nori"] },
+    { id: "hanh-la", name: "Hành lá", en: "Scallion", kcal: 32, protein: 1.8, carbs: 7.3, fat: 0.2, fiber: 2.6, unitGrams: { nhanh: 10, cay: 10 }, aliases: ["hanh la", "hanh hoa", "scallion", "green onion"] },
+    { id: "hanh-tim", name: "Hành tím / Hành khô", en: "Shallot", kcal: 72, protein: 2.5, carbs: 16.8, fat: 0.1, fiber: 3.2, unitGrams: { cu: 15, tep: 8 }, aliases: ["hanh tim", "hanh kho", "shallot"] },
+    { id: "toi", name: "Tỏi tươi", en: "Garlic", kcal: 149, protein: 6.4, carbs: 33.1, fat: 0.5, fiber: 2.1, unitGrams: { tep: 5, cu: 30 }, aliases: ["toi", "toi tuoi", "toi bam", "garlic"] },
+    { id: "gung", name: "Gừng tươi", en: "Fresh ginger", kcal: 80, protein: 1.8, carbs: 17.8, fat: 0.8, fiber: 2.0, unitGrams: { lat: 3, cu: 25 }, aliases: ["gung", "gung tuoi", "ginger"] },
+    { id: "sa", name: "Sả tươi", en: "Lemongrass", kcal: 99, protein: 1.8, carbs: 25.3, fat: 0.5, fiber: 2.0, unitGrams: { cay: 18, nhanh: 18 }, aliases: ["sa", "sa tuoi", "sa bam", "lemongrass"] },
+    { id: "sau", name: "Quả sấu", en: "Dracontomelon (Sấu)", kcal: 42, protein: 0.8, carbs: 10.2, fat: 0.2, fiber: 2.5, unitGrams: { qua: 15 }, aliases: ["sau", "qua sau", "sau dam", "sau xanh"] },
+    { id: "me-chua", name: "Me chua", en: "Tamarind paste", kcal: 239, protein: 2.8, carbs: 62.5, fat: 0.6, fiber: 5.1, unitGrams: { goi: 15, qua: 15 }, aliases: ["me", "me chua", "tamarind"] },
+    { id: "ot-tuoi", name: "Ớt tươi", en: "Fresh chili", kcal: 40, protein: 1.9, carbs: 8.8, fat: 0.4, fiber: 1.5, unitGrams: { qua: 5, lat: 1 }, aliases: ["ot", "ot tuoi", "chili"] },
+    { id: "ngo-ri", name: "Rau mùi / Ngò rí", en: "Cilantro", kcal: 23, protein: 2.1, carbs: 3.7, fat: 0.5, fiber: 2.8, unitGrams: { nhanh: 5 }, aliases: ["rau mui", "ngo ri", "mui ta", "thi la", "mui tau", "he", "cilantro"] },
+    // --- GIA VỊ, NƯỚC SỐT & TINH BỘT ---
+    { id: "nuoc-mam", name: "Nước mắm truyền thống", en: "Fish sauce", kcal: 35, protein: 7.0, carbs: 1.5, fat: 0, fiber: 0, unitGrams: { thia: 15, muong: 15, goi: 20, ml: 1.1 }, aliases: ["nuoc mam", "mam", "mam ngon", "fish sauce"] },
+    { id: "nuoc-tuong", name: "Nước tương / Xì dầu", en: "Soy sauce", kcal: 53, protein: 8.1, carbs: 4.9, fat: 0.6, fiber: 0.8, unitGrams: { thia: 15, muong: 15, goi: 20, ml: 1.1 }, aliases: ["nuoc tuong", "xi dau", "xidau", "soy sauce"] },
+    { id: "dau-hao", name: "Dầu hào", en: "Oyster sauce", kcal: 51, protein: 1.4, carbs: 10.9, fat: 0.2, fiber: 0.2, unitGrams: { thia: 15, muong: 15, goi: 25 }, aliases: ["dau hao", "oyster sauce"] },
+    { id: "sot-chua-ngot", name: "Gói sốt mắm tỏi / chua ngọt", en: "Signature glaze sauce", kcal: 165, protein: 1.5, carbs: 38, fat: 0.5, fiber: 0.4, unitGrams: { goi: 25 }, aliases: ["goi sot", "sot chuan vi", "nuoc sot", "sot mam toi", "sot chua ngot", "sot"] },
+    { id: "sot-teriyaki", name: "Sốt Teriyaki", en: "Teriyaki sauce", kcal: 89, protein: 5.9, carbs: 15.6, fat: 0, fiber: 0.1, unitGrams: { thia: 18, goi: 30 }, aliases: ["teriyaki", "sot teriyaki"] },
+    { id: "gochujang", name: "Tương ớt Gochujang", en: "Gochujang chili paste", kcal: 210, protein: 4.5, carbs: 44, fat: 1.8, fiber: 3.5, unitGrams: { thia: 18, goi: 25 }, aliases: ["gochujang", "tuong ot han quoc"] },
+    { id: "mirin", name: "Rượu Mirin", en: "Mirin", kcal: 241, protein: 0.3, carbs: 43, fat: 0, fiber: 0, unitGrams: { thia: 15 }, aliases: ["mirin"] },
+    { id: "mat-ong", name: "Mật ong", en: "Honey", kcal: 304, protein: 0.3, carbs: 82.4, fat: 0, fiber: 0.2, unitGrams: { thia: 18, muong: 18 }, aliases: ["mat ong", "honey"] },
+    { id: "duong", name: "Đường mía", en: "Sugar", kcal: 387, protein: 0, carbs: 99.8, fat: 0, fiber: 0, unitGrams: { thia: 10, muong: 10 }, aliases: ["duong", "duong kinh", "duong nau", "sugar"] },
+    { id: "dau-me", name: "Dầu mè thơm", en: "Sesame oil", kcal: 884, protein: 0, carbs: 0, fat: 100, fiber: 0, unitGrams: { thia: 10, muong: 10 }, aliases: ["dau me", "sesame oil"] },
+    { id: "dau-an", name: "Dầu thực vật", en: "Cooking oil", kcal: 884, protein: 0, carbs: 0, fat: 100, fiber: 0, unitGrams: { thia: 10, muong: 10 }, aliases: ["dau an", "dau thuc vat", "cooking oil"] },
+    { id: "hat-nem", name: "Hạt nêm / Muối tiêu", en: "Seasoning & pepper", kcal: 160, protein: 4.0, carbs: 32, fat: 1.0, fiber: 1.0, unitGrams: { thia: 6, goi: 6 }, aliases: ["hat nem", "mi chinh", "tieu", "muoi", "bot ngot", "gia vi"] },
+    { id: "bot-nang", name: "Bột năng / Bột chiên", en: "Tapioca / crispy flour", kcal: 355, protein: 1.5, carbs: 86, fat: 0.3, fiber: 0.9, unitGrams: { thia: 10, goi: 12 }, aliases: ["bot nang", "bot chien", "bot chien gion", "tinh bot bap", "cornstarch"] },
+    { id: "me-rang", name: "Mè trắng / Vừng / Lạc", en: "Sesame / Peanuts", kcal: 567, protein: 25.8, carbs: 16.1, fat: 49.2, fiber: 8.5, unitGrams: { thia: 10 }, aliases: ["vung", "me trang", "lac", "dau phong", "sesame", "peanuts"] },
+    { id: "gao-lut", name: "Cơm gạo lứt / Gạo lứt", en: "Brown rice", kcal: 112, protein: 2.6, carbs: 23.5, fat: 0.9, fiber: 1.8, aliases: ["gao lut", "com gao lut", "brown rice"] },
+    { id: "mien-dong", name: "Miến / Bún gạo", en: "Glass noodles", kcal: 345, protein: 0.7, carbs: 85.0, fat: 0.1, fiber: 0.5, aliases: ["mien", "mien dong", "bun gao", "noodles"] }
+  ];
+
+  // Định lượng thực tế chuẩn 150g thịt cho 6 món đang mở bán (dùng làm khởi tạo & gợi ý trong hộp)
+  var DEFAULT_DISH_RECIPES_BY_KEY = {
+    "thit-rang-chay-canh-canh-rau-muong-dam-sau": {
+      filterTags: ["Thịt heo", "Cơm nhà"],
+      ingredients: [
+        { dbId: "thit-ba-chi", name: "Thịt ba chỉ", grams: 150, isPrimaryMeat: true },
+        { dbId: "rau-muong", name: "Rau muống", grams: 120 },
+        { dbId: "sau", name: "Quả sấu", grams: 20 },
+        { dbId: "hanh-tim", name: "Hành tím / Hành khô", grams: 10 },
+        { dbId: "nuoc-mam", name: "Nước mắm truyền thống", grams: 12 },
+        { dbId: "duong", name: "Đường mía", grams: 8 }
+      ]
+    },
+    "thit-bam-trung-rang-hanh-canh-rau-cai": {
+      filterTags: ["Thịt heo", "Cơm nhà"],
+      ingredients: [
+        { dbId: "thit-bam", name: "Thịt băm (nạc vai)", grams: 150, isPrimaryMeat: true },
+        { dbId: "trung-ga", name: "Trứng gà", grams: 55 },
+        { dbId: "cai-ngot", name: "Rau cải ngọt", grams: 130 },
+        { dbId: "hanh-la", name: "Hành lá", grams: 15 },
+        { dbId: "nuoc-mam", name: "Nước mắm truyền thống", grams: 10 }
+      ]
+    },
+    "thit-vien-sot-mam-toi-canh-bap-cai-luoc": {
+      filterTags: ["Thịt heo", "Cơm nhà"],
+      ingredients: [
+        { dbId: "thit-bam", name: "Thịt băm (nạc vai)", grams: 150, isPrimaryMeat: true },
+        { dbId: "bap-cai", name: "Bắp cải", grams: 150 },
+        { dbId: "toi", name: "Tỏi tươi", grams: 10 },
+        { dbId: "hanh-la", name: "Hành lá", grams: 10 },
+        { dbId: "nuoc-mam", name: "Nước mắm truyền thống", grams: 12 },
+        { dbId: "duong", name: "Đường mía", grams: 8 },
+        { dbId: "bot-nang", name: "Bột năng / Bột chiên", grams: 6 }
+      ]
+    },
+    "ga-chien-mam-canh-chua-thit-bam": {
+      filterTags: ["Thịt gà", "Cơm nhà"],
+      ingredients: [
+        { dbId: "ma-dui-ga", name: "Má đùi gà (lọc xương)", grams: 150, isPrimaryMeat: true },
+        { dbId: "thit-bam", name: "Thịt băm (nạc vai)", grams: 35 },
+        { dbId: "ca-chua", name: "Cà chua", grams: 100 },
+        { dbId: "dua", name: "Dứa tươi", grams: 60 },
+        { dbId: "nuoc-mam", name: "Nước mắm truyền thống", grams: 14 },
+        { dbId: "duong", name: "Đường mía", grams: 8 },
+        { dbId: "bot-nang", name: "Bột năng / Bột chiên", grams: 12 }
+      ]
+    },
+    "ga-xao-nam-canh-cai-cuc-thit-bam": {
+      filterTags: ["Thịt gà", "Cơm nhà"],
+      ingredients: [
+        { dbId: "ma-dui-ga", name: "Má đùi gà (lọc xương)", grams: 150, isPrimaryMeat: true },
+        { dbId: "thit-bam", name: "Thịt băm (nạc vai)", grams: 35 },
+        { dbId: "nam-huong", name: "Nấm hương tươi", grams: 60 },
+        { dbId: "cai-cuc", name: "Rau cải cúc", grams: 130 },
+        { dbId: "dau-hao", name: "Dầu hào", grams: 15 },
+        { dbId: "toi", name: "Tỏi tươi", grams: 8 }
+      ]
+    },
+    "ga-om-nam-rau-muong-xao-toi": {
+      filterTags: ["Thịt gà", "Cơm nhà"],
+      ingredients: [
+        { dbId: "ma-dui-ga", name: "Má đùi gà (lọc xương)", grams: 150, isPrimaryMeat: true },
+        { dbId: "nam-dui-ga", name: "Nấm đùi gà", grams: 80 },
+        { dbId: "rau-muong", name: "Rau muống", grams: 150 },
+        { dbId: "dau-hao", name: "Dầu hào", grams: 15 },
+        { dbId: "toi", name: "Tỏi tươi", grams: 12 },
+        { dbId: "nuoc-mam", name: "Nước mắm truyền thống", grams: 8 }
+      ]
+    }
+  };
+
+  function getActiveNutritionDict() {
+    var list = NUTRITION_DB_PER_100G.slice();
+    var custom = (siteConfig && Array.isArray(siteConfig.customNutritionDb)) ? siteConfig.customNutritionDb : [];
+    custom.forEach(function(item) {
+      if (!item || !item.name) return;
+      var norm = stripVnDiacritics(item.name);
+      var existsIdx = -1;
+      for (var i = 0; i < list.length; i++) {
+        if (stripVnDiacritics(list[i].name) === norm || (item.id && list[i].id === item.id)) {
+          existsIdx = i;
+          break;
+        }
+      }
+      var obj = {
+        id: item.id || slugifyDishKey(item.name),
+        name: String(item.name).trim(),
+        kcal: Number(item.kcal) || 0,
+        protein: Number(item.protein) || 0,
+        carbs: Number(item.carbs) || 0,
+        fat: Number(item.fat) || 0,
+        fiber: Number(item.fiber) || 0,
+        isProtein: !!item.isProtein,
+        categoryTag: item.categoryTag || "",
+        unitGrams: item.unitGrams || {},
+        aliases: Array.isArray(item.aliases) ? item.aliases : [],
+        isCustom: true
+      };
+      if (existsIdx >= 0) list[existsIdx] = obj;
+      else list.push(obj);
+    });
+    return list;
+  }
+
+  function lookupNutritionIngredient(rawQuery, extraCustomMap) {
+    var q = stripVnDiacritics(rawQuery);
+    if (!q) return null;
+    if (extraCustomMap && typeof extraCustomMap === "object" && extraCustomMap[q]) {
+      return extraCustomMap[q];
+    }
+    var dict = getActiveNutritionDict();
+    // 1. Exact name or alias match
+    for (var i = 0; i < dict.length; i++) {
+      var item = dict[i];
+      if (stripVnDiacritics(item.name) === q || item.id === q) return item;
+      var aliases = Array.isArray(item.aliases) ? item.aliases : [];
+      for (var j = 0; j < aliases.length; j++) {
+        if (stripVnDiacritics(aliases[j]) === q) return item;
+      }
+    }
+    // 2. Best partial match (longest matching key wins)
+    var best = null;
+    var bestScore = 0;
+    for (var k = 0; k < dict.length; k++) {
+      var cand = dict[k];
+      var candidates = [cand.name].concat(cand.aliases || []);
+      for (var m = 0; m < candidates.length; m++) {
+        var cNorm = stripVnDiacritics(candidates[m]);
+        if (!cNorm) continue;
+        if (q.indexOf(cNorm) !== -1 || cNorm.indexOf(q) !== -1) {
+          var score = Math.min(q.length, cNorm.length) + (q.indexOf(cNorm) !== -1 ? 2 : 0);
+          if (score > bestScore) {
+            bestScore = score;
+            best = cand;
+          }
+        }
+      }
+    }
+    return best;
+  }
+
+  function convertQtyAndUnitToGrams(qtyNum, unitStr, matchedItem) {
+    var qty = (typeof qtyNum === "number" && isFinite(qtyNum) && qtyNum >= 0) ? qtyNum : 0;
+    var u = stripVnDiacritics(unitStr || "g");
+    if (!u || u === "g" || u === "gr" || u === "gram" || u === "gam" || u === "ml") return Math.round(qty * 10) / 10;
+    if (u === "kg" || u === "l" || u === "lit") return Math.round(qty * 1000 * 10) / 10;
+    var map = (matchedItem && matchedItem.unitGrams) || {};
+    var defUnits = { qua: 50, trai: 50, cu: 60, nhanh: 10, tep: 5, lat: 3, cay: 20, goi: 20, bia: 120, mieng: 40, thia: 15, muong: 15, con: 14, la: 3, cai: 12, bap: 140 };
+    var factor = (map && map[u]) ? map[u] : (defUnits[u] || 1);
+    return Math.round(qty * factor * 10) / 10;
+  }
+
+  function parsePastedIngredientsText(rawText, divisorPeople) {
+    var div = Math.max(1, parseInt(divisorPeople, 10) || 1);
+    var lines = String(rawText || "").split(/\r?\n/);
+    var rows = [];
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/^[\-\*\•\d.)]+\s*/, "").trim();
+      if (!line) continue;
+      // Bỏ qua dòng header nếu người dùng copy cả tiêu đề cột từ Sheets
+      var lineLow = stripVnDiacritics(line);
+      if (i === 0 && (lineLow.indexOf("nguyen lieu") !== -1 || lineLow.indexOf("ten mon") !== -1) && !/\d/.test(lineLow)) {
+        continue;
+      }
+      var namePart = "";
+      var qtyNum = 0;
+      var unitPart = "g";
+
+      if (line.indexOf("\t") !== -1) {
+        var cols = line.split("\t").map(function(c) { return c.trim(); }).filter(function(c) { return c !== ""; });
+        namePart = cols[0] || "";
+        if (cols[1]) {
+          var mTab = cols[1].replace(/,/g, ".").match(/^(\d+(?:\.\d+)?)\s*([a-zA-ZÀ-ỹ]*)$/);
+          if (mTab) {
+            qtyNum = parseFloat(mTab[1]) || 0;
+            unitPart = mTab[2] || cols[2] || "g";
+          }
+        }
+        if (cols[2] && /^[a-zA-ZÀ-ỹ]+$/.test(cols[2])) unitPart = cols[2];
+      } else {
+        // Hỗ trợ cả "Thịt ba chỉ, 300g", "Thịt ba chỉ: 300 g", "Sấu 2 quả"
+        var mSep = line.match(/^(.+?)(?:,|;|\||:|\s-\s)\s*(\d+(?:[.,]\d+)?)\s*([a-zA-ZÀ-ỹ]*)$/);
+        if (!mSep) {
+          mSep = line.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*([a-zA-ZÀ-ỹ]*)$/);
+        }
+        if (mSep) {
+          namePart = mSep[1].trim();
+          qtyNum = parseFloat(String(mSep[2]).replace(/,/g, ".")) || 0;
+          unitPart = (mSep[3] || "g").trim();
+        } else {
+          namePart = line.trim();
+          qtyNum = 100;
+          unitPart = "g";
+        }
+      }
+
+      if (!namePart) continue;
+      var matched = lookupNutritionIngredient(namePart);
+      var rawGrams = convertQtyAndUnitToGrams(qtyNum, unitPart, matched);
+      var perPersonGrams = Math.round((rawGrams / div) * 10) / 10;
+      rows.push({
+        dbId: matched ? matched.id : "",
+        name: matched ? matched.name : namePart,
+        rawInputName: namePart,
+        grams: perPersonGrams,
+        matched: !!matched,
+        isPrimaryMeat: !!(matched && matched.isProtein && rows.every(function(r) { return !r.isPrimaryMeat; })),
+        customPer100g: matched ? null : { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 }
+      });
+    }
+    return {
+      rows: rows,
+      unmatchedCount: rows.filter(function(r) { return !r.matched; }).length
+    };
+  }
+
+  function calculateDishNutritionSummary(ingredientsList) {
+    var list = Array.isArray(ingredientsList) ? ingredientsList : [];
+    var tot = { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 };
+    var primaryMeatRow = null;
+    var detectedTags = [];
+
+    list.forEach(function(ing) {
+      if (!ing) return;
+      var g = Math.max(0, parseMacroVal(ing.grams) || 0);
+      var dbItem = ing.dbId ? lookupNutritionIngredient(ing.dbId) : null;
+      if (!dbItem && ing.name) dbItem = lookupNutritionIngredient(ing.name);
+      var per100 = ing.customPer100g || dbItem || null;
+      if (per100) {
+        var factor = g / 100;
+        tot.kcal += (Number(per100.kcal) || 0) * factor;
+        tot.protein += (Number(per100.protein) || 0) * factor;
+        tot.carbs += (Number(per100.carbs) || 0) * factor;
+        tot.fat += (Number(per100.fat) || 0) * factor;
+        tot.fiber += (Number(per100.fiber) || 0) * factor;
+      }
+      var catTag = (dbItem && dbItem.categoryTag) || "";
+      if (catTag && detectedTags.indexOf(catTag) === -1) detectedTags.push(catTag);
+      if (ing.isPrimaryMeat) {
+        primaryMeatRow = { ing: ing, per100: per100 };
+      } else if (!primaryMeatRow && dbItem && dbItem.isProtein) {
+        primaryMeatRow = { ing: ing, per100: per100 };
+      }
+    });
+
+    var kcalR = Math.round(tot.kcal);
+    var protR = Math.round(tot.protein * 10) / 10;
+    var carbR = Math.round(tot.carbs * 10) / 10;
+    var fatR = Math.round(tot.fat * 10) / 10;
+    var fibR = Math.round(tot.fiber * 10) / 10;
+
+    var delta = null;
+    if (primaryMeatRow && primaryMeatRow.per100) {
+      var p100 = primaryMeatRow.per100;
+      delta = {
+        meatName: (primaryMeatRow.ing && primaryMeatRow.ing.name) || "Thịt chính",
+        gramsAdded: 50,
+        kcal: Math.round((Number(p100.kcal) || 0) * 0.5),
+        protein: Math.round((Number(p100.protein) || 0) * 0.5 * 10) / 10,
+        carbs: Math.round((Number(p100.carbs) || 0) * 0.5 * 10) / 10,
+        fat: Math.round((Number(p100.fat) || 0) * 0.5 * 10) / 10,
+        fiber: Math.round((Number(p100.fiber) || 0) * 0.5 * 10) / 10
+      };
+    }
+
+    var dietSugs = [];
+    if (protR >= 30) dietSugs.push("Giàu đạm");
+    if (carbR <= 20 && kcalR > 0) dietSugs.push("Ít tinh bột");
+    if (fatR <= 22 && kcalR > 0) dietSugs.push("Ít béo");
+    if (!dietSugs.length && kcalR > 0) dietSugs.push("Cân bằng");
+    if (protR >= 32 && detectedTags.indexOf("Gym") === -1) detectedTags.push("Gym");
+
+    return {
+      kcal: kcalR,
+      protein: protR,
+      carbs: carbR,
+      fat: fatR,
+      fiber: fibR,
+      upgradeDelta: delta,
+      suggestedDietTags: dietSugs.slice(0, 2).join(", "),
+      suggestedFilterTags: detectedTags
+    };
+  }
+
+  function inferDefaultFilterTagsForDish(dish) {
+    var tags = [];
+    var dKey = (dish && (dish.dish_key || slugifyDishKey(dish.name))) || "";
+    if (DEFAULT_DISH_RECIPES_BY_KEY[dKey] && Array.isArray(DEFAULT_DISH_RECIPES_BY_KEY[dKey].filterTags)) {
+      return DEFAULT_DISH_RECIPES_BY_KEY[dKey].filterTags.slice();
+    }
+    var low = stripVnDiacritics(String((dish && dish.name) || "") + " " + String((dish && dish.description) || ""));
+    if (low.indexOf("thit ba chi") !== -1 || low.indexOf("thit rang") !== -1 || low.indexOf("thit bam") !== -1 || low.indexOf("thit vien") !== -1 || low.indexOf("suon") !== -1 || low.indexOf("cot let") !== -1 || low.indexOf("heo") !== -1) {
+      tags.push("Thịt heo");
+    }
+    if (low.indexOf("ga ") !== -1 || low.indexOf(" ga") !== -1 || low.indexOf("ga-") !== -1 || low.indexOf("uc ga") !== -1 || low.indexOf("dui ga") !== -1) {
+      tags.push("Thịt gà");
+    }
+    if (low.indexOf("bo ") !== -1 || low.indexOf("thit bo") !== -1 || low.indexOf("bap bo") !== -1) {
+      tags.push("Thịt bò");
+    }
+    if (low.indexOf("tom") !== -1) tags.push("Tôm");
+    if (low.indexOf("ca ") !== -1 || low.indexOf("ca hoi") !== -1 || low.indexOf("ca saba") !== -1 || low.indexOf("ca thu") !== -1) tags.push("Cá");
+    if (low.indexOf("teriyaki") !== -1 || low.indexOf("bulgogi") !== -1 || low.indexOf("bibimbap") !== -1 || low.indexOf("kim chi") !== -1 || low.indexOf("nhat") !== -1 || low.indexOf("han") !== -1) {
+      tags.push("Cơm Á");
+    } else if (tags.length > 0 || low.indexOf("canh") !== -1 || low.indexOf("xao") !== -1 || low.indexOf("luoc") !== -1) {
+      tags.push("Cơm nhà");
+    }
+    return tags;
+  }
+
+  function getDishFilterTags(dish) {
+    if (!dish) return [];
+    var m = getDishMeta(dish);
+    if (Array.isArray(m.filterTags) && m.filterTags.length > 0) {
+      return m.filterTags.slice();
+    }
+    if (Array.isArray(dish.filterTags) && dish.filterTags.length > 0) {
+      return dish.filterTags.slice();
+    }
+    return inferDefaultFilterTagsForDish(dish);
+  }
+
+  function translateFilterTagLabel(tagKey) {
+    var k = String(tagKey || "").trim();
+    if (currentLang !== "en") return k;
+    for (var i = 0; i < CATALOG_FILTER_TAGS.length; i++) {
+      if (CATALOG_FILTER_TAGS[i].key === k) return CATALOG_FILTER_TAGS[i].en;
+    }
+    return k;
+  }
+
   var liveDishOrderCounts = {};
   var pendingGeneralPhotos = [];
   var pendingDishPhotos = [];
@@ -7628,6 +8683,31 @@
       dietTags: (typeof s.dietTags === "string") ? s.dietTags.trim() : "",
       manual: !!(manualFlag || s.manual)
     };
+    if (Array.isArray(s.ingredients) && s.ingredients.length > 0) {
+      obj.ingredients = s.ingredients.map(function(ing) {
+        return {
+          dbId: String((ing && ing.dbId) || "").trim(),
+          name: String((ing && ing.name) || "").trim(),
+          grams: Math.max(0, Number(ing && ing.grams) || 0),
+          isPrimaryMeat: !!(ing && ing.isPrimaryMeat),
+          customPer100g: (ing && ing.customPer100g) ? ing.customPer100g : null
+        };
+      }).filter(function(r) { return !!r.name; });
+    }
+    if (s.upgradeDelta && typeof s.upgradeDelta === "object") {
+      obj.upgradeDelta = {
+        meatName: String(s.upgradeDelta.meatName || "Thịt chính"),
+        gramsAdded: Number(s.upgradeDelta.gramsAdded) || 50,
+        kcal: Number(s.upgradeDelta.kcal) || 0,
+        protein: Number(s.upgradeDelta.protein) || 0,
+        carbs: Number(s.upgradeDelta.carbs) || 0,
+        fat: Number(s.upgradeDelta.fat) || 0,
+        fiber: Number(s.upgradeDelta.fiber) || 0
+      };
+    }
+    if (Array.isArray(s.filterTags) && s.filterTags.length > 0) {
+      obj.filterTags = s.filterTags.map(function(x) { return String(x || "").trim(); }).filter(Boolean);
+    }
     if (typeof s.nameEn === "string" && s.nameEn.trim()) obj.nameEn = s.nameEn.trim();
     if (typeof s.descEn === "string" && s.descEn.trim()) obj.descEn = s.descEn.trim();
     var boc = safeReadOrderCountField(s.baseOrderCount);
@@ -7652,6 +8732,9 @@
       fiber: null,
       servingNote: "",
       dietTags: "",
+      ingredients: [],
+      upgradeDelta: null,
+      filterTags: [],
       nameEn: "",
       descEn: "",
       baseOrderCount: null,
@@ -7711,6 +8794,9 @@
       meta.fiber = safeReadMacroField(nutriSrc.fiber);
       meta.servingNote = typeof nutriSrc.servingNote === "string" ? nutriSrc.servingNote.trim() : "";
       meta.dietTags = typeof nutriSrc.dietTags === "string" ? nutriSrc.dietTags.trim() : "";
+      if (Array.isArray(nutriSrc.ingredients) && nutriSrc.ingredients.length > 0) meta.ingredients = nutriSrc.ingredients.slice();
+      if (nutriSrc.upgradeDelta && typeof nutriSrc.upgradeDelta === "object") meta.upgradeDelta = Object.assign({}, nutriSrc.upgradeDelta);
+      if (Array.isArray(nutriSrc.filterTags) && nutriSrc.filterTags.length > 0) meta.filterTags = nutriSrc.filterTags.slice();
       meta.manual = true;
     } else {
       var directKcal = safeReadMacroField(d.kcal);
@@ -7727,6 +8813,29 @@
       meta.fiber = directFiber;
       meta.servingNote = typeof d.servingNote === "string" ? d.servingNote.trim() : "";
       meta.dietTags = typeof d.dietTags === "string" ? d.dietTags.trim() : "";
+    }
+    if (!meta.ingredients.length && Array.isArray(d.ingredients) && d.ingredients.length > 0) {
+      meta.ingredients = d.ingredients.slice();
+    }
+    if (!meta.upgradeDelta && d.upgradeDelta) {
+      meta.upgradeDelta = Object.assign({}, d.upgradeDelta);
+    }
+    if (!meta.filterTags.length && meta.catObj && Array.isArray(meta.catObj.filterTags)) {
+      meta.filterTags = meta.catObj.filterTags.slice();
+    }
+    if (!meta.filterTags.length && Array.isArray(d.filterTags)) {
+      meta.filterTags = d.filterTags.slice();
+    }
+    var seededRec = DEFAULT_DISH_RECIPES_BY_KEY[meta.dishKey] || DEFAULT_DISH_RECIPES_BY_KEY[slugifyDishKey(d.name)];
+    if (!meta.ingredients.length && seededRec && Array.isArray(seededRec.ingredients)) {
+      meta.ingredients = seededRec.ingredients.slice();
+    }
+    if (!meta.filterTags.length) {
+      meta.filterTags = inferDefaultFilterTagsForDish(d);
+    }
+    if (!meta.upgradeDelta && meta.ingredients.length > 0) {
+      var sumSeed = calculateDishNutritionSummary(meta.ingredients);
+      meta.upgradeDelta = sumSeed.upgradeDelta;
     }
 
     if (!meta.manual && (meta.kcal === null || meta.protein === null || meta.carbs === null || meta.fat === null)) {
@@ -7832,6 +8941,24 @@
     } else {
       delete baseObj.baseOrderCount;
       delete nutriObj.baseOrderCount;
+    }
+
+    var prevMetaS = getDishMeta(dish);
+    if (!nutriObj.ingredients && prevMetaS.ingredients && prevMetaS.ingredients.length) {
+      nutriObj.ingredients = prevMetaS.ingredients.slice();
+    }
+    if (!nutriObj.upgradeDelta && prevMetaS.upgradeDelta) {
+      nutriObj.upgradeDelta = Object.assign({}, prevMetaS.upgradeDelta);
+    }
+    var filterTagsVal = (dish && Array.isArray(dish.filterTags) && dish.filterTags.length)
+      ? dish.filterTags.slice()
+      : (nutriObj.filterTags && nutriObj.filterTags.length ? nutriObj.filterTags.slice() : prevMetaS.filterTags);
+    if (filterTagsVal && filterTagsVal.length) {
+      baseObj.filterTags = filterTagsVal.slice();
+      nutriObj.filterTags = filterTagsVal.slice();
+    } else {
+      delete baseObj.filterTags;
+      delete nutriObj.filterTags;
     }
 
     if (nutriObj.kcal !== null) baseObj.kcal = nutriObj.kcal;
@@ -8103,13 +9230,24 @@
       badgeShipFirstFree: "🎁 Miễn phí giao lần đầu",
       badgeShipSelectDistrict: "Ship từ {fee}/lần · Free lần đầu",
       badgeShipSaved: "Mâm Cơm hỗ trợ {amt}",
-      sumShipSelectHint: "Chọn quận bên dưới (từ 0đ)",
-      sumShipFirstFreePill: "Miễn phí lần đầu khách mới",
+      sumShipSelectHint: "Vui lòng chọn Quận/Huyện ở Mục 1",
+      sumShipFirstFreePill: "Quà khách mới miễn phí",
       sumShipReturningSubsidyPill: "Mâm Cơm trợ {amt}",
-      sumShipSplitFirstFree: "Miễn phí lần đầu · Lần 2: {fee}",
-      lblDistrict: "Quận / Huyện nhận hàng tại Hà Nội <span class=\"req-star\">*</span>",
+      sumShipSplitFirstFree: "Quà khách mới miễn phí lần 1 · Lần 2: {fee}",
+      lblDistrict: "Quận / Huyện tại Hà Nội <span class=\"req-star\">*</span>",
       toastErrDistrict: "Vui lòng chọn quận/huyện giao hàng tại Hà Nội!",
-      trip2SubBadge: "Free lần đầu · Lần 2 từ 20k",
+      trip2SubBadge: "Giao đợt 2 · 2 bữa sau",
+      checkoutGroup1Title: "1. Thông tin & Địa chỉ nhận hàng",
+      checkoutGroup2Title: "2. Thời gian giao hàng",
+      checkoutGroup3Title: "3. Chi tiết thanh toán",
+      compactSummaryTitle: "Gói {meals} bữa · {people} {pLabel} ({servings} {sLabel})",
+      compactMeatTag: "+{k} bữa 200g",
+      compactViewMeals: "Xem {n} món",
+      compactHideMeals: "Thu gọn",
+      compactEditMeals: "Đổi món →",
+      payPkgLineLbl: "Gói {meals} bữa × {people} {pLabel} (150g thịt/người)",
+      paySavedBadge: "Đã giảm {save}",
+      sumShipWithDistrict: "Phí giao hàng ({district} · {trips} lần giao)",
       discountPrefix: "Giảm",
       pctOffText: "Giảm {pct}%",
       upsellOfferNew: "💡 Chọn 3 bữa để bạn tiết kiệm ngay <strong class=\"upsell-save\">{save}</strong> · <strong class=\"upsell-save\">Miễn phí lần giao đầu cho khách mới</strong>",
@@ -8119,8 +9257,8 @@
       rewardPlan4HeadHtml: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí lần giao đầu cho khách mới</strong> (lần 2 chỉ từ {fee})",
       rewardPlan4SubText: "*Mâm Cơm giao 2 lần để đồ đến tay bạn tươi ngon nhất",
       stickyDeliveryFrom: "Giao từ {fee}/lần",
-      stickyFirstFree: "Free giao lần đầu",
-      stickyFirstFree2ndFrom: "Free lần 1 · Lần 2 từ {fee}",
+      stickyFirstFree: "Khách mới miễn phí lần đầu",
+      stickyFirstFree2ndFrom: "Khách mới miễn phí lần 1 · Lần 2 từ {fee}",
       step2MeatHint: "Tiêu chuẩn 150g thịt sạch/người · Có thể nâng lên 200g thịt ở từng món",
       btnUpgrade200g: "+ Nâng lên 200g thịt (+{amt})",
       btnUpgrade200gPerMeal: "+ Nâng lên 200g thịt (+{amt}/bữa)",
@@ -8149,6 +9287,19 @@
       slotsReady: "✓ Đủ {n}/{n} mâm! Sẵn sàng giao hàng",
       slotsContinue: "Tiếp tục: Giao hàng →",
       slotsNeedMore: "Chọn thêm {n} mâm",
+      filterAllChip: "Tất cả",
+      dishViewReviewsLink: "Đánh giá ›",
+      dishNoReviewsYet: "Mới mở bán",
+      filterEmptyReset: "Chưa có món nào thuộc nhóm này. Bấm \"Tất cả\" để xem toàn bộ thực đơn!",
+      lbTabInfo: "🥗 Thông tin món",
+      lbTabReviews: "⭐ Đánh giá ({n})",
+      lbPortionStd: "Tiêu chuẩn · 150g thịt",
+      lbPortion200: "Nâng lên 200g thịt (+{amt})",
+      lbScientificNote: "*Tính theo nguyên liệu sống trong hộp (1 khẩu phần) · Chưa gồm cơm trắng & dầu ăn nấu tại nhà.",
+      lbViewAllReviewsBtn: "Xem tất cả {n} đánh giá & ảnh thật →",
+      lbInviteReviewText: "Chưa có đánh giá — Hãy là người đầu tiên chia sẻ cảm nhận!",
+      lbInviteReviewBtn: "✍️ Viết đánh giá",
+      lbQuickSummaryZero: "Chưa có đánh giá",
       dishSelectBtn: "+ Chọn",
       dishZoomTitle: "Xem chi tiết món",
       dishZoomAria: "Phóng to ảnh món",
@@ -8204,7 +9355,7 @@
       lblChangeDate2: "Đổi ngày",
       lblTime: "Khung giờ nhận *",
       lblTimeBatch1: "Khung giờ nhận (Đợt 1) *",
-      lblAddress: "Địa chỉ nhận hàng tại Hà Nội *",
+      lblAddress: "Địa chỉ chi tiết (số nhà, ngõ, tòa nhà) *",
       phAddress: "Số nhà, ngõ, phố, quận (Hà Nội)",
       btnToggleNote: "+ Thêm ghi chú cho bếp (không hành, ít cay...)",
       lblNote: "Ghi chú thêm (nếu có)",
@@ -8380,13 +9531,24 @@
       badgeShipFirstFree: "🎁 Free 1st delivery",
       badgeShipSelectDistrict: "Flat {fee}/trip · Free 1st trip",
       badgeShipSaved: "Mâm Cơm covers {amt}",
-      sumShipSelectHint: "Choose district below (from 0đ)",
-      sumShipFirstFreePill: "Free 1st delivery for new customers",
+      sumShipSelectHint: "Please choose district in Step 1 above",
+      sumShipFirstFreePill: "New customer 1st trip free",
       sumShipReturningSubsidyPill: "Mâm Cơm covers {amt}",
-      sumShipSplitFirstFree: "Free 1st trip · 2nd: {fee}",
+      sumShipSplitFirstFree: "Free 1st trip (new customer) · 2nd: {fee}",
       lblDistrict: "Hanoi delivery district <span class=\"req-star\">*</span>",
       toastErrDistrict: "Please choose your delivery district in Hanoi!",
-      trip2SubBadge: "Flat from 20k",
+      trip2SubBadge: "Batch 2 · Next 2 meals",
+      checkoutGroup1Title: "1. Recipient & Delivery Address",
+      checkoutGroup2Title: "2. Delivery Schedule",
+      checkoutGroup3Title: "3. Payment Summary",
+      compactSummaryTitle: "{meals}-meal plan · {people} {pLabel} ({servings} {sLabel})",
+      compactMeatTag: "+{k}× 200g",
+      compactViewMeals: "View {n} meals",
+      compactHideMeals: "Hide",
+      compactEditMeals: "Change meals →",
+      payPkgLineLbl: "{meals} meals × {people} {pLabel} (150g meat/person)",
+      paySavedBadge: "Saved {save}",
+      sumShipWithDistrict: "Delivery ({district} · {trips} trips)",
       discountPrefix: "Save",
       pctOffText: "{pct}% off",
       upsellOfferNew: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> · <strong class=\"upsell-save\">Free first delivery for new customers</strong>",
@@ -8396,8 +9558,8 @@
       rewardPlan4HeadHtml: "✓ You save <strong>{save}</strong> · <strong>Free first delivery for new customers</strong> (2nd trip from {fee})",
       rewardPlan4SubText: "*Mâm Cơm delivers in 2 separate trips so your food arrives peak-fresh",
       stickyDeliveryFrom: "Delivery from {fee}",
-      stickyFirstFree: "Free 1st delivery",
-      stickyFirstFree2ndFrom: "Free 1st · 2nd from {fee}",
+      stickyFirstFree: "Free 1st delivery for new customers",
+      stickyFirstFree2ndFrom: "Free 1st trip (new customers) · 2nd from {fee}",
       step2MeatHint: "Standard 150g fresh meat/person · Upgrade any meal to 200g",
       btnUpgrade200g: "+ Upgrade to 200g meat (+{amt})",
       btnUpgrade200gPerMeal: "+ Upgrade to 200g meat (+{amt}/meal)",
@@ -8426,6 +9588,19 @@
       slotsReady: "✓ All {n}/{n} meals picked! Ready for delivery",
       slotsContinue: "Continue: Delivery →",
       slotsNeedMore: "Pick {n} more",
+      filterAllChip: "All",
+      dishViewReviewsLink: "Reviews ›",
+      dishNoReviewsYet: "Chef's choice",
+      filterEmptyReset: "No dishes match this filter right now. Tap \"All\" to browse the full menu!",
+      lbTabInfo: "🥗 Dish Info & Macros",
+      lbTabReviews: "⭐ Reviews ({n})",
+      lbPortionStd: "Standard · 150g meat",
+      lbPortion200: "Upgrade to 200g meat (+{amt})",
+      lbScientificNote: "*Calculated from raw prepped ingredients in kit (1 serving) · Excl. steamed white rice & cooking oil.",
+      lbViewAllReviewsBtn: "View all {n} reviews & real photos →",
+      lbInviteReviewText: "No reviews yet — Be the first to share your thoughts!",
+      lbInviteReviewBtn: "✍️ Write a review",
+      lbQuickSummaryZero: "No reviews yet",
       dishSelectBtn: "+ Select",
       dishZoomTitle: "View dish details",
       dishZoomAria: "Enlarge dish photo",
@@ -8481,7 +9656,7 @@
       lblChangeDate2: "Change date",
       lblTime: "Delivery time window *",
       lblTimeBatch1: "Delivery time window (Batch 1) *",
-      lblAddress: "Hanoi delivery address *",
+      lblAddress: "Detailed address (building / house no., street) *",
       phAddress: "Building / house no., street, district (Hanoi)",
       btnToggleNote: "+ Add kitchen note (no spring onions, less spicy...)",
       lblNote: "Kitchen note (optional)",
@@ -8790,6 +9965,15 @@
     if (shipRowLblEl) {
       shipRowLblEl.textContent = isSplit4Plan ? t("sumShipTrips") : t("sumShip");
     }
+    var cg1 = document.getElementById("checkoutGroup1Title");
+    if (cg1) cg1.textContent = t("checkoutGroup1Title");
+    var cg2 = document.getElementById("checkoutGroup2Title");
+    if (cg2) cg2.textContent = t("checkoutGroup2Title");
+    var cg3 = document.getElementById("checkoutGroup3Title");
+    if (cg3) cg3.textContent = t("checkoutGroup3Title");
+    var compactEditBtn = document.getElementById("btnCompactEditDishes");
+    if (compactEditBtn) compactEditBtn.textContent = t("compactEditMeals");
+
     var lblDistrictEl = document.getElementById("lblDistrict");
     if (lblDistrictEl) lblDistrictEl.innerHTML = t("lblDistrict");
     if (typeof populateDistrictSelectOptions === "function") populateDistrictSelectOptions();
@@ -9046,6 +10230,7 @@
     }
   }
   var activeLightboxDishIndex = -1;
+  var activeLightboxTab = "info";
   var allDishReviews = [];
   var isCreatingPayment = false;
   var isSubmittingOrder = false;
@@ -9090,7 +10275,8 @@
     districtManual: false,
     address: "",
     note: "",
-    currentOrderId: ""
+    currentOrderId: "",
+    activeDishFilter: "all"
   };
 
   var _phoneCheckCache = {};
@@ -9338,6 +10524,9 @@
         var aEl = document.getElementById("cAddress");
         if (aEl) aEl.value = d.address;
       }
+      if (!appState.district && appState.address && typeof applyAutoDetectedDistrictIfNeeded === "function") {
+        applyAutoDetectedDistrictIfNeeded(true);
+      }
       if (typeof d.time === "string" && d.time) {
         appState.time = d.time;
         appState.timeSlot = d.time;
@@ -9436,9 +10625,14 @@
         window.scrollTo(0, 0);
       }
     }
-    if (targetStep === 3 && typeof scheduleCheckFirstOrder === "function") {
-      var phCur = document.getElementById("cPhone");
-      if (phCur && phCur.value.trim()) scheduleCheckFirstOrder(phCur.value.trim(), true);
+    if (targetStep === 3) {
+      if (typeof applyAutoDetectedDistrictIfNeeded === "function") {
+        applyAutoDetectedDistrictIfNeeded(true);
+      }
+      if (typeof scheduleCheckFirstOrder === "function") {
+        var phCur = document.getElementById("cPhone");
+        if (phCur && phCur.value.trim()) scheduleCheckFirstOrder(phCur.value.trim(), true);
+      }
     }
   }
 
@@ -9755,14 +10949,62 @@
     };
   }
 
-  function getDishNutritionLabel(d, verbose) {
-    var prefix = verbose ? t("nutriPrefix") : "";
+  function getEffectiveDishNutrition(d, dishIndex, forceIs200) {
     var meta = getDishMeta(d);
-    if (meta.kcal !== null || meta.protein !== null) {
+    var is200 = (typeof forceIs200 === "boolean")
+      ? forceIs200
+      : (typeof dishIndex === "number" && dishIndex >= 0 &&
+         ((getExtraMeatCountForDish(dishIndex) > 0) || Boolean(_lightboxPendingExtraMeat[dishIndex])));
+    var dlt = meta.upgradeDelta || null;
+    if (!dlt && is200) {
+      var low = stripVnDiacritics((d && d.name) || "");
+      var fallbackPer100 = (low.indexOf("ba chi") !== -1 || low.indexOf("chay canh") !== -1)
+        ? { kcal: 390, protein: 15, carbs: 0, fat: 36, fiber: 0 }
+        : (low.indexOf("ga") !== -1
+          ? { kcal: 175, protein: 19.5, carbs: 0, fat: 10.5, fiber: 0 }
+          : { kcal: 215, protein: 18.5, carbs: 0, fat: 15, fiber: 0 });
+      dlt = {
+        meatName: "Thịt chính",
+        gramsAdded: 50,
+        kcal: Math.round(fallbackPer100.kcal * 0.5),
+        protein: Math.round(fallbackPer100.protein * 0.5 * 10) / 10,
+        carbs: 0,
+        fat: Math.round(fallbackPer100.fat * 0.5 * 10) / 10,
+        fiber: 0
+      };
+    }
+    var baseKcal = meta.kcal !== null ? meta.kcal : 0;
+    var baseProt = meta.protein !== null ? meta.protein : 0;
+    var baseCarbs = meta.carbs !== null ? meta.carbs : 0;
+    var baseFat = meta.fat !== null ? meta.fat : 0;
+    var baseFiber = meta.fiber !== null ? meta.fiber : 0;
+    var addKcal = (is200 && dlt) ? (Number(dlt.kcal) || 0) : 0;
+    var addProt = (is200 && dlt) ? (Number(dlt.protein) || 0) : 0;
+    var addCarbs = (is200 && dlt) ? (Number(dlt.carbs) || 0) : 0;
+    var addFat = (is200 && dlt) ? (Number(dlt.fat) || 0) : 0;
+    var addFiber = (is200 && dlt) ? (Number(dlt.fiber) || 0) : 0;
+    return {
+      is200: is200,
+      meatGrams: is200 ? 200 : 150,
+      kcal: meta.kcal !== null ? Math.round((baseKcal + addKcal) * 10) / 10 : null,
+      protein: meta.protein !== null ? Math.round((baseProt + addProt) * 10) / 10 : null,
+      carbs: meta.carbs !== null ? Math.round((baseCarbs + addCarbs) * 10) / 10 : null,
+      fat: meta.fat !== null ? Math.round((baseFat + addFat) * 10) / 10 : null,
+      fiber: meta.fiber !== null ? Math.round((baseFiber + addFiber) * 10) / 10 : null,
+      delta: dlt,
+      meta: meta
+    };
+  }
+
+  function getDishNutritionLabel(d, dishIndex) {
+    var eff = getEffectiveDishNutrition(d, dishIndex);
+    var meatUnit = currentLang === "en" ? "g meat" : "g thịt";
+    if (eff.kcal !== null || eff.protein !== null) {
       var parts = [];
-      if (meta.kcal !== null) parts.push(meta.kcal + " kcal");
-      if (meta.protein !== null) parts.push(meta.protein + t("nutriProteinUnit"));
-      return prefix + parts.join(" · ");
+      if (eff.kcal !== null) parts.push(Math.round(eff.kcal) + " kcal");
+      if (eff.protein !== null) parts.push(eff.protein + t("nutriProteinUnit"));
+      parts.push(eff.meatGrams + meatUnit);
+      return parts.join(" · ");
     }
     var loc = getLocalizedDish(d);
     return loc.desc || t("nutriDefaultDesc");
@@ -9939,7 +11181,6 @@
     var rightHtml = '<div class="meal-slots-right">';
     if (isComplete) {
       rightHtml += '<div class="meal-slots-status">' + t("slotsReady", { n: maxMeals }) + '</div>';
-      rightHtml += '<button type="button" class="meal-slots-cta" id="btnSlotsGoCheckout">' + t("slotsContinue") + '</button>';
     } else {
       var remaining = maxMeals - totalSelected;
       rightHtml += '<div class="meal-slots-status">' + t("slotsNeedMore", { n: remaining }) + '</div>';
@@ -9951,6 +11192,46 @@
     prevSlotsCount = totalSelected;
   }
 
+  function renderDishFilterBar(visibleList) {
+    var filterBar = document.getElementById("dishFilterBar");
+    if (!filterBar) return [];
+    var vis = Array.isArray(visibleList) ? visibleList : DISHES.filter(isDishVisibleToCustomer);
+    var tagCounts = {};
+    vis.forEach(function(d) {
+      var dTags = getDishFilterTags(d);
+      var seenForDish = {};
+      dTags.forEach(function(tg) {
+        if (!tg || seenForDish[tg]) return;
+        seenForDish[tg] = true;
+        tagCounts[tg] = (tagCounts[tg] || 0) + 1;
+      });
+    });
+
+    var orderedTags = [];
+    CATALOG_FILTER_TAGS.forEach(function(spec) {
+      if (tagCounts[spec.key] > 0) orderedTags.push(spec.key);
+    });
+    Object.keys(tagCounts).forEach(function(k) {
+      if (tagCounts[k] > 0 && orderedTags.indexOf(k) === -1) {
+        orderedTags.push(k);
+      }
+    });
+
+    if (appState.activeDishFilter !== "all" && !tagCounts[appState.activeDishFilter]) {
+      appState.activeDishFilter = "all";
+    }
+
+    var html = '<button type="button" class="dish-filter-chip' + (appState.activeDishFilter === "all" ? " is-active" : "") + '" role="tab" aria-selected="' + (appState.activeDishFilter === "all" ? "true" : "false") + '" data-dish-filter="all">' +
+      escHtml(t("filterAllChip")) + ' <span class="dish-filter-count">(' + vis.length + ')</span></button>';
+    orderedTags.forEach(function(tagKey) {
+      var isAct = (appState.activeDishFilter === tagKey);
+      html += '<button type="button" class="dish-filter-chip' + (isAct ? " is-active" : "") + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '" data-dish-filter="' + escAttr(tagKey) + '">' +
+        escHtml(translateFilterTagLabel(tagKey)) + ' <span class="dish-filter-count">(' + tagCounts[tagKey] + ')</span></button>';
+    });
+    filterBar.innerHTML = html;
+    return orderedTags;
+  }
+
   function renderMenu() {
     var stepMenuTitle = document.getElementById("stepMenuTitle");
     if (stepMenuTitle) {
@@ -9960,11 +11241,17 @@
 
     var grid = document.getElementById("dishGrid");
     if (!grid) return;
+    var visibleAll = [];
+    DISHES.forEach(function(dish) {
+      if (isDishVisibleToCustomer(dish)) visibleAll.push(dish);
+    });
+    renderDishFilterBar(visibleAll);
+
     var totalSelected = getSelectedCount();
     var maxMeals = appState.meals;
     var isFull = (totalSelected >= maxMeals);
-    var ownerMode = (typeof isOwner === "function" && isOwner());
-    var visibleCount = 0;
+    var visibleCount = visibleAll.length;
+    var renderedCount = 0;
 
     var zoomSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
 
@@ -9973,7 +11260,11 @@
       if (!isDishVisibleToCustomer(dish)) {
         return;
       }
-      visibleCount++;
+      var dishTags = getDishFilterTags(dish);
+      if (appState.activeDishFilter !== "all" && dishTags.indexOf(appState.activeDishFilter) === -1) {
+        return;
+      }
+      renderedCount++;
 
       var count = appState.selectedDishes[i] || 0;
       var isSelected = (count > 0);
@@ -9981,12 +11272,14 @@
       var locDish = getLocalizedDish(dish);
       var dishDisplayName = locDish.name || t("slotTitleDefault");
       var dishMeta = getDishMeta(dish);
-      var nutriText = getDishNutritionLabel(dish);
+      var effNutri = getEffectiveDishNutrition(dish, i);
+      var nutriText = getDishNutritionLabel(dish, i);
       var revStat = getDishReviewsFor(dish);
       var dietList = translateDietTags(dishMeta.dietTags);
       var mixRank = (justMixedRanks && Object.prototype.hasOwnProperty.call(justMixedRanks, i)) ? justMixedRanks[i] : -1;
       var mixClass = (mixRank >= 0) ? " is-just-mixed" : "";
       var mixStyle = (mixRank >= 0) ? (' style="animation-delay:' + (mixRank * 50) + 'ms;"') : "";
+      var ordStat = getDishOrderStats(dish);
 
       var safeCardImg = safeMediaUrl(imgSrc);
       html += '<div class="dish-card ' + (isSelected ? 'is-selected' : '') + mixClass + '"' + mixStyle + ' data-dish-index="' + i + '">';
@@ -10004,22 +11297,28 @@
       html += '  </div>';
       html += '  <div class="dish-body">';
       html += '    <div>';
+      // Tầng 1: Tên món + 1 dòng macro động (150g / 200g thịt)
       html += '      <div class="dish-title">' + escHtml(dishDisplayName) + '</div>';
-      html += '      <div class="dish-meta-row">';
-      html += '        <span class="dish-desc">' + escHtml(nutriText) + '</span>';
-      var ordStat = getDishOrderStats(dish);
-      if (revStat.count > 0 && ordStat.total > 0) {
-        html += '        <span class="dish-rating-chip"><span class="dish-rating-chip__star" aria-hidden="true">★</span> ' + escHtml(revStat.avg) + ' (' + revStat.count + ') · ' + escHtml(t("revOrdersStat", { n: ordStat.total })) + '</span>';
-      } else if (revStat.count > 0) {
-        html += '        <span class="dish-rating-chip"><span class="dish-rating-chip__star" aria-hidden="true">★</span> ' + escHtml(revStat.avg) + ' (' + revStat.count + ')</span>';
-      } else if (ordStat.total > 0) {
-        html += '        <span class="dish-order-count-badge">' + escHtml(t("revOrdersStat", { n: ordStat.total })) + '</span>';
-      }
-      if (dietList.length > 0) {
-        html += '        <span class="dish-diet-chip">' + escHtml(dietList[0]) + '</span>';
+      html += '      <div class="dish-macro-line' + (effNutri.is200 ? ' is-200g' : '') + '">' + escHtml(nutriText) + '</div>';
+      // Tầng 2: Social Proof đồng nhất chiều cao & bấm được mở thẳng Đánh giá
+      html += '      <div class="dish-proof-row">';
+      if (revStat.count > 0) {
+        var leftRev = '<span class="dish-rating-chip__star" aria-hidden="true">★</span> <strong>' + escHtml(revStat.avg) + '</strong> (' + revStat.count + ')' +
+          (ordStat.total > 0 ? ('<span class="dish-proof-ord-extra"> · ' + escHtml(t("revOrdersStat", { n: ordStat.total })) + '</span>') : '');
+        html += '        <button type="button" class="dish-proof-btn has-reviews" data-dish-open-reviews="' + i + '">';
+        html += '          <span class="dish-proof-left">' + leftRev + '</span>';
+        html += '          <span class="dish-proof-link">' + escHtml(t("dishViewReviewsLink")) + '</span>';
+        html += '        </button>';
+      } else {
+        var leftNoRev = (ordStat.total > 0) ? escHtml(t("revOrdersStat", { n: ordStat.total })) : escHtml(t("dishNoReviewsYet"));
+        var rightTag = (dietList.length > 0) ? ('<span class="dish-diet-chip">' + escHtml(dietList[0]) + '</span>') : '';
+        html += '        <button type="button" class="dish-proof-btn" data-dish-open-reviews="' + i + '">';
+        html += '          <span class="dish-proof-left">' + leftNoRev + '</span>' + rightTag;
+        html += '        </button>';
       }
       html += '      </div>';
       html += '    </div>';
+      // Tầng 3: Action buttons (+ Chọn / [− 1 +] + Nâng lên 200g thịt)
       html += '    <div class="dish-action">';
 
       if (count === 0) {
@@ -10056,6 +11355,9 @@
       html += '  </div>';
       html += '</div>';
     });
+    if (renderedCount === 0 && visibleCount > 0) {
+      html = '<div class="dish-filter-empty">' + escHtml(t("filterEmptyReset")) + '</div>';
+    }
     grid.innerHTML = html;
 
     var subbadge = document.getElementById("stepMenuSubbadge");
@@ -10136,23 +11438,46 @@
   }
 
   function renderStep3Summary() {
+    if (typeof applyAutoDetectedDistrictIfNeeded === "function") {
+      applyAutoDetectedDistrictIfNeeded(true);
+    }
     var pricing = computePricing(appState.people, appState.meals);
     var totalSelected = getSelectedCount();
     var maxMeals = appState.meals;
     var extraMeatMeals = getTotalExtraMeatMeals();
     var extraMeatTotal = getTotalExtraMeatAmount();
     var foodSubtotal = pricing.total + extraMeatTotal;
+    var pLabel = appState.people === 1 ? t("personSingular") : t("personPlural");
+    var sLabel = pricing.servings === 1 ? t("servingSingular") : t("servingPlural");
 
     var titleEl = document.getElementById("summaryPkgTitle");
     if (titleEl) {
-      titleEl.textContent = t("pkgSummaryTitle", {
+      titleEl.textContent = t("compactSummaryTitle", {
         meals: maxMeals,
         people: appState.people,
-        pLabel: appState.people === 1 ? t("personSingular") : t("personPlural"),
+        pLabel: pLabel,
         servings: pricing.servings,
-        sLabel: pricing.servings === 1 ? t("servingSingular") : t("servingPlural")
+        sLabel: sLabel
       });
     }
+    var compactMeatEl = document.getElementById("summaryCompactMeatPill");
+    if (compactMeatEl) {
+      if (extraMeatMeals > 0) {
+        compactMeatEl.hidden = false;
+        compactMeatEl.textContent = t("compactMeatTag", { k: extraMeatMeals });
+      } else {
+        compactMeatEl.hidden = true;
+        compactMeatEl.textContent = "";
+      }
+    }
+    var toggleCompactBtn = document.getElementById("btnToggleCompactDishes");
+    var toggleCompactTxt = document.getElementById("compactDishesToggleText");
+    if (toggleCompactTxt) {
+      var isExp = toggleCompactBtn && toggleCompactBtn.getAttribute("aria-expanded") === "true";
+      toggleCompactTxt.textContent = isExp ? t("compactHideMeals") : t("compactViewMeals", { n: maxMeals });
+    }
+    var compactEditBtn = document.getElementById("btnCompactEditDishes");
+    if (compactEditBtn) compactEditBtn.textContent = t("compactEditMeals");
 
     var chipsBox = document.getElementById("summaryDishesChips");
     if (chipsBox) {
@@ -10169,10 +11494,27 @@
       }
     }
 
-    var unitLblEl = document.getElementById("sumUnitLabel");
-    if (unitLblEl) unitLblEl.textContent = t("sumUnitLabel");
-    var unitValEl = document.getElementById("summaryUnitVal");
-    if (unitValEl) unitValEl.textContent = formatVND(pricing.perPerson) + (appState.people === 1 ? t("unitSolo") : t("unitGroup"));
+    var pkgLineLblEl = document.getElementById("summaryPackagePriceLbl");
+    if (pkgLineLblEl) {
+      pkgLineLblEl.textContent = t("payPkgLineLbl", {
+        meals: maxMeals,
+        people: appState.people,
+        pLabel: pLabel
+      });
+    }
+    var pkgLineValEl = document.getElementById("summaryPackagePriceVal");
+    if (pkgLineValEl) pkgLineValEl.textContent = formatVND(pricing.total);
+
+    var inlineSaveEl = document.getElementById("summaryInlineSaveBadge");
+    if (inlineSaveEl) {
+      if (pricing.save > 0) {
+        inlineSaveEl.hidden = false;
+        inlineSaveEl.textContent = t("paySavedBadge", { save: formatVND(pricing.save) });
+      } else {
+        inlineSaveEl.hidden = true;
+        inlineSaveEl.textContent = "";
+      }
+    }
 
     var extraMeatRow = document.getElementById("summaryExtraMeatRow");
     var extraMeatLbl = document.getElementById("summaryExtraMeatLbl");
@@ -10187,49 +11529,31 @@
       }
     }
 
-    var saveRowEl = document.getElementById("summarySaveRow");
-    var saveValEl = document.getElementById("summarySaveVal");
-    if (pricing.save > 0) {
-      if (saveRowEl) saveRowEl.style.display = "flex";
-      if (saveValEl) saveValEl.textContent = formatVND(pricing.save);
-    } else {
-      if (saveRowEl) saveRowEl.style.display = "none";
-    }
-
-    var shipRowLblEl = document.getElementById("sumShipRowLabel");
-    if (shipRowLblEl) {
-      shipRowLblEl.textContent = (appState.meals === 4) ? t("sumShipTrips") : t("sumShip");
-    }
-
     var effectiveIsFirst = (appState.isFirstOrder !== false);
     var shipInfo = calcShippingMetrics(foodSubtotal, appState.meals, appState.district, effectiveIsFirst);
     var sCfg = getShippingConfig();
-    var minFeeStr = formatVND(Math.min(sCfg.zone1TripFee || 20000, sCfg.zone2TripFee || 30000));
 
-    var fsBadgeEl = document.getElementById("summaryFreeshipBadge");
-    if (fsBadgeEl) {
-      if (!shipInfo.districtSelected) {
-        fsBadgeEl.textContent = (sCfg.firstOrderPromoEnabled !== false && effectiveIsFirst)
-          ? t("badgeShipFirstFree")
-          : t("badgeShipSelectDistrict", { fee: minFeeStr });
-      } else if (shipInfo.shipFee === 0) {
-        fsBadgeEl.textContent = t("freeshipB1");
-      } else if (shipInfo.firstOrderDiscount > 0) {
-        fsBadgeEl.textContent = t("freeshipB1");
+    var shipRowLblEl = document.getElementById("sumShipRowLabel");
+    if (shipRowLblEl) {
+      if (shipInfo.districtSelected) {
+        shipRowLblEl.textContent = t("sumShipWithDistrict", {
+          district: shipInfo.district,
+          trips: appState.meals === 4 ? 2 : 1
+        });
       } else {
-        fsBadgeEl.textContent = t("badgeShipSaved", { amt: formatVND(shipInfo.subsidy) });
+        shipRowLblEl.textContent = (appState.meals === 4) ? t("sumShipTrips") : t("sumShip");
       }
     }
 
     var shipValEl = document.getElementById("summaryShipVal");
     if (shipValEl) {
       if (!shipInfo.districtSelected) {
-        shipValEl.innerHTML = '<span style="color:#5C534E;font-weight:700;">' + escHtml(t("sumShipSelectHint")) + '</span>';
+        shipValEl.innerHTML = '<span style="color:#B45309;font-weight:700;font-size:12.5px;">' + escHtml(t("sumShipSelectHint")) + '</span>';
       } else if (shipInfo.shipFee === 0) {
         shipValEl.innerHTML = '<span style="color:#15803D;font-weight:800;">' +
           (shipInfo.anchorFee > 0 ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '') +
-          escHtml(t("sumShipFree")) + '</span>' +
-          (shipInfo.firstOrderDiscount > 0 ? ('<span class="ship-subsidy-pill">' + escHtml(t("sumShipFirstFreePill")) + '</span>') : '');
+          '0đ</span>' +
+          (shipInfo.firstOrderDiscount > 0 ? ('<span class="ship-sub-note">' + escHtml(t("sumShipFirstFreePill")) + '</span>') : '');
       } else {
         var anchorHtml = (shipInfo.anchorFee > 0) ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '';
         if (appState.meals === 4 && shipInfo.firstOrderDiscount > 0 && shipInfo.perTripFee1 === 0) {
@@ -10242,25 +11566,15 @@
           shipValEl.innerHTML =
             anchorHtml +
             '<strong style="color:#1F1A17;font-weight:800;">' + escHtml(formatVND(shipInfo.shipFee)) + '</strong>' +
-            (shipInfo.subsidy > 0 ? ('<span class="ship-subsidy-pill">' + escHtml(t("sumShipReturningSubsidyPill", { amt: formatVND(shipInfo.subsidy) })) + '</span>') : '');
+            (shipInfo.subsidy > 0 ? ('<span class="ship-sub-note">' + escHtml(t("sumShipReturningSubsidyPill", { amt: formatVND(shipInfo.subsidy) })) + '</span>') : '');
         }
       }
     }
 
     var trip2BadgeEl = document.getElementById("trip2BadgeText");
     if (trip2BadgeEl && appState.meals === 4) {
-      if (!shipInfo.districtSelected) {
-        trip2BadgeEl.classList.remove("is-paid");
-        trip2BadgeEl.textContent = (sCfg.firstOrderPromoEnabled !== false && effectiveIsFirst)
-          ? t("trip2SubBadge")
-          : formatVND(sCfg.zone1TripFee || 20000);
-      } else if (shipInfo.perTripFee2 === 0) {
-        trip2BadgeEl.classList.remove("is-paid");
-        trip2BadgeEl.textContent = t("freeship");
-      } else {
-        trip2BadgeEl.classList.add("is-paid");
-        trip2BadgeEl.textContent = formatVND(shipInfo.perTripFee2);
-      }
+      trip2BadgeEl.classList.remove("is-paid");
+      trip2BadgeEl.textContent = t("trip2SubBadge");
     }
 
     renderFirstOrderPhoneBadge();
@@ -10762,6 +12076,56 @@
     listEl.innerHTML = html;
   }
 
+  function setLightboxTab(tabName) {
+    var next = (tabName === "reviews") ? "reviews" : "info";
+    activeLightboxTab = next;
+    var btnInfo = document.getElementById("btnLbTabInfo");
+    var btnRev = document.getElementById("btnLbTabReviews");
+    var paneInfo = document.getElementById("lbTabInfoPane");
+    var paneRev = document.getElementById("lbTabReviewsPane");
+    if (btnInfo) {
+      btnInfo.classList.toggle("is-active", next === "info");
+      btnInfo.setAttribute("aria-selected", next === "info" ? "true" : "false");
+    }
+    if (btnRev) {
+      btnRev.classList.toggle("is-active", next === "reviews");
+      btnRev.setAttribute("aria-selected", next === "reviews" ? "true" : "false");
+    }
+    if (paneInfo) paneInfo.hidden = (next !== "info");
+    if (paneRev) paneRev.hidden = (next !== "reviews");
+  }
+
+  function formatLightboxIngredientsHtml(meta, is200) {
+    if (!meta || !Array.isArray(meta.ingredients) || meta.ingredients.length === 0) {
+      return t("lbBoxContents");
+    }
+    var list = meta.ingredients;
+    var primaryFound = false;
+    var parts = [];
+    for (var i = 0; i < list.length; i++) {
+      var ing = list[i];
+      if (!ing || !ing.name) continue;
+      var g = Math.max(0, Number(ing.grams) || 0);
+      var isPrim = Boolean(ing.isPrimaryMeat);
+      if (!isPrim && !primaryFound) {
+        var dbMatch = lookupNutritionIngredient(ing.dbId || ing.name);
+        if (dbMatch && dbMatch.isProtein) isPrim = true;
+      }
+      if (isPrim && !primaryFound) {
+        primaryFound = true;
+        if (is200) g += 50;
+      }
+      var gStr = g > 0 ? ((Math.round(g * 10) / 10) + "g ") : "";
+      var dItem = lookupNutritionIngredient(ing.dbId || ing.name);
+      var dispIngName = (currentLang === "en" && dItem && dItem.en) ? dItem.en : ing.name;
+      parts.push(gStr + dispIngName);
+    }
+    if (!parts.length) return t("lbBoxContents");
+    var titleLead = currentLang === "en" ? "<strong>In the box (1 serving raw):</strong> " : "<strong>Trong hộp có sẵn (1 phần sống):</strong> ";
+    var tailNote = currentLang === "en" ? " · + Recipe card (15 mins)" : " · Gói sốt & công thức 15 phút";
+    return titleLead + escHtml(parts.join(" · ")) + escHtml(tailNote);
+  }
+
   function renderLightboxDishDetails(dishIndex) {
     var img = document.getElementById("lightboxImg");
     var tEl = document.getElementById("lightboxName");
@@ -10771,12 +12135,22 @@
     var boxContentsEl = document.getElementById("lightboxBoxContents");
     var addBtn = document.getElementById("btnLightboxAddDish");
     var dishRevSec = document.getElementById("dishRevSection");
+    var quickSumEl = document.getElementById("lbQuickSummaryRow");
+    var tabsBar = document.getElementById("lbTabsBar");
+    var tabInfoBtn = document.getElementById("btnLbTabInfo");
+    var tabRevBtn = document.getElementById("btnLbTabReviews");
+    var revPreviewBox = document.getElementById("lbReviewPreviewBox");
+    var stickyFooter = document.getElementById("lbStickyFooter");
 
     var dishObj = (typeof dishIndex === "number" && dishIndex >= 0) ? DISHES[dishIndex] : null;
     if (!dishObj) return;
 
     var locDish = getLocalizedDish(dishObj);
     var meta = getDishMeta(dishObj);
+    var eff = getEffectiveDishNutrition(dishObj, dishIndex);
+    var revStat = getDishReviewsFor(dishObj);
+    var ordStat = getDishOrderStats(dishObj);
+    var filterTags = getDishFilterTags(dishObj);
     var displayName = locDish.name || t("slotTitleDefault");
     var displayDesc = locDish.desc || "";
 
@@ -10790,57 +12164,102 @@
       nutriEl.style.display = "none";
     }
 
+    if (quickSumEl) {
+      var revChipTxt = revStat.count > 0
+        ? ('<span style="color:#D97706;">★</span> ' + escHtml(revStat.avg) + ' (' + revStat.count + ')')
+        : escHtml(t("lbQuickSummaryZero"));
+      var ordHtml = ordStat.total > 0
+        ? ('<span>· ' + escHtml(t("revOrdersStat", { n: ordStat.total })) + '</span>')
+        : "";
+      var tagPills = filterTags.slice(0, 3).map(function(tk) {
+        return '<span class="lb-quick-tag-pill">' + escHtml(translateFilterTagLabel(tk)) + '</span>';
+      }).join("");
+      quickSumEl.innerHTML =
+        '<button type="button" class="lb-quick-rev-link" data-lb-jump-reviews="1">' + revChipTxt + '</button>' +
+        ordHtml +
+        tagPills;
+      quickSumEl.style.display = "flex";
+    }
+
+    if (tabsBar) tabsBar.style.display = "grid";
+    if (tabInfoBtn) tabInfoBtn.textContent = t("lbTabInfo");
+    if (tabRevBtn) tabRevBtn.textContent = t("lbTabReviews", { n: revStat.count });
+    setLightboxTab(activeLightboxTab);
+
+    var lbMeatBox = document.getElementById("lightboxExtraMeatBox");
+    if (lbMeatBox) {
+      var mealExtraAmt = getExtraMeatUnitPerMeal();
+      lbMeatBox.className = "lb-portion-switch";
+      lbMeatBox.innerHTML =
+        '<button type="button" class="lb-portion-btn' + (!eff.is200 ? " is-active" : "") + '" data-lb-portion="150" data-lb-dish="' + dishIndex + '" aria-pressed="' + (!eff.is200 ? "true" : "false") + '">' +
+          escHtml(t("lbPortionStd")) +
+        '</button>' +
+        '<button type="button" class="lb-portion-btn is-200' + (eff.is200 ? " is-active" : "") + '" id="btnLightboxToggleMeat" data-lb-portion="200" data-lb-dish="' + dishIndex + '" aria-pressed="' + (eff.is200 ? "true" : "false") + '">' +
+          escHtml(t("lbPortion200", { amt: formatVND(mealExtraAmt) })) +
+        '</button>';
+      lbMeatBox.style.display = "grid";
+    }
+
     if (macroWrap) {
-      var fiberHtml = (meta.fiber !== null)
-        ? ('<span class="macro-fiber-pill">' + escHtml(t("macroFiberLbl")) + ': ' + escHtml(formatMacroNum(meta.fiber, "g")) + '</span>')
+      var dlt = (eff.is200 && eff.delta) ? eff.delta : null;
+      var fmtDelta = function(val, unit) {
+        if (!dlt || !val || val <= 0) return "";
+        return '<span class="macro-delta-tag">+' + escHtml(formatMacroNum(val, unit)) + '</span>';
+      };
+      var fiberHtml = (eff.fiber !== null)
+        ? ('<span class="macro-fiber-pill">' + escHtml(t("macroFiberLbl")) + ': ' + escHtml(formatMacroNum(eff.fiber, "g")) + '</span>')
         : "";
       var tagsHtml = translateDietTags(meta.dietTags).map(function(tag) {
         return '<span class="macro-diet-badge">' + escHtml(tag) + '</span>';
       }).join("");
       var subHtml = (fiberHtml || tagsHtml) ? ('<div class="macro-subline">' + fiberHtml + tagsHtml + '</div>') : "";
-      var servingNote = getLocalizedServingNote(meta);
-      var noteFormatted = (currentLang === "en" && servingNote === t("defaultServingNote"))
-        ? ("*" + servingNote + "*")
-        : t("macroNotePrefix", { note: servingNote });
 
       macroWrap.innerHTML =
         '<div class="macro-grid">' +
-          '<div class="macro-cell"><div class="macro-val">' + escHtml(formatMacroNum(meta.kcal, "")) + '</div><div class="macro-lbl">' + escHtml(t("macroCalLbl")) + ' (kcal)</div></div>' +
-          '<div class="macro-cell macro-cell--protein"><div class="macro-val">' + escHtml(formatMacroNum(meta.protein, "g")) + '</div><div class="macro-lbl">' + escHtml(t("macroProteinLbl")) + '</div></div>' +
-          '<div class="macro-cell"><div class="macro-val">' + escHtml(formatMacroNum(meta.carbs, "g")) + '</div><div class="macro-lbl">' + escHtml(t("macroCarbsLbl")) + '</div></div>' +
-          '<div class="macro-cell"><div class="macro-val">' + escHtml(formatMacroNum(meta.fat, "g")) + '</div><div class="macro-lbl">' + escHtml(t("macroFatLbl")) + '</div></div>' +
+          '<div class="macro-cell"><div class="macro-val">' + escHtml(formatMacroNum(eff.kcal, "")) + '</div><div class="macro-lbl">' + escHtml(t("macroCalLbl")) + ' (kcal)</div>' + (dlt && dlt.kcal > 0 ? '<span class="macro-delta-tag">+' + escHtml(String(Math.round(dlt.kcal))) + '</span>' : '') + '</div>' +
+          '<div class="macro-cell macro-cell--protein"><div class="macro-val">' + escHtml(formatMacroNum(eff.protein, "g")) + '</div><div class="macro-lbl">' + escHtml(t("macroProteinLbl")) + '</div>' + fmtDelta(dlt && dlt.protein, "g") + '</div>' +
+          '<div class="macro-cell"><div class="macro-val">' + escHtml(formatMacroNum(eff.carbs, "g")) + '</div><div class="macro-lbl">' + escHtml(t("macroCarbsLbl")) + '</div>' + fmtDelta(dlt && dlt.carbs, "g") + '</div>' +
+          '<div class="macro-cell"><div class="macro-val">' + escHtml(formatMacroNum(eff.fat, "g")) + '</div><div class="macro-lbl">' + escHtml(t("macroFatLbl")) + '</div>' + fmtDelta(dlt && dlt.fat, "g") + '</div>' +
         '</div>' +
         subHtml +
-        '<div class="macro-serving-note">' + escHtml(noteFormatted) + '</div>';
+        '<div class="macro-serving-note">' + escHtml(t("lbScientificNote")) + '</div>';
       macroWrap.style.display = "block";
     }
 
     if (boxContentsEl) {
-      boxContentsEl.innerHTML = t("lbBoxContents");
+      boxContentsEl.innerHTML = formatLightboxIngredientsHtml(meta, eff.is200);
       boxContentsEl.style.display = "block";
     }
-    var lbMeatBox = document.getElementById("lightboxExtraMeatBox");
-    if (lbMeatBox) {
-      var perServExtra = getExtraMeatPerServing();
-      var mealExtraAmt = getExtraMeatUnitPerMeal();
-      var curSelectedQty = appState.selectedDishes[dishIndex] || 0;
-      var curExtraCnt = getExtraMeatCountForDish(dishIndex);
-      var isMeatOn = curSelectedQty > 0 ? (curExtraCnt > 0) : Boolean(_lightboxPendingExtraMeat[dishIndex]);
-      var toggleLbl = "";
-      if (isMeatOn) {
-        toggleLbl = curSelectedQty > 0
-          ? t("lbMeatToggleOn", { amt: formatVND((curExtraCnt || 1) * mealExtraAmt) })
-          : t("lbMeatTogglePending", { amt: formatVND(mealExtraAmt) });
+
+    if (revPreviewBox) {
+      if (revStat.count > 0 && revStat.reviews[0]) {
+        var topRev = revStat.reviews[0];
+        var rStars = "★".repeat(Math.max(1, Math.min(5, parseInt(topRev.rating, 10) || 5)));
+        var rSnippet = String(topRev.text || "").trim();
+        if (rSnippet.length > 120) rSnippet = rSnippet.slice(0, 117) + "...";
+        var rPhotos = getReviewPhotosArray(topRev);
+        var thumbPre = rPhotos.length
+          ? ('<img src="' + escAttr(rPhotos[0]) + '" alt="" style="width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0;" />')
+          : "";
+        revPreviewBox.innerHTML =
+          '<div class="lb-review-preview-head">' +
+            '<span><span style="color:#D97706;">' + rStars + '</span> · ' + escHtml(topRev.is_verified ? t("revVerifiedBadge") : t("dishRevTitle")) + '</span>' +
+            '<span style="font-size:11px;color:#827872;font-weight:600;">' + escHtml(revStat.avg + " (" + revStat.count + ")") + '</span>' +
+          '</div>' +
+          '<div style="display:flex;align-items:flex-start;gap:8px;">' +
+            thumbPre +
+            '<div class="lb-review-preview-quote">“' + escHtml(rSnippet) + '”</div>' +
+          '</div>' +
+          '<button type="button" class="lb-review-preview-btn" data-lb-jump-reviews="1">' + escHtml(t("lbViewAllReviewsBtn", { n: revStat.count })) + '</button>';
       } else {
-        toggleLbl = t("lbMeatToggleOff", { amt: formatVND(mealExtraAmt) });
+        revPreviewBox.innerHTML =
+          '<div class="lb-review-preview-quote" style="margin-bottom:6px;color:#5C534E;">' + escHtml(t("lbInviteReviewText")) + '</div>' +
+          '<button type="button" class="lb-review-preview-btn" data-lb-jump-reviews="1" data-lb-open-form="1">' + escHtml(t("lbInviteReviewBtn")) + '</button>';
       }
-      lbMeatBox.className = "lb-extra-meat-card" + (isMeatOn ? " is-active" : "");
-      lbMeatBox.innerHTML =
-        '<div class="lb-extra-meat-top">🥩 ' + escHtml(t("lbMeatStdLine")) + '</div>' +
-        '<div class="lb-extra-meat-copy">' + escHtml(t("lbMeatUpgradeCopy", { amt: formatVND(mealExtraAmt), perServing: formatVND(perServExtra) })) + '</div>' +
-        '<button type="button" class="lb-extra-meat-toggle" id="btnLightboxToggleMeat" data-lb-dish="' + dishIndex + '" aria-pressed="' + (isMeatOn ? "true" : "false") + '">' + escHtml(toggleLbl) + '</button>';
-      lbMeatBox.style.display = "flex";
+      revPreviewBox.style.display = "block";
     }
+
+    if (stickyFooter) stickyFooter.style.display = "block";
     if (addBtn) {
       addBtn.style.display = "flex";
       var isFull = (getSelectedCount() >= appState.meals);
@@ -10859,7 +12278,7 @@
     }
   }
 
-  function showLightbox(src, name, desc, dishIndex) {
+  function showLightbox(src, name, desc, dishIndex, initialTab) {
     var lb = document.getElementById("lightbox");
     var img = document.getElementById("lightboxImg");
     var tEl = document.getElementById("lightboxName");
@@ -10870,15 +12289,18 @@
     var lbMeatBox = document.getElementById("lightboxExtraMeatBox");
     var addBtn = document.getElementById("btnLightboxAddDish");
     var dishRevSec = document.getElementById("dishRevSection");
+    var quickSumEl = document.getElementById("lbQuickSummaryRow");
+    var tabsBar = document.getElementById("lbTabsBar");
+    var revPreviewBox = document.getElementById("lbReviewPreviewBox");
+    var stickyFooter = document.getElementById("lbStickyFooter");
     if (!lb || !img) return;
     img.src = src || "";
     img.alt = name || t("slotTitleDefault");
 
     activeLightboxDishIndex = (typeof dishIndex === "number" && dishIndex >= 0 && DISHES[dishIndex]) ? dishIndex : -1;
+    activeLightboxTab = (initialTab === "reviews") ? "reviews" : "info";
     lb.classList.toggle("is-dish-detail", activeLightboxDishIndex >= 0);
-    if (lbMeatBox && activeLightboxDishIndex < 0) lbMeatBox.style.display = "none";
 
-    // Reset dish review form each time lightbox opens
     var dForm = document.getElementById("dishRevForm");
     var dToggle = document.getElementById("btnToggleDishRevForm");
     if (dForm) dForm.classList.remove("is-open");
@@ -10890,6 +12312,12 @@
     if (activeLightboxDishIndex >= 0) {
       renderLightboxDishDetails(activeLightboxDishIndex);
     } else {
+      setLightboxTab("info");
+      if (quickSumEl) quickSumEl.style.display = "none";
+      if (tabsBar) tabsBar.style.display = "none";
+      if (lbMeatBox) lbMeatBox.style.display = "none";
+      if (revPreviewBox) revPreviewBox.style.display = "none";
+      if (stickyFooter) stickyFooter.style.display = "none";
       if (nutriEl) nutriEl.style.display = "none";
       if (macroWrap) { macroWrap.style.display = "none"; macroWrap.innerHTML = ""; }
       if (boxContentsEl) boxContentsEl.style.display = "none";
@@ -10910,6 +12338,7 @@
 
   function closeLightbox() {
     activeLightboxDishIndex = -1;
+    activeLightboxTab = "info";
     dishRevFilterMode = "all";
     if (typeof clearPendingPhotos === "function") clearPendingPhotos("dish");
     var lb = document.getElementById("lightbox");
@@ -12668,6 +14097,33 @@
       return;
     }
 
+    if (target.closest("#btnToggleCompactDishes")) {
+      var cmpBtn = document.getElementById("btnToggleCompactDishes");
+      var cmpDrawer = document.getElementById("compactDishesDrawer");
+      var cmpTxt = document.getElementById("compactDishesToggleText");
+      if (cmpBtn && cmpDrawer) {
+        var nextOpen = cmpDrawer.hidden;
+        cmpDrawer.hidden = !nextOpen;
+        cmpBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+        if (cmpTxt) {
+          cmpTxt.textContent = nextOpen ? t("compactHideMeals") : t("compactViewMeals", { n: appState.meals });
+        }
+      }
+      return;
+    }
+
+    if (target.closest("#btnCompactEditDishes")) {
+      if (appState.currentStep === 3 && hasEnteredStep3ContactInfo() && !isPaymentSuccessTriggered) {
+        openExitGuard("step3", function() {
+          saveDraft();
+          goToStep(2, true);
+        });
+        return;
+      }
+      goToStep(2, true);
+      return;
+    }
+
     if (target.closest("#btnToggleNote")) {
       var btnToggleNote = document.getElementById("btnToggleNote");
       var noteWrap = document.getElementById("cNoteWrap");
@@ -12675,6 +14131,49 @@
       if (btnToggleNote) btnToggleNote.style.display = "none";
       if (noteWrap) noteWrap.style.display = "block";
       if (noteEl) noteEl.focus();
+      return;
+    }
+
+    var lbTabBtn = target.closest(".lb-tab-btn[data-lb-tab]");
+    if (lbTabBtn) {
+      setLightboxTab(lbTabBtn.getAttribute("data-lb-tab") || "info");
+      return;
+    }
+
+    var lbJumpRev = target.closest("[data-lb-jump-reviews]");
+    if (lbJumpRev) {
+      setLightboxTab("reviews");
+      if (lbJumpRev.getAttribute("data-lb-open-form") === "1") {
+        var dFormJ = document.getElementById("dishRevForm");
+        var dTogJ = document.getElementById("btnToggleDishRevForm");
+        if (dFormJ && !dFormJ.classList.contains("is-open")) {
+          dFormJ.classList.add("is-open");
+          if (dTogJ) dTogJ.setAttribute("aria-expanded", "true");
+        }
+      }
+      var lbBoxJ = document.querySelector("#lightbox .lightbox-box");
+      if (lbBoxJ) lbBoxJ.scrollTop = 0;
+      return;
+    }
+
+    var lbPortionBtn = target.closest(".lb-portion-btn[data-lb-portion]");
+    if (lbPortionBtn) {
+      if (activeLightboxDishIndex >= 0 && DISHES[activeLightboxDishIndex]) {
+        var dIdxLb = activeLightboxDishIndex;
+        var want200 = lbPortionBtn.getAttribute("data-lb-portion") === "200";
+        if ((appState.selectedDishes[dIdxLb] || 0) > 0) {
+          var curHas200 = getExtraMeatCountForDish(dIdxLb) > 0;
+          if (curHas200 !== want200) {
+            toggleAllSlotsExtraMeatForDish(dIdxLb);
+            saveDraft();
+            syncUI();
+          }
+        } else {
+          _lightboxPendingExtraMeat[dIdxLb] = want200;
+          renderMenu();
+        }
+        renderLightboxDishDetails(dIdxLb);
+      }
       return;
     }
 
@@ -12780,6 +14279,26 @@
     var revImg = target.closest(".rev-card-img");
     if (revImg && typeof openPhotoViewer === "function") {
       openPhotoViewer([revImg.src], 0, t("lbRevPhotoAlt"));
+      return;
+    }
+
+    var filterBtnChip = target.closest(".dish-filter-chip[data-dish-filter]");
+    if (filterBtnChip) {
+      var chosenFilter = filterBtnChip.getAttribute("data-dish-filter") || "all";
+      appState.activeDishFilter = chosenFilter;
+      renderMenu();
+      return;
+    }
+
+    var revOpenCardBtn = target.closest("[data-dish-open-reviews]");
+    if (revOpenCardBtn) {
+      e.stopPropagation();
+      var rIdx = parseInt(revOpenCardBtn.getAttribute("data-dish-open-reviews"), 10);
+      var rDish = DISHES[rIdx];
+      if (rDish) {
+        trackWizardFunnel("step2_interact", { meta: { action: "lightbox_reviews" } });
+        showLightbox(rDish.img, rDish.name, rDish.description, rIdx, "reviews");
+      }
       return;
     }
 
@@ -14205,13 +15724,17 @@
       fiber: m.fiber,
       servingNote: m.servingNote,
       dietTags: m.dietTags,
+      filterTags: m.filterTags,
+      ingredients: m.ingredients,
+      upgradeDelta: m.upgradeDelta,
       hidden: !!m.isHidden
     };
     baseDish.categories = serializeDishWithMeta(Object.assign({}, d || {}, {
       dish_key: dKey,
       nameEn: m.nameEn,
       descEn: m.descEn,
-      baseOrderCount: m.baseOrderCount
+      baseOrderCount: m.baseOrderCount,
+      filterTags: m.filterTags
     }), nutri, !m.isHidden);
     return baseDish;
   }
@@ -14285,7 +15808,9 @@
                  macroCmpVal(d.fat) === macroCmpVal(cur.fat) &&
                  macroCmpVal(d.fiber) === macroCmpVal(cur.fiber) &&
                  String(d.servingNote || "") === String(cur.servingNote || "") &&
-                 String(d.dietTags || "") === String(cur.dietTags || "");
+                 String(d.dietTags || "") === String(cur.dietTags || "") &&
+                 JSON.stringify(d.filterTags || []) === JSON.stringify(cur.filterTags || []) &&
+                 JSON.stringify(d.ingredients || []) === JSON.stringify(cur.ingredients || []);
         });
         if(same) return;
         DISHES = normalized;
@@ -15844,6 +17369,16 @@
   var admDishFiber        = document.getElementById("admDishFiber");
   var admDishServingNote  = document.getElementById("admDishServingNote");
   var admDishDietTags     = document.getElementById("admDishDietTags");
+  var admDishFilterTagChecks  = document.getElementById("admDishFilterTagChecks");
+  var admDishCustomFilterTags = document.getElementById("admDishCustomFilterTags");
+  var admPasteDivisor         = document.getElementById("admPasteDivisor");
+  var admPasteIngText         = document.getElementById("admPasteIngText");
+  var btnAdmParseIngredients  = document.getElementById("btnAdmParseIngredients");
+  var admIngRowsWrap          = document.getElementById("admIngRowsWrap");
+  var admNutriDatalist        = document.getElementById("admNutriDatalist");
+  var btnAdmAddIngRow         = document.getElementById("btnAdmAddIngRow");
+  var btnAdmRecalcIng         = document.getElementById("btnAdmRecalcIng");
+  var admUpgradeDeltaPreview  = document.getElementById("admUpgradeDeltaPreview");
   var admDishFile         = document.getElementById("admDishFile");
   var admDishImgUrl       = document.getElementById("admDishImgUrl");
   var admDishPreviewWrap  = document.getElementById("admDishPreviewWrap");
@@ -16740,12 +18275,148 @@
   }
 
   var editingDishLiveCount = 0;
+  var draftDishIngredients = [];
+  var draftDishUpgradeDelta = null;
+
+  function populateAdmNutritionDatalist() {
+    if (!admNutriDatalist) return;
+    var dict = getActiveNutritionDict();
+    admNutriDatalist.innerHTML = dict.map(function(item) {
+      return '<option value="' + escapeAdminHtml(item.name) + '"></option>';
+    }).join("");
+  }
+
+  function renderAdminFilterTagCheckboxes(selectedTags) {
+    if (!admDishFilterTagChecks) return;
+    var sel = Array.isArray(selectedTags) ? selectedTags : [];
+    var catalogKeys = CATALOG_FILTER_TAGS.map(function(c) { return c.key; });
+    admDishFilterTagChecks.innerHTML = CATALOG_FILTER_TAGS.map(function(spec) {
+      var chk = sel.indexOf(spec.key) !== -1 ? " checked" : "";
+      return '<label class="adm-tag-pill"><input type="checkbox" value="' + escapeAdminHtml(spec.key) + '"' + chk + ' /><span>' + escapeAdminHtml(spec.key) + '</span></label>';
+    }).join("");
+    if (admDishCustomFilterTags) {
+      var customs = sel.filter(function(x) { return catalogKeys.indexOf(x) === -1; });
+      admDishCustomFilterTags.value = customs.join(", ");
+    }
+  }
+
+  function collectAdminFilterTags() {
+    var tags = [];
+    if (admDishFilterTagChecks) {
+      admDishFilterTagChecks.querySelectorAll('input[type="checkbox"]:checked').forEach(function(cb) {
+        var v = String(cb.value || "").trim();
+        if (v && tags.indexOf(v) === -1) tags.push(v);
+      });
+    }
+    if (admDishCustomFilterTags) {
+      String(admDishCustomFilterTags.value || "").split(",").forEach(function(part) {
+        var v = part.trim();
+        if (v && tags.indexOf(v) === -1) tags.push(v);
+      });
+    }
+    return tags;
+  }
+
+  function updateAdminDeltaPreviewBox(delta) {
+    if (!admUpgradeDeltaPreview) return;
+    if (!delta || (!delta.kcal && !delta.protein && !delta.fat)) {
+      admUpgradeDeltaPreview.hidden = true;
+      admUpgradeDeltaPreview.textContent = "";
+      return;
+    }
+    admUpgradeDeltaPreview.hidden = false;
+    admUpgradeDeltaPreview.textContent = "🥩 Nâng 200g thịt (+50g " + delta.meatName + "): +" + Math.round(delta.kcal) + " kcal · +" + delta.protein + "g đạm · +" + delta.fat + "g béo";
+  }
+
+  function recalculateAdminDishFromIngredients(opts) {
+    var o = opts || {};
+    if (!draftDishIngredients.length) {
+      draftDishUpgradeDelta = null;
+      updateAdminDeltaPreviewBox(null);
+      return null;
+    }
+    var calc = calculateDishNutritionSummary(draftDishIngredients);
+    if (admDishKcal) admDishKcal.value = String(calc.kcal);
+    if (admDishProtein) admDishProtein.value = String(calc.protein);
+    if (admDishCarbs) admDishCarbs.value = String(calc.carbs);
+    if (admDishFat) admDishFat.value = String(calc.fat);
+    if (admDishFiber) admDishFiber.value = String(calc.fiber);
+    draftDishUpgradeDelta = calc.upgradeDelta;
+    updateAdminDeltaPreviewBox(calc.upgradeDelta);
+    if (o.syncDietTags && admDishDietTags && (!admDishDietTags.value.trim() || o.forceDiet)) {
+      admDishDietTags.value = calc.suggestedDietTags;
+    }
+    if (o.syncTags && calc.suggestedFilterTags.length) {
+      var curTags = collectAdminFilterTags();
+      calc.suggestedFilterTags.forEach(function(tg) {
+        if (curTags.indexOf(tg) === -1) curTags.push(tg);
+      });
+      renderAdminFilterTagCheckboxes(curTags);
+    }
+    return calc;
+  }
+
+  function renderAdminIngredientRows() {
+    if (!admIngRowsWrap) return;
+    populateAdmNutritionDatalist();
+    if (!draftDishIngredients.length) {
+      admIngRowsWrap.innerHTML = '<div style="font-size:11.5px;color:#827872;font-style:italic;padding:2px 0;">Chưa có bảng nguyên liệu chi tiết — dán từ Sheets hoặc bấm "+ Thêm dòng nguyên liệu".</div>';
+      return;
+    }
+    admIngRowsWrap.innerHTML = draftDishIngredients.map(function(ing, rIdx) {
+      var dbItem = ing.dbId ? lookupNutritionIngredient(ing.dbId) : lookupNutritionIngredient(ing.name);
+      var per100 = ing.customPer100g || dbItem || null;
+      var factor = (Number(ing.grams) || 0) / 100;
+      var rKcal = per100 ? Math.round((Number(per100.kcal) || 0) * factor) : 0;
+      var rProt = per100 ? Math.round((Number(per100.protein) || 0) * factor * 10) / 10 : 0;
+      var matchedBadge = dbItem
+        ? '<span style="color:#15803D;font-weight:700;">✓ Khớp từ điển (' + rKcal + ' kcal · ' + rProt + 'g đạm)</span>'
+        : (ing.customPer100g && (ing.customPer100g.kcal > 0 || ing.customPer100g.protein > 0)
+          ? '<span style="color:#15803D;font-weight:700;">✓ Tự nhập (' + rKcal + ' kcal · ' + rProt + 'g đạm)</span>'
+          : '<span style="color:#B45309;font-weight:700;">⚠ Chưa có trong từ điển — nhập 100g bên dưới</span>');
+      var unknownHtml = "";
+      if (!dbItem) {
+        var c100 = ing.customPer100g || { kcal: "", protein: "", carbs: "", fat: "", fiber: "" };
+        unknownHtml =
+          '<div class="adm-ing-unknown" data-ing-unknown="' + rIdx + '">' +
+            '<div style="font-weight:700;color:#92400E;">Dinh dưỡng / 100g cho "' + escapeAdminHtml(ing.name) + '":</div>' +
+            '<div class="adm-ing-unknown-grid">' +
+              '<input type="text" inputmode="decimal" class="adm-input" style="height:28px;font-size:11px;padding:0 6px;" data-cust-field="kcal" data-ing-idx="' + rIdx + '" value="' + escapeAdminHtml(c100.kcal || "") + '" placeholder="Kcal" />' +
+              '<input type="text" inputmode="decimal" class="adm-input" style="height:28px;font-size:11px;padding:0 6px;" data-cust-field="protein" data-ing-idx="' + rIdx + '" value="' + escapeAdminHtml(c100.protein || "") + '" placeholder="Đạm" />' +
+              '<input type="text" inputmode="decimal" class="adm-input" style="height:28px;font-size:11px;padding:0 6px;" data-cust-field="carbs" data-ing-idx="' + rIdx + '" value="' + escapeAdminHtml(c100.carbs || "") + '" placeholder="Carb" />' +
+              '<input type="text" inputmode="decimal" class="adm-input" style="height:28px;font-size:11px;padding:0 6px;" data-cust-field="fat" data-ing-idx="' + rIdx + '" value="' + escapeAdminHtml(c100.fat || "") + '" placeholder="Béo" />' +
+              '<input type="text" inputmode="decimal" class="adm-input" style="height:28px;font-size:11px;padding:0 6px;" data-cust-field="fiber" data-ing-idx="' + rIdx + '" value="' + escapeAdminHtml(c100.fiber || "") + '" placeholder="Xơ" />' +
+            '</div>' +
+            '<button type="button" class="adm-icon-btn" data-save-cust-ing="' + rIdx + '" style="justify-self:start;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:700;">💾 Lưu vào từ điển bếp</button>' +
+          '</div>';
+      }
+      return '' +
+        '<div class="adm-ing-row" data-ing-row="' + rIdx + '">' +
+          '<div class="adm-ing-top">' +
+            '<input type="text" list="admNutriDatalist" class="adm-input" style="height:34px;font-size:12.5px;" data-ing-name="' + rIdx + '" value="' + escapeAdminHtml(ing.name || "") + '" placeholder="Tên nguyên liệu..." />' +
+            '<div style="display:flex;align-items:center;gap:3px;">' +
+              '<input type="text" inputmode="decimal" class="adm-input" style="height:34px;font-size:12.5px;text-align:right;" data-ing-grams="' + rIdx + '" value="' + escapeAdminHtml(String(ing.grams || 0)) + '" />' +
+              '<span style="font-size:11px;font-weight:700;color:#78716C;">g</span>' +
+            '</div>' +
+            '<button type="button" class="adm-icon-btn" data-ing-del="' + rIdx + '" aria-label="Xóa dòng">✕</button>' +
+          '</div>' +
+          '<div class="adm-ing-bottom">' +
+            matchedBadge +
+            '<label style="display:inline-flex;align-items:center;gap:4px;font-weight:700;cursor:pointer;">' +
+              '<input type="radio" name="admPrimaryMeat" value="' + rIdx + '"' + (ing.isPrimaryMeat ? ' checked' : '') + ' data-ing-primary="' + rIdx + '" />' +
+              '<span>Thịt chính (+50g khi bật 200g)</span>' +
+            '</label>' +
+          '</div>' +
+          unknownHtml +
+        '</div>';
+    }).join("");
+  }
 
   function openDishForm(idx) {
     if (!admDishForm) return;
     editingDishIndex = typeof idx === "number" ? idx : -1;
     var dish = editingDishIndex >= 0 ? DISHES[editingDishIndex] : null;
-    var meta = dish ? getDishMeta(dish) : { kcal: null, protein: null, carbs: null, fat: null, fiber: null, servingNote: "", dietTags: "", nameEn: "", descEn: "", baseOrderCount: 0, isHidden: false };
+    var meta = dish ? getDishMeta(dish) : { kcal: null, protein: null, carbs: null, fat: null, fiber: null, servingNote: "", dietTags: "", ingredients: [], upgradeDelta: null, filterTags: [], nameEn: "", descEn: "", baseOrderCount: 0, isHidden: false };
     var ordStat = dish ? getDishOrderStats(dish) : { baseCount: 0, liveCount: 0, total: 0 };
     editingDishLiveCount = ordStat.liveCount || 0;
 
@@ -16754,6 +18425,12 @@
     if (admDishNameEn) admDishNameEn.value = meta.nameEn || "";
     if (admDishDesc) admDishDesc.value = dish ? (dish.description || "") : "";
     if (admDishDescEn) admDishDescEn.value = meta.descEn || "";
+    if (admPasteIngText) admPasteIngText.value = "";
+    draftDishIngredients = Array.isArray(meta.ingredients) ? meta.ingredients.map(function(x) { return Object.assign({}, x); }) : [];
+    draftDishUpgradeDelta = meta.upgradeDelta ? Object.assign({}, meta.upgradeDelta) : null;
+    renderAdminFilterTagCheckboxes(meta.filterTags || []);
+    renderAdminIngredientRows();
+    updateAdminDeltaPreviewBox(draftDishUpgradeDelta);
     if (admDishBaseOrders) admDishBaseOrders.value = String(ordStat.baseCount || 0);
     updateAdmDishOrderHint(editingDishLiveCount);
     if (admDishKcal) admDishKcal.value = (meta.kcal !== null && meta.kcal !== undefined) ? String(meta.kcal) : "";
@@ -17733,6 +19410,123 @@
       }
     });
   }
+  if (btnAdmParseIngredients) {
+    btnAdmParseIngredients.addEventListener("click", function() {
+      var rawTxt = admPasteIngText ? admPasteIngText.value.trim() : "";
+      if (!rawTxt) {
+        showToast("Vui lòng dán danh sách nguyên liệu từ Sheets/Excel trước nhé!");
+        return;
+      }
+      var divisor = admPasteDivisor ? (parseInt(admPasteDivisor.value, 10) || 1) : 1;
+      var parsed = parsePastedIngredientsText(rawTxt, divisor);
+      if (!parsed.rows.length) {
+        showToast("Không nhận diện được dòng nguyên liệu nào!");
+        return;
+      }
+      draftDishIngredients = parsed.rows;
+      renderAdminIngredientRows();
+      recalculateAdminDishFromIngredients({ syncTags: true, syncDietTags: true, forceDiet: true });
+      showToast("✓ Đã phân tích " + parsed.rows.length + " nguyên liệu (chia " + divisor + " người)" + (parsed.unmatchedCount > 0 ? (" · " + parsed.unmatchedCount + " mục cần nhập 100g") : ""));
+    });
+  }
+  if (btnAdmAddIngRow) {
+    btnAdmAddIngRow.addEventListener("click", function() {
+      draftDishIngredients.push({ dbId: "", name: "", grams: 100, isPrimaryMeat: draftDishIngredients.length === 0, customPer100g: null });
+      renderAdminIngredientRows();
+    });
+  }
+  if (btnAdmRecalcIng) {
+    btnAdmRecalcIng.addEventListener("click", function() {
+      if (!draftDishIngredients.length) {
+        showToast("Chưa có dòng nguyên liệu để tính.");
+        return;
+      }
+      recalculateAdminDishFromIngredients({ syncTags: true, syncDietTags: true });
+      showToast("✓ Đã tính lại Calo & Macro theo định lượng hiện tại!");
+    });
+  }
+  if (admIngRowsWrap) {
+    admIngRowsWrap.addEventListener("change", function(e) {
+      var tEl = e.target;
+      if (tEl.hasAttribute("data-ing-name")) {
+        var idxN = parseInt(tEl.getAttribute("data-ing-name"), 10);
+        if (draftDishIngredients[idxN]) {
+          var matched = lookupNutritionIngredient(tEl.value);
+          draftDishIngredients[idxN].name = matched ? matched.name : tEl.value.trim();
+          draftDishIngredients[idxN].dbId = matched ? matched.id : "";
+          if (matched && matched.isProtein && !draftDishIngredients.some(function(r, ri) { return ri !== idxN && r.isPrimaryMeat; })) {
+            draftDishIngredients[idxN].isPrimaryMeat = true;
+          }
+          renderAdminIngredientRows();
+          recalculateAdminDishFromIngredients({ syncTags: true, syncDietTags: true });
+        }
+      } else if (tEl.hasAttribute("data-ing-grams")) {
+        var idxG = parseInt(tEl.getAttribute("data-ing-grams"), 10);
+        if (draftDishIngredients[idxG]) {
+          var nv = parseMacroVal(tEl.value);
+          draftDishIngredients[idxG].grams = (nv !== null && !isNaN(nv)) ? nv : 0;
+          renderAdminIngredientRows();
+          recalculateAdminDishFromIngredients({ syncTags: false, syncDietTags: false });
+        }
+      } else if (tEl.hasAttribute("data-ing-primary")) {
+        var idxP = parseInt(tEl.getAttribute("data-ing-primary"), 10);
+        draftDishIngredients.forEach(function(r, ri) { r.isPrimaryMeat = (ri === idxP); });
+        recalculateAdminDishFromIngredients({ syncTags: false, syncDietTags: false });
+      } else if (tEl.hasAttribute("data-cust-field")) {
+        var idxC = parseInt(tEl.getAttribute("data-ing-idx"), 10);
+        var fld = tEl.getAttribute("data-cust-field");
+        if (draftDishIngredients[idxC]) {
+          if (!draftDishIngredients[idxC].customPer100g) {
+            draftDishIngredients[idxC].customPer100g = { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 };
+          }
+          var cv = parseMacroVal(tEl.value);
+          draftDishIngredients[idxC].customPer100g[fld] = (cv !== null && !isNaN(cv)) ? cv : 0;
+          recalculateAdminDishFromIngredients({ syncTags: false, syncDietTags: false });
+        }
+      }
+    });
+    admIngRowsWrap.addEventListener("click", function(e) {
+      var delBtn = e.target.closest("[data-ing-del]");
+      if (delBtn) {
+        var idxD = parseInt(delBtn.getAttribute("data-ing-del"), 10);
+        draftDishIngredients.splice(idxD, 1);
+        renderAdminIngredientRows();
+        recalculateAdminDishFromIngredients({ syncTags: false, syncDietTags: false });
+        return;
+      }
+      var saveCustBtn = e.target.closest("[data-save-cust-ing]");
+      if (saveCustBtn) {
+        var idxS = parseInt(saveCustBtn.getAttribute("data-save-cust-ing"), 10);
+        var row = draftDishIngredients[idxS];
+        if (!row || !row.name) return;
+        var cObj = row.customPer100g || { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 };
+        var cfgCur = loadSiteConfigLocal();
+        var listCust = Array.isArray(cfgCur.customNutritionDb) ? cfgCur.customNutritionDb.slice() : [];
+        var itemSlug = slugifyDishKey(row.name);
+        listCust = listCust.filter(function(x) { return x && x.id !== itemSlug; });
+        listCust.push({
+          id: itemSlug,
+          name: row.name,
+          kcal: Number(cObj.kcal) || 0,
+          protein: Number(cObj.protein) || 0,
+          carbs: Number(cObj.carbs) || 0,
+          fat: Number(cObj.fat) || 0,
+          fiber: Number(cObj.fiber) || 0,
+          isProtein: !!row.isPrimaryMeat
+        });
+        cfgCur.customNutritionDb = listCust;
+        saveSiteConfigLocal(cfgCur);
+        if (typeof sharedStore !== "undefined" && typeof sharedStore.saveSiteConfig === "function") {
+          sharedStore.saveSiteConfig(cfgCur).catch(function() {});
+        }
+        row.dbId = itemSlug;
+        renderAdminIngredientRows();
+        recalculateAdminDishFromIngredients({ syncTags: false, syncDietTags: false });
+        showToast("✓ Đã lưu \"" + row.name + "\" vào Từ điển Dinh dưỡng Bếp!");
+      }
+    });
+  }
+
   if (admDishSaveBtn) {
     admDishSaveBtn.addEventListener("click", function() {
       var name = admDishName ? admDishName.value.trim() : "";
@@ -17808,6 +19602,13 @@
           stableKey = stableKey + "-" + Date.now().toString(36).slice(-4);
         }
       }
+      var cleanIngredients = (draftDishIngredients || []).filter(function(ing) {
+        return ing && String(ing.name || "").trim() !== "";
+      });
+      if (cleanIngredients.length > 0) {
+        draftDishUpgradeDelta = calculateDishNutritionSummary(cleanIngredients).upgradeDelta;
+      }
+      var filterTagsList = collectAdminFilterTags();
       var nextNutri = {
         kcal: parsedMacros.kcal,
         protein: parsedMacros.protein,
@@ -17816,6 +19617,9 @@
         fiber: parsedMacros.fiber,
         servingNote: servingNoteVal,
         dietTags: dietTagsVal,
+        ingredients: cleanIngredients,
+        upgradeDelta: draftDishUpgradeDelta,
+        filterTags: filterTagsList,
         nameEn: nameEn,
         descEn: descEn,
         baseOrderCount: parsedBaseOrders,
@@ -17837,6 +19641,9 @@
       baseDish.fiber = nextNutri.fiber;
       baseDish.servingNote = nextNutri.servingNote;
       baseDish.dietTags = nextNutri.dietTags;
+      baseDish.filterTags = filterTagsList;
+      baseDish.ingredients = cleanIngredients;
+      baseDish.upgradeDelta = draftDishUpgradeDelta;
       baseDish.hidden = !visible;
       baseDish.categories = serializeDishWithMeta(baseDish, nextNutri, visible);
 
