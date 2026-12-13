@@ -1,7 +1,8 @@
 // Vercel Serverless Function: Xác nhận đơn hàng đã nhận tiền (Telegram 1-click button)
-import { getSupabaseConfig, sbHeaders, buildPaidTelegramText } from "./_shared.js";
+import { getSupabaseConfig, sbHeaders, syncPaidOrderToGoogleSheets, buildPaidTelegramText } from "./_shared.js";
 
 const CONFIRMED_STATUSES = new Set(["confirmed", "preparing", "prepping", "done", "completed"]);
+const ORDER_SELECT_FIELDS = "id,status,total,phone,address,note,people,date,time,products,schedule,district,ship_zone,ship_fee,traffic_source,extra_meat_total,extra_meat_meals,first_order_discount,is_first_order,customer_order_number,sheets_synced_at";
 
 function escapeHtmlBasic(str) {
   return String(str ?? "")
@@ -59,11 +60,11 @@ export default async function handler(req, res) {
       const confData = await confRes.json().catch(() => null);
       const shouldNotify = !(confData && confData.newly_confirmed === false);
 
-      if (TELEGRAM_BOT_TOKEN && shouldNotify) {
+      if (shouldNotify) {
         let ordRow = null;
         try {
           const or = await fetch(
-            `${sb.url}/rest/v1/orders?select=id,status,total,phone,address,note,people,district,ship_zone,ship_fee,traffic_source&id=eq.${encodeURIComponent(cleanId)}&limit=1`,
+            `${sb.url}/rest/v1/orders?select=${ORDER_SELECT_FIELDS}&id=eq.${encodeURIComponent(cleanId)}&limit=1`,
             { headers: sbHeaders(sb.key, { "x-order-id": cleanId }) }
           );
           if (or.ok) {
@@ -71,24 +72,30 @@ export default async function handler(req, res) {
             if (Array.isArray(arr) && arr[0]) ordRow = arr[0];
           }
         } catch {}
-        try {
-          const paidMsg = buildPaidTelegramText({
-            orderId: cleanId,
-            transferAmount: ordRow ? ordRow.total : 0,
-            orderRow: ordRow,
-            gatewayLabel: "Xác nhận thủ công bởi Chủ Bếp",
-            subNote: "⚡ Màn hình khách hàng đã tự động chuyển sang Thanh toán thành công."
-          });
-          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: TELEGRAM_CHAT_ID,
-              text: paidMsg,
-              parse_mode: "HTML"
-            })
-          });
-        } catch {}
+        const sheetsSyncResult = await syncPaidOrderToGoogleSheets(
+          ordRow || { id: cleanId }
+        );
+        if (TELEGRAM_BOT_TOKEN) {
+          try {
+            const paidMsg = buildPaidTelegramText({
+              orderId: cleanId,
+              transferAmount: ordRow ? ordRow.total : 0,
+              orderRow: ordRow,
+              gatewayLabel: "Xác nhận thủ công bởi Chủ Bếp",
+              subNote: "⚡ Màn hình khách hàng đã tự động chuyển sang Thanh toán thành công.",
+              sheetsSyncResult
+            });
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: paidMsg,
+                parse_mode: "HTML"
+              })
+            });
+          } catch {}
+        }
       }
     }
 

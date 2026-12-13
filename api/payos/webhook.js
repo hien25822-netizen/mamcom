@@ -1,8 +1,9 @@
 // Vercel Serverless Function: Webhook nhận biến động số dư chính thức từ PayOS (HMAC-SHA256 + Idempotency + Check Amount)
 import crypto from "crypto";
-import { getSupabaseConfig, sbHeaders, parseJsonBody, buildPaidTelegramText } from "../_shared.js";
+import { getSupabaseConfig, sbHeaders, parseJsonBody, syncPaidOrderToGoogleSheets, buildPaidTelegramText } from "../_shared.js";
 
 const CONFIRMED_STATUSES = new Set(["confirmed", "preparing", "prepping", "done", "completed"]);
+const ORDER_SELECT_FIELDS = "id,status,total,phone,address,note,people,date,time,products,schedule,district,ship_zone,ship_fee,traffic_source,extra_meat_total,extra_meat_meals,first_order_discount,is_first_order,customer_order_number,sheets_synced_at";
 
 function sortObjDataByKey(object) {
   const ordered = {};
@@ -44,7 +45,7 @@ function verifyPayosSignature(data, signature, checksumKey) {
 async function fetchOrderSummary(sb, orderId) {
   try {
     const res = await fetch(
-      `${sb.url}/rest/v1/orders?select=id,status,total,phone,address,note,people,district,ship_zone,ship_fee,traffic_source&id=eq.${encodeURIComponent(orderId)}&limit=1`,
+      `${sb.url}/rest/v1/orders?select=${ORDER_SELECT_FIELDS}&id=eq.${encodeURIComponent(orderId)}&limit=1`,
       {
         headers: sbHeaders(sb.key, { "x-order-id": orderId })
       }
@@ -161,6 +162,13 @@ export default async function handler(req, res) {
       const confData = confRes.ok ? await confRes.json().catch(() => null) : null;
       const shouldNotify = confRes.ok && !(confData && confData.newly_confirmed === false);
 
+      let sheetsSyncResult = null;
+      if (shouldNotify) {
+        sheetsSyncResult = await syncPaidOrderToGoogleSheets(
+          existingOrder || { id: orderId, total: transferAmount }
+        );
+      }
+
       if (TELEGRAM_BOT_TOKEN && shouldNotify) {
         try {
           const paidMsg = buildPaidTelegramText({
@@ -168,7 +176,8 @@ export default async function handler(req, res) {
             transferAmount,
             orderRow: existingOrder,
             gatewayLabel: "MB Bank (VietQR PRO · PayOS)",
-            subNote: "⚡ Màn hình khách đã tự động hoàn tất và đơn đã được chuyển sang Bếp Sơ Chế."
+            subNote: "⚡ Màn hình khách đã tự động hoàn tất và đơn đã được chuyển sang Bếp Sơ Chế.",
+            sheetsSyncResult
           });
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST",

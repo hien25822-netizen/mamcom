@@ -57,6 +57,14 @@ function normalizeBomPayload(raw) {
     if (v === true) checkedMarket[String(k).slice(0, 140)] = true;
   }
 
+  let googleSheetsUrl = "";
+  if (typeof src.googleSheetsUrl === "string") {
+    const u = src.googleSheetsUrl.trim().slice(0, 500);
+    if (/^https:\/\/docs\.google\.com\/spreadsheets\//i.test(u) || /^https:\/\/script\.google\.com\//i.test(u)) {
+      googleSheetsUrl = u;
+    }
+  }
+
   return {
     version: 1,
     dishes,
@@ -69,6 +77,7 @@ function normalizeBomPayload(raw) {
       zone1: Math.round(sanitizeNumber(asc.zone1, 0, 500000, 28000)),
       zone2: Math.round(sanitizeNumber(asc.zone2, 0, 500000, 55000))
     },
+    googleSheetsUrl,
     checkedMarket,
     updatedAt: new Date().toISOString()
   };
@@ -252,7 +261,7 @@ export async function handlePrepOrders(req, res) {
   try {
     if (sb.hasServiceKey) {
       const r = await fetch(
-        `${sb.url}/rest/v1/orders?select=id,status,people,phone,address,note,date,time,products,schedule,total,visitor_id,created_at,district,ship_zone,ship_fee,traffic_source,actual_ship_cost&order=created_at.desc&limit=250`,
+        `${sb.url}/rest/v1/orders?select=id,status,people,phone,address,note,date,time,products,schedule,total,visitor_id,created_at,district,ship_zone,ship_fee,traffic_source,actual_ship_cost,extra_meat_total,extra_meat_meals,first_order_discount,is_first_order,customer_order_number,sheets_synced_at&order=created_at.desc&limit=250`,
         { headers: sbHeaders(sb.serviceKey) }
       );
       if (r.ok) {

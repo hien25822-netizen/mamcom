@@ -127,6 +127,13 @@ export default async function handler(req, res) {
         const dz = parseInt(body.meta.district_zone, 10);
         if (dz === 1 || dz === 2) safeMeta.district_zone = dz;
       }
+      if (body.meta.extra_meat_meals !== undefined && body.meta.extra_meat_meals !== null && body.meta.extra_meat_meals !== "") {
+        const em = parseInt(body.meta.extra_meat_meals, 10);
+        if (Number.isFinite(em) && em >= 0 && em <= 4) safeMeta.extra_meat_meals = em;
+      }
+      if (typeof body.meta.first_touch === "string" && VALID_SOURCES.has(body.meta.first_touch.trim().toLowerCase())) {
+        safeMeta.first_touch = body.meta.first_touch.trim().toLowerCase();
+      }
     }
 
     const sb = getSupabaseConfig();

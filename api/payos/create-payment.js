@@ -1,9 +1,13 @@
 // Vercel Serverless Function: Tạo yêu cầu thanh toán VietQR PRO qua PayOS (Xác thực giá & ngày giao phía server)
 import crypto from "crypto";
 import {
+  getSupabaseConfig,
   fetchActiveSiteConfigServer,
   calcPackageMetrics,
   calcShippingMetricsServer,
+  countCustomerPaidOrdersServer,
+  isValidVNPhoneServer,
+  normalizeVNPhoneServer,
   isDateBlockedServer,
   parseJsonBody
 } from "../_shared.js";
@@ -31,12 +35,23 @@ export default async function handler(req, res) {
 
   try {
     const body = parseJsonBody(req);
-    const { orderId, people, meals, amount, description, deliveryDate, deliveryDate2, district } = body;
+    const {
+      orderId,
+      people,
+      meals,
+      amount,
+      description,
+      deliveryDate,
+      deliveryDate2,
+      district,
+      phone,
+      selectedSlots
+    } = body;
 
-    // 1. Tải cấu hình bảng giá, ship 2 vùng & lịch giao thật từ Supabase
+    // 1. Tải cấu hình bảng giá Phương án A, ship phẳng + quà đơn đầu & lịch giao từ Supabase
     const activeCfg = await fetchActiveSiteConfigServer();
 
-    // 2. Xác thực số người (1..4) & số bữa (2..4) và tự tính lại expectedSubtotal + expectedShipFee ở server
+    // 2. Xác thực số người (1..4), số bữa (2..4), SĐT & selectedSlots (200g thịt) phía server
     const metrics = calcPackageMetrics(people, meals, activeCfg.pricing);
     if (!metrics) {
       return res.status(400).json({
@@ -45,7 +60,45 @@ export default async function handler(req, res) {
       });
     }
 
-    const shipInfo = calcShippingMetricsServer(metrics.totalPrice, metrics.meals, district, activeCfg.shipping);
+    const cleanPhone = normalizeVNPhoneServer(phone);
+    if (!cleanPhone || !isValidVNPhoneServer(cleanPhone)) {
+      return res.status(400).json({
+        code: "INVALID_PHONE",
+        error: "Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 số) trước khi tạo thanh toán."
+      });
+    }
+
+    let extraMeatMeals = 0;
+    if (selectedSlots !== undefined && selectedSlots !== null) {
+      if (!Array.isArray(selectedSlots) || selectedSlots.length !== metrics.meals) {
+        return res.status(400).json({
+          code: "INVALID_SLOTS",
+          error: "Danh sách món ăn theo bữa chưa đủ hoặc không hợp lệ."
+        });
+      }
+      extraMeatMeals = selectedSlots.filter((slot) =>
+        slot === true || (slot && typeof slot === "object" && slot.extraMeat === true)
+      ).length;
+    }
+
+    const extraMeatPerServing = Number(metrics.extraMeatPerServing) || 15000;
+    const expectedExtraMeatTotal = extraMeatMeals * extraMeatPerServing * metrics.people;
+
+    // 3. Server TỰ KIỂM TRA số đơn đã thanh toán trước đó theo SĐT (tuyệt đối không tin client)
+    const sb = getSupabaseConfig();
+    const orderHistory = await countCustomerPaidOrdersServer(sb, cleanPhone);
+    const priorPaidCount = Math.max(0, Number(orderHistory.count) || 0);
+    const isFirstOrder = priorPaidCount === 0;
+    const customerOrderNumber = priorPaidCount + 1;
+
+    const expectedSubtotal = metrics.subtotal;
+    const shipInfo = calcShippingMetricsServer(
+      expectedSubtotal,
+      metrics.meals,
+      district,
+      isFirstOrder,
+      activeCfg.shipping
+    );
     if (!shipInfo || !shipInfo.valid) {
       return res.status(400).json({
         code: "INVALID_DISTRICT",
@@ -53,15 +106,29 @@ export default async function handler(req, res) {
       });
     }
 
-    const expectedTotal = shipInfo.grandTotal;
+    const expectedTotal = expectedSubtotal + expectedExtraMeatTotal + shipInfo.finalShipFee;
     const clientAmount = Math.round(Number(amount)) || 0;
     if (clientAmount !== expectedTotal) {
       return res.status(400).json({
         code: "PRICE_MISMATCH",
+        error: "PRICE_MISMATCH",
+        message: "Giá đơn hàng hoặc ưu đãi ship vừa được cập nhật, vui lòng kiểm tra lại trước khi thanh toán.",
         expectedAmount: expectedTotal,
-        expectedSubtotal: metrics.totalPrice,
-        expectedShipFee: shipInfo.shipFee,
-        error: "Giá đơn hàng hoặc phí ship vừa được cập nhật, vui lòng tải lại trang."
+        expectedSubtotal,
+        expectedExtraMeatMeals: extraMeatMeals,
+        expectedExtraMeatTotal,
+        expectedShipFee: shipInfo.finalShipFee,
+        isFirstOrder,
+        customerOrderNumber,
+        breakdown: {
+          subtotal: expectedSubtotal,
+          extraMeatMeals,
+          extraMeatTotal: expectedExtraMeatTotal,
+          rawShipFee: shipInfo.rawShipFee,
+          firstOrderDiscount: shipInfo.firstOrderDiscount,
+          shipFee: shipInfo.finalShipFee,
+          total: expectedTotal
+        }
       });
     }
 
@@ -162,10 +229,16 @@ export default async function handler(req, res) {
       orderCode: numericOrderCode,
       orderId: "MC" + numericOrderCode,
       amount: cleanAmount,
-      subtotal: metrics.totalPrice,
-      shipFee: shipInfo.shipFee,
+      subtotal: expectedSubtotal,
+      extraMeatMeals,
+      extraMeatTotal: expectedExtraMeatTotal,
+      rawShipFee: shipInfo.rawShipFee,
+      firstOrderDiscount: shipInfo.firstOrderDiscount,
+      shipFee: shipInfo.finalShipFee,
       shipZone: shipInfo.zone,
       district: shipInfo.district,
+      isFirstOrder,
+      customerOrderNumber,
       description: data.data.description || desc,
       accountNumber: data.data.accountNumber,
       accountName: data.data.accountName,

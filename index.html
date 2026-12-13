@@ -1017,12 +1017,12 @@
     max-width: 100%;
     box-sizing: border-box;
     line-height: 1.25;
-    padding: 4px 7px;
+    padding: 4px 6px;
     border-radius: 999px;
-    font-size: clamp(9.2px, 2.4vw, 11px);
-    letter-spacing: -0.015em;
+    font-size: clamp(9px, 2.3vw, 11px);
+    letter-spacing: -0.02em;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
   }
   @media (min-width: 520px) {
     .pkg-foot-pill {
@@ -1149,11 +1149,15 @@
     color: #14532D;
   }
   .pkg-reward-sub {
-    font-size: 12.5px;
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(21, 128, 61, 0.24);
+    font-size: 12px;
     font-weight: 500;
     color: #166534;
-    opacity: 0.92;
-    line-height: 1.4;
+    line-height: 1.45;
     text-wrap: pretty;
   }
   .upsell-banner.is-pop,
@@ -4172,6 +4176,58 @@
   /* Tab 3: Pricing Matrix & Delivery */
   .adm-price-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
   @media (min-width: 600px) { .adm-price-grid { grid-template-columns: 1fr 1fr; } }
+  .adm-matrix-wrap {
+    overflow-x: auto;
+    border: 1px solid #EAE1D8;
+    border-radius: 12px;
+    background: #FAF6F0;
+    padding: 10px;
+  }
+  .adm-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 340px;
+    font-size: 12px;
+  }
+  .adm-matrix-table th, .adm-matrix-table td {
+    padding: 6px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .adm-matrix-table th {
+    font-size: 11px;
+    font-weight: 800;
+    color: #5C534E;
+    text-align: center;
+  }
+  .adm-matrix-table th:first-child { text-align: left; }
+  .adm-matrix-row-lbl {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1E1917;
+    white-space: nowrap;
+  }
+  .adm-matrix-inp {
+    width: 100%;
+    min-width: 82px;
+    padding: 7px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .adm-extra-meat-row {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #FAF6F0;
+    border: 1px solid #EAE1D8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
   .adm-price-box {
     background: #FAF6F0;
     border: 1px solid #EAE1D8;
@@ -4686,6 +4742,134 @@
   }
   .meal-slot-remove:hover {
     background: #DA241C;
+  }
+  .meal-slot.is-filled {
+    cursor: pointer;
+  }
+  .meal-slot-meat-badge {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #15803D;
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 900;
+    line-height: 1;
+    padding: 2px 5px;
+    border-radius: 999px;
+    border: 1.5px solid #FFFFFF;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .step2-meat-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C534E;
+    background: #FAF6F0;
+    border: 1px solid #EDE5DC;
+    padding: 7px 11px;
+    border-radius: 10px;
+    margin: -4px 0 12px;
+    line-height: 1.4;
+  }
+  .dish-meat-btn {
+    margin-top: 6px;
+    width: 100%;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    background: #FAF6F0;
+    border: 1px solid #DDD2C6;
+    color: #261F1B;
+    transition: all 0.16s ease;
+  }
+  .dish-meat-btn:hover {
+    border-color: #261F1B;
+  }
+  .dish-meat-btn.is-active {
+    background: #ECFDF3;
+    border: 1.5px solid #15803D;
+    color: #15803D;
+    font-weight: 800;
+  }
+  .lb-extra-meat-card {
+    margin: 10px 0 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lb-extra-meat-card.is-active {
+    background: #ECFDF3;
+    border-color: #15803D;
+  }
+  .lb-extra-meat-top {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #5C534E;
+  }
+  .lb-extra-meat-copy {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #1F1A17;
+    font-weight: 600;
+  }
+  .lb-extra-meat-toggle {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    background: #FFFFFF;
+    border: 1.5px solid #261F1B;
+    color: #261F1B;
+    transition: all 0.16s ease;
+  }
+  .lb-extra-meat-card.is-active .lb-extra-meat-toggle {
+    background: #15803D;
+    border-color: #15803D;
+    color: #FFFFFF;
+  }
+  .first-order-badge {
+    margin-top: 6px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .first-order-badge.is-new {
+    background: #ECFDF3;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+  }
+  .first-order-badge.is-returning {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: #92400E;
+  }
+  .summary-dish-meat-badge {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #15803D;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    vertical-align: middle;
   }
   .meal-slots-right {
     display: flex;
@@ -5609,6 +5793,7 @@
           <h2 class="step-title" id="stepMenuTitle">Chọn 3 mâm cơm</h2>
           <span class="step2-subbadge" id="stepMenuSubbadge">6 món · Đồng giá</span>
         </div>
+        <div class="step2-meat-hint" id="step2MeatHint">Tiêu chuẩn 150g thịt sạch/người · Có thể nâng lên 200g thịt ở từng món</div>
 
         <div class="meal-slots-bar" id="mealSlotsBar">
           <!-- Khay Tuần trực quan render động -->
@@ -5645,12 +5830,16 @@
             <span id="summaryScheduleVal" style="font-weight:700;color:#1E1917;text-align:right;">Ngày mai</span>
           </div>
           <div class="summary-line">
-            <span>Đơn giá</span>
-            <span id="summaryUnitVal" style="font-weight:700;color:#1E1917;">53.000đ/người/bữa</span>
+            <span id="sumUnitLabel">Đơn giá (150g thịt/người)</span>
+            <span id="summaryUnitVal" style="font-weight:700;color:#1E1917;">64.000đ/người/bữa</span>
+          </div>
+          <div class="summary-line" id="summaryExtraMeatRow" style="display:none;">
+            <span id="summaryExtraMeatLbl">Nâng lên 200g thịt</span>
+            <span id="summaryExtraMeatVal" style="color:#15803D;font-weight:800;">+0đ</span>
           </div>
           <div class="summary-line" id="summarySaveRow">
             <span>Tiết kiệm</span>
-            <span id="summarySaveVal" style="color:#15803D;font-weight:700;">36.000đ</span>
+            <span id="summarySaveVal" style="color:#15803D;font-weight:700;">30.000đ</span>
           </div>
           <div class="summary-line">
             <span id="sumShipRowLabel">Phí vận chuyển</span>
@@ -5670,6 +5859,7 @@
         <div class="form-group">
           <label class="form-label" for="cPhone">Số điện thoại (Zalo) nhận hàng *</label>
           <input type="tel" class="form-input" id="cPhone" inputmode="tel" placeholder="VD: 0912 345 678" autocomplete="tel" required />
+          <div class="first-order-badge" id="firstOrderStatusBadge" hidden></div>
         </div>
 
         <div class="form-group">
@@ -5747,14 +5937,14 @@
           <label class="form-label" for="cDistrict" id="lblDistrict">Quận / Huyện nhận hàng tại Hà Nội <span class="req-star">*</span></label>
           <select class="form-select" id="cDistrict" required aria-describedby="cDistrictError cDistrictLive">
             <option value="" disabled selected>— Chọn quận / huyện nhận hàng —</option>
-            <optgroup id="districtOptZone1" label="Khu vực gần bếp (Miễn phí ship đơn từ 300k)">
+            <optgroup id="districtOptZone1" label="Khu vực gần bếp (Đồng giá 20.000đ/lần · Miễn phí lần đầu khách mới)">
               <option value="Hai Bà Trưng">Hai Bà Trưng</option>
               <option value="Hoàn Kiếm">Hoàn Kiếm</option>
               <option value="Đống Đa">Đống Đa</option>
               <option value="Hoàng Mai">Hoàng Mai</option>
               <option value="Ba Đình">Ba Đình</option>
             </optgroup>
-            <optgroup id="districtOptZone2" label="Khu vực xa hơn (Mâm Cơm hỗ trợ đến 30k/lần giao)">
+            <optgroup id="districtOptZone2" label="Khu vực xa hơn (Đồng giá 30.000đ/lần · Miễn phí lần đầu khách mới)">
               <option value="Thanh Xuân">Thanh Xuân</option>
               <option value="Cầu Giấy">Cầu Giấy</option>
               <option value="Tây Hồ">Tây Hồ</option>
@@ -5952,7 +6142,7 @@
               <span class="qa-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
             </button>
             <div class="qa-body">
-              Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (ưu đãi Freeship nội thành hoặc trợ ship xa chỉ từ 20k/chuyến) để đồ luôn tươi.
+              Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm chia 2 lần giao cách nhau để rau thịt luôn tươi như mới đi chợ (khách mới được miễn phí lần giao đầu; lần sau chỉ 20.000đ gần bếp hoặc 30.000đ xa hơn).
             </div>
           </div>
           <div class="qa-item">
@@ -5961,7 +6151,7 @@
               <span class="qa-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
             </button>
             <div class="qa-body">
-              Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa), đồng thời mở khóa Freeship nội thành từ 300.000đ và Freeship toàn Hà Nội từ 600.000đ (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship).
+              Gói 3 hoặc 4 bữa giúp bạn tiết kiệm đến 112.000đ/đơn (từ 62.000đ hoặc 59.000đ/người/bữa với 150g thịt sạch, có thể nâng lên 200g thịt). Khách mới được miễn phí lần giao đầu tiên (giảm đến 30.000đ); các lần sau chỉ đồng giá 20.000đ (gần bếp) hoặc 30.000đ (xa hơn).
             </div>
           </div>
         </div>
@@ -6204,6 +6394,7 @@
       <div class="lightbox-box-contents" id="lightboxBoxContents" style="display:none;">
         <strong>Trong hộp có sẵn:</strong> Thịt/cá sơ chế &amp; cân định lượng · Rau củ nhặt rửa sạch · Gói gia vị nêm chuẩn · Thẻ công thức nấu 15 phút
       </div>
+      <div class="lb-extra-meat-card" id="lightboxExtraMeatBox" style="display:none;"></div>
       <button type="button" class="btn-lightbox-add" id="btnLightboxAddDish">+ Thêm mâm này vào thực đơn</button>
 
       <div class="dish-rev-section" id="dishRevSection" style="display:none;">
@@ -6440,34 +6631,46 @@
       <!-- TAB 3: BẢNG GIÁ & GIAO HÀNG -->
       <div class="set__pane" id="setPanePricing" role="tabpanel" aria-labelledby="tabBtnPricing" hidden>
         <div class="set__sec">
-          <span class="set__label">Khối A — Thiết lập 4 Đơn Giá Cốt Lõi (VNĐ)</span>
-          <div class="adm-price-grid">
-            <div class="adm-price-box">
-              <div class="adm-price-box-title">👤 Nhà 1 người ăn</div>
-              <div>
-                <label class="set__label" for="cfgPriceSolo2">Đơn giá 2 bữa (đ/bữa)</label>
-                <input type="number" class="adm-input" id="cfgPriceSolo2" min="1000" step="1000" value="69000" />
-              </div>
-              <div>
-                <label class="set__label" for="cfgPriceSolo34">Đơn giá 3 &amp; 4 bữa (đ/bữa)</label>
-                <input type="number" class="adm-input" id="cfgPriceSolo34" min="1000" step="1000" value="62000" />
-              </div>
-            </div>
-            <div class="adm-price-box">
-              <div class="adm-price-box-title">👨‍👩‍👧 Từ 2 người trở lên (2–4 người)</div>
-              <div>
-                <label class="set__label" for="cfgPriceGroup2">Đơn giá 2 bữa (đ/người/bữa)</label>
-                <input type="number" class="adm-input" id="cfgPriceGroup2" min="1000" step="1000" value="59000" />
-              </div>
-              <div>
-                <label class="set__label" for="cfgPriceGroup34">Đơn giá 3 &amp; 4 bữa (đ/người/bữa)</label>
-                <input type="number" class="adm-input" id="cfgPriceGroup34" min="1000" step="1000" value="53000" />
-              </div>
-            </div>
+          <span class="set__label">Khối A — Ma trận Đơn Giá Phương án A (đ/người/bữa · chuẩn 150g thịt)</span>
+          <div class="adm-matrix-wrap">
+            <table class="adm-matrix-table">
+              <thead>
+                <tr>
+                  <th>Quy mô</th>
+                  <th>2 bữa</th>
+                  <th>3 bữa</th>
+                  <th>4 bữa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="adm-matrix-row-lbl">👤 1 người</td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP1M2" min="1000" step="1000" value="79000" aria-label="1 người 2 bữa" /></td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP1M3" min="1000" step="1000" value="72000" aria-label="1 người 3 bữa" /></td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP1M4" min="1000" step="1000" value="69000" aria-label="1 người 4 bữa" /></td>
+                </tr>
+                <tr>
+                  <td class="adm-matrix-row-lbl">👥 2 người</td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP2M2" min="1000" step="1000" value="69000" aria-label="2 người 2 bữa" /></td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP2M3" min="1000" step="1000" value="64000" aria-label="2 người 3 bữa" /></td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP2M4" min="1000" step="1000" value="62000" aria-label="2 người 4 bữa" /></td>
+                </tr>
+                <tr>
+                  <td class="adm-matrix-row-lbl">👨‍👩‍👧 3–4 người</td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP34M2" min="1000" step="1000" value="66000" aria-label="3-4 người 2 bữa" /></td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP34M3" min="1000" step="1000" value="62000" aria-label="3-4 người 3 bữa" /></td>
+                  <td><input type="number" class="adm-input adm-matrix-inp" id="cfgPriceP34M4" min="1000" step="1000" value="59000" aria-label="3-4 người 4 bữa" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="adm-extra-meat-row">
+            <label class="set__label" for="cfgExtraMeatPerServing" style="margin:0;">🥩 Phụ thu nâng lên 200g thịt (đ/người/bữa)</label>
+            <input type="number" class="adm-input" id="cfgExtraMeatPerServing" min="0" step="1000" value="15000" style="width:130px;text-align:right;font-weight:800;" />
           </div>
 
           <div style="margin-top:12px;">
-            <span class="set__label" style="margin-bottom:4px;">Bảng Xem Trước Tự Tính (Cập nhật tức thì khi gõ)</span>
+            <span class="set__label" style="margin-bottom:4px;">Bảng Xem Trước Đủ 12 Gói (Cập nhật tức thì khi gõ)</span>
             <table class="adm-preview-table" id="admPricePreviewTable">
               <thead>
                 <tr>
@@ -6558,37 +6761,33 @@
         </div>
 
         <div class="set__sec">
-          <span class="set__label">Khối D — Chính sách Giao hàng &amp; Trợ giá 2 Vùng (Hà Nội)</span>
+          <span class="set__label">Khối D — Chính sách Ship Phẳng Theo Lần Giao &amp; Quà Khách Mới (Hà Nội)</span>
+          <div style="margin-bottom:10px;padding:10px 12px;border-radius:12px;background:#ECFDF3;border:1px solid #BBF7D0;">
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">
+              <span style="font-size:12.5px;font-weight:800;color:#166534;">🎁 Tặng miễn phí lần giao đầu tiên cho khách mới</span>
+              <input type="checkbox" switch class="adm-switch" id="cfgShipFirstOrderEnabled" checked />
+            </label>
+          </div>
           <div class="adm-field-grid2">
             <div>
-              <label class="set__label" for="cfgShipFreeNear">Ngưỡng Freeship Vùng 1 gần bếp (đ)</label>
-              <input type="number" class="adm-input" id="cfgShipFreeNear" min="0" step="1000" value="300000" />
+              <label class="set__label" for="cfgShipZone1TripFee">Phí ship Vùng 1 gần bếp (đ/lần giao)</label>
+              <input type="number" class="adm-input" id="cfgShipZone1TripFee" min="0" step="1000" value="20000" />
             </div>
             <div>
-              <label class="set__label" for="cfgShipFreeAll">Ngưỡng Freeship Toàn Hà Nội (đ)</label>
-              <input type="number" class="adm-input" id="cfgShipFreeAll" min="0" step="1000" value="600000" />
+              <label class="set__label" for="cfgShipZone2TripFee">Phí ship Vùng 2 xa hơn (đ/lần giao)</label>
+              <input type="number" class="adm-input" id="cfgShipZone2TripFee" min="0" step="1000" value="30000" />
             </div>
             <div>
-              <label class="set__label" for="cfgShipNearFee">Phí Vùng 1 dưới ngưỡng / đợt 2 (đ/chuyến)</label>
-              <input type="number" class="adm-input" id="cfgShipNearFee" min="0" step="1000" value="20000" />
+              <label class="set__label" for="cfgShipFirstOrderMaxDiscount">Giảm tối đa Quà khách mới (đ)</label>
+              <input type="number" class="adm-input" id="cfgShipFirstOrderMaxDiscount" min="0" step="1000" value="30000" />
             </div>
             <div>
-              <label class="set__label" for="cfgShipFarUnder">Phí Vùng 2 khi đơn &lt; 300k (đ/chuyến)</label>
-              <input type="number" class="adm-input" id="cfgShipFarUnder" min="0" step="1000" value="30000" />
+              <label class="set__label" for="cfgShipZone1Anchor">Giá gốc mỏ neo Vùng 1 (đ/lần)</label>
+              <input type="number" class="adm-input" id="cfgShipZone1Anchor" min="0" step="1000" value="30000" />
             </div>
             <div>
-              <label class="set__label" for="cfgShipFarOver">Phí Vùng 2 khi đơn 300k–599k (đ/chuyến)</label>
-              <input type="number" class="adm-input" id="cfgShipFarOver" min="0" step="1000" value="25000" />
-            </div>
-            <div>
-              <label class="set__label" for="cfgShipNearAnchor">Giá gốc mỏ neo Vùng 1 (đ/chuyến)</label>
-              <input type="number" class="adm-input" id="cfgShipNearAnchor" min="0" step="1000" value="30000" />
-            </div>
-          </div>
-          <div class="adm-field-grid2" style="margin-top:8px;">
-            <div>
-              <label class="set__label" for="cfgShipFarAnchor">Giá gốc mỏ neo Vùng 2 (đ/chuyến)</label>
-              <input type="number" class="adm-input" id="cfgShipFarAnchor" min="0" step="1000" value="55000" />
+              <label class="set__label" for="cfgShipZone2Anchor">Giá gốc mỏ neo Vùng 2 (đ/lần)</label>
+              <input type="number" class="adm-input" id="cfgShipZone2Anchor" min="0" step="1000" value="55000" />
             </div>
             <div>
               <label class="set__label" for="cfgShipZone1List">Quận Vùng 1 (cách nhau dấu phẩy)</label>
@@ -6901,11 +7100,21 @@
   var SITE_CONFIG_KEY = "mamcom_site_config_v1";
   var DEFAULT_SITE_CONFIG = {
     pricingV2: true,
+    pricingV3PlanA: true,
     pricing: {
-      solo2: 69000,
-      solo34: 62000,
-      group2: 59000,
-      group34: 53000
+      matrix: {
+        p1: { m2: 79000, m3: 72000, m4: 69000 },
+        p2: { m2: 69000, m3: 64000, m4: 62000 },
+        p3: { m2: 66000, m3: 62000, m4: 59000 },
+        p4: { m2: 66000, m3: 62000, m4: 59000 }
+      },
+      standardMeatGrams: 150,
+      upgradeMeatGrams: 200,
+      extraMeatPerServing: 15000,
+      solo2: 79000,
+      solo34: 72000,
+      group2: 69000,
+      group34: 64000
     },
     recommendedMeals: {
       p1: 2,
@@ -6933,13 +7142,13 @@
       phone: "0965 942 185"
     },
     shipping: {
-      freeNearThreshold: 300000,
-      freeAllThreshold: 600000,
-      nearTripFee: 20000,
-      farTripFeeUnder: 30000,
-      farTripFeeOver: 25000,
-      nearAnchorFee: 30000,
-      farAnchorFee: 55000,
+      mode: "flat_per_trip",
+      zone1TripFee: 20000,
+      zone2TripFee: 30000,
+      zone1AnchorFee: 30000,
+      zone2AnchorFee: 55000,
+      firstOrderPromoEnabled: true,
+      firstOrderMaxDiscount: 30000,
       zone1Districts: ["Hai Bà Trưng", "Hoàn Kiếm", "Đống Đa", "Hoàng Mai", "Ba Đình"],
       zone2Districts: ["Thanh Xuân", "Cầu Giấy", "Tây Hồ", "Long Biên", "Hà Đông", "Nam Từ Liêm", "Bắc Từ Liêm", "Gia Lâm", "Thanh Trì"]
     },
@@ -6957,11 +7166,11 @@
       },
       {
         q: "Bảo quản trong tủ lạnh được bao lâu?",
-        a: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (ưu đãi Freeship nội thành hoặc trợ ship xa chỉ từ 20k/chuyến) để đồ luôn tươi."
+        a: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm chia 2 lần giao cách nhau để rau thịt luôn tươi như mới đi chợ (khách mới được miễn phí lần giao đầu; lần sau chỉ 20.000đ gần bếp hoặc 30.000đ xa hơn)."
       },
       {
         q: "Đặt nhiều bữa có lợi gì?",
-        a: "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa), đồng thời mở khóa Freeship nội thành từ 300.000đ và Freeship toàn Hà Nội từ 600.000đ (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship)."
+        a: "Gói 3 hoặc 4 bữa giúp bạn tiết kiệm đến 112.000đ/đơn (từ 62.000đ hoặc 59.000đ/người/bữa với 150g thịt sạch, có thể nâng lên 200g thịt). Khách mới được miễn phí lần giao đầu tiên (giảm đến 30.000đ); các lần sau chỉ đồng giá 20.000đ (gần bếp) hoặc 30.000đ (xa hơn)."
       }
     ]
   };
@@ -6981,21 +7190,46 @@
     var base = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
     if (!raw || typeof raw !== "object") return base;
     if (raw.pricing && typeof raw.pricing === "object") {
-      ["solo2", "solo34", "group2", "group34"].forEach(function(k) {
-        var v = parseInt(raw.pricing[k], 10);
-        if (isFinite(v) && v >= 10000 && v <= 5000000) base.pricing[k] = v;
-      });
-      // Auto-upgrade untouched old default matrix (69k/62k + 60k/54k -> 69k/62k + 59k/53k)
-      if (
-        !raw.pricingV2 &&
-        base.pricing.solo2 === 69000 &&
-        base.pricing.solo34 === 62000 &&
-        base.pricing.group2 === 60000 &&
-        base.pricing.group34 === 54000
-      ) {
-        base.pricing.group2 = 59000;
-        base.pricing.group34 = 53000;
+      var rp = raw.pricing;
+      var parseUnit = function(v) {
+        var n = parseInt(v, 10);
+        return (isFinite(n) && n >= 10000 && n <= 5000000) ? n : null;
+      };
+      if (rp.matrix && typeof rp.matrix === "object") {
+        ["p1", "p2", "p3", "p4"].forEach(function(pk) {
+          var rowSrc = rp.matrix[pk] || (pk === "p4" ? rp.matrix.p3 : (pk === "p3" ? rp.matrix.p4 : null));
+          if (!rowSrc || typeof rowSrc !== "object") return;
+          ["m2", "m3", "m4"].forEach(function(mk) {
+            var v = parseUnit(rowSrc[mk]);
+            if (v !== null) base.pricing.matrix[pk][mk] = v;
+          });
+        });
+      } else {
+        var ls2 = parseUnit(rp.solo2), ls34 = parseUnit(rp.solo34);
+        var lg2 = parseUnit(rp.group2), lg34 = parseUnit(rp.group34);
+        var isUntouchedOld = (ls2 === 69000 && ls34 === 62000 && lg2 === 59000 && lg34 === 53000) ||
+                             (ls2 === 69000 && ls34 === 62000 && lg2 === 60000 && lg34 === 54000);
+        if (!isUntouchedOld && raw.pricingV3PlanA && (ls2 || ls34 || lg2 || lg34)) {
+          if (ls2) base.pricing.matrix.p1.m2 = ls2;
+          if (ls34) { base.pricing.matrix.p1.m3 = ls34; base.pricing.matrix.p1.m4 = ls34; }
+          if (lg2) { base.pricing.matrix.p2.m2 = lg2; base.pricing.matrix.p3.m2 = lg2; base.pricing.matrix.p4.m2 = lg2; }
+          if (lg34) {
+            base.pricing.matrix.p2.m3 = lg34; base.pricing.matrix.p2.m4 = lg34;
+            base.pricing.matrix.p3.m3 = lg34; base.pricing.matrix.p3.m4 = lg34;
+            base.pricing.matrix.p4.m3 = lg34; base.pricing.matrix.p4.m4 = lg34;
+          }
+        }
       }
+      var stdG = parseInt(rp.standardMeatGrams, 10);
+      if (isFinite(stdG) && stdG >= 50 && stdG <= 1000) base.pricing.standardMeatGrams = stdG;
+      var upgG = parseInt(rp.upgradeMeatGrams, 10);
+      if (isFinite(upgG) && upgG >= base.pricing.standardMeatGrams && upgG <= 1500) base.pricing.upgradeMeatGrams = upgG;
+      var extS = parseInt(rp.extraMeatPerServing, 10);
+      if (isFinite(extS) && extS >= 0 && extS <= 500000) base.pricing.extraMeatPerServing = extS;
+      base.pricing.solo2 = base.pricing.matrix.p1.m2;
+      base.pricing.solo34 = base.pricing.matrix.p1.m3;
+      base.pricing.group2 = base.pricing.matrix.p2.m2;
+      base.pricing.group34 = base.pricing.matrix.p2.m3;
     }
     if (raw.recommendedMeals && typeof raw.recommendedMeals === "object") {
       ["p1", "p2", "p34"].forEach(function(k) {
@@ -7054,23 +7288,22 @@
     }
     if (raw.shipping && typeof raw.shipping === "object") {
       var rs = raw.shipping;
-      var shipNums = [
-        ["freeNearThreshold", 0, 5000000],
-        ["freeAllThreshold", 0, 10000000],
-        ["nearTripFee", 0, 500000],
-        ["farTripFeeUnder", 0, 500000],
-        ["farTripFeeOver", 0, 500000],
-        ["nearAnchorFee", 0, 500000],
-        ["farAnchorFee", 0, 500000]
-      ];
-      shipNums.forEach(function(spec) {
-        var val = parseInt(rs[spec[0]], 10);
-        if (isFinite(val) && val >= spec[1] && val <= spec[2]) {
-          base.shipping[spec[0]] = val;
-        }
-      });
-      if (base.shipping.freeAllThreshold < base.shipping.freeNearThreshold) {
-        base.shipping.freeAllThreshold = base.shipping.freeNearThreshold;
+      var parseShipFee = function(val, minV, maxV) {
+        var n = parseInt(val, 10);
+        return (isFinite(n) && n >= minV && n <= maxV) ? n : null;
+      };
+      var z1Fee = parseShipFee(rs.zone1TripFee !== undefined ? rs.zone1TripFee : rs.nearTripFee, 0, 500000);
+      if (z1Fee !== null) base.shipping.zone1TripFee = z1Fee;
+      var z2Fee = parseShipFee(rs.zone2TripFee !== undefined ? rs.zone2TripFee : rs.farTripFeeUnder, 0, 500000);
+      if (z2Fee !== null) base.shipping.zone2TripFee = z2Fee;
+      var z1Anc = parseShipFee(rs.zone1AnchorFee !== undefined ? rs.zone1AnchorFee : rs.nearAnchorFee, 0, 500000);
+      if (z1Anc !== null) base.shipping.zone1AnchorFee = z1Anc;
+      var z2Anc = parseShipFee(rs.zone2AnchorFee !== undefined ? rs.zone2AnchorFee : rs.farAnchorFee, 0, 500000);
+      if (z2Anc !== null) base.shipping.zone2AnchorFee = z2Anc;
+      var fMax = parseShipFee(rs.firstOrderMaxDiscount, 0, 500000);
+      if (fMax !== null) base.shipping.firstOrderMaxDiscount = fMax;
+      if (typeof rs.firstOrderPromoEnabled === "boolean") {
+        base.shipping.firstOrderPromoEnabled = rs.firstOrderPromoEnabled;
       }
       if (Array.isArray(rs.zone1Districts)) {
         var z1Clean = rs.zone1Districts.map(function(x) { return String(x || "").trim(); }).filter(Boolean);
@@ -7085,15 +7318,21 @@
       var cid = String(raw.analytics.clarityId || "").trim();
       if (/^[a-z0-9_-]{4,40}$/i.test(cid)) base.analytics.clarityId = cid;
     }
-    var legacyFaq3A = "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (đều Freeship) để đồ luôn tươi.";
-    var legacyFaq4A = "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội.";
+    var legacyFaq3AList = [
+      "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (đều Freeship) để đồ luôn tươi.",
+      "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (ưu đãi Freeship nội thành hoặc trợ ship xa chỉ từ 20k/chuyến) để đồ luôn tươi."
+    ];
+    var legacyFaq4AList = [
+      "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa) và Freeship mọi đơn hàng tại Hà Nội.",
+      "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa), đồng thời mở khóa Freeship nội thành từ 300.000đ và Freeship toàn Hà Nội từ 600.000đ (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship)."
+    ];
     if (Array.isArray(raw.faq) && raw.faq.length >= 1) {
       base.faq = base.faq.map(function(defItem, idx) {
         var r = raw.faq[idx];
         var rq = (r && typeof r.q === "string" && r.q.trim()) ? r.q.trim() : defItem.q;
         var ra = (r && typeof r.a === "string" && r.a.trim()) ? r.a.trim() : defItem.a;
-        if (idx === 2 && ra === legacyFaq3A) ra = defItem.a;
-        if (idx === 3 && ra === legacyFaq4A) ra = defItem.a;
+        if (idx === 2 && legacyFaq3AList.indexOf(ra) !== -1) ra = defItem.a;
+        if (idx === 3 && legacyFaq4AList.indexOf(ra) !== -1) ra = defItem.a;
         return { q: rq, a: ra };
       });
     }
@@ -7144,7 +7383,11 @@
     return "";
   }
 
-  function calcShippingMetrics(subtotal, mealsCount, districtName, cfgShip) {
+  function calcShippingMetrics(subtotal, mealsCount, districtName, isFirstOrderOpt, cfgShipOpt) {
+    var isFirstOrder = (typeof isFirstOrderOpt === "boolean")
+      ? isFirstOrderOpt
+      : ((typeof appState !== "undefined" && appState && appState.isFirstOrder === false) ? false : true);
+    var cfgShip = (typeof isFirstOrderOpt === "object" && isFirstOrderOpt !== null) ? isFirstOrderOpt : cfgShipOpt;
     var sub = Math.max(0, Math.round(Number(subtotal) || 0));
     var meals = parseInt(mealsCount, 10) || 3;
     var trips = meals === 4 ? 2 : 1;
@@ -7153,38 +7396,22 @@
     var distTrim = String(districtName || "").trim();
     var zone = distTrim ? resolveDistrictZone(distTrim, sCfg) : 0;
 
-    var nearAnchor = Math.max(0, parseInt(sCfg.nearAnchorFee, 10) || 0);
-    var farAnchor = Math.max(0, parseInt(sCfg.farAnchorFee, 10) || 0);
-    var freeNear = Math.max(0, parseInt(sCfg.freeNearThreshold, 10) || 0);
-    var freeAll = Math.max(freeNear, parseInt(sCfg.freeAllThreshold, 10) || 0);
-    var nearFee = Math.max(0, parseInt(sCfg.nearTripFee, 10) || 0);
-    var farUnder = Math.max(0, parseInt(sCfg.farTripFeeUnder, 10) || 0);
-    var farOver = Math.max(0, parseInt(sCfg.farTripFeeOver, 10) || 0);
+    var z1TripFee = Math.max(0, parseInt(sCfg.zone1TripFee, 10) || 20000);
+    var z2TripFee = Math.max(0, parseInt(sCfg.zone2TripFee, 10) || 30000);
+    var z1Anchor = Math.max(0, parseInt(sCfg.zone1AnchorFee, 10) || 30000);
+    var z2Anchor = Math.max(0, parseInt(sCfg.zone2AnchorFee, 10) || 55000);
+    var promoEnabled = sCfg.firstOrderPromoEnabled !== false;
+    var maxDisc = Math.max(0, parseInt(sCfg.firstOrderMaxDiscount, 10) || 30000);
 
-    var perTripFee1 = 0;
-    var perTripFee2 = 0;
-    if (zone === 1) {
-      if (sub >= freeAll) {
-        perTripFee1 = 0; perTripFee2 = 0;
-      } else if (sub >= freeNear) {
-        perTripFee1 = 0; perTripFee2 = nearFee;
-      } else {
-        perTripFee1 = nearFee; perTripFee2 = nearFee;
-      }
-    } else if (zone === 2) {
-      if (sub >= freeAll) {
-        perTripFee1 = 0; perTripFee2 = 0;
-      } else if (sub >= freeNear) {
-        perTripFee1 = farOver; perTripFee2 = farOver;
-      } else {
-        perTripFee1 = farUnder; perTripFee2 = farUnder;
-      }
-    }
-
-    var shipFee = zone ? (trips === 2 ? (perTripFee1 + perTripFee2) : perTripFee1) : 0;
-    var anchorUnit = zone === 1 ? nearAnchor : (zone === 2 ? farAnchor : 0);
-    var anchorFee = zone ? (anchorUnit * trips) : 0;
-    var subsidy = zone ? Math.max(0, anchorFee - shipFee) : 0;
+    var tripFee = zone === 1 ? z1TripFee : (zone === 2 ? z2TripFee : 0);
+    var rawShipFee = zone ? (tripFee * trips) : 0;
+    var anchorPerTrip = zone === 1 ? z1Anchor : (zone === 2 ? z2Anchor : 0);
+    var anchorTotal = zone ? (anchorPerTrip * trips) : 0;
+    var firstOrderDiscount = (zone && promoEnabled && isFirstOrder) ? Math.min(tripFee, maxDisc) : 0;
+    var finalShipFee = zone ? Math.max(0, rawShipFee - firstOrderDiscount) : 0;
+    var perTripFee1 = zone ? Math.max(0, tripFee - firstOrderDiscount) : 0;
+    var perTripFee2 = (zone && trips === 2) ? tripFee : 0;
+    var totalSubsidy = zone ? Math.max(0, anchorTotal - finalShipFee) : 0;
 
     return {
       district: distTrim,
@@ -7192,14 +7419,20 @@
       zone: zone,
       trips: trips,
       subtotal: sub,
-      shipFee: shipFee,
+      tripFee: tripFee,
+      rawShipFee: rawShipFee,
+      firstOrderDiscount: firstOrderDiscount,
+      finalShipFee: finalShipFee,
+      shipFee: finalShipFee,
       perTripFee1: perTripFee1,
-      perTripFee2: trips === 2 ? perTripFee2 : 0,
-      anchorFee: anchorFee,
-      subsidy: subsidy,
-      grandTotal: sub + shipFee,
-      unlockedFreeNear: sub >= freeNear,
-      unlockedFreeAll: sub >= freeAll
+      perTripFee2: perTripFee2,
+      anchorFee: anchorTotal,
+      anchorTotal: anchorTotal,
+      subsidy: totalSubsidy,
+      totalSubsidy: totalSubsidy,
+      isFirstOrder: Boolean(isFirstOrder),
+      promoEnabled: promoEnabled,
+      grandTotal: sub + finalShipFee
     };
   }
 
@@ -7211,14 +7444,15 @@
     var z2 = Array.isArray(sCfg.zone2Districts) && sCfg.zone2Districts.length ? sCfg.zone2Districts : DEFAULT_SITE_CONFIG.shipping.zone2Districts;
     var currentVal = (typeof appState !== "undefined" && appState.district) ? appState.district : sel.value;
 
-    var freeNearK = Math.round((sCfg.freeNearThreshold || 300000) / 1000) + "k";
-    var zone2SubMaxK = Math.max(0, Math.round(((sCfg.farAnchorFee || 55000) - (sCfg.farTripFeeOver || 25000)) / 1000)) + "k";
+    var z1FeeStr = formatVND(sCfg.zone1TripFee || 20000);
+    var z2FeeStr = formatVND(sCfg.zone2TripFee || 30000);
+    var promoOn = sCfg.firstOrderPromoEnabled !== false;
     var z1Lbl = (currentLang === "en")
-      ? ("Central districts (Free shipping from " + freeNearK + ")")
-      : ("Khu vực gần bếp (Miễn phí ship từ " + freeNearK + ")");
+      ? ("Nearby districts (" + z1FeeStr + "/trip" + (promoOn ? " · Free 1st trip for new customers" : "") + ")")
+      : ("Khu vực gần bếp (Đồng giá " + z1FeeStr + "/lần" + (promoOn ? " · Miễn phí lần đầu khách mới" : "") + ")");
     var z2Lbl = (currentLang === "en")
-      ? ("Farther districts (Up to " + zone2SubMaxK + " off per trip)")
-      : ("Khu vực xa hơn (Hỗ trợ đến " + zone2SubMaxK + "/lần ship)");
+      ? ("Other districts (" + z2FeeStr + "/trip" + (promoOn ? " · Free 1st trip for new customers" : "") + ")")
+      : ("Khu vực xa hơn (Đồng giá " + z2FeeStr + "/lần" + (promoOn ? " · Miễn phí lần đầu khách mới" : "") + ")");
     var phOptText = (currentLang === "en") ? "— Choose your Hanoi district —" : "— Chọn quận / huyện nhận hàng —";
     var otherVal = "Khác (Hà Nội)";
     var otherLbl = (currentLang === "en") ? "Other district in Hanoi" : "Quận / huyện khác (Hà Nội)";
@@ -7619,44 +7853,41 @@
     return parseInt(rec.p34, 10) || 4;
   }
 
+  function getExtraMeatPerServing() {
+    var pr = (siteConfig && siteConfig.pricing) ? siteConfig.pricing : DEFAULT_SITE_CONFIG.pricing;
+    var val = parseInt(pr.extraMeatPerServing, 10);
+    return (isFinite(val) && val >= 0) ? val : DEFAULT_SITE_CONFIG.pricing.extraMeatPerServing;
+  }
+
   function calcPackageMetrics(people, meals, pricing) {
     var n = Math.min(4, Math.max(1, parseInt(people, 10) || 2));
     var m = (meals === 2 || meals === 3 || meals === 4) ? meals : (parseInt(meals, 10) || 3);
     if (m !== 2 && m !== 3 && m !== 4) m = 3;
     var pr = pricing || (siteConfig && siteConfig.pricing) || DEFAULT_SITE_CONFIG.pricing;
-    var solo2 = parseInt(pr.solo2, 10) || DEFAULT_SITE_CONFIG.pricing.solo2;
-    var solo34 = parseInt(pr.solo34, 10) || DEFAULT_SITE_CONFIG.pricing.solo34;
-    var group2 = parseInt(pr.group2, 10) || DEFAULT_SITE_CONFIG.pricing.group2;
-    var group34 = parseInt(pr.group34, 10) || DEFAULT_SITE_CONFIG.pricing.group34;
-
-    if (n === 1) {
-      var unit1 = (m === 2) ? solo2 : solo34;
-      var servings1 = m;
-      var total1 = unit1 * servings1;
-      var save1 = (m === 2) ? 0 : Math.max(0, (solo2 - unit1) * servings1);
-      var pct1 = (m === 2 || solo2 <= unit1) ? 0 : Math.round(((solo2 - unit1) / solo2) * 100);
-      return {
-        unitPrice: unit1,
-        baseUnitPrice: solo2,
-        totalPrice: total1,
-        savings: save1,
-        discountPct: pct1,
-        servings: servings1
-      };
-    }
-
-    var unitG = (m === 2) ? group2 : group34;
-    var servingsG = n * m;
-    var totalG = unitG * servingsG;
-    var saveG = (m === 2) ? 0 : Math.max(0, (group2 - unitG) * servingsG);
-    var pctG = (m === 2 || group2 <= unitG) ? 0 : Math.round(((group2 - unitG) / group2) * 100);
+    var matrix = pr.matrix || DEFAULT_SITE_CONFIG.pricing.matrix;
+    var row = (matrix && matrix["p" + n]) ? matrix["p" + n] : null;
+    var baseUnitPrice = row && row.m2 ? (parseInt(row.m2, 10) || 69000) : (n === 1 ? (parseInt(pr.solo2, 10) || 79000) : (parseInt(pr.group2, 10) || 69000));
+    var unitPrice = row && row["m" + m] ? (parseInt(row["m" + m], 10) || baseUnitPrice) : (n === 1 ? ((m === 2 ? parseInt(pr.solo2, 10) : parseInt(pr.solo34, 10)) || baseUnitPrice) : ((m === 2 ? parseInt(pr.group2, 10) : parseInt(pr.group34, 10)) || baseUnitPrice));
+    var servings = n * m;
+    var subtotal = unitPrice * servings;
+    var savings = m === 2 ? 0 : Math.max(0, (baseUnitPrice - unitPrice) * servings);
+    var discountPct = (m === 2 || baseUnitPrice <= unitPrice)
+      ? 0
+      : Math.round(((baseUnitPrice - unitPrice) / baseUnitPrice) * 100);
+    var extPerServing = (pr.extraMeatPerServing !== undefined && isFinite(parseInt(pr.extraMeatPerServing, 10)))
+      ? parseInt(pr.extraMeatPerServing, 10)
+      : DEFAULT_SITE_CONFIG.pricing.extraMeatPerServing;
     return {
-      unitPrice: unitG,
-      baseUnitPrice: group2,
-      totalPrice: totalG,
-      savings: saveG,
-      discountPct: pctG,
-      servings: servingsG
+      unitPrice: unitPrice,
+      baseUnitPrice: baseUnitPrice,
+      subtotal: subtotal,
+      totalPrice: subtotal,
+      savings: savings,
+      discountPct: discountPct,
+      servings: servings,
+      extraMeatPerServing: extPerServing,
+      standardMeatGrams: parseInt(pr.standardMeatGrams, 10) || 150,
+      upgradeMeatGrams: parseInt(pr.upgradeMeatGrams, 10) || 200
     };
   }
 
@@ -7666,6 +7897,7 @@
     var metrics = calcPackageMetrics(n, m, customPrices);
     return {
       total: metrics.totalPrice,
+      subtotal: metrics.totalPrice,
       totalPrice: metrics.totalPrice,
       perMeal: metrics.unitPrice * n,
       perPerson: metrics.unitPrice,
@@ -7675,8 +7907,9 @@
       savings: metrics.savings,
       discountPct: metrics.discountPct,
       servings: metrics.servings,
+      extraMeatPerServing: metrics.extraMeatPerServing,
       badge: "",
-      freeshipLabel: m === 4 ? "Freeship 2 lần" : "Freeship"
+      freeshipLabel: m === 4 ? "Giao 2 lần" : "Ship phẳng"
     };
   }
 
@@ -7733,15 +7966,15 @@
     },
     {
       vq: "Bảo quản trong tủ lạnh được bao lâu?",
-      va: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm tách làm 2 đợt giao cách nhau (ưu đãi Freeship nội thành hoặc trợ ship xa chỉ từ 20k/chuyến) để đồ luôn tươi.",
+      va: "Ngăn mát (0–4°C) dùng ngon nhất trong 2–3 ngày. Với gói 4 bữa, Mâm Cơm chia 2 lần giao cách nhau để rau thịt luôn tươi như mới đi chợ (khách mới được miễn phí lần giao đầu; lần sau chỉ 20.000đ gần bếp hoặc 30.000đ xa hơn).",
       q: "How long do ingredients stay fresh in the fridge?",
-      a: "Best cooked within 2–3 days in the fridge (0–4°C). For 4-meal plans, we split delivery into 2 fresh drops (free central delivery or subsidized outer-district delivery from 20k/trip) so everything stays crisp."
+      a: "Best cooked within 2–3 days in the fridge (0–4°C). For 4-meal plans, we split into 2 separate deliveries so ingredients stay market-fresh (first-time customers get the 1st delivery free; flat 20,000đ nearby or 30,000đ outer-district afterward)."
     },
     {
       vq: "Đặt nhiều bữa có lợi gì?",
-      va: "Gói 3 hoặc 4 bữa được giảm 10% (tiết kiệm từ 6.000đ/người/bữa), đồng thời mở khóa Freeship nội thành từ 300.000đ và Freeship toàn Hà Nội từ 600.000đ (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship).",
+      va: "Gói 3 hoặc 4 bữa giúp bạn tiết kiệm đến 112.000đ/đơn (từ 62.000đ hoặc 59.000đ/người/bữa với 150g thịt sạch, có thể nâng lên 200g thịt). Khách mới được miễn phí lần giao đầu tiên (giảm đến 30.000đ); các lần sau chỉ đồng giá 20.000đ (gần bếp) hoặc 30.000đ (xa hơn).",
       q: "What are the perks of 3-meal or 4-meal plans?",
-      a: "Both 3-meal and 4-meal plans save 10% (from 6,000đ/person/meal), unlock central Hanoi free delivery from 300,000đ and Hanoi-wide free delivery from 600,000đ (smaller orders still get 50%–70% shipping subsidy)."
+      a: "3-meal and 4-meal plans save up to 112,000đ/order (from 59,000đ–64,000đ/person/meal with 150g fresh meat, upgradable to 200g). New customers enjoy FREE 1st delivery (up to 30,000đ off), with flat 20,000đ nearby or 30,000đ outer-district shipping afterward."
     }
   ];
 
@@ -7866,38 +8099,46 @@
       pkgBadgeStarter: "Tiêu chuẩn",
       pkgBadgePopularFallback: "Tiết kiệm",
       pkgBadgeDiscount: "Giảm {amount}",
-      pkgSplitSubnote: "Giao 2 lần",
-      badgeShipThresholdNear: "Miễn phí ship gần từ 300k",
-      badgeShipSubsidized: "Mâm Cơm hỗ trợ ship",
+      pkgSplitSubnote: "Giao 2 lần*",
+      badgeShipFirstFree: "🎁 Miễn phí giao lần đầu",
+      badgeShipSelectDistrict: "Ship từ {fee}/lần · Free lần đầu",
       badgeShipSaved: "Mâm Cơm hỗ trợ {amt}",
       sumShipSelectHint: "Chọn quận bên dưới (từ 0đ)",
-      sumShipSubsidyPill: "Mâm Cơm hỗ trợ {amt}",
-      sumShipSplitNote: "Miễn phí lần đầu · Lần 2 chỉ {fee}",
+      sumShipFirstFreePill: "Miễn phí lần đầu khách mới",
+      sumShipReturningSubsidyPill: "Mâm Cơm trợ {amt}",
+      sumShipSplitFirstFree: "Miễn phí lần đầu · Lần 2: {fee}",
       lblDistrict: "Quận / Huyện nhận hàng tại Hà Nội <span class=\"req-star\">*</span>",
       toastErrDistrict: "Vui lòng chọn quận/huyện giao hàng tại Hà Nội!",
-      trip2SubBadge: "Hỗ trợ 50% ship",
+      trip2SubBadge: "Free lần đầu · Lần 2 từ 20k",
       discountPrefix: "Giảm",
       pctOffText: "Giảm {pct}%",
-      upsellOffer: "💡 Chọn 3 bữa để bạn tiết kiệm ngay <strong class=\"upsell-save\">{save}</strong> (chỉ còn <strong class=\"upsell-save\">{unit3}/bữa</strong>)",
-      upsellOfferNear: "💡 Chọn 3 bữa để bạn tiết kiệm <strong class=\"upsell-save\">{save}</strong> và được <strong class=\"upsell-save\">miễn phí ship khu vực gần bếp</strong>",
-      upsellOfferNearAlready: "💡 Bạn đang được <strong class=\"upsell-save\">miễn phí ship gần</strong> — chọn 3 bữa để tiết kiệm thêm <strong class=\"upsell-save\">{save}</strong>",
-      upsellOfferAll: "💡 Chọn 3 bữa để bạn tiết kiệm ngay <strong class=\"upsell-save\">{save}</strong> và được <strong class=\"upsell-save\">miễn phí ship toàn Hà Nội</strong>",
+      upsellOfferNew: "💡 Chọn 3 bữa để bạn tiết kiệm ngay <strong class=\"upsell-save\">{save}</strong> · <strong class=\"upsell-save\">Miễn phí lần giao đầu cho khách mới</strong>",
       upsellGeneric: "💡 Chọn 3 bữa để bạn nhận thêm ưu đãi",
       upsellBtn: "Chọn 3 bữa",
-      rewardSmall3: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Mâm Cơm trợ giá ship cho bạn chỉ từ {fee}</strong>",
-      rewardNear3: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí ship gần cho bạn</strong> (hỗ trợ {sub} nếu bạn ở xa)",
-      rewardAll3: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí ship toàn Hà Nội cho nhà bạn</strong>",
-      rewardSplitHead1N: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Trợ giá ship cho bạn chỉ từ {fee}/lần</strong>",
-      rewardSplitSub1N: "Mâm Cơm chia 4 bữa thành 2 lần giao tận nhà cho bạn để rau thịt luôn tươi như mới đi chợ.",
-      rewardSplitHead2N: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí ship lần đầu cho bạn</strong> (hỗ trợ {sub} nếu bạn ở xa)",
-      rewardSplitSub2N: "Mâm Cơm chia 4 bữa thành 2 lần giao tận nhà cho bạn để đồ luôn tươi (lần 2 chỉ từ {fee2}).",
-      rewardSplitHeadAll: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí ship toàn Hà Nội cho nhà bạn</strong>",
-      rewardSplitSubAll: "Mâm Cơm chia 4 bữa thành 2 lần giao tận nhà hoàn toàn miễn phí để cả nhà luôn ăn đồ tươi.",
-      stickyDeliveryFrom: "Giao từ {fee}",
-      stickyFree1st: "Miễn phí lần 1",
-      stickyFreeCentral: "Miễn phí gần bếp",
-      stickyFreeAll: "Miễn phí ship",
-      stickyFreeBoth: "Miễn phí cả 2 lần",
+      rewardPlan3Html: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí lần giao đầu cho khách mới</strong> (sau đó chỉ từ {fee}/lần)",
+      rewardPlan4HeadHtml: "✓ Bạn tiết kiệm được <strong>{save}</strong> · <strong>Miễn phí lần giao đầu cho khách mới</strong> (lần 2 chỉ từ {fee})",
+      rewardPlan4SubText: "*Mâm Cơm giao 2 lần để đồ đến tay bạn tươi ngon nhất",
+      stickyDeliveryFrom: "Giao từ {fee}/lần",
+      stickyFirstFree: "Free giao lần đầu",
+      stickyFirstFree2ndFrom: "Free lần 1 · Lần 2 từ {fee}",
+      step2MeatHint: "Tiêu chuẩn 150g thịt sạch/người · Có thể nâng lên 200g thịt ở từng món",
+      btnUpgrade200g: "+ Nâng lên 200g thịt (+{amt})",
+      btnUpgrade200gPerMeal: "+ Nâng lên 200g thịt (+{amt}/bữa)",
+      btnUpgraded200g: "✓ Đã chọn 200g thịt (+{amt})",
+      btnUpgradedPartial200g: "✓ Đã chọn 200g thịt ({k}/{m} bữa · +{amt})",
+      lbMeatStdLine: "Định lượng chuẩn: 150g thịt sạch/người",
+      lbMeatUpgradeCopy: "Ăn khỏe hoặc tập gym? Nâng phần này từ 150g lên 200g thịt/người chỉ thêm +{amt} ({perServing}/người)",
+      lbMeatToggleOff: "+ Nâng món này lên 200g thịt (+{amt})",
+      lbMeatToggleOn: "✓ Đã bật 200g thịt cho món này (+{amt})",
+      lbMeatTogglePending: "✓ Sẽ thêm kèm nâng cấp 200g thịt (+{amt})",
+      slot200gToastOn: "✓ Đã bật 200g thịt cho \"{name}\" (+{amt})",
+      slot200gToastOff: "Đã chuyển \"{name}\" về chuẩn 150g thịt",
+      stickySelectedExtra: "Đã chọn {sel}/{max} mâm ({k} bữa 200g thịt)",
+      firstOrderBadgeNew: "🎁 Quà khách mới: Miễn phí lần giao đầu tiên (giảm đến {cap})!",
+      firstOrderBadgeReturning: "💛 Chào mừng bạn quay lại Mâm Cơm!",
+      sumUnitLabel: "Đơn giá (150g thịt/người)",
+      sumExtraMeatLbl: "Nâng lên 200g thịt ({k} bữa × {p} người)",
+      meatTagBadge: "200g thịt",
       btnStep1Next: "Chọn món ngay →",
       btnStep2Back: "← Đổi gói",
       btnAutoMix: "Chọn ngẫu nhiên",
@@ -8135,38 +8376,46 @@
       pkgBadgeStarter: "Standard",
       pkgBadgePopularFallback: "Popular",
       pkgBadgeDiscount: "Save {amount}",
-      pkgSplitSubnote: "2 deliveries",
-      badgeShipThresholdNear: "Free nearby shipping from 300k",
-      badgeShipSubsidized: "Delivery subsidized",
+      pkgSplitSubnote: "2 deliveries*",
+      badgeShipFirstFree: "🎁 Free 1st delivery",
+      badgeShipSelectDistrict: "Flat {fee}/trip · Free 1st trip",
       badgeShipSaved: "Mâm Cơm covers {amt}",
       sumShipSelectHint: "Choose district below (from 0đ)",
-      sumShipSubsidyPill: "Mâm Cơm covers {amt}",
-      sumShipSplitNote: "Free 1st trip · 2nd only {fee}",
+      sumShipFirstFreePill: "Free 1st delivery for new customers",
+      sumShipReturningSubsidyPill: "Mâm Cơm covers {amt}",
+      sumShipSplitFirstFree: "Free 1st trip · 2nd: {fee}",
       lblDistrict: "Hanoi delivery district <span class=\"req-star\">*</span>",
       toastErrDistrict: "Please choose your delivery district in Hanoi!",
-      trip2SubBadge: "50% off delivery",
+      trip2SubBadge: "Flat from 20k",
       discountPrefix: "Save",
       pctOffText: "{pct}% off",
-      upsellOffer: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> right away (only <strong class=\"upsell-save\">{unit3}/meal</strong>)",
-      upsellOfferNear: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> and get <strong class=\"upsell-save\">free nearby shipping</strong>",
-      upsellOfferNearAlready: "💡 You already get <strong class=\"upsell-save\">free nearby shipping</strong> — pick 3 meals to save <strong class=\"upsell-save\">{save}</strong>",
-      upsellOfferAll: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> right away and get <strong class=\"upsell-save\">free shipping across Hanoi</strong>",
+      upsellOfferNew: "💡 Pick 3 meals to save <strong class=\"upsell-save\">{save}</strong> · <strong class=\"upsell-save\">Free first delivery for new customers</strong>",
       upsellGeneric: "💡 Pick 3 meals to unlock extra savings",
       upsellBtn: "Pick 3 meals",
-      rewardSmall3: "✓ You save <strong>{save}</strong> · <strong>Subsidized shipping for you from {fee}</strong>",
-      rewardNear3: "✓ You save <strong>{save}</strong> · <strong>Free nearby shipping for you</strong> ({sub} off if you're farther away)",
-      rewardAll3: "✓ You save <strong>{save}</strong> · <strong>Free shipping across Hanoi for your home</strong>",
-      rewardSplitHead1N: "✓ You save <strong>{save}</strong> · <strong>Subsidized shipping for you from {fee}/trip</strong>",
-      rewardSplitSub1N: "We split 4 meals into 2 separate home deliveries so your meat and greens stay market-fresh.",
-      rewardSplitHead2N: "✓ You save <strong>{save}</strong> · <strong>Free 1st delivery for you</strong> ({sub} off if you're farther away)",
-      rewardSplitSub2N: "We split 4 meals into 2 separate home deliveries to stay fresh (2nd delivery from {fee2}).",
-      rewardSplitHeadAll: "✓ You save <strong>{save}</strong> · <strong>Free shipping across Hanoi for your home</strong>",
-      rewardSplitSubAll: "We split 4 meals into 2 free home deliveries so your family always cooks with fresh ingredients.",
+      rewardPlan3Html: "✓ You save <strong>{save}</strong> · <strong>Free first delivery for new customers</strong> (flat fee from {fee} after)",
+      rewardPlan4HeadHtml: "✓ You save <strong>{save}</strong> · <strong>Free first delivery for new customers</strong> (2nd trip from {fee})",
+      rewardPlan4SubText: "*Mâm Cơm delivers in 2 separate trips so your food arrives peak-fresh",
       stickyDeliveryFrom: "Delivery from {fee}",
-      stickyFree1st: "Free 1st drop",
-      stickyFreeCentral: "Free central ship",
-      stickyFreeAll: "Free delivery",
-      stickyFreeBoth: "Free both trips",
+      stickyFirstFree: "Free 1st delivery",
+      stickyFirstFree2ndFrom: "Free 1st · 2nd from {fee}",
+      step2MeatHint: "Standard 150g fresh meat/person · Upgrade any meal to 200g",
+      btnUpgrade200g: "+ Upgrade to 200g meat (+{amt})",
+      btnUpgrade200gPerMeal: "+ Upgrade to 200g meat (+{amt}/meal)",
+      btnUpgraded200g: "✓ 200g meat selected (+{amt})",
+      btnUpgradedPartial200g: "✓ 200g meat ({k}/{m} meals · +{amt})",
+      lbMeatStdLine: "Standard portion: 150g fresh meat/person",
+      lbMeatUpgradeCopy: "Hungry or hitting the gym? Upgrade this meal from 150g to 200g meat/person for +{amt} ({perServing}/person)",
+      lbMeatToggleOff: "+ Upgrade this meal to 200g meat (+{amt})",
+      lbMeatToggleOn: "✓ 200g meat active for this meal (+{amt})",
+      lbMeatTogglePending: "✓ Will add with 200g meat (+{amt})",
+      slot200gToastOn: "✓ Upgraded \"{name}\" to 200g meat (+{amt})",
+      slot200gToastOff: "Reset \"{name}\" to standard 150g meat",
+      stickySelectedExtra: "Selected {sel}/{max} meals ({k} with 200g meat)",
+      firstOrderBadgeNew: "🎁 New customer gift: Free 1st delivery (up to {cap} off)!",
+      firstOrderBadgeReturning: "💛 Welcome back to Mâm Cơm!",
+      sumUnitLabel: "Unit price (150g meat/person)",
+      sumExtraMeatLbl: "200g meat upgrade ({k} meals × {p} people)",
+      meatTagBadge: "200g meat",
       btnStep1Next: "Pick your dishes →",
       btnStep2Back: "← Change plan",
       btnAutoMix: "Random mix",
@@ -8418,23 +8667,28 @@
       return defItem;
     }
     if (idx === 3) {
-      var m1 = calcPackageMetrics(2, 3, siteConfig && siteConfig.pricing);
-      var m34 = m1.baseUnitPrice > m1.unitPrice ? (m1.baseUnitPrice - m1.unitPrice) : 6000;
-      var defVi = DEFAULT_SITE_CONFIG.faq[3];
+      var mSolo = calcPackageMetrics(1, 3, siteConfig && siteConfig.pricing);
+      var mGroup4 = calcPackageMetrics(4, 4, siteConfig && siteConfig.pricing);
+      var m23 = calcPackageMetrics(2, 3, siteConfig && siteConfig.pricing);
+      var maxSaveStr = (mGroup4.savings || 112000).toLocaleString(currentLang === "en" ? "en-US" : "vi-VN") + "đ";
+      var lowSoloStr = (mSolo.unitPrice || 69000).toLocaleString(currentLang === "en" ? "en-US" : "vi-VN") + "đ";
+      var lowGroupStr = (mGroup4.unitPrice || 59000).toLocaleString(currentLang === "en" ? "en-US" : "vi-VN") + "đ";
       var sCfgFaq = getShippingConfig();
-      var nK = Math.round((sCfgFaq.freeNearThreshold || 300000) / 1000) + ".000đ";
-      var aK = Math.round((sCfgFaq.freeAllThreshold || 600000) / 1000) + ".000đ";
+      var z1FeeStr = (sCfgFaq.zone1TripFee || 20000).toLocaleString(currentLang === "en" ? "en-US" : "vi-VN") + "đ";
+      var z2FeeStr = (sCfgFaq.zone2TripFee || 30000).toLocaleString(currentLang === "en" ? "en-US" : "vi-VN") + "đ";
+      var promoCapStr = (sCfgFaq.firstOrderMaxDiscount || 30000).toLocaleString(currentLang === "en" ? "en-US" : "vi-VN") + "đ";
+      var defVi = DEFAULT_SITE_CONFIG.faq[3];
       var isDef = (String(entry.q || "").trim() === defVi.q && String(entry.a || "").trim() === defVi.a);
       if (isDef) {
         if (currentLang === "en") {
           return {
             q: "What are the perks of 3-meal or 4-meal plans?",
-            a: "Both 3-meal and 4-meal plans save " + m1.discountPct + "% (from " + m34.toLocaleString("en-US") + "đ/person/meal), unlock central Hanoi free delivery from " + nK + " and Hanoi-wide free delivery from " + aK + " (smaller orders still get 50%–70% shipping subsidy)."
+            a: "3-meal and 4-meal plans save up to " + maxSaveStr + "/order (from " + lowGroupStr + "–" + (m23.unitPrice || 64000).toLocaleString("en-US") + "đ/person/meal with 150g fresh meat, upgradable to 200g). New customers enjoy FREE 1st delivery (up to " + promoCapStr + " off), with flat " + z1FeeStr + " nearby or " + z2FeeStr + " outer-district shipping afterward."
           };
         }
         return {
           q: defVi.q,
-          a: "Gói 3 hoặc 4 bữa được giảm " + m1.discountPct + "% (tiết kiệm từ " + m34.toLocaleString("vi-VN") + "đ/người/bữa), đồng thời mở khóa Freeship nội thành từ " + nK + " và Freeship toàn Hà Nội từ " + aK + " (các đơn nhỏ hơn vẫn được Mâm Cơm trợ 50%–70% phí ship)."
+          a: "Gói 3 hoặc 4 bữa giúp bạn tiết kiệm đến " + maxSaveStr + "/đơn (từ " + lowSoloStr + " hoặc " + lowGroupStr + "/người/bữa với 150g thịt sạch, có thể nâng lên 200g thịt). Khách mới được miễn phí lần giao đầu tiên (giảm đến " + promoCapStr + "); các lần sau chỉ đồng giá " + z1FeeStr + " (gần bếp) hoặc " + z2FeeStr + " (xa hơn)."
         };
       }
     }
@@ -8501,6 +8755,8 @@
 
     var s2Back = document.getElementById("btnStep2Back");
     if (s2Back) s2Back.textContent = t("btnStep2Back");
+    var s2MeatHint = document.getElementById("step2MeatHint");
+    if (s2MeatHint) s2MeatHint.textContent = t("step2MeatHint");
     var autoMixTxt = document.querySelector("#btnAutoMix span:last-child");
     if (autoMixTxt) autoMixTxt.textContent = t("btnAutoMix");
     var menuNote = document.querySelector(".menu-footnote");
@@ -8517,10 +8773,15 @@
 
     var schedLbl = document.getElementById("summaryScheduleLbl");
     if (schedLbl) schedLbl.textContent = t("sumScheduleLbl");
-    var unitElSum = document.getElementById("summaryUnitVal");
-    if (unitElSum && unitElSum.parentElement) {
-      var ul = unitElSum.parentElement.querySelector("span:first-child");
-      if (ul) ul.textContent = t("sumUnit");
+    var unitLblEl = document.getElementById("sumUnitLabel");
+    if (unitLblEl) {
+      unitLblEl.textContent = t("sumUnitLabel");
+    } else {
+      var unitElSum = document.getElementById("summaryUnitVal");
+      if (unitElSum && unitElSum.parentElement) {
+        var ul = unitElSum.parentElement.querySelector("span:first-child");
+        if (ul) ul.textContent = t("sumUnitLabel");
+      }
     }
     var saveLbl = document.querySelector("#summarySaveRow span:first-child");
     if (saveLbl) saveLbl.textContent = t("sumSave");
@@ -8809,8 +9070,12 @@
     currentStep: 1,
     people: 2,
     meals: 3,
-    selectedDishes: {}, // { [dishIndex]: count }
-    selectedOrder: [],  // Thứ tự chọn từng bữa [dishIndex, ...]
+    selectedDishes: {}, // { [dishIndex]: count } (derived from selectedSlots for backward compat)
+    selectedOrder: [],  // [dishIndex, ...] (derived from selectedSlots)
+    selectedSlots: [],  // [{ dishIdx, dishKey, name, extraMeat }, ...] (max appState.meals)
+    isFirstOrder: true, // Default optimistic for promo preview until phone checked
+    lastCheckedPhone: "",
+    firstOrderCheckState: "idle", // "idle" | "loading" | "checked" | "error"
     date: "",  // YYYY-MM-DD (mặc định Ngày mai)
     date2: "", // YYYY-MM-DD
     batch2Date: "", // Alias đồng bộ với date2
@@ -8828,22 +9093,147 @@
     currentOrderId: ""
   };
 
-  function trimSelectionsToMealLimit(limit) {
-    var order = normalizeSelectedOrder();
-    if (order.length <= limit) return false;
-    var kept = order.slice(0, limit);
-    var nextMap = {};
-    for (var i = 0; i < kept.length; i++) {
-      var idx = kept[i];
-      nextMap[idx] = (nextMap[idx] || 0) + 1;
+  var _phoneCheckCache = {};
+  var _phoneCheckDebounceTimer = null;
+  var _lightboxPendingExtraMeat = {};
+
+  function buildSlotObject(dishIdx, extraMeatFlag) {
+    var d = DISHES[dishIdx];
+    return {
+      dishIdx: dishIdx,
+      dishKey: d ? (d.dish_key || d.key || d.name || String(dishIdx)) : String(dishIdx),
+      name: d ? d.name : "Món ăn",
+      extraMeat: Boolean(extraMeatFlag)
+    };
+  }
+
+  function syncSelectionContainersFromSlots(slotsArr) {
+    var limit = (appState.meals === 2 || appState.meals === 3 || appState.meals === 4) ? appState.meals : 3;
+    var clean = [];
+    var order = [];
+    var map = {};
+    for (var i = 0; i < (slotsArr || []).length && clean.length < limit; i++) {
+      var s = slotsArr[i];
+      var idx = (typeof s === "number") ? s : parseInt(s && (s.dishIdx !== undefined ? s.dishIdx : s.dishId), 10);
+      if (isNaN(idx) || idx < 0 || idx >= DISHES.length) continue;
+      var slotObj = buildSlotObject(idx, Boolean(s && s.extraMeat === true));
+      clean.push(slotObj);
+      order.push(idx);
+      map[idx] = (map[idx] || 0) + 1;
     }
-    appState.selectedDishes = nextMap;
-    appState.selectedOrder = kept;
+    appState.selectedSlots = clean;
+    appState.selectedOrder = order;
+    appState.selectedDishes = map;
+    return clean;
+  }
+
+  function ensureSlotsAlignedWithLegacy() {
+    if (Array.isArray(appState.selectedSlots) && appState.selectedSlots.length > 0) {
+      return syncSelectionContainersFromSlots(appState.selectedSlots);
+    }
+    var seq = Array.isArray(appState.selectedOrder) ? appState.selectedOrder.slice() : [];
+    var curCounts = {};
+    var nextOrder = [];
+    for (var i = 0; i < seq.length; i++) {
+      var idx = parseInt(seq[i], 10);
+      var targetCount = appState.selectedDishes[idx] || 0;
+      var soFar = curCounts[idx] || 0;
+      if (soFar < targetCount) {
+        nextOrder.push(idx);
+        curCounts[idx] = soFar + 1;
+      }
+    }
+    for (var k in appState.selectedDishes) {
+      var dIdx = parseInt(k, 10);
+      var target = appState.selectedDishes[k] || 0;
+      var have = curCounts[dIdx] || 0;
+      while (have < target) {
+        nextOrder.push(dIdx);
+        have++;
+      }
+    }
+    return syncSelectionContainersFromSlots(nextOrder.map(function(i) { return buildSlotObject(i, false); }));
+  }
+
+  function addDishSlotSelection(dishIdx, extraMeatFlag) {
+    ensureSlotsAlignedWithLegacy();
+    if (appState.selectedSlots.length >= appState.meals) return false;
+    appState.selectedSlots.push(buildSlotObject(dishIdx, Boolean(extraMeatFlag)));
+    syncSelectionContainersFromSlots(appState.selectedSlots);
+    return true;
+  }
+
+  function removeDishSlotBySlotIndex(slotPos) {
+    ensureSlotsAlignedWithLegacy();
+    if (slotPos < 0 || slotPos >= appState.selectedSlots.length) return false;
+    appState.selectedSlots.splice(slotPos, 1);
+    syncSelectionContainersFromSlots(appState.selectedSlots);
+    return true;
+  }
+
+  function removeLastDishSlotForDish(dishIdx) {
+    ensureSlotsAlignedWithLegacy();
+    for (var i = appState.selectedSlots.length - 1; i >= 0; i--) {
+      if (appState.selectedSlots[i].dishIdx === dishIdx) {
+        appState.selectedSlots.splice(i, 1);
+        syncSelectionContainersFromSlots(appState.selectedSlots);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function getExtraMeatCountForDish(dishIdx) {
+    ensureSlotsAlignedWithLegacy();
+    var c = 0;
+    for (var i = 0; i < appState.selectedSlots.length; i++) {
+      if (appState.selectedSlots[i].dishIdx === dishIdx && appState.selectedSlots[i].extraMeat) c++;
+    }
+    return c;
+  }
+
+  function getTotalExtraMeatMeals() {
+    ensureSlotsAlignedWithLegacy();
+    var c = 0;
+    for (var i = 0; i < appState.selectedSlots.length; i++) {
+      if (appState.selectedSlots[i].extraMeat) c++;
+    }
+    return c;
+  }
+
+  function getExtraMeatUnitPerMeal() {
+    return getExtraMeatPerServing() * (parseInt(appState.people, 10) || 1);
+  }
+
+  function getTotalExtraMeatAmount() {
+    return getTotalExtraMeatMeals() * getExtraMeatUnitPerMeal();
+  }
+
+  function toggleAllSlotsExtraMeatForDish(dishIdx) {
+    ensureSlotsAlignedWithLegacy();
+    var hasActive = getExtraMeatCountForDish(dishIdx) > 0;
+    var nextVal = !hasActive;
+    var changed = false;
+    for (var i = 0; i < appState.selectedSlots.length; i++) {
+      if (appState.selectedSlots[i].dishIdx === dishIdx) {
+        appState.selectedSlots[i].extraMeat = nextVal;
+        changed = true;
+      }
+    }
+    if (changed) syncSelectionContainersFromSlots(appState.selectedSlots);
+    return nextVal;
+  }
+
+  function trimSelectionsToMealLimit(limit) {
+    ensureSlotsAlignedWithLegacy();
+    if (appState.selectedSlots.length <= limit) return false;
+    syncSelectionContainersFromSlots(appState.selectedSlots.slice(0, limit));
     return true;
   }
 
   function saveDraft() {
     try {
+      ensureSlotsAlignedWithLegacy();
       var nameEl = document.getElementById("cName");
       var phoneEl = document.getElementById("cPhone");
       var distEl = document.getElementById("cDistrict");
@@ -8853,6 +9243,7 @@
         meals: appState.meals,
         selectedDishes: appState.selectedDishes,
         selectedOrder: appState.selectedOrder,
+        selectedSlots: appState.selectedSlots,
         date: appState.date,
         date2: appState.batch2Date || appState.date2,
         batch2Date: appState.batch2Date || appState.date2,
@@ -8876,11 +9267,13 @@
       if (!raw) return;
       var d = JSON.parse(raw);
       if (!d || typeof d !== "object") return;
-      if ([1, 2, 3, 4].indexOf(parseInt(d.people, 10)) !== -1) {
-        appState.people = parseInt(d.people, 10);
+      var pNum = parseInt(d.people, 10);
+      if ([1, 2, 3, 4].indexOf(pNum) !== -1) {
+        appState.people = pNum;
       }
-      if ([2, 3, 4].indexOf(parseInt(d.meals, 10)) !== -1) {
-        appState.meals = parseInt(d.meals, 10);
+      var mNum = parseInt(d.meals, 10);
+      if ([2, 3, 4].indexOf(mNum) !== -1) {
+        appState.meals = mNum;
       }
       var earliestISO = getEarliestAvailableDate();
       if (typeof d.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && d.date >= earliestISO && !isDateBlockedClient(d.date)) {
@@ -8897,24 +9290,32 @@
         appState.date2 = "";
         appState.batch2Date = "";
       }
-      if (d.selectedDishes && typeof d.selectedDishes === "object") {
+
+      if (Array.isArray(d.selectedSlots) && d.selectedSlots.length > 0) {
+        syncSelectionContainersFromSlots(d.selectedSlots);
+      } else {
         var cleanMap = {};
-        for (var k in d.selectedDishes) {
-          var idx = parseInt(k, 10);
-          var cnt = parseInt(d.selectedDishes[k], 10);
-          if (!isNaN(idx) && idx >= 0 && idx < DISHES.length && cnt > 0) {
-            cleanMap[idx] = cnt;
+        if (d.selectedDishes && typeof d.selectedDishes === "object") {
+          for (var k in d.selectedDishes) {
+            var idx = parseInt(k, 10);
+            var cnt = parseInt(d.selectedDishes[k], 10);
+            if (!isNaN(idx) && idx >= 0 && idx < DISHES.length && cnt > 0) {
+              cleanMap[idx] = cnt;
+            }
           }
         }
         appState.selectedDishes = cleanMap;
-      }
-      if (Array.isArray(d.selectedOrder)) {
-        appState.selectedOrder = d.selectedOrder.filter(function(x) {
-          var ix = parseInt(x, 10);
-          return !isNaN(ix) && ix >= 0 && ix < DISHES.length;
-        });
+        appState.selectedOrder = Array.isArray(d.selectedOrder)
+          ? d.selectedOrder.filter(function(x) {
+              var ix = parseInt(x, 10);
+              return !isNaN(ix) && ix >= 0 && ix < DISHES.length;
+            })
+          : [];
+        appState.selectedSlots = [];
+        ensureSlotsAlignedWithLegacy();
       }
       trimSelectionsToMealLimit(appState.meals);
+
       if (typeof d.name === "string") {
         appState.name = d.name;
         var nEl = document.getElementById("cName");
@@ -9035,6 +9436,10 @@
         window.scrollTo(0, 0);
       }
     }
+    if (targetStep === 3 && typeof scheduleCheckFirstOrder === "function") {
+      var phCur = document.getElementById("cPhone");
+      if (phCur && phCur.value.trim()) scheduleCheckFirstOrder(phCur.value.trim(), true);
+    }
   }
 
   function resolvePlainCalendarDate(dateInput) {
@@ -9129,28 +9534,8 @@
   }
 
   function normalizeSelectedOrder() {
-    var curCounts = {};
-    var nextOrder = [];
-    for (var i = 0; i < appState.selectedOrder.length; i++) {
-      var idx = parseInt(appState.selectedOrder[i], 10);
-      var targetCount = appState.selectedDishes[idx] || 0;
-      var soFar = curCounts[idx] || 0;
-      if (soFar < targetCount) {
-        nextOrder.push(idx);
-        curCounts[idx] = soFar + 1;
-      }
-    }
-    for (var k in appState.selectedDishes) {
-      var dIdx = parseInt(k, 10);
-      var target = appState.selectedDishes[k] || 0;
-      var have = curCounts[dIdx] || 0;
-      while (have < target) {
-        nextOrder.push(dIdx);
-        have++;
-      }
-    }
-    appState.selectedOrder = nextOrder;
-    return nextOrder;
+    ensureSlotsAlignedWithLegacy();
+    return appState.selectedOrder;
   }
 
   function formatVND(n) {
@@ -9158,14 +9543,12 @@
   }
 
   function getSelectedCount() {
-    var sum = 0;
-    for (var k in appState.selectedDishes) {
-      sum += (appState.selectedDishes[k] || 0);
-    }
-    return sum;
+    ensureSlotsAlignedWithLegacy();
+    return appState.selectedSlots.length;
   }
 
   function getSelectedDishesNames(localized) {
+    ensureSlotsAlignedWithLegacy();
     var arr = [];
     for (var k in appState.selectedDishes) {
       var count = appState.selectedDishes[k];
@@ -9173,7 +9556,9 @@
       var d = DISHES[idx];
       if (d && count > 0) {
         var displayName = localized ? (getLocalizedDish(d).name || d.name) : d.name;
-        arr.push(displayName + (count > 1 ? " (×" + count + ")" : ""));
+        var extCnt = getExtraMeatCountForDish(idx);
+        var suffix = (count > 1 ? (" (×" + count + ")") : "") + (extCnt > 0 ? (" [" + t("meatTagBadge") + (count > 1 && extCnt < count ? (" ×" + extCnt) : "") + "]") : "");
+        arr.push(displayName + suffix);
       }
     }
     return arr;
@@ -9423,12 +9808,8 @@
     lastPricingKey = pricingKey;
 
     var sCfg = getShippingConfig();
-    var freeNearT = sCfg.freeNearThreshold || 300000;
-    var freeAllT = sCfg.freeAllThreshold || 600000;
-    var nearFeeFull = formatVND(sCfg.nearTripFee || 20000);
-    var nearFeeK = Math.round((sCfg.nearTripFee || 20000) / 1000) + "k";
-    var zone2SubMaxFull = formatVND(Math.max(0, (sCfg.farAnchorFee || 55000) - (sCfg.farTripFeeOver || 25000)));
-    var zone2SubMaxK = Math.max(0, Math.round(((sCfg.farAnchorFee || 55000) - (sCfg.farTripFeeOver || 25000)) / 1000)) + "k";
+    var minTripFee = Math.min(sCfg.zone1TripFee || 20000, sCfg.zone2TripFee || 30000);
+    var minFeeFull = formatVND(minTripFee);
 
     var recMeals = getRecommendedMeals(appState.people);
     var pkgGrid = document.getElementById("pkgGrid");
@@ -9480,63 +9861,29 @@
     var rewardBanner = document.getElementById("pkgRewardBanner");
     if (rewardBanner) {
       if (appState.meals === 2) {
-        var p2 = computePricing(appState.people, 2);
         var p3 = computePricing(appState.people, 3);
-        var nudgeHtml = "";
-        if (p3.discountPct > 0 && p3.save > 0) {
-          if (p3.total >= freeAllT && p2.total < freeAllT) {
-            nudgeHtml = t("upsellOfferAll", { save: formatVND(p3.save) });
-          } else if (p2.total >= freeNearT && p3.total < freeAllT) {
-            nudgeHtml = t("upsellOfferNearAlready", { save: formatVND(p3.save) });
-          } else if (p3.total >= freeNearT && p2.total < freeNearT) {
-            nudgeHtml = t("upsellOfferNear", { save: formatVND(p3.save) });
-          } else {
-            nudgeHtml = t("upsellOffer", { save: formatVND(p3.save), unit3: formatVND(p3.perPerson) });
-          }
-        } else {
-          nudgeHtml = t("upsellGeneric");
-        }
+        var nudgeSaveStr = (currentLang === "en" && p3.save % 1000 === 0) ? (Math.round(p3.save / 1000) + "k") : formatVND(p3.save);
+        var nudgeHtml = (p3.save > 0)
+          ? t("upsellOfferNew", { save: nudgeSaveStr })
+          : t("upsellGeneric");
         rewardBanner.className = "upsell-banner is-nudge";
         rewardBanner.innerHTML =
           '<span class="upsell-text">' + nudgeHtml + '</span>' +
           '<button type="button" class="btn-upgrade-3meals" id="btnUpgradeTo3">' + t("upsellBtn") + '</button>';
       } else if (appState.meals === 3) {
         rewardBanner.className = "upsell-banner pkg-reward-banner is-unlocked";
-        var saveStr3 = curPricing.discountPct > 0 ? formatVND(curPricing.save) : "";
-        var rewardHtml3 = "";
-        if (curPricing.total < freeNearT) {
-          rewardHtml3 = saveStr3
-            ? t("rewardSmall3", { save: saveStr3, fee: nearFeeFull })
-            : ("✓ " + (currentLang === "en" ? ("Subsidized shipping for you from " + nearFeeFull) : ("Mâm Cơm trợ giá ship cho bạn chỉ từ " + nearFeeFull)));
-        } else if (curPricing.total < freeAllT) {
-          rewardHtml3 = saveStr3
-            ? t("rewardNear3", { save: saveStr3, sub: zone2SubMaxFull })
-            : ("✓ " + (currentLang === "en" ? ("Free nearby shipping for you (" + zone2SubMaxFull + " off if farther)") : ("Miễn phí ship gần cho bạn (hỗ trợ " + zone2SubMaxFull + " nếu bạn ở xa)")));
-        } else {
-          rewardHtml3 = saveStr3
-            ? t("rewardAll3", { save: saveStr3 })
-            : ("✓ " + (currentLang === "en" ? "Free shipping across Hanoi for your home" : "Miễn phí ship toàn Hà Nội cho nhà bạn"));
-        }
+        var saveStr3 = curPricing.save > 0 ? formatVND(curPricing.save) : "";
+        var rewardHtml3 = saveStr3
+          ? t("rewardPlan3Html", { save: saveStr3, fee: minFeeFull })
+          : ("✓ <strong>" + t("stickyFirstFree") + "</strong> (" + minFeeFull + "/lần)");
         rewardBanner.innerHTML = '<div class="pkg-reward-main">' + rewardHtml3 + '</div>';
       } else {
         rewardBanner.className = "upsell-banner pkg-reward-banner is-unlocked";
-        var saveStr4 = curPricing.discountPct > 0 ? formatVND(curPricing.save) : "";
-        var head4 = "";
-        var sub4 = "";
-        if (curPricing.total < freeNearT) {
-          head4 = saveStr4 ? t("rewardSplitHead1N", { save: saveStr4, fee: nearFeeFull }) : ("✓ " + t("freeship"));
-          sub4 = t("rewardSplitSub1N");
-        } else if (curPricing.total < freeAllT) {
-          head4 = saveStr4
-            ? t("rewardSplitHead2N", { save: saveStr4, sub: zone2SubMaxFull })
-            : ("✓ " + (currentLang === "en" ? ("Free 1st delivery for you (" + zone2SubMaxFull + " off if farther)") : ("Miễn phí ship lần đầu cho bạn (hỗ trợ " + zone2SubMaxFull + " nếu bạn ở xa)")));
-          sub4 = t("rewardSplitSub2N", { fee2: nearFeeFull });
-        } else {
-          head4 = saveStr4
-            ? t("rewardSplitHeadAll", { save: saveStr4 })
-            : ("✓ " + (currentLang === "en" ? "Free shipping across Hanoi for your home" : "Miễn phí ship toàn Hà Nội cho nhà bạn"));
-          sub4 = t("rewardSplitSubAll");
-        }
+        var saveStr4 = curPricing.save > 0 ? formatVND(curPricing.save) : "";
+        var head4 = saveStr4
+          ? t("rewardPlan4HeadHtml", { save: saveStr4, fee: minFeeFull })
+          : ("✓ <strong>" + t("stickyFirstFree") + "</strong>");
+        var sub4 = t("rewardPlan4SubText");
         rewardBanner.innerHTML =
           '<div class="pkg-reward-main">' + head4 + '</div>' +
           '<div class="pkg-reward-sub">' + escHtml(sub4) + '</div>';
@@ -9556,27 +9903,32 @@
     var bar = document.getElementById("mealSlotsBar");
     if (!bar) return;
     var maxMeals = appState.meals;
-    var seq = normalizeSelectedOrder();
-    var totalSelected = seq.length;
+    var slotsArr = ensureSlotsAlignedWithLegacy();
+    var totalSelected = slotsArr.length;
     var isComplete = (totalSelected >= maxMeals);
     var justCompleted = (isComplete && prevSlotsCount < maxMeals);
 
     var slotsHtml = '<div class="meal-slots-list">';
     for (var s = 0; s < maxMeals; s++) {
-      if (s < seq.length) {
-        var dishIdx = seq[s];
+      if (s < slotsArr.length) {
+        var slotItem = slotsArr[s];
+        var dishIdx = slotItem.dishIdx;
         var dish = DISHES[dishIdx];
         var isNewSlot = (s >= prevSlotsCount);
         var locDish = getLocalizedDish(dish);
         var dishName = locDish.name || t("slotTitleDefault");
-        slotsHtml += '<div class="meal-slot is-filled' + (isNewSlot ? ' is-popping' : '') + '">';
+        var isExtra = Boolean(slotItem.extraMeat);
+        slotsHtml += '<div class="meal-slot is-filled' + (isNewSlot ? ' is-popping' : '') + '" data-slot-toggle-meat="' + s + '" title="' + escAttr(dishName) + '">';
         var safeSlotImg = safeMediaUrl(dish && dish.img);
         if (safeSlotImg) {
           slotsHtml += '  <span class="meal-slot-thumb"><img src="' + escAttr(safeSlotImg) + '" alt="' + escAttr(dishName) + '" /></span>';
         } else {
           slotsHtml += '  <span>' + escHtml((dish && dish.emoji) || "🍱") + '</span>';
         }
-        slotsHtml += '  <button type="button" class="meal-slot-remove" data-slot-remove="' + dishIdx + '" title="' + escAttr(t("slotRemoveTitle")) + '">×</button>';
+        if (isExtra) {
+          slotsHtml += '  <span class="meal-slot-meat-badge">200g</span>';
+        }
+        slotsHtml += '  <button type="button" class="meal-slot-remove" data-slot-remove="' + dishIdx + '" data-slot-pos="' + s + '" title="' + escAttr(t("slotRemoveTitle")) + '">×</button>';
         slotsHtml += '</div>';
       } else {
         slotsHtml += '<div class="meal-slot">' + (s + 1) + '</div>';
@@ -9676,11 +10028,28 @@
         html += '      </button>';
       } else {
         var plusDisabled = isFull ? 'is-disabled' : '';
+        var extCnt = getExtraMeatCountForDish(i);
+        var unitUpgradeAmt = getExtraMeatUnitPerMeal();
+        var unitUpgradeFmt = formatVND(unitUpgradeAmt);
+        var totalDishExtraFmt = formatVND(extCnt * unitUpgradeAmt);
+        var meatBtnText = "";
+        if (extCnt > 0) {
+          meatBtnText = (count > 1 && extCnt < count)
+            ? t("btnUpgradedPartial200g", { k: extCnt, m: count, amt: totalDishExtraFmt })
+            : t("btnUpgraded200g", { amt: totalDishExtraFmt });
+        } else {
+          meatBtnText = (count > 1)
+            ? t("btnUpgrade200gPerMeal", { amt: unitUpgradeFmt })
+            : t("btnUpgrade200g", { amt: unitUpgradeFmt });
+        }
         html += '      <div class="stepper">';
         html += '        <button type="button" class="stepper-btn" data-dish-minus="' + i + '">−</button>';
         html += '        <span class="stepper-count">' + count + '</span>';
         html += '        <button type="button" class="stepper-btn ' + plusDisabled + '" data-dish-plus="' + i + '">+</button>';
         html += '      </div>';
+        html += '      <button type="button" class="dish-meat-btn' + (extCnt > 0 ? ' is-active' : '') + '" data-dish-toggle-meat="' + i + '" aria-pressed="' + (extCnt > 0 ? 'true' : 'false') + '">';
+        html +=          escHtml(meatBtnText);
+        html += '      </button>';
       }
 
       html += '    </div>';
@@ -9707,10 +10076,72 @@
     justMixedRanks = null;
   }
 
+  function renderFirstOrderPhoneBadge() {
+    var badge = document.getElementById("firstOrderStatusBadge");
+    if (!badge) return;
+    var sCfg = getShippingConfig();
+    if (sCfg.firstOrderPromoEnabled === false) {
+      badge.hidden = true;
+      badge.textContent = "";
+      return;
+    }
+    if (appState.firstOrderCheckState === "checked") {
+      badge.hidden = false;
+      if (appState.isFirstOrder) {
+        var capFmt = formatVND(sCfg.firstOrderMaxDiscount || 30000);
+        badge.className = "first-order-badge is-new";
+        badge.textContent = t("firstOrderBadgeNew", { cap: capFmt });
+      } else {
+        badge.className = "first-order-badge is-returning";
+        badge.textContent = t("firstOrderBadgeReturning");
+      }
+    } else {
+      badge.hidden = true;
+      badge.textContent = "";
+    }
+  }
+
+  function formatSummaryDishChipsHtml() {
+    var slots = ensureSlotsAlignedWithLegacy();
+    if (!slots.length) {
+      return '<span style="font-size:12px;color:#78716C;font-style:italic;">' + escHtml(t("noDishesYet")) + '</span>';
+    }
+    var buildListHtml = function(subSlots) {
+      var groups = [];
+      var byKey = {};
+      for (var i = 0; i < subSlots.length; i++) {
+        var sl = subSlots[i];
+        var d = DISHES[sl.dishIdx];
+        var dispName = d ? (currentLang === "en" ? (getLocalizedDish(d).name || d.name) : d.name) : t("slotTitleDefault");
+        var key = dispName + "||" + (sl.extraMeat ? "200" : "150");
+        if (!byKey[key]) {
+          byKey[key] = { name: dispName, extraMeat: sl.extraMeat, count: 0 };
+          groups.push(byKey[key]);
+        }
+        byKey[key].count++;
+      }
+      return groups.map(function(g) {
+        var meatSpan = g.extraMeat
+          ? ('<span class="summary-dish-meat-badge">' + escHtml(t("meatTagBadge")) + '</span>')
+          : "";
+        var multStr = g.count > 1 ? (" (×" + g.count + ")") : "";
+        return '<span class="summary-dish-chip">🍱 ' + escHtml(g.name + multStr) + meatSpan + '</span>';
+      }).join("");
+    };
+    if (appState.meals === 4 && slots.length >= 3) {
+      return '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><strong style="font-size:11px;color:#5C534E;">' + escHtml(t("batch1Short")) + ':</strong> ' + buildListHtml(slots.slice(0, 2)) + '</div>' +
+             '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;"><strong style="font-size:11px;color:#5C534E;">' + escHtml(t("batch2Short")) + ':</strong> ' + buildListHtml(slots.slice(2, 4)) + '</div>';
+    }
+    return buildListHtml(slots);
+  }
+
   function renderStep3Summary() {
     var pricing = computePricing(appState.people, appState.meals);
     var totalSelected = getSelectedCount();
     var maxMeals = appState.meals;
+    var extraMeatMeals = getTotalExtraMeatMeals();
+    var extraMeatTotal = getTotalExtraMeatAmount();
+    var foodSubtotal = pricing.total + extraMeatTotal;
 
     var titleEl = document.getElementById("summaryPkgTitle");
     if (titleEl) {
@@ -9725,14 +10156,7 @@
 
     var chipsBox = document.getElementById("summaryDishesChips");
     if (chipsBox) {
-      var dishesNames = getSelectedDishesNames(currentLang === "en");
-      if (dishesNames.length === 0) {
-        chipsBox.innerHTML = '<span style="font-size:12px;color:#78716C;font-style:italic;">' + escHtml(t("noDishesYet")) + '</span>';
-      } else {
-        chipsBox.innerHTML = dishesNames.map(function(n) {
-          return '<span class="summary-dish-chip">🍱 ' + escHtml(n) + '</span>';
-        }).join("");
-      }
+      chipsBox.innerHTML = formatSummaryDishChipsHtml();
     }
 
     var alertMissing = document.getElementById("summaryAlertMissing");
@@ -9745,8 +10169,23 @@
       }
     }
 
+    var unitLblEl = document.getElementById("sumUnitLabel");
+    if (unitLblEl) unitLblEl.textContent = t("sumUnitLabel");
     var unitValEl = document.getElementById("summaryUnitVal");
     if (unitValEl) unitValEl.textContent = formatVND(pricing.perPerson) + (appState.people === 1 ? t("unitSolo") : t("unitGroup"));
+
+    var extraMeatRow = document.getElementById("summaryExtraMeatRow");
+    var extraMeatLbl = document.getElementById("summaryExtraMeatLbl");
+    var extraMeatVal = document.getElementById("summaryExtraMeatVal");
+    if (extraMeatRow) {
+      if (extraMeatMeals > 0 && extraMeatTotal > 0) {
+        extraMeatRow.style.display = "flex";
+        if (extraMeatLbl) extraMeatLbl.textContent = t("sumExtraMeatLbl", { k: extraMeatMeals, p: appState.people });
+        if (extraMeatVal) extraMeatVal.textContent = "+" + formatVND(extraMeatTotal);
+      } else {
+        extraMeatRow.style.display = "none";
+      }
+    }
 
     var saveRowEl = document.getElementById("summarySaveRow");
     var saveValEl = document.getElementById("summarySaveVal");
@@ -9762,15 +10201,21 @@
       shipRowLblEl.textContent = (appState.meals === 4) ? t("sumShipTrips") : t("sumShip");
     }
 
+    var effectiveIsFirst = (appState.isFirstOrder !== false);
+    var shipInfo = calcShippingMetrics(foodSubtotal, appState.meals, appState.district, effectiveIsFirst);
+    var sCfg = getShippingConfig();
+    var minFeeStr = formatVND(Math.min(sCfg.zone1TripFee || 20000, sCfg.zone2TripFee || 30000));
+
     var fsBadgeEl = document.getElementById("summaryFreeshipBadge");
-    var shipInfo = calcShippingMetrics(pricing.total, appState.meals, appState.district);
     if (fsBadgeEl) {
       if (!shipInfo.districtSelected) {
-        fsBadgeEl.textContent = shipInfo.unlockedFreeAll
-          ? t("freeshipAll")
-          : (shipInfo.unlockedFreeNear ? t("badgeShipThresholdNear") : t("badgeShipSubsidized"));
+        fsBadgeEl.textContent = (sCfg.firstOrderPromoEnabled !== false && effectiveIsFirst)
+          ? t("badgeShipFirstFree")
+          : t("badgeShipSelectDistrict", { fee: minFeeStr });
       } else if (shipInfo.shipFee === 0) {
-        fsBadgeEl.textContent = (appState.meals === 4) ? t("freeship2x") : t("freeship");
+        fsBadgeEl.textContent = t("freeshipB1");
+      } else if (shipInfo.firstOrderDiscount > 0) {
+        fsBadgeEl.textContent = t("freeshipB1");
       } else {
         fsBadgeEl.textContent = t("badgeShipSaved", { amt: formatVND(shipInfo.subsidy) });
       }
@@ -9781,24 +10226,23 @@
       if (!shipInfo.districtSelected) {
         shipValEl.innerHTML = '<span style="color:#5C534E;font-weight:700;">' + escHtml(t("sumShipSelectHint")) + '</span>';
       } else if (shipInfo.shipFee === 0) {
-        var freeText = (appState.meals === 4) ? t("sumShipFreeBoth") : t("sumShipFree");
         shipValEl.innerHTML = '<span style="color:#15803D;font-weight:800;">' +
           (shipInfo.anchorFee > 0 ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '') +
-          escHtml(freeText) + '</span>';
+          escHtml(t("sumShipFree")) + '</span>' +
+          (shipInfo.firstOrderDiscount > 0 ? ('<span class="ship-subsidy-pill">' + escHtml(t("sumShipFirstFreePill")) + '</span>') : '');
       } else {
         var anchorHtml = (shipInfo.anchorFee > 0) ? ('<span class="ship-anchor-strike">' + escHtml(formatVND(shipInfo.anchorFee)) + '</span>') : '';
-        var isZone1SplitPaid = (appState.meals === 4 && shipInfo.zone === 1 && shipInfo.perTripFee1 === 0 && shipInfo.perTripFee2 > 0);
-        if (isZone1SplitPaid) {
-          var fee2K = Math.round(shipInfo.perTripFee2 / 1000) + "k";
+        if (appState.meals === 4 && shipInfo.firstOrderDiscount > 0 && shipInfo.perTripFee1 === 0) {
+          var fee2Full = formatVND(shipInfo.perTripFee2);
           shipValEl.innerHTML =
             anchorHtml +
             '<strong style="color:#1F1A17;font-weight:800;">' + escHtml(formatVND(shipInfo.shipFee)) + '</strong>' +
-            '<span class="ship-sub-note">' + escHtml(t("sumShipSplitNote", { fee: fee2K })) + '</span>';
+            '<span class="ship-sub-note">' + escHtml(t("sumShipSplitFirstFree", { fee: fee2Full })) + '</span>';
         } else {
           shipValEl.innerHTML =
             anchorHtml +
             '<strong style="color:#1F1A17;font-weight:800;">' + escHtml(formatVND(shipInfo.shipFee)) + '</strong>' +
-            (shipInfo.subsidy > 0 ? ('<span class="ship-subsidy-pill">' + escHtml(t("sumShipSubsidyPill", { amt: formatVND(shipInfo.subsidy) })) + '</span>') : '');
+            (shipInfo.subsidy > 0 ? ('<span class="ship-subsidy-pill">' + escHtml(t("sumShipReturningSubsidyPill", { amt: formatVND(shipInfo.subsidy) })) + '</span>') : '');
         }
       }
     }
@@ -9807,9 +10251,9 @@
     if (trip2BadgeEl && appState.meals === 4) {
       if (!shipInfo.districtSelected) {
         trip2BadgeEl.classList.remove("is-paid");
-        trip2BadgeEl.textContent = shipInfo.unlockedFreeAll
-          ? t("freeship")
-          : (shipInfo.unlockedFreeNear ? (currentLang === "en" ? "Free central / 25k far" : "Miễn phí gần / 25k xa") : t("trip2SubBadge"));
+        trip2BadgeEl.textContent = (sCfg.firstOrderPromoEnabled !== false && effectiveIsFirst)
+          ? t("trip2SubBadge")
+          : formatVND(sCfg.zone1TripFee || 20000);
       } else if (shipInfo.perTripFee2 === 0) {
         trip2BadgeEl.classList.remove("is-paid");
         trip2BadgeEl.textContent = t("freeship");
@@ -9818,6 +10262,8 @@
         trip2BadgeEl.textContent = formatVND(shipInfo.perTripFee2);
       }
     }
+
+    renderFirstOrderPhoneBadge();
 
     var totalValEl = document.getElementById("summaryTotalVal");
     if (totalValEl) {
@@ -10020,6 +10466,7 @@
 
   function renderSidebar() {
     var pricing = computePricing(appState.people, appState.meals);
+    var extraTotal = getTotalExtraMeatAmount();
     var pkgNameEl = document.getElementById("sidePkgName");
     if (pkgNameEl) {
       pkgNameEl.textContent = "Gói " + appState.meals + " bữa cho " + appState.people + " người (" + pricing.servings + " suất)";
@@ -10049,7 +10496,7 @@
 
     var totalEl = document.getElementById("sideTotalVal");
     if (totalEl) {
-      totalEl.textContent = formatVND(pricing.total);
+      totalEl.textContent = formatVND(pricing.total + extraTotal);
     }
   }
 
@@ -10057,30 +10504,33 @@
 
   function renderMobileSticky() {
     var pricing = computePricing(appState.people, appState.meals);
+    var extraMeals = getTotalExtraMeatMeals();
+    var extraTotal = getTotalExtraMeatAmount();
+    var stickySubtotal = pricing.total + extraTotal;
     var totalSelected = getSelectedCount();
     var remaining = Math.max(0, appState.meals - totalSelected);
     var isReady = (remaining === 0);
     var metaSub = document.getElementById("stickyMetaSub");
     if (metaSub) {
-      metaSub.textContent = t("stickySelected", { sel: totalSelected, max: appState.meals });
+      metaSub.textContent = extraMeals > 0
+        ? t("stickySelectedExtra", { sel: totalSelected, max: appState.meals, k: extraMeals })
+        : t("stickySelected", { sel: totalSelected, max: appState.meals });
     }
     var metaPrice = document.getElementById("stickyMetaPrice");
     if (metaPrice) {
-      metaPrice.textContent = formatVND(pricing.total);
+      metaPrice.textContent = formatVND(stickySubtotal);
       if (shouldPopPriceThisRender) triggerPopAnim(metaPrice, "is-price-pop");
     }
     var stickyFsPill = document.querySelector("#floatingStickyBar .sticky-freeship-pill");
     if (stickyFsPill) {
       var sCfgSticky = getShippingConfig();
-      var nearFeeStickyK = Math.round((sCfgSticky.nearTripFee || 20000) / 1000) + "k";
-      if (appState.meals === 4) {
-        stickyFsPill.textContent = pricing.total >= (sCfgSticky.freeAllThreshold || 600000)
-          ? t("stickyFreeBoth")
-          : (pricing.total >= (sCfgSticky.freeNearThreshold || 300000) ? t("stickyFree1st") : t("stickyDeliveryFrom", { fee: nearFeeStickyK }));
+      var minStickyFeeStr = formatVND(Math.min(sCfgSticky.zone1TripFee || 20000, sCfgSticky.zone2TripFee || 30000));
+      if (sCfgSticky.firstOrderPromoEnabled !== false && appState.isFirstOrder !== false) {
+        stickyFsPill.textContent = (appState.meals === 4)
+          ? t("stickyFirstFree2ndFrom", { fee: minStickyFeeStr })
+          : t("stickyFirstFree");
       } else {
-        stickyFsPill.textContent = pricing.total >= (sCfgSticky.freeAllThreshold || 600000)
-          ? t("stickyFreeAll")
-          : (pricing.total >= (sCfgSticky.freeNearThreshold || 300000) ? t("stickyFreeCentral") : t("stickyDeliveryFrom", { fee: nearFeeStickyK }));
+        stickyFsPill.textContent = t("stickyDeliveryFrom", { fee: minStickyFeeStr });
       }
     }
     var btnSticky = document.getElementById("btnStickyAction");
@@ -10199,8 +10649,7 @@
     }
     lastMixedSignature = getComboSignature(bestPick.map);
 
-    appState.selectedDishes = bestPick.map;
-    appState.selectedOrder = bestPick.order.slice();
+    syncSelectionContainersFromSlots(bestPick.order.map(function(i) { return buildSlotObject(i, false); }));
 
     justMixedRanks = {};
     for (var r = 0; r < bestPick.order.length; r++) {
@@ -10370,6 +10819,28 @@
       boxContentsEl.innerHTML = t("lbBoxContents");
       boxContentsEl.style.display = "block";
     }
+    var lbMeatBox = document.getElementById("lightboxExtraMeatBox");
+    if (lbMeatBox) {
+      var perServExtra = getExtraMeatPerServing();
+      var mealExtraAmt = getExtraMeatUnitPerMeal();
+      var curSelectedQty = appState.selectedDishes[dishIndex] || 0;
+      var curExtraCnt = getExtraMeatCountForDish(dishIndex);
+      var isMeatOn = curSelectedQty > 0 ? (curExtraCnt > 0) : Boolean(_lightboxPendingExtraMeat[dishIndex]);
+      var toggleLbl = "";
+      if (isMeatOn) {
+        toggleLbl = curSelectedQty > 0
+          ? t("lbMeatToggleOn", { amt: formatVND((curExtraCnt || 1) * mealExtraAmt) })
+          : t("lbMeatTogglePending", { amt: formatVND(mealExtraAmt) });
+      } else {
+        toggleLbl = t("lbMeatToggleOff", { amt: formatVND(mealExtraAmt) });
+      }
+      lbMeatBox.className = "lb-extra-meat-card" + (isMeatOn ? " is-active" : "");
+      lbMeatBox.innerHTML =
+        '<div class="lb-extra-meat-top">🥩 ' + escHtml(t("lbMeatStdLine")) + '</div>' +
+        '<div class="lb-extra-meat-copy">' + escHtml(t("lbMeatUpgradeCopy", { amt: formatVND(mealExtraAmt), perServing: formatVND(perServExtra) })) + '</div>' +
+        '<button type="button" class="lb-extra-meat-toggle" id="btnLightboxToggleMeat" data-lb-dish="' + dishIndex + '" aria-pressed="' + (isMeatOn ? "true" : "false") + '">' + escHtml(toggleLbl) + '</button>';
+      lbMeatBox.style.display = "flex";
+    }
     if (addBtn) {
       addBtn.style.display = "flex";
       var isFull = (getSelectedCount() >= appState.meals);
@@ -10396,6 +10867,7 @@
     var nutriEl = document.getElementById("lightboxNutri");
     var macroWrap = document.getElementById("lightboxMacroWrap");
     var boxContentsEl = document.getElementById("lightboxBoxContents");
+    var lbMeatBox = document.getElementById("lightboxExtraMeatBox");
     var addBtn = document.getElementById("btnLightboxAddDish");
     var dishRevSec = document.getElementById("dishRevSection");
     if (!lb || !img) return;
@@ -10404,6 +10876,7 @@
 
     activeLightboxDishIndex = (typeof dishIndex === "number" && dishIndex >= 0 && DISHES[dishIndex]) ? dishIndex : -1;
     lb.classList.toggle("is-dish-detail", activeLightboxDishIndex >= 0);
+    if (lbMeatBox && activeLightboxDishIndex < 0) lbMeatBox.style.display = "none";
 
     // Reset dish review form each time lightbox opens
     var dForm = document.getElementById("dishRevForm");
@@ -10519,6 +10992,8 @@
   function resetWizardAfterOrder() {
     appState.selectedDishes = {};
     appState.selectedOrder = [];
+    appState.selectedSlots = [];
+    _lightboxPendingExtraMeat = {};
     appState.currentOrderId = "";
     appState.batch2TimeCustom = false;
     appState.batch2Time = appState.time || "";
@@ -10595,19 +11070,45 @@
     return map[s] || (s ? (s.charAt(0).toUpperCase() + s.slice(1)) : "Direct");
   }
 
+  function formatDishLineTelegramHtml(rawName) {
+    var s = String(rawName || "");
+    var hasExtra = /\[200g\s*th[ịi]t\]/i.test(s);
+    var clean = s.replace(/\s*\[200g\s*th[ịi]t\]/gi, "").trim();
+    return escHtml(clean) + (hasExtra ? " <b>[200g THỊT]</b>" : "");
+  }
+
   function sendTelegramOrder(orderSnap, isConfirmed) {
     if (!orderSnap) return;
     var orderId = String(orderSnap.id || "");
     var totalAmount = Number(orderSnap.total) || 0;
     var shipFeeNum = Math.max(0, Number(orderSnap.shipFee) || 0);
+    var extraMeatTotalNum = Math.max(0, Number(orderSnap.extraMeatTotal) || 0);
+    var extraMeatMealsNum = Math.max(0, parseInt(orderSnap.extraMeatMeals, 10) || 0);
+    var firstOrderDiscNum = Math.max(0, Number(orderSnap.firstOrderDiscount) || 0);
+    var isFirstOrd = orderSnap.isFirstOrder !== false;
+    var custOrdNo = Math.max(1, parseInt(orderSnap.customerOrderNumber, 10) || (isFirstOrd ? 1 : 2));
     var subtotalNum = (typeof orderSnap.subtotal === "number" && isFinite(orderSnap.subtotal))
       ? orderSnap.subtotal
-      : Math.max(0, totalAmount - shipFeeNum);
+      : Math.max(0, totalAmount - shipFeeNum - extraMeatTotalNum);
+    var unitPriceNum = Number(orderSnap.unitPrice) || (orderSnap.servings > 0 ? Math.round(subtotalNum / orderSnap.servings) : 0);
     var distStr = String(orderSnap.district || "").trim();
     var shipZoneNum = Number(orderSnap.shipZone) || (distStr ? resolveDistrictZone(distStr) : 0);
-    var zoneTag = shipZoneNum === 1 ? "Vùng 1 - Gần" : (shipZoneNum === 2 ? "Vùng 2 - Xa" : "");
-    var shipText = shipFeeNum > 0 ? (shipFeeNum.toLocaleString("vi-VN") + "đ") : "0đ (Freeship)";
-    var pkgLabel = "Gói " + orderSnap.mealsCount + " bữa cho " + orderSnap.peopleCount + " người (" + orderSnap.servings + " suất)";
+    var tripsNum = orderSnap.mealsCount === 4 ? 2 : 1;
+    var zoneShort = shipZoneNum === 1 ? "Vùng 1" : (shipZoneNum === 2 ? "Vùng 2" : "HN");
+    var zoneFull = shipZoneNum === 1 ? "Vùng 1 - Gần" : (shipZoneNum === 2 ? "Vùng 2 - Xa" : "");
+    var rawShipNum = shipFeeNum + firstOrderDiscNum;
+    var anchorAmt = Number(orderSnap.anchorFee) || rawShipNum;
+    var shipExplain = "";
+    if (firstOrderDiscNum > 0) {
+      shipExplain = shipFeeNum.toLocaleString("vi-VN") + "đ (Gốc " + rawShipNum.toLocaleString("vi-VN") + "đ − Quà đơn đầu " + firstOrderDiscNum.toLocaleString("vi-VN") + "đ)";
+    } else {
+      var subDiff = Math.max(0, anchorAmt - shipFeeNum);
+      shipExplain = shipFeeNum.toLocaleString("vi-VN") + "đ" + (subDiff > 0 ? (" · Mâm Cơm trợ ~" + subDiff.toLocaleString("vi-VN") + "đ") : "");
+    }
+    var custTypeLine = isFirstOrd
+      ? "🆕 Khách mới (Đơn đầu tiên)"
+      : ("🔁 Khách quen (" + (custOrdNo > 1 ? ("Đơn thứ " + custOrdNo) : "Đặt lại") + ")");
+    var pkgLabel = "Gói " + orderSnap.mealsCount + " bữa cho " + orderSnap.peopleCount + " người (" + orderSnap.servings + " suất · chuẩn 150g thịt)";
 
     var headerText = isConfirmed
       ? "🎉 <b>KHÁCH HÀNG ĐÃ THANH TOÁN THÀNH CÔNG!</b>"
@@ -10615,13 +11116,13 @@
 
     var dishesText = "";
     if (orderSnap.mealsCount === 4 && Array.isArray(orderSnap.batch1Dishes) && Array.isArray(orderSnap.batch2Dishes)) {
-      var b1 = orderSnap.batch1Dishes.map(function(d) { return "  • " + escHtml(d); }).join("\n");
-      var b2 = orderSnap.batch2Dishes.map(function(d) { return "  • " + escHtml(d); }).join("\n");
+      var b1 = orderSnap.batch1Dishes.map(function(d) { return "  • " + formatDishLineTelegramHtml(d); }).join("\n");
+      var b2 = orderSnap.batch2Dishes.map(function(d) { return "  • " + formatDishLineTelegramHtml(d); }).join("\n");
       dishesText = "📦 <b>Đợt 1 (2 bữa đầu):</b>\n" + (b1 || "  <i>(Chưa có món)</i>")
         + "\n📦 <b>Đợt 2 (2 bữa sau):</b>\n" + (b2 || "  <i>(Chưa có món)</i>");
     } else {
       var dishesLines = (orderSnap.dishesList || []).map(function(d) {
-        return "• " + escHtml(d);
+        return "• " + formatDishLineTelegramHtml(d);
       });
       dishesText = dishesLines.length ? dishesLines.join("\n") : "<i>(Chưa chọn món)</i>";
     }
@@ -10630,32 +11131,48 @@
     var b2Time = escHtml(orderSnap.batch2Time || orderSnap.time || "");
     var scheduleLines = "";
     if (orderSnap.mealsCount === 4 && orderSnap.date2VN) {
-      scheduleLines = "🚚 <b>Đợt 1 (2 món đầu):</b> " + escHtml(orderSnap.date1VN) + " · Khung " + b1Time
-        + "\n🚚 <b>Đợt 2 (2 món sau):</b> " + escHtml(orderSnap.date2VN) + " · Khung " + b2Time;
+      scheduleLines = "• Đợt 1: " + escHtml(orderSnap.date1VN) + " · Khung " + b1Time
+        + "\n• Đợt 2: " + escHtml(orderSnap.date2VN) + " · Khung " + b2Time;
     } else {
-      scheduleLines = "• <b>Giao ngày:</b> " + escHtml(orderSnap.date1VN) + " · Khung " + b1Time;
+      scheduleLines = "• Đợt 1: " + escHtml(orderSnap.date1VN) + " · Khung " + b1Time;
     }
 
     var srcDisplay = formatSourceDisplay(orderSnap.trafficSource || (typeof detectTrafficSource === "function" ? detectTrafficSource() : "direct"));
-    var msg = headerText + "\n"
-      + "━━━━━━━━━━━━━━━━━━━━━\n"
-      + "🆔 <b>Mã đơn:</b> <code>" + escHtml(orderId) + "</code>\n"
-      + "💰 <b>Tiền hàng:</b> " + subtotalNum.toLocaleString("vi-VN") + "đ · 🚚 <b>Phí ship" + (distStr ? (" (" + escHtml(distStr) + ")") : "") + ":</b> " + shipText + "\n"
-      + "💳 <b>Tổng thanh toán:</b> <b>" + totalAmount.toLocaleString("vi-VN") + "đ</b>\n"
-      + "📣 <b>Nguồn khách:</b> " + escHtml(srcDisplay) + "\n"
-      + "📦 <b>Gói đặt:</b> " + escHtml(pkgLabel) + "\n"
-      + "━━━━━━━━━━━━━━━━━━━━━\n"
-      + (orderSnap.name ? ("👤 <b>Khách hàng:</b> <code>" + escHtml(orderSnap.name) + "</code>\n") : "")
-      + "📞 <b>Điện thoại:</b> <code>" + escHtml(orderSnap.phone || "") + "</code>\n"
-      + (distStr ? ("📍 <b>Quận/Huyện:</b> " + escHtml(distStr) + (zoneTag ? (" (" + escHtml(zoneTag) + ")") : "") + "\n") : "")
-      + "🏠 <b>Địa chỉ:</b> <code>" + escHtml(orderSnap.address || "") + "</code>\n"
-      + "🕒 <b>Lịch giao:</b>\n" + scheduleLines + "\n"
-      + "📝 <b>Ghi chú:</b> " + escHtml(orderSnap.note || "Không có") + "\n"
-      + "━━━━━━━━━━━━━━━━━━━━━\n"
-      + "🍽️ <b>THỰC ĐƠN ĐÃ CHỌN (" + orderSnap.mealsCount + " bữa):</b>\n"
-      + dishesText + "\n"
-      + "━━━━━━━━━━━━━━━━━━━━━\n"
-      + "🏦 <b>Tài khoản nhận:</b> MB Bank <code>" + escHtml(orderSnap.accountNumber || PAY_ACCOUNT_NO) + "</code> (" + escHtml(orderSnap.accountName || PAY_ACCOUNT_NAME) + ")";
+    var msgLines = [
+      headerText,
+      "───────────────",
+      "🆔 Mã đơn: <code>" + escHtml(orderId) + "</code>",
+      "🏷️ Khách hàng: <b>" + custTypeLine + "</b>",
+      "📣 Nguồn kênh: " + escHtml(srcDisplay),
+      "───────────────",
+      "📦 Gói đặt: " + escHtml(pkgLabel),
+      "💵 Tiền gói: " + subtotalNum.toLocaleString("vi-VN") + "đ" + (unitPriceNum > 0 ? (" (" + unitPriceNum.toLocaleString("vi-VN") + "đ/suất)") : "")
+    ];
+    if (extraMeatMealsNum > 0 && extraMeatTotalNum > 0) {
+      msgLines.push("🥩 Nâng lên 200g thịt: +" + extraMeatTotalNum.toLocaleString("vi-VN") + "đ (" + extraMeatMealsNum + " bữa × " + orderSnap.peopleCount + " người)");
+    }
+    msgLines.push(
+      "🚚 Phí ship (" + escHtml(distStr || "HN") + " · " + zoneShort + " · " + tripsNum + " lần): " + shipExplain,
+      "💰 <b>TỔNG THANH TOÁN: " + totalAmount.toLocaleString("vi-VN") + "đ</b>",
+      "───────────────"
+    );
+    if (orderSnap.name) {
+      msgLines.push("👤 Tên: <code>" + escHtml(orderSnap.name) + "</code>");
+    }
+    msgLines.push(
+      "📞 SĐT: <code>" + escHtml(orderSnap.phone || "") + "</code>",
+      "📍 Khu vực: " + escHtml(distStr || "Hà Nội") + (zoneFull ? (" (" + escHtml(zoneFull) + ")") : ""),
+      "🏠 Địa chỉ: <code>" + escHtml(orderSnap.address || "") + "</code>",
+      "🕒 Lịch giao:",
+      scheduleLines,
+      "📝 Ghi chú: " + escHtml(orderSnap.note || "Không có"),
+      "───────────────",
+      "🍽️ <b>THỰC ĐƠN ĐÃ CHỌN:</b>",
+      dishesText,
+      "───────────────",
+      "🏦 TK nhận: MB Bank <code>" + escHtml(orderSnap.accountNumber || PAY_ACCOUNT_NO) + "</code> (" + escHtml(orderSnap.accountName || PAY_ACCOUNT_NAME) + ")"
+    );
+    var msg = msgLines.join("\n");
 
     var reqBody = {
       text: msg,
@@ -11025,9 +11542,14 @@
     var openBtn = document.getElementById("btnOpenVietQR");
     if (openBtn) openBtn.disabled = true;
 
-    // MỘT BIẾN DUY NHẤT cho số tiền thanh toán = Tiền hàng + Phí ship theo quận (đơn vị VNĐ đầy đủ)
+    // MỘT BIẾN DUY NHẤT cho số tiền thanh toán = Tiền gói (150g) + Phụ thu 200g thịt + Phí ship phẳng/Quà đơn đầu
+    ensureSlotsAlignedWithLegacy();
     var pricing = computePricing(appState.people, appState.meals);
-    var shipInfo = calcShippingMetrics(pricing.total, appState.meals, appState.district);
+    var extraMeatMealsCount = getTotalExtraMeatMeals();
+    var extraMeatTotalAmount = getTotalExtraMeatAmount();
+    var foodSubtotalAmount = pricing.total + extraMeatTotalAmount;
+    var effectiveIsFirst = (appState.isFirstOrder !== false);
+    var shipInfo = calcShippingMetrics(foodSubtotalAmount, appState.meals, appState.district, effectiveIsFirst);
     var exactTotalAmount = Number(shipInfo.grandTotal) || 0;
     var trafficSourceVal = detectTrafficSource();
     appState.totalPrice = exactTotalAmount;
@@ -11053,10 +11575,10 @@
       scheduleDisplay += " · Đợt 2: " + date2VN + " (" + (batch2TimeVal || appState.time) + ")";
     }
 
-    var orderedIndices = normalizeSelectedOrder();
-    var expandedMeals = orderedIndices.map(function(idx) {
-      var d = DISHES[idx];
-      return d ? d.name : "Món ăn";
+    var expandedMeals = appState.selectedSlots.map(function(slot) {
+      var d = DISHES[slot.dishIdx];
+      var baseName = d ? d.name : (slot.name || "Món ăn");
+      return slot.extraMeat ? (baseName + " [200g THỊT]") : baseName;
     });
     var batch1Dishes = null;
     var batch2Dishes = null;
@@ -11070,6 +11592,13 @@
       id: initialOrderCode,
       total: exactTotalAmount,
       subtotal: pricing.total,
+      unitPrice: pricing.perPerson,
+      extraMeatMeals: extraMeatMealsCount,
+      extraMeatTotal: extraMeatTotalAmount,
+      firstOrderDiscount: shipInfo.firstOrderDiscount,
+      rawShipFee: shipInfo.rawShipFee,
+      isFirstOrder: effectiveIsFirst,
+      customerOrderNumber: effectiveIsFirst ? 1 : 2,
       shipFee: shipInfo.shipFee,
       district: shipInfo.district,
       shipZone: shipInfo.zone,
@@ -11171,7 +11700,7 @@
     }
     updateStickyVisibility();
 
-    function finalizeOrderCreationAndWatch(finalOrderId, accNo, accName, payDesc, isPayosOk) {
+    function finalizeOrderCreationAndWatch(finalOrderId, accNo, accName, payDesc, isPayosOk, payosMeta) {
       isCreatingPayment = false;
       isSubmittingOrder = false;
       if (openBtn) openBtn.disabled = false;
@@ -11183,10 +11712,29 @@
       currentAccountName = String(accName || PAY_ACCOUNT_NAME).trim() || PAY_ACCOUNT_NAME;
       currentPayDescription = String(payDesc || finalOrderId).trim() || finalOrderId;
 
+      if (payosMeta && typeof payosMeta === "object") {
+        if (typeof payosMeta.isFirstOrder === "boolean") appState.isFirstOrder = payosMeta.isFirstOrder;
+        if (typeof payosMeta.amount === "number" && payosMeta.amount > 0) exactTotalAmount = payosMeta.amount;
+      }
+
+      var finalIsFirst = (payosMeta && typeof payosMeta.isFirstOrder === "boolean") ? payosMeta.isFirstOrder : effectiveIsFirst;
+      var finalCustNo = (payosMeta && payosMeta.customerOrderNumber) ? payosMeta.customerOrderNumber : (finalIsFirst ? 1 : 2);
+      var finalFirstDisc = (payosMeta && typeof payosMeta.firstOrderDiscount === "number") ? payosMeta.firstOrderDiscount : shipInfo.firstOrderDiscount;
+      var finalShipFee = (payosMeta && typeof payosMeta.shipFee === "number") ? payosMeta.shipFee : shipInfo.shipFee;
+      var finalExtraMeals = (payosMeta && typeof payosMeta.extraMeatMeals === "number") ? payosMeta.extraMeatMeals : extraMeatMealsCount;
+      var finalExtraTotal = (payosMeta && typeof payosMeta.extraMeatTotal === "number") ? payosMeta.extraMeatTotal : extraMeatTotalAmount;
+
       if (activeOrderSnapshot) {
         activeOrderSnapshot.id = finalOrderId;
         activeOrderSnapshot.accountNumber = currentAccountNumber;
         activeOrderSnapshot.accountName = currentAccountName;
+        activeOrderSnapshot.total = exactTotalAmount;
+        activeOrderSnapshot.isFirstOrder = finalIsFirst;
+        activeOrderSnapshot.customerOrderNumber = finalCustNo;
+        activeOrderSnapshot.firstOrderDiscount = finalFirstDisc;
+        activeOrderSnapshot.shipFee = finalShipFee;
+        activeOrderSnapshot.extraMeatMeals = finalExtraMeals;
+        activeOrderSnapshot.extraMeatTotal = finalExtraTotal;
       }
 
       // Đồng bộ 100% dữ liệu hiển thị cho cả QR chính thức & 3 nút Copy
@@ -11269,7 +11817,12 @@
         phone: appState.phone,
         district: shipInfo.district,
         ship_zone: shipInfo.zone || null,
-        ship_fee: shipInfo.shipFee,
+        ship_fee: (activeOrderSnapshot ? activeOrderSnapshot.shipFee : shipInfo.shipFee),
+        extra_meat_total: (activeOrderSnapshot ? activeOrderSnapshot.extraMeatTotal : extraMeatTotalAmount),
+        extra_meat_meals: (activeOrderSnapshot ? activeOrderSnapshot.extraMeatMeals : extraMeatMealsCount),
+        first_order_discount: (activeOrderSnapshot ? activeOrderSnapshot.firstOrderDiscount : shipInfo.firstOrderDiscount),
+        is_first_order: (activeOrderSnapshot ? activeOrderSnapshot.isFirstOrder : effectiveIsFirst),
+        customer_order_number: (activeOrderSnapshot ? activeOrderSnapshot.customerOrderNumber : 1),
         traffic_source: trafficSourceVal,
         address: appState.address,
         note: (function(){ var _n = (appState.name ? ("Khách: " + appState.name + (appState.note ? " · " + appState.note : "")) : (appState.note || "")); return currentLang === "en" ? (_n ? (_n + " [EN]") : "[EN]") : _n; })(),
@@ -11297,7 +11850,8 @@
         amount: exactTotalAmount,
         meta: {
           order_id: finalOrderId,
-          district_zone: shipInfo.zone ? String(shipInfo.zone) : undefined
+          district_zone: shipInfo.zone ? String(shipInfo.zone) : undefined,
+          extra_meat_meals: (activeOrderSnapshot ? activeOrderSnapshot.extraMeatMeals : extraMeatMealsCount)
         }
       });
     }
@@ -11315,6 +11869,8 @@
           people: appState.people,
           meals: appState.meals,
           district: shipInfo.district,
+          phone: phone,
+          selectedSlots: appState.selectedSlots.map(function(s) { return { dishKey: s.dishKey, extraMeat: !!s.extraMeat }; }),
           amount: exactTotalAmount,
           description: initialOrderCode,
           deliveryDate: appState.date,
@@ -11323,9 +11879,10 @@
       }).then(function(res) {
         if (res.status === 400) {
           return res.json().catch(function() { return {}; }).then(function(errBody) {
-            var e = new Error((errBody && errBody.error) || "PayOS HTTP 400");
+            var e = new Error((errBody && (errBody.message || errBody.error)) || "PayOS HTTP 400");
             e.isValidationReject = true;
             e.code = errBody && errBody.code;
+            e.payload = errBody;
             throw e;
           });
         }
@@ -11337,7 +11894,7 @@
       });
     }
 
-    // Tự động thử gọi lại 1 lần nếu PayOS lỗi; nếu server từ chối giá/ngày (HTTP 400) thì dừng mở QR & cập nhật lại trang
+    // Tự động thử gọi lại 1 lần nếu PayOS lỗi; nếu server từ chối giá/ngày/quà khách mới (HTTP 400) thì đồng bộ lại ngay
     requestPayosCreateOnce()
       .catch(function(firstErr) {
         if (firstErr && firstErr.isValidationReject) throw firstErr;
@@ -11356,7 +11913,8 @@
           data.accountNumber || PAY_ACCOUNT_NO,
           data.accountName || PAY_ACCOUNT_NAME,
           data.description || data.orderId || initialOrderCode,
-          true
+          true,
+          data
         );
       })
       .catch(function(err) {
@@ -11365,7 +11923,27 @@
           isSubmittingOrder = false;
           if (openBtn) openBtn.disabled = false;
           closeVietQRModal();
-          showToast(err.message || t("toastPriceMismatchReload"), 4200, true);
+          if (err.code === "PRICE_MISMATCH" && err.payload) {
+            var pay = err.payload;
+            if (typeof pay.isFirstOrder === "boolean") {
+              appState.isFirstOrder = pay.isFirstOrder;
+              appState.firstOrderCheckState = "checked";
+              appState.lastCheckedPhone = phone;
+              _phoneCheckCache[phone] = pay.isFirstOrder;
+            }
+            saveDraft();
+            renderStep3Summary();
+            showToast(
+              (pay.isFirstOrder === false ? t("firstOrderBadgeReturning") + " · " : "") +
+              (currentLang === "en"
+                ? ("Total updated to " + formatVND(pay.expectedAmount) + ". Tap Pay again to create QR.")
+                : ("Tổng đơn đã cập nhật " + formatVND(pay.expectedAmount) + ". Bạn bấm Thanh toán lại để tạo QR mới nhé!")),
+              4800,
+              true
+            );
+          } else {
+            showToast(err.message || t("toastPriceMismatchReload"), 4200, true);
+          }
           if (typeof sharedStore !== "undefined" && typeof sharedStore.getSiteConfig === "function") {
             sharedStore.getSiteConfig().then(function(remoteCfg) {
               if (remoteCfg) {
@@ -11384,8 +11962,61 @@
           if (openBtn) openBtn.disabled = false;
           return;
         }
-        finalizeOrderCreationAndWatch(initialOrderCode, PAY_ACCOUNT_NO, PAY_ACCOUNT_NAME, initialOrderCode, false);
+        finalizeOrderCreationAndWatch(initialOrderCode, PAY_ACCOUNT_NO, PAY_ACCOUNT_NAME, initialOrderCode, false, null);
       });
+  }
+
+  function scheduleCheckFirstOrder(rawPhoneVal, immediate) {
+    var digits = String(rawPhoneVal || "").replace(/\D/g, "");
+    if (digits.indexOf("84") === 0 && digits.length >= 11) {
+      digits = "0" + digits.slice(2);
+    }
+    if (_phoneCheckDebounceTimer) {
+      clearTimeout(_phoneCheckDebounceTimer);
+      _phoneCheckDebounceTimer = null;
+    }
+    if (!/^0[35789]\d{8}$/.test(digits)) {
+      if (appState.lastCheckedPhone || appState.firstOrderCheckState !== "idle") {
+        appState.isFirstOrder = true;
+        appState.lastCheckedPhone = "";
+        appState.firstOrderCheckState = "idle";
+        renderStep3Summary();
+      }
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(_phoneCheckCache, digits)) {
+      appState.isFirstOrder = Boolean(_phoneCheckCache[digits]);
+      appState.lastCheckedPhone = digits;
+      appState.firstOrderCheckState = "checked";
+      renderStep3Summary();
+      return;
+    }
+    var runFetch = function() {
+      var targetDigits = digits;
+      var statusUrl = (window.location && window.location.origin && window.location.origin.indexOf("http") === 0 && window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost")
+        ? (window.location.origin + "/api/payos/status")
+        : "https://mamcomvn.vercel.app/api/payos/status";
+      appState.firstOrderCheckState = "loading";
+      fetch(statusUrl + "?action=check_first_order&phone=" + encodeURIComponent(targetDigits))
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (!data || typeof data.isFirstOrder !== "boolean") return;
+          _phoneCheckCache[targetDigits] = data.isFirstOrder;
+          var curDigits = String((document.getElementById("cPhone") && document.getElementById("cPhone").value) || "").replace(/\D/g, "");
+          if (curDigits.indexOf("84") === 0 && curDigits.length >= 11) curDigits = "0" + curDigits.slice(2);
+          if (curDigits === targetDigits) {
+            appState.isFirstOrder = Boolean(data.isFirstOrder);
+            appState.lastCheckedPhone = targetDigits;
+            appState.firstOrderCheckState = "checked";
+            renderStep3Summary();
+          }
+        })
+        .catch(function() {
+          appState.firstOrderCheckState = "error";
+        });
+    };
+    if (immediate) runFetch();
+    else _phoneCheckDebounceTimer = setTimeout(runFetch, 350);
   }
 
   /* Native Date & Form Inputs Listeners (Autosave Draft) */
@@ -11401,6 +12032,9 @@
       }
       appState[inpId === "cName" ? "name" : inpId === "cPhone" ? "phone" : inpId === "cAddress" ? "address" : "note"] = inp.value;
       inp.classList.remove("is-error", "is-shake");
+      if (inpId === "cPhone") {
+        scheduleCheckFirstOrder(inp.value, false);
+      }
       if (inpId === "cAddress" && (!appState.districtManual || !appState.district)) {
         var matchedDist = detectDistrictFromAddress(inp.value);
         if (matchedDist) {
@@ -11958,16 +12592,36 @@
     var slotRemoveBtn = target.closest("[data-slot-remove]");
     if (slotRemoveBtn) {
       e.stopPropagation();
-      var rIdx = parseInt(slotRemoveBtn.getAttribute("data-slot-remove"), 10);
-      if (appState.selectedDishes[rIdx] > 1) {
-        appState.selectedDishes[rIdx]--;
+      var slotPosAttr = slotRemoveBtn.getAttribute("data-slot-pos");
+      if (slotPosAttr !== null && slotPosAttr !== "") {
+        removeDishSlotBySlotIndex(parseInt(slotPosAttr, 10));
       } else {
-        delete appState.selectedDishes[rIdx];
+        removeLastDishSlotForDish(parseInt(slotRemoveBtn.getAttribute("data-slot-remove"), 10));
       }
-      var lastPos = appState.selectedOrder.lastIndexOf(rIdx);
-      if (lastPos !== -1) appState.selectedOrder.splice(lastPos, 1);
       saveDraft();
       syncUI();
+      return;
+    }
+
+    var slotMeatToggle = target.closest("[data-slot-toggle-meat]");
+    if (slotMeatToggle) {
+      var sPos = parseInt(slotMeatToggle.getAttribute("data-slot-toggle-meat"), 10);
+      ensureSlotsAlignedWithLegacy();
+      if (sPos >= 0 && sPos < appState.selectedSlots.length) {
+        var curSlot = appState.selectedSlots[sPos];
+        curSlot.extraMeat = !curSlot.extraMeat;
+        syncSelectionContainersFromSlots(appState.selectedSlots);
+        var sd = DISHES[curSlot.dishIdx];
+        var sdName = sd ? (currentLang === "en" ? (getLocalizedDish(sd).name || sd.name) : sd.name) : "";
+        saveDraft();
+        syncUI();
+        showToast(
+          curSlot.extraMeat
+            ? t("slot200gToastOn", { name: sdName, amt: formatVND(getExtraMeatUnitPerMeal()) })
+            : t("slot200gToastOff", { name: sdName }),
+          2400
+        );
+      }
       return;
     }
 
@@ -11975,8 +12629,13 @@
       if (getSelectedCount() < appState.meals) {
         showToast(t("toastNeedMeals", { meals: appState.meals }));
       } else {
+        var curP2 = computePricing(appState.people, appState.meals);
+        var amt2 = curP2.total + getTotalExtraMeatAmount();
         saveDraft();
-        trackWizardFunnel("step2_done");
+        trackWizardFunnel("step2_done", {
+          amount: amt2,
+          meta: { extra_meat_meals: getTotalExtraMeatMeals() }
+        });
         goToStep(3, true);
       }
       return;
@@ -12019,6 +12678,21 @@
       return;
     }
 
+    if (target.closest("#btnLightboxToggleMeat")) {
+      if (activeLightboxDishIndex >= 0 && DISHES[activeLightboxDishIndex]) {
+        var dIdxLb = activeLightboxDishIndex;
+        if ((appState.selectedDishes[dIdxLb] || 0) > 0) {
+          toggleAllSlotsExtraMeatForDish(dIdxLb);
+          saveDraft();
+          syncUI();
+        } else {
+          _lightboxPendingExtraMeat[dIdxLb] = !_lightboxPendingExtraMeat[dIdxLb];
+        }
+        renderLightboxDishDetails(dIdxLb);
+      }
+      return;
+    }
+
     if (target.closest("#btnLightboxAddDish")) {
       if (activeLightboxDishIndex >= 0 && DISHES[activeLightboxDishIndex]) {
         if (getSelectedCount() >= appState.meals) {
@@ -12028,8 +12702,9 @@
         }
         var lbDish = DISHES[activeLightboxDishIndex];
         var lbLoc = getLocalizedDish(lbDish);
-        appState.selectedDishes[activeLightboxDishIndex] = (appState.selectedDishes[activeLightboxDishIndex] || 0) + 1;
-        appState.selectedOrder.push(activeLightboxDishIndex);
+        var wantsExtra = Boolean(_lightboxPendingExtraMeat[activeLightboxDishIndex]) || (getExtraMeatCountForDish(activeLightboxDishIndex) > 0);
+        addDishSlotSelection(activeLightboxDishIndex, wantsExtra);
+        delete _lightboxPendingExtraMeat[activeLightboxDishIndex];
         saveDraft();
         syncUI();
         closeLightbox();
@@ -12150,11 +12825,19 @@
       if (curTotal >= appState.meals) {
         showToast(t("toastFullSwap", { meals: appState.meals }));
       } else {
-        appState.selectedDishes[idx] = (appState.selectedDishes[idx] || 0) + 1;
-        appState.selectedOrder.push(idx);
+        addDishSlotSelection(idx, false);
         saveDraft();
         syncUI();
       }
+      return;
+    }
+
+    var dishMeatToggle = target.closest("[data-dish-toggle-meat]");
+    if (dishMeatToggle) {
+      var mIdx = parseInt(dishMeatToggle.getAttribute("data-dish-toggle-meat"), 10);
+      toggleAllSlotsExtraMeatForDish(mIdx);
+      saveDraft();
+      syncUI();
       return;
     }
 
@@ -12166,8 +12849,8 @@
       if (curTotal >= appState.meals) {
         showToast(t("toastFullExact", { meals: appState.meals }));
       } else {
-        appState.selectedDishes[idx] = (appState.selectedDishes[idx] || 0) + 1;
-        appState.selectedOrder.push(idx);
+        var keepExtra = getExtraMeatCountForDish(idx) > 0;
+        addDishSlotSelection(idx, keepExtra);
         saveDraft();
         syncUI();
       }
@@ -12177,13 +12860,7 @@
     var minusBtn = target.closest("[data-dish-minus]");
     if (minusBtn) {
       var idx = parseInt(minusBtn.getAttribute("data-dish-minus"), 10);
-      if (appState.selectedDishes[idx] > 1) {
-        appState.selectedDishes[idx]--;
-      } else {
-        delete appState.selectedDishes[idx];
-      }
-      var lastIdxPos = appState.selectedOrder.lastIndexOf(idx);
-      if (lastIdxPos !== -1) appState.selectedOrder.splice(lastIdxPos, 1);
+      removeLastDishSlotForDish(idx);
       saveDraft();
       syncUI();
       return;
@@ -12506,8 +13183,13 @@
         if (stepMenu) stepMenu.scrollIntoView({ behavior: "smooth" });
         showToast(t("stickyNeedMore", { n: remainingCount }));
       } else {
+        var curPSticky = computePricing(appState.people, appState.meals);
+        var amtSticky = curPSticky.total + getTotalExtraMeatAmount();
         saveDraft();
-        trackWizardFunnel("step2_done");
+        trackWizardFunnel("step2_done", {
+          amount: amtSticky,
+          meta: { extra_meat_meals: getTotalExtraMeatMeals() }
+        });
         goToStep(3, true);
       }
       return;
@@ -14858,11 +15540,16 @@
         district: order.district || "",
         ship_zone: order.ship_zone || null,
         ship_fee: (typeof order.ship_fee === "number") ? order.ship_fee : 0,
-        traffic_source: order.traffic_source || ""
+        traffic_source: order.traffic_source || "",
+        extra_meat_total: (typeof order.extra_meat_total === "number") ? order.extra_meat_total : 0,
+        extra_meat_meals: (typeof order.extra_meat_meals === "number") ? order.extra_meat_meals : 0,
+        first_order_discount: (typeof order.first_order_discount === "number") ? order.first_order_discount : 0,
+        is_first_order: Boolean(order.is_first_order),
+        customer_order_number: (typeof order.customer_order_number === "number") ? order.customer_order_number : 1
       };
       return SUPABASE.from("orders").insert(fullRow).select("id").single().then(function(r){
         if(!r.error) return r.data;
-        // Fallback nếu DB chưa migrate 4 cột mới
+        // Fallback nếu DB chưa migrate các cột mới nhất
         return SUPABASE.from("orders").insert({
           id: fullRow.id,
           status: fullRow.status,
@@ -14875,10 +15562,30 @@
           products: fullRow.products,
           schedule: fullRow.schedule,
           total: fullRow.total,
-          visitor_id: fullRow.visitor_id
+          visitor_id: fullRow.visitor_id,
+          district: fullRow.district,
+          ship_zone: fullRow.ship_zone,
+          ship_fee: fullRow.ship_fee,
+          traffic_source: fullRow.traffic_source
         }).select("id").single().then(function(r2){
-          if(r2.error) throw r2.error;
-          return r2.data;
+          if(!r2.error) return r2.data;
+          return SUPABASE.from("orders").insert({
+            id: fullRow.id,
+            status: fullRow.status,
+            people: fullRow.people,
+            phone: fullRow.phone,
+            address: fullRow.address,
+            note: fullRow.note,
+            date: fullRow.date,
+            time: fullRow.time,
+            products: fullRow.products,
+            schedule: fullRow.schedule,
+            total: fullRow.total,
+            visitor_id: fullRow.visitor_id
+          }).select("id").single().then(function(r3){
+            if(r3.error) throw r3.error;
+            return r3.data;
+          });
         });
       });
     },
@@ -15148,10 +15855,16 @@
   var admDishList         = document.getElementById("admDishList");
   var setResetMenu        = document.getElementById("setResetMenu");
 
-  var cfgPriceSolo2       = document.getElementById("cfgPriceSolo2");
-  var cfgPriceSolo34      = document.getElementById("cfgPriceSolo34");
-  var cfgPriceGroup2      = document.getElementById("cfgPriceGroup2");
-  var cfgPriceGroup34     = document.getElementById("cfgPriceGroup34");
+  var cfgPriceP1M2        = document.getElementById("cfgPriceP1M2");
+  var cfgPriceP1M3        = document.getElementById("cfgPriceP1M3");
+  var cfgPriceP1M4        = document.getElementById("cfgPriceP1M4");
+  var cfgPriceP2M2        = document.getElementById("cfgPriceP2M2");
+  var cfgPriceP2M3        = document.getElementById("cfgPriceP2M3");
+  var cfgPriceP2M4        = document.getElementById("cfgPriceP2M4");
+  var cfgPriceP34M2       = document.getElementById("cfgPriceP34M2");
+  var cfgPriceP34M3       = document.getElementById("cfgPriceP34M3");
+  var cfgPriceP34M4       = document.getElementById("cfgPriceP34M4");
+  var cfgExtraMeatPerServing = document.getElementById("cfgExtraMeatPerServing");
   var admPricePreviewBody = document.getElementById("admPricePreviewBody");
   var cfgRecP1            = document.getElementById("cfgRecP1");
   var cfgRecP2            = document.getElementById("cfgRecP2");
@@ -15165,13 +15878,12 @@
   var btnAddBlockedDate   = document.getElementById("btnAddBlockedDate");
   var cfgBlockedDatesList = document.getElementById("cfgBlockedDatesList");
   var cfgHolidayNotice    = document.getElementById("cfgHolidayNotice");
-  var cfgShipFreeNear     = document.getElementById("cfgShipFreeNear");
-  var cfgShipFreeAll      = document.getElementById("cfgShipFreeAll");
-  var cfgShipNearFee      = document.getElementById("cfgShipNearFee");
-  var cfgShipFarUnder     = document.getElementById("cfgShipFarUnder");
-  var cfgShipFarOver      = document.getElementById("cfgShipFarOver");
-  var cfgShipNearAnchor   = document.getElementById("cfgShipNearAnchor");
-  var cfgShipFarAnchor    = document.getElementById("cfgShipFarAnchor");
+  var cfgShipFirstOrderEnabled     = document.getElementById("cfgShipFirstOrderEnabled");
+  var cfgShipFirstOrderMaxDiscount = document.getElementById("cfgShipFirstOrderMaxDiscount");
+  var cfgShipZone1TripFee          = document.getElementById("cfgShipZone1TripFee");
+  var cfgShipZone2TripFee          = document.getElementById("cfgShipZone2TripFee");
+  var cfgShipZone1Anchor           = document.getElementById("cfgShipZone1Anchor");
+  var cfgShipZone2Anchor           = document.getElementById("cfgShipZone2Anchor");
   var cfgShipZone1List    = document.getElementById("cfgShipZone1List");
   var cfgShipZone2List    = document.getElementById("cfgShipZone2List");
   var btnSavePricingConfig = document.getElementById("btnSavePricingConfig");
@@ -15699,8 +16411,11 @@
     var batchesHtml = vm.batches.map(function(b) {
       var dishesHtml = b.dishes.map(function(d) {
         var showHint = (vm.batches.length === 1 && vm.mealsCount > 4 && d.dayHint);
+        var has200g = /\[200g\s*th[ịi]t\]/i.test(d.cleanName || "");
+        var dispDish = (d.cleanName || "").replace(/\s*\[200g\s*th[ịi]t\]/gi, "").trim();
+        var meatBadge = has200g ? ' <span style="display:inline-block;padding:1px 6px;border-radius:999px;background:#15803D;color:#FFFFFF;font-size:10px;font-weight:800;">🥩 200g THỊT</span>' : "";
         return '<div>• ' + (showHint ? ('<strong>' + escapeAdminHtml(d.dayHint) + ':</strong> ') : '') +
-               escapeAdminHtml(d.cleanName) + ' <strong>(×' + d.servings + ')</strong></div>';
+               escapeAdminHtml(dispDish) + meatBadge + ' <strong>(×' + d.servings + ')</strong></div>';
       }).join("");
       return '' +
         '<div class="ord-batch-box' + (b.delivered ? ' is-delivered' : '') + '">' +
@@ -16193,29 +16908,52 @@
   }
 
   // ---- TAB 3: PRICING MATRIX & OPERATIONS ----
+  function readAdminDraftPricing() {
+    var defM = DEFAULT_SITE_CONFIG.pricing.matrix;
+    var readU = function(el, fb) {
+      var v = parseInt(el && el.value, 10);
+      return (isFinite(v) && v >= 10000) ? v : fb;
+    };
+    var p3Row = {
+      m2: readU(cfgPriceP34M2, defM.p3.m2),
+      m3: readU(cfgPriceP34M3, defM.p3.m3),
+      m4: readU(cfgPriceP34M4, defM.p3.m4)
+    };
+    var extraMeat = Math.max(0, parseInt(cfgExtraMeatPerServing && cfgExtraMeatPerServing.value, 10) || 0);
+    return {
+      matrix: {
+        p1: { m2: readU(cfgPriceP1M2, defM.p1.m2), m3: readU(cfgPriceP1M3, defM.p1.m3), m4: readU(cfgPriceP1M4, defM.p1.m4) },
+        p2: { m2: readU(cfgPriceP2M2, defM.p2.m2), m3: readU(cfgPriceP2M3, defM.p2.m3), m4: readU(cfgPriceP2M4, defM.p2.m4) },
+        p3: p3Row,
+        p4: { m2: p3Row.m2, m3: p3Row.m3, m4: p3Row.m4 }
+      },
+      standardMeatGrams: 150,
+      upgradeMeatGrams: 200,
+      extraMeatPerServing: extraMeat,
+      solo2: readU(cfgPriceP1M2, defM.p1.m2),
+      solo34: readU(cfgPriceP1M3, defM.p1.m3),
+      group2: readU(cfgPriceP2M2, defM.p2.m2),
+      group34: readU(cfgPriceP2M3, defM.p2.m3)
+    };
+  }
+
   function renderPricingPreviewTable() {
     if (!admPricePreviewBody) return;
-    var draftPrices = {
-      solo2: parseInt(cfgPriceSolo2 && cfgPriceSolo2.value, 10) || DEFAULT_SITE_CONFIG.pricing.solo2,
-      solo34: parseInt(cfgPriceSolo34 && cfgPriceSolo34.value, 10) || DEFAULT_SITE_CONFIG.pricing.solo34,
-      group2: parseInt(cfgPriceGroup2 && cfgPriceGroup2.value, 10) || DEFAULT_SITE_CONFIG.pricing.group2,
-      group34: parseInt(cfgPriceGroup34 && cfgPriceGroup34.value, 10) || DEFAULT_SITE_CONFIG.pricing.group34
-    };
-    var rows = [
-      { p: 1, m: 2, labelP: "1 người" },
-      { p: 1, m: 3, labelP: "1 người" },
-      { p: 1, m: 4, labelP: "1 người" },
-      { p: 2, m: 2, labelP: "2 người" },
-      { p: 2, m: 3, labelP: "2 người" },
-      { p: 2, m: 4, labelP: "2 người" }
-    ];
+    var draftPrices = readAdminDraftPricing();
+    var rows = [];
+    [1, 2, 3, 4].forEach(function(p) {
+      var pLabel = p + " người";
+      [2, 3, 4].forEach(function(m) {
+        rows.push({ p: p, m: m, labelP: pLabel });
+      });
+    });
     admPricePreviewBody.innerHTML = rows.map(function(r) {
       var res = computePricing(r.p, r.m, draftPrices);
-      var pctLbl = res.discountPct > 0 ? ("Giảm " + res.discountPct + "%") : "Freeship";
-      var labelM = r.m + " bữa (" + (r.m === 4 ? ("2 đợt" + (res.discountPct > 0 ? " · " + pctLbl : "")) : pctLbl) + ")";
+      var pctLbl = res.discountPct > 0 ? ("Giảm " + res.discountPct + "%") : "Tiêu chuẩn";
+      var labelM = r.m + " bữa · " + fmtVnd(res.unitPrice) + (r.m === 4 ? " (2 lần)" : "");
       var saveHtml = res.save > 0
         ? ('<span style="color:#15803D;font-weight:800;">-' + escapeAdminHtml(fmtVnd(res.save)) + ' (-' + res.discountPct + '%)</span>')
-        : '<span style="color:#78716C;">Giá gốc</span>';
+        : '<span style="color:#78716C;">' + pctLbl + '</span>';
       return '<tr><td>' + escapeAdminHtml(r.labelP) + '</td><td>' + escapeAdminHtml(labelM) + '</td><td><strong>' + escapeAdminHtml(fmtVnd(res.total)) + '</strong></td><td>' + saveHtml + '</td></tr>';
     }).join("");
   }
@@ -16251,10 +16989,19 @@
 
   function renderPricingTabForm() {
     var cfg = loadSiteConfigLocal();
-    if (cfgPriceSolo2) cfgPriceSolo2.value = cfg.pricing.solo2;
-    if (cfgPriceSolo34) cfgPriceSolo34.value = cfg.pricing.solo34;
-    if (cfgPriceGroup2) cfgPriceGroup2.value = cfg.pricing.group2;
-    if (cfgPriceGroup34) cfgPriceGroup34.value = cfg.pricing.group34;
+    var m = (cfg.pricing && cfg.pricing.matrix) || DEFAULT_SITE_CONFIG.pricing.matrix;
+    if (cfgPriceP1M2) cfgPriceP1M2.value = m.p1.m2;
+    if (cfgPriceP1M3) cfgPriceP1M3.value = m.p1.m3;
+    if (cfgPriceP1M4) cfgPriceP1M4.value = m.p1.m4;
+    if (cfgPriceP2M2) cfgPriceP2M2.value = m.p2.m2;
+    if (cfgPriceP2M3) cfgPriceP2M3.value = m.p2.m3;
+    if (cfgPriceP2M4) cfgPriceP2M4.value = m.p2.m4;
+    if (cfgPriceP34M2) cfgPriceP34M2.value = m.p3.m2;
+    if (cfgPriceP34M3) cfgPriceP34M3.value = m.p3.m3;
+    if (cfgPriceP34M4) cfgPriceP34M4.value = m.p3.m4;
+    if (cfgExtraMeatPerServing) {
+      cfgExtraMeatPerServing.value = String(cfg.pricing.extraMeatPerServing != null ? cfg.pricing.extraMeatPerServing : 15000);
+    }
     if (cfgRecP1) cfgRecP1.value = String(cfg.recommendedMeals.p1);
     if (cfgRecP2) cfgRecP2.value = String(cfg.recommendedMeals.p2);
     if (cfgRecP34) cfgRecP34.value = String(cfg.recommendedMeals.p34);
@@ -16270,13 +17017,12 @@
     renderBlockedDatesChips();
 
     var sCfg = cfg.shipping || DEFAULT_SITE_CONFIG.shipping;
-    if (cfgShipFreeNear) cfgShipFreeNear.value = String(sCfg.freeNearThreshold != null ? sCfg.freeNearThreshold : 300000);
-    if (cfgShipFreeAll) cfgShipFreeAll.value = String(sCfg.freeAllThreshold != null ? sCfg.freeAllThreshold : 600000);
-    if (cfgShipNearFee) cfgShipNearFee.value = String(sCfg.nearTripFee != null ? sCfg.nearTripFee : 20000);
-    if (cfgShipFarUnder) cfgShipFarUnder.value = String(sCfg.farTripFeeUnder != null ? sCfg.farTripFeeUnder : 30000);
-    if (cfgShipFarOver) cfgShipFarOver.value = String(sCfg.farTripFeeOver != null ? sCfg.farTripFeeOver : 25000);
-    if (cfgShipNearAnchor) cfgShipNearAnchor.value = String(sCfg.nearAnchorFee != null ? sCfg.nearAnchorFee : 30000);
-    if (cfgShipFarAnchor) cfgShipFarAnchor.value = String(sCfg.farAnchorFee != null ? sCfg.farAnchorFee : 55000);
+    if (cfgShipFirstOrderEnabled) cfgShipFirstOrderEnabled.checked = sCfg.firstOrderPromoEnabled !== false;
+    if (cfgShipFirstOrderMaxDiscount) cfgShipFirstOrderMaxDiscount.value = String(sCfg.firstOrderMaxDiscount != null ? sCfg.firstOrderMaxDiscount : 30000);
+    if (cfgShipZone1TripFee) cfgShipZone1TripFee.value = String(sCfg.zone1TripFee != null ? sCfg.zone1TripFee : 20000);
+    if (cfgShipZone2TripFee) cfgShipZone2TripFee.value = String(sCfg.zone2TripFee != null ? sCfg.zone2TripFee : 30000);
+    if (cfgShipZone1Anchor) cfgShipZone1Anchor.value = String(sCfg.zone1AnchorFee != null ? sCfg.zone1AnchorFee : 30000);
+    if (cfgShipZone2Anchor) cfgShipZone2Anchor.value = String(sCfg.zone2AnchorFee != null ? sCfg.zone2AnchorFee : 55000);
     if (cfgShipZone1List) cfgShipZone1List.value = (sCfg.zone1Districts || []).join(", ");
     if (cfgShipZone2List) cfgShipZone2List.value = (sCfg.zone2Districts || []).join(", ");
 
@@ -17129,23 +17875,33 @@
   }
 
   // Tab 3 live preview + save
-  [cfgPriceSolo2, cfgPriceSolo34, cfgPriceGroup2, cfgPriceGroup34].forEach(function(inp) {
+  [
+    cfgPriceP1M2, cfgPriceP1M3, cfgPriceP1M4,
+    cfgPriceP2M2, cfgPriceP2M3, cfgPriceP2M4,
+    cfgPriceP34M2, cfgPriceP34M3, cfgPriceP34M4,
+    cfgExtraMeatPerServing
+  ].forEach(function(inp) {
     if (inp) inp.addEventListener("input", renderPricingPreviewTable);
   });
   if (btnSavePricingConfig) {
     btnSavePricingConfig.addEventListener("click", function() {
-      var pSolo2 = parseInt(cfgPriceSolo2 && cfgPriceSolo2.value, 10);
-      var pSolo34 = parseInt(cfgPriceSolo34 && cfgPriceSolo34.value, 10);
-      var pGroup2 = parseInt(cfgPriceGroup2 && cfgPriceGroup2.value, 10);
-      var pGroup34 = parseInt(cfgPriceGroup34 && cfgPriceGroup34.value, 10);
-      if (!isFinite(pSolo2) || pSolo2 < 10000 || !isFinite(pSolo34) || pSolo34 < 10000 ||
-          !isFinite(pGroup2) || pGroup2 < 10000 || !isFinite(pGroup34) || pGroup34 < 10000) {
+      var unitInputs = [
+        cfgPriceP1M2, cfgPriceP1M3, cfgPriceP1M4,
+        cfgPriceP2M2, cfgPriceP2M3, cfgPriceP2M4,
+        cfgPriceP34M2, cfgPriceP34M3, cfgPriceP34M4
+      ];
+      var hasBadUnit = unitInputs.some(function(el) {
+        var val = parseInt(el && el.value, 10);
+        return !isFinite(val) || val < 10000;
+      });
+      if (hasBadUnit) {
         if (cfgPricingStatus) {
           cfgPricingStatus.style.color = "#DC2626";
           cfgPricingStatus.textContent = "Vui lòng nhập đơn giá hợp lệ (>= 10.000đ).";
         }
         return;
       }
+      var nextPricing = readAdminDraftPricing();
       var cur = loadSiteConfigLocal();
       var slots = cur.timeSlots.map(function(s, idx) {
         var chip = cfgTimeSlotsGrid && cfgTimeSlotsGrid.querySelector('[data-slot-idx="' + idx + '"]');
@@ -17169,12 +17925,11 @@
         return arr.length ? arr : fallbackArr.slice();
       };
       var prevShip = cur.shipping || DEFAULT_SITE_CONFIG.shipping;
-      var sFreeNear = parseShipNum(cfgShipFreeNear, prevShip.freeNearThreshold);
-      var sFreeAll = Math.max(sFreeNear, parseShipNum(cfgShipFreeAll, prevShip.freeAllThreshold));
 
       var nextCfg = Object.assign({}, cur, {
         pricingV2: true,
-        pricing: { solo2: pSolo2, solo34: pSolo34, group2: pGroup2, group34: pGroup34 },
+        pricingV3PlanA: true,
+        pricing: nextPricing,
         recommendedMeals: {
           p1: parseInt(cfgRecP1 && cfgRecP1.value, 10) || 2,
           p2: parseInt(cfgRecP2 && cfgRecP2.value, 10) || 3,
@@ -17190,13 +17945,13 @@
           holidayNotice: (cfgHolidayNotice && cfgHolidayNotice.value.trim()) ? cfgHolidayNotice.value.trim().slice(0, 200) : ""
         },
         shipping: {
-          freeNearThreshold: sFreeNear,
-          freeAllThreshold: sFreeAll,
-          nearTripFee: parseShipNum(cfgShipNearFee, prevShip.nearTripFee),
-          farTripFeeUnder: parseShipNum(cfgShipFarUnder, prevShip.farTripFeeUnder),
-          farTripFeeOver: parseShipNum(cfgShipFarOver, prevShip.farTripFeeOver),
-          nearAnchorFee: parseShipNum(cfgShipNearAnchor, prevShip.nearAnchorFee),
-          farAnchorFee: parseShipNum(cfgShipFarAnchor, prevShip.farAnchorFee),
+          mode: "flat_per_trip",
+          zone1TripFee: parseShipNum(cfgShipZone1TripFee, prevShip.zone1TripFee),
+          zone2TripFee: parseShipNum(cfgShipZone2TripFee, prevShip.zone2TripFee),
+          zone1AnchorFee: parseShipNum(cfgShipZone1Anchor, prevShip.zone1AnchorFee),
+          zone2AnchorFee: parseShipNum(cfgShipZone2Anchor, prevShip.zone2AnchorFee),
+          firstOrderPromoEnabled: cfgShipFirstOrderEnabled ? !!cfgShipFirstOrderEnabled.checked : (prevShip.firstOrderPromoEnabled !== false),
+          firstOrderMaxDiscount: parseShipNum(cfgShipFirstOrderMaxDiscount, prevShip.firstOrderMaxDiscount),
           zone1Districts: parseDistList(cfgShipZone1List, prevShip.zone1Districts),
           zone2Districts: parseDistList(cfgShipZone2List, prevShip.zone2Districts)
         }

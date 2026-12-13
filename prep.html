@@ -297,19 +297,33 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#FAF6F0] p-3.5 rounded-xl border border-[#EAE0D5]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-[#FAF6F0] p-3.5 rounded-xl border border-[#EAE0D5]">
           <div>
-            <label class="block text-[11px] font-bold text-[#5C534E] mb-1" for="marginAssumedShip1">Phí shipper thực tế Vùng 1 gần (đ/chuyến)</label>
+            <label class="block text-[11px] font-bold text-[#5C534E] mb-1" for="marginAssumedShip1">Phí shipper thực Vùng 1 gần (đ/chuyến)</label>
             <input type="number" id="marginAssumedShip1" min="0" step="1000" oninput="onMarginAssumptionChange()" class="w-full px-3 py-2 rounded-xl border border-[#DDD2C6] bg-white font-mono font-bold text-sm" value="28000" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#5C534E] mb-1" for="marginAssumedShip2">Phí shipper thực tế Vùng 2 xa (đ/chuyến)</label>
+            <label class="block text-[11px] font-bold text-[#5C534E] mb-1" for="marginAssumedShip2">Phí shipper thực Vùng 2 xa (đ/chuyến)</label>
             <input type="number" id="marginAssumedShip2" min="0" step="1000" oninput="onMarginAssumptionChange()" class="w-full px-3 py-2 rounded-xl border border-[#DDD2C6] bg-white font-mono font-bold text-sm" value="55000" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#5C534E] mb-1" for="marginDishSelector">Cơ sở giá vốn tính thử</label>
             <select id="marginDishSelector" onchange="renderMarginMatrixView()" class="w-full px-3 py-2 rounded-xl border border-[#DDD2C6] bg-white font-bold text-sm">
               <option value="avg">Trung bình toàn bộ món BOM</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#5C534E] mb-1" for="marginCustomerType">Loại đơn khách</label>
+            <select id="marginCustomerType" onchange="renderMarginMatrixView()" class="w-full px-3 py-2 rounded-xl border border-[#DDD2C6] bg-white font-bold text-sm">
+              <option value="returning">🔁 Khách quen (Thu ship phẳng)</option>
+              <option value="first_order">🆕 Khách mới (Free lần giao đầu)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#5C534E] mb-1" for="marginMeatMode">Định lượng thịt</label>
+            <select id="marginMeatMode" onchange="renderMarginMatrixView()" class="w-full px-3 py-2 rounded-xl border border-[#DDD2C6] bg-white font-bold text-sm">
+              <option value="150">Chuẩn 150g thịt/suất</option>
+              <option value="200">🥩 Nâng tất cả lên 200g (+15k/suất)</option>
             </select>
           </div>
         </div>
@@ -346,6 +360,7 @@
       </div>
 
       <div id="dailyLedgerContainer" class="space-y-4">
+        <div id="prepSheetsBanner" class="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#EAE0D5] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"></div>
         <div id="dailyProfitKpisGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-[#EAE0D5] shadow-sm space-y-3">
@@ -1437,15 +1452,29 @@
 
       // BOM & Financial Modeling data
       siteConfig: {
-        pricing: { solo2: 69000, solo34: 62000, group2: 59000, group34: 53000 },
+        pricing: {
+          matrix: {
+            p1: { m2: 79000, m3: 72000, m4: 69000 },
+            p2: { m2: 69000, m3: 64000, m4: 62000 },
+            p3: { m2: 66000, m3: 62000, m4: 59000 },
+            p4: { m2: 66000, m3: 62000, m4: 59000 }
+          },
+          standardMeatGrams: 150,
+          upgradeMeatGrams: 200,
+          extraMeatPerServing: 15000,
+          solo2: 79000,
+          solo34: 72000,
+          group2: 69000,
+          group34: 64000
+        },
         shipping: {
-          freeNearThreshold: 300000,
-          freeAllThreshold: 600000,
-          nearTripFee: 20000,
-          farTripFeeUnder: 30000,
-          farTripFeeOver: 25000,
-          nearAnchorFee: 30000,
-          farAnchorFee: 55000,
+          mode: 'flat_per_trip',
+          zone1TripFee: 20000,
+          zone2TripFee: 30000,
+          zone1AnchorFee: 30000,
+          zone2AnchorFee: 55000,
+          firstOrderPromoEnabled: true,
+          firstOrderMaxDiscount: 30000,
           zone1Districts: ['Hai Bà Trưng', 'Hoàn Kiếm', 'Đống Đa', 'Hoàng Mai', 'Ba Đình'],
           zone2Districts: ['Thanh Xuân', 'Cầu Giấy', 'Tây Hồ', 'Long Biên', 'Hà Đông', 'Nam Từ Liêm', 'Bắc Từ Liêm', 'Gia Lâm', 'Thanh Trì']
         }
@@ -1478,6 +1507,7 @@
         zone1: 28000,
         zone2: 55000
       },
+      googleSheetsUrl: '',
       checkedMarket: {},
       dishes: [
         {
@@ -1600,6 +1630,9 @@
             zone2: Math.max(0, Number(rawRemote.assumedShipCosts.zone2) || 55000)
           };
         }
+        if (typeof rawRemote.googleSheetsUrl === 'string') {
+          base.googleSheetsUrl = rawRemote.googleSheetsUrl.trim();
+        }
         if (rawRemote.checkedMarket && typeof rawRemote.checkedMarket === 'object') {
           base.checkedMarket = Object.assign({}, rawRemote.checkedMarket);
         }
@@ -1694,32 +1727,96 @@
       return 2;
     }
 
-    function calcPrepShippingForPlan(subtotal, meals, zone) {
-      var sCfg = (state.siteConfig && state.siteConfig.shipping) || {};
-      var sub = Math.max(0, Math.round(Number(subtotal) || 0));
-      var trips = Number(meals) === 4 ? 2 : 1;
-      var freeNear = Number(sCfg.freeNearThreshold) || 300000;
-      var freeAll = Math.max(freeNear, Number(sCfg.freeAllThreshold) || 600000);
-      var nearFee = Number(sCfg.nearTripFee) || 20000;
-      var farUnder = Number(sCfg.farTripFeeUnder) || 30000;
-      var farOver = Number(sCfg.farTripFeeOver) || 25000;
+    function hasExtraMeatTag(name) {
+      return /\[200g\s*th[ịi]t\]/i.test(String(name || ''));
+    }
 
-      var f1 = 0, f2 = 0;
-      if (zone === 1) {
-        if (sub >= freeAll) { f1 = 0; f2 = 0; }
-        else if (sub >= freeNear) { f1 = 0; f2 = nearFee; }
-        else { f1 = nearFee; f2 = nearFee; }
-      } else {
-        if (sub >= freeAll) { f1 = 0; f2 = 0; }
-        else if (sub >= freeNear) { f1 = farOver; f2 = farOver; }
-        else { f1 = farUnder; f2 = farUnder; }
+    function stripExtraMeatTag(name) {
+      return String(name || '').replace(/\s*\[200g\s*th[ịi]t\]/gi, '').trim();
+    }
+
+    function formatDishWithExtraMeatBadge(rawName) {
+      var hasExtra = hasExtraMeatTag(rawName);
+      var clean = stripExtraMeatTag(rawName);
+      if (!hasExtra) return escapeHtml(clean);
+      return escapeHtml(clean) + ' <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-black tracking-tight ml-1 align-middle">🥩 200g THỊT (+50g/người)</span>';
+    }
+
+    function isPrimaryGramMeatIngredient(ing) {
+      var name = String((ing && ing.name) || (ing && ing.prep_ingredients && ing.prep_ingredients.name) || '').toLowerCase();
+      var cat = String((ing && ing.category) || (ing && ing.prep_ingredients && ing.prep_ingredients.category) || '').toLowerCase();
+      var unit = String((ing && ing.unit) || (ing && ing.prep_ingredients && ing.prep_ingredients.unit) || '').trim().toLowerCase();
+      if (!(unit === 'g' || unit === 'gr' || unit === 'gram')) return false;
+      if (/trứng|đậu phụ/i.test(name)) return false;
+      return cat.indexOf('thịt') !== -1 || /th[ịi]t|ba ch[ỉi]|g[àa]|s[ươờ]n|c[áa]|t[ôo]m|b[òo]|n[ạa]c|má đùi/i.test(name);
+    }
+
+    function findPrimaryMeatIngIdx(ingList) {
+      var bestIdx = -1;
+      var bestQty = -1;
+      for (var i = 0; i < (ingList || []).length; i++) {
+        if (!isPrimaryGramMeatIngredient(ingList[i])) continue;
+        var q = Number(ingList[i].finishedQty !== undefined ? ingList[i].finishedQty : ingList[i].quantity) || 0;
+        if (q > bestQty) {
+          bestQty = q;
+          bestIdx = i;
+        }
       }
-      return trips === 2 ? (f1 + f2) : f1;
+      return bestIdx;
+    }
+
+    function normalizePrepPricing(rawPr) {
+      var def = {
+        matrix: {
+          p1: { m2: 79000, m3: 72000, m4: 69000 },
+          p2: { m2: 69000, m3: 64000, m4: 62000 },
+          p3: { m2: 66000, m3: 62000, m4: 59000 },
+          p4: { m2: 66000, m3: 62000, m4: 59000 }
+        },
+        standardMeatGrams: 150,
+        upgradeMeatGrams: 200,
+        extraMeatPerServing: 15000,
+        solo2: 79000,
+        solo34: 72000,
+        group2: 69000,
+        group34: 64000
+      };
+      if (!rawPr || typeof rawPr !== 'object') return def;
+      if (rawPr.matrix && typeof rawPr.matrix === 'object') {
+        ['p1', 'p2', 'p3', 'p4'].forEach(function(pk) {
+          var rowSrc = rawPr.matrix[pk] || (pk === 'p4' ? rawPr.matrix.p3 : null);
+          if (!rowSrc || typeof rowSrc !== 'object') return;
+          ['m2', 'm3', 'm4'].forEach(function(mk) {
+            var n = parseInt(rowSrc[mk], 10);
+            if (isFinite(n) && n >= 10000) def.matrix[pk][mk] = n;
+          });
+        });
+      }
+      var extS = parseInt(rawPr.extraMeatPerServing, 10);
+      if (isFinite(extS) && extS >= 0) def.extraMeatPerServing = extS;
+      def.solo2 = def.matrix.p1.m2;
+      def.solo34 = def.matrix.p1.m3;
+      def.group2 = def.matrix.p2.m2;
+      def.group34 = def.matrix.p2.m3;
+      return def;
+    }
+
+    function calcPrepShippingForPlan(subtotal, meals, zone, isFirstOrder) {
+      var sCfg = (state.siteConfig && state.siteConfig.shipping) || {};
+      var trips = Number(meals) === 4 ? 2 : 1;
+      var z1Fee = Number(sCfg.zone1TripFee !== undefined ? sCfg.zone1TripFee : sCfg.nearTripFee) || 20000;
+      var z2Fee = Number(sCfg.zone2TripFee !== undefined ? sCfg.zone2TripFee : sCfg.farTripFeeUnder) || 30000;
+      var tripFee = zone === 1 ? z1Fee : z2Fee;
+      var rawShip = tripFee * trips;
+      var promoEnabled = sCfg.firstOrderPromoEnabled !== false;
+      var maxDisc = Number(sCfg.firstOrderMaxDiscount) || 30000;
+      var firstDisc = (promoEnabled && isFirstOrder === true) ? Math.min(tripFee, maxDisc) : 0;
+      return Math.max(0, rawShip - firstDisc);
     }
 
     function findBomForDishName(dishName) {
       if (!state.bomData || !Array.isArray(state.bomData.dishes)) return null;
-      var normTarget = stripPrepDiacritics(String(dishName || '').replace(/&/g, 'va'));
+      var normTarget = stripPrepDiacritics(stripExtraMeatTag(dishName).replace(/&/g, 'va'));
       if (!normTarget) return null;
       for (var i = 0; i < state.bomData.dishes.length; i++) {
         var b = state.bomData.dishes[i];
@@ -1922,36 +2019,42 @@
       const items = [];
       const servings = parseInt(order.people, 10) || 1;
       const defaultDay = order.display_date || order.date || '';
+      const pushDish = (dayVal, rawName) => {
+        const s = String(rawName || '').trim();
+        if (!s) return;
+        const multM = s.match(/\([x×]\s*(\d+)\s*(?:suất)?\)\s*$/i);
+        const multCount = multM ? Math.max(1, parseInt(multM[1], 10)) : 1;
+        const cleanStr = s.replace(/\s*\([x×]\s*\d+\s*(?:suất)?\)\s*$/i, '').trim() || s;
+        for (let k = 0; k < multCount; k++) {
+          items.push({ day: dayVal || defaultDay, dishName: cleanStr, isExtraMeat: hasExtraMeatTag(cleanStr), servings: servings });
+        }
+      };
 
       if (Array.isArray(order.products)) {
         order.products.forEach(p => {
-          if (typeof p === 'string' && p.trim()) {
-            items.push({ day: defaultDay, dishName: p.trim(), servings: servings });
+          if (typeof p === 'string') {
+            pushDish(defaultDay, p);
           } else if (p && Array.isArray(p.dishes)) {
             p.dishes.forEach(d => {
-              const name = typeof d === 'string' ? d.trim() : (d && d.name ? d.name.trim() : '');
-              if (name) items.push({ day: p.day || defaultDay, dishName: name, servings: servings });
+              const name = typeof d === 'string' ? d : (d && d.name ? d.name : '');
+              pushDish(p.day || defaultDay, name);
             });
-          } else if (p && p.name) {
-            items.push({ day: p.day || defaultDay, dishName: p.name.trim(), servings: servings });
-          } else if (p && p.dish) {
-            items.push({ day: p.day || defaultDay, dishName: p.dish.trim(), servings: servings });
+          } else if (p && (p.name || p.dish)) {
+            pushDish(p.day || defaultDay, p.name || p.dish);
           }
         });
       }
       if (items.length === 0 && Array.isArray(order.schedule)) {
         order.schedule.forEach(s => {
-          if (typeof s === 'string' && s.trim()) {
-            items.push({ day: defaultDay, dishName: s.trim(), servings: servings });
+          if (typeof s === 'string') {
+            pushDish(defaultDay, s);
           } else if (s && Array.isArray(s.dishes)) {
             s.dishes.forEach(d => {
-              const name = typeof d === 'string' ? d.trim() : (d && d.name ? d.name.trim() : '');
-              if (name) items.push({ day: s.day || defaultDay, dishName: name, servings: servings });
+              const name = typeof d === 'string' ? d : (d && d.name ? d.name : '');
+              pushDish(s.day || defaultDay, name);
             });
-          } else if (s && s.dish) {
-            items.push({ day: s.day || defaultDay, dishName: s.dish.trim(), servings: servings });
-          } else if (s && s.name) {
-            items.push({ day: s.day || defaultDay, dishName: s.name.trim(), servings: servings });
+          } else if (s && (s.dish || s.name)) {
+            pushDish(s.day || defaultDay, s.dish || s.name);
           }
         });
       }
@@ -1959,8 +2062,8 @@
         order.meals.forEach(m => {
           if (m && Array.isArray(m.dishes)) {
             m.dishes.forEach(d => {
-              const name = typeof d === 'string' ? d.trim() : (d && d.name ? d.name.trim() : '');
-              if (name) items.push({ day: m.day || defaultDay, dishName: name, servings: servings });
+              const name = typeof d === 'string' ? d : (d && d.name ? d.name : '');
+              pushDish(m.day || defaultDay, name);
             });
           }
         });
@@ -1975,7 +2078,7 @@
 
     function matchRecipe(dishName, recipes) {
       if (!dishName) return null;
-      const clean = (s) => (s || '').toLowerCase().replace(/&/g, 'và').replace(/\s+/g, ' ').trim();
+      const clean = (s) => stripExtraMeatTag(s || '').toLowerCase().replace(/&/g, 'và').replace(/\s+/g, ' ').trim();
       const target = clean(dishName);
 
       let found = (recipes || []).find(r => clean(r.name) === target);
@@ -2524,7 +2627,7 @@
           if (cfgRow && cfgRow.value) {
             const parsedCfg = typeof cfgRow.value === 'string' ? JSON.parse(cfgRow.value) : cfgRow.value;
             if (parsedCfg && typeof parsedCfg === 'object') {
-              if (parsedCfg.pricing) state.siteConfig.pricing = Object.assign({}, state.siteConfig.pricing, parsedCfg.pricing);
+              if (parsedCfg.pricing) state.siteConfig.pricing = normalizePrepPricing(parsedCfg.pricing);
               if (parsedCfg.shipping) state.siteConfig.shipping = Object.assign({}, state.siteConfig.shipping, parsedCfg.shipping);
             }
           }
@@ -2677,6 +2780,7 @@
               recipe_id: matched ? matched.id : null,
               recipe_name: it.dishName,
               recipe_code: matched ? matched.code : '',
+              is_extra_meat: Boolean(it.isExtraMeat || hasExtraMeatTag(it.dishName)),
               day: it.day,
               quantity: 1,
               servings: it.servings || servings,
@@ -2695,6 +2799,12 @@
             district: o.district || '',
             ship_zone: Number(o.ship_zone) || (o.district ? resolvePrepDistrictZone(o.district) : 0),
             ship_fee: Number(o.ship_fee) || 0,
+            extra_meat_total: Number(o.extra_meat_total) || 0,
+            extra_meat_meals: Number(o.extra_meat_meals) || 0,
+            first_order_discount: Number(o.first_order_discount) || 0,
+            is_first_order: o.is_first_order === true,
+            customer_order_number: Number(o.customer_order_number) || 1,
+            sheets_synced_at: o.sheets_synced_at || null,
             traffic_source: o.traffic_source || '',
             actual_ship_cost: (o.actual_ship_cost !== null && o.actual_ship_cost !== undefined) ? Number(o.actual_ship_cost) : null,
             order_date: orderYMD,
@@ -2896,21 +3006,25 @@
               }];
             }
 
+            const isItemExtraMeat = Boolean(item.is_extra_meat || hasExtraMeatTag(item.recipe_name));
+            const primaryMeatIdx = isItemExtraMeat ? findPrimaryMeatIngIdx(ingredients) : -1;
+
             ingredients.forEach((ing, ingIdx) => {
               const chkId = `chk_${order.id}_${ing.ingredient_id || ingIdx}`;
               const saved = savedChecklistStates[chkId] || {};
 
               const isBatchPrepped = saved.is_batch_prepped !== undefined ? saved.is_batch_prepped : isDone;
               const isAssembled = saved.is_assembled !== undefined ? saved.is_assembled : isDone;
+              const bonusPerServing = (isItemExtraMeat && ingIdx === primaryMeatIdx) ? 50 : 0;
 
               allChecklist.push({
                 id: chkId,
                 order_id: order.id,
                 ingredient_id: ing.ingredient_id || `ing_${ingIdx}`,
                 recipe_id: item.recipe_id,
-                total_quantity: Number(ing.quantity || 1) * order.servings,
+                total_quantity: (Number(ing.quantity || 1) + bonusPerServing) * order.servings,
                 unit: ing.unit || (ing.prep_ingredients ? ing.prep_ingredients.unit : 'g'),
-                prep_instruction: ing.prep_instruction || (ing.prep_ingredients ? ing.prep_ingredients.default_prep : ''),
+                prep_instruction: (ing.prep_instruction || (ing.prep_ingredients ? ing.prep_ingredients.default_prep : '')) + (bonusPerServing > 0 ? ' [200g THỊT (+50g/người)]' : ''),
                 is_unmapped: !!ing.is_unmapped,
                 is_batch_prepped: isBatchPrepped,
                 is_assembled: isAssembled,
@@ -3140,13 +3254,16 @@
           }
 
           const itemServings = item.servings || order.servings || 1;
+          const isItemExtraMeat = Boolean(item.is_extra_meat || hasExtraMeatTag(item.recipe_name));
+          const primaryMeatIdx = isItemExtraMeat ? findPrimaryMeatIngIdx(ingredients) : -1;
 
-          ingredients.forEach(ing => {
+          ingredients.forEach((ing, ingIdx) => {
             const ingName = ing.prep_ingredients ? ing.prep_ingredients.name : (ing.name || 'Nguyên liệu');
             const ingCategory = ing.prep_ingredients ? ing.prep_ingredients.category : (ing.category || 'Khác');
             const ingUnit = ing.unit || (ing.prep_ingredients ? ing.prep_ingredients.unit : 'g');
             const ingKey = ingName.trim().toLowerCase();
-            const qtyPerServing = Number(ing.quantity || 1);
+            const bonusPerServing = (isItemExtraMeat && ingIdx === primaryMeatIdx) ? 50 : 0;
+            const qtyPerServing = Number(ing.quantity || 1) + bonusPerServing;
             const totalQty = qtyPerServing * itemServings;
 
             if (!procurementMap[ingKey]) {
@@ -3188,6 +3305,7 @@
               deliveryTime: order.delivery_time,
               address: order.address,
               dishName: item.recipe_name,
+              hasExtraMeat: isItemExtraMeat,
               servings: itemServings,
               orderQty: totalQty,
               specialNotes: order.special_notes
@@ -3347,7 +3465,7 @@
 
         const dishBadges = item.dishes.map(d => `
           <span class="px-2 py-0.5 rounded-lg bg-stone-100 text-stone-800 border border-stone-200 text-xs">
-            ${escapeHtml(d.dishName)}: <b>${formatQty(d.subTotalQty)}${item.unit}</b>
+            ${formatDishWithExtraMeatBadge(d.dishName)}: <b>${formatQty(d.subTotalQty)}${item.unit}</b>
           </span>
         `).join('');
 
@@ -3497,8 +3615,8 @@
         elDishes.innerHTML = item.dishes.map(d => `
           <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2">
             <div>
-              <div class="font-extrabold text-stone-900 text-sm flex items-center gap-1.5">
-                <span>🍲</span> <span>${escapeHtml(d.dishName)}</span>
+              <div class="font-extrabold text-stone-900 text-sm flex items-center gap-1.5 flex-wrap">
+                <span>🍲</span> <span>${formatDishWithExtraMeatBadge(d.dishName)}</span>
               </div>
               <div class="text-xs text-stone-500 mt-0.5">
                 ${d.servings} suất · Định lượng: <span class="font-mono font-bold text-stone-700">${formatQty(d.qtyPerServing)}${item.unit}</span> / suất
@@ -3537,7 +3655,7 @@
 
             <div class="text-xs text-stone-600 bg-stone-50 p-2 rounded-xl border border-stone-200 space-y-1">
               <div>⏰ <b>Thời gian nhận:</b> ${escapeHtml(o.deliveryTime)} · ${escapeHtml(o.deliveryDate)}</div>
-              <div>🍲 <b>Món khách đặt:</b> ${escapeHtml(o.dishName)} (<b class="text-stone-900">${o.servings} suất</b>)</div>
+              <div>🍲 <b>Món khách đặt:</b> ${formatDishWithExtraMeatBadge(o.dishName)} (<b class="text-stone-900">${o.servings} suất</b>)</div>
               ${o.address ? `<div>📍 <b>Địa chỉ:</b> ${escapeHtml(o.address)}</div>` : ''}
               ${o.specialNotes ? `<div class="text-amber-800 font-bold bg-amber-100 p-1.5 rounded-lg">⚠️ Lưu ý riêng: ${escapeHtml(o.specialNotes)}</div>` : ''}
             </div>
@@ -3646,8 +3764,8 @@
         }
 
         const trayPills = item.orders.map(o => `
-          <span class="px-2 py-0.5 rounded-lg bg-stone-100 text-stone-800 border border-stone-200 text-xs">
-            Khay #${String(o.trayNumber || 1).padStart(2, '0')}: <b>${formatQty(o.orderQty)}${item.unit}</b>
+          <span class="px-2 py-0.5 rounded-lg ${o.hasExtraMeat ? 'bg-red-50 text-red-900 border-red-300 font-bold' : 'bg-stone-100 text-stone-800 border-stone-200'} border text-xs">
+            Khay #${String(o.trayNumber || 1).padStart(2, '0')}: <b>${formatQty(o.orderQty)}${item.unit}</b>${o.hasExtraMeat ? ' <span class="text-red-700 font-black">(🥩200g)</span>' : ''}
           </span>
         `).join('');
 
@@ -3887,9 +4005,9 @@
         const hasSpecialNote = !!(order.special_notes && order.special_notes.trim());
         const cleanPhone = (order.customer_phone || '').replace(/\D/g, '');
 
-        const dishesSummary = order.prep_order_items && order.prep_order_items.length > 0
-          ? order.prep_order_items.map(i => `${i.servings}x ${i.recipe_name}`).join(', ')
-          : (order.dishes && order.dishes.length > 0 ? order.dishes.join(', ') : 'Đơn Mâm Cơm');
+        const dishesSummaryHtml = order.prep_order_items && order.prep_order_items.length > 0
+          ? order.prep_order_items.map(i => `<span class="inline-flex items-center flex-wrap gap-1 mr-1.5">${i.servings}x ${formatDishWithExtraMeatBadge(i.recipe_name)}</span>`).join(' · ')
+          : (order.dishes && order.dishes.length > 0 ? order.dishes.map(d => formatDishWithExtraMeatBadge(d)).join(' · ') : 'Đơn Mâm Cơm');
 
         return `
           <div id="tray-card-${order.id}" class="bg-white rounded-3xl border-2 ${
@@ -3936,7 +4054,7 @@
               ` : ''}
 
               <div class="text-xs font-medium text-stone-600 bg-[#F9F7F4] px-2.5 py-1.5 rounded-xl border border-[#EAE3D7]">
-                🍲 <b>Món:</b> ${escapeHtml(dishesSummary)}
+                🍲 <b>Món:</b> ${dishesSummaryHtml}
               </div>
 
               <div class="space-y-1 pt-1">
@@ -4190,17 +4308,18 @@
       let dishesHtml = '';
       if (Array.isArray(order.raw_products) && order.raw_products.length > 0 && order.raw_products[0] && order.raw_products[0].day) {
         dishesHtml = order.raw_products.map(p => {
-          const dList = Array.isArray(p.dishes) ? p.dishes.join(', ') : (p.dish || p.name || '');
-          return `<div class="text-xs text-stone-800 leading-snug py-1"><b class="text-stone-900">${escapeHtml(p.day)}:</b> ${escapeHtml(dList)}</div>`;
+          const dArr = Array.isArray(p.dishes) ? p.dishes : [p.dish || p.name || ''].filter(Boolean);
+          const dRendered = dArr.map(d => formatDishWithExtraMeatBadge(d)).join(', ');
+          return `<div class="text-xs text-stone-800 leading-snug py-1"><b class="text-stone-900">${escapeHtml(p.day)}:</b> ${dRendered}</div>`;
         }).join('');
       } else if (order.prep_order_items && order.prep_order_items.length > 0) {
         dishesHtml = order.prep_order_items.map(i => {
           const dayStr = i.day ? `<b class="text-stone-900">${escapeHtml(i.day)}:</b> ` : '';
-          return `<div class="text-xs text-stone-800 leading-snug py-1">• ${dayStr}${escapeHtml(i.recipe_name)} <span class="text-stone-500">(${i.servings} suất)</span></div>`;
+          return `<div class="text-xs text-stone-800 leading-snug py-1">• ${dayStr}${formatDishWithExtraMeatBadge(i.recipe_name)} <span class="text-stone-500">(${i.servings} suất)</span></div>`;
         }).join('');
       } else if (order.dishes && order.dishes.length > 0) {
         dishesHtml = order.dishes.map(d => {
-          return `<div class="text-xs text-stone-800 leading-snug py-1">• ${escapeHtml(d)}</div>`;
+          return `<div class="text-xs text-stone-800 leading-snug py-1">• ${formatDishWithExtraMeatBadge(d)}</div>`;
         }).join('');
       } else {
         dishesHtml = '<div class="text-xs text-stone-400 py-1">Mâm cơm tiêu chuẩn</div>';
@@ -4406,8 +4525,8 @@
       const cleanPhone = (order.customer_phone || '').replace(/\D/g, '');
 
       const dishesSummary = order.prep_order_items && order.prep_order_items.length > 0
-        ? order.prep_order_items.map(i => `<span class="inline-block bg-stone-100 px-2 py-0.5 rounded text-xs font-semibold mr-1 mb-1">${i.servings}x ${escapeHtml(i.recipe_name)}</span>`).join('')
-        : (order.dishes && order.dishes.length > 0 ? order.dishes.map(d => `<span class="inline-block bg-stone-100 px-2 py-0.5 rounded text-xs font-semibold mr-1 mb-1">${escapeHtml(d)}</span>`).join('') : '—');
+        ? order.prep_order_items.map(i => `<span class="inline-block bg-stone-100 px-2 py-0.5 rounded text-xs font-semibold mr-1 mb-1">${i.servings}x ${formatDishWithExtraMeatBadge(i.recipe_name)}</span>`).join('')
+        : (order.dishes && order.dishes.length > 0 ? order.dishes.map(d => `<span class="inline-block bg-stone-100 px-2 py-0.5 rounded text-xs font-semibold mr-1 mb-1">${formatDishWithExtraMeatBadge(d)}</span>`).join('') : '—');
 
       if (isTrash) {
         return `
@@ -5952,10 +6071,16 @@ Tổng tiền: ${formatVND(order.total)}`;
             const batchItems = [];
             dishesArr.forEach(rawDish => {
               const rawS = String(rawDish || '');
-              const multM = rawS.match(/[x×]\s*(\d+)\s*suất/i);
-              const multServ = multM ? Math.max(1, parseInt(multM[1], 10)) : (o.servings || 1);
-              const cleanName = rawS.replace(/\s*\([x×]\s*\d+\s*suất\)\s*$/i, '').trim() || rawS;
-              batchItems.push({ dishName: cleanName, servings: multServ });
+              const multM = rawS.match(/\([x×]\s*(\d+)\s*(?:suất)?\)\s*$/i);
+              const multMeals = multM ? Math.max(1, parseInt(multM[1], 10)) : 1;
+              const cleanName = rawS.replace(/\s*\([x×]\s*\d+\s*(?:suất)?\)\s*$/i, '').trim() || rawS;
+              for (let mk = 0; mk < multMeals; mk++) {
+                batchItems.push({
+                  dishName: cleanName,
+                  isExtraMeat: hasExtraMeatTag(cleanName),
+                  servings: o.servings || 1
+                });
+              }
             });
             entries.push({
               order: o,
@@ -5973,6 +6098,7 @@ Tổng tiền: ${formatVND(order.total)}`;
           if (targetYMD !== 'ALL' && oYmd !== targetYMD) return;
           const flatItems = (o.prep_order_items || []).map(it => ({
             dishName: it.recipe_name || 'Món ăn',
+            isExtraMeat: Boolean(it.is_extra_meat || hasExtraMeatTag(it.recipe_name)),
             servings: it.servings || o.servings || 1
           }));
           entries.push({
@@ -6003,7 +6129,7 @@ Tổng tiền: ${formatVND(order.total)}`;
       if (elBag && document.activeElement !== elBag) elBag.value = fc.insulatedBagPerTrip;
       if (elLabor && document.activeElement !== elLabor) elLabor.value = fc.laborPerServing;
 
-      const pr = (state.siteConfig && state.siteConfig.pricing) || { solo2: 69000, solo34: 62000, group2: 59000, group34: 53000 };
+      const pr = normalizePrepPricing(state.siteConfig && state.siteConfig.pricing);
       const dishStats = (bom.dishes || []).map(d => ({
         dish: d,
         cost: calcDishUnitCost(d, fc)
@@ -6016,7 +6142,8 @@ Tổng tiền: ${formatVND(order.total)}`;
 
       const sumEl = document.getElementById('bomSummaryBanner');
       if (sumEl) {
-        const avgFcPct = pr.group34 > 0 ? ((avgTotal / pr.group34) * 100).toFixed(1) : '0';
+        const refAvgUnit = pr.matrix.p2.m3;
+        const avgFcPct = refAvgUnit > 0 ? ((avgTotal / refAvgUnit) * 100).toFixed(1) : '0';
         sumEl.innerHTML = `
           <div class="bg-white p-3.5 rounded-2xl border border-[#EAE0D5] shadow-sm">
             <div class="text-[11px] font-bold text-[#827872] uppercase">Giá vốn TB / suất</div>
@@ -6024,7 +6151,7 @@ Tổng tiền: ${formatVND(order.total)}`;
             <div class="text-[11px] text-[#5C534E]">Đã gồm ${formatVND(fc.packagingPerServing)} bao bì</div>
           </div>
           <div class="bg-white p-3.5 rounded-2xl border border-[#EAE0D5] shadow-sm">
-            <div class="text-[11px] font-bold text-[#827872] uppercase">Food Cost % (mức ${Math.round(pr.group34 / 1000)}k)</div>
+            <div class="text-[11px] font-bold text-[#827872] uppercase">Food Cost % (mức ${Math.round(refAvgUnit / 1000)}k)</div>
             <div class="text-xl font-extrabold ${Number(avgFcPct) > 72 ? 'text-[#D9261C]' : 'text-[#15803D]'} mt-0.5">${avgFcPct}%</div>
             <div class="text-[11px] text-[#5C534E]">Khuyến nghị &le; 68% trước ship</div>
           </div>
@@ -6042,8 +6169,10 @@ Tổng tiền: ${formatVND(order.total)}`;
       const container = document.getElementById('bomDishesContainer');
       if (!container) return;
       container.innerHTML = dishStats.map(({ dish, cost }, dIdx) => {
-        const fc53 = pr.group34 > 0 ? ((cost.totalPerServing / pr.group34) * 100).toFixed(1) : '0';
-        const fc59 = pr.group2 > 0 ? ((cost.totalPerServing / pr.group2) * 100).toFixed(1) : '0';
+        const ref64 = pr.matrix.p2.m3;
+        const ref69 = pr.matrix.p2.m2;
+        const fc64 = ref64 > 0 ? ((cost.totalPerServing / ref64) * 100).toFixed(1) : '0';
+        const fc69 = ref69 > 0 ? ((cost.totalPerServing / ref69) * 100).toFixed(1) : '0';
         const rowsHtml = (dish.ingredients || []).map((ing, iIdx) => {
           const calc = calcIngredientRawAndCost(ing);
           const presetBtns = YIELD_PRESETS.map(p => {
@@ -6098,7 +6227,7 @@ Tổng tiền: ${formatVND(order.total)}`;
                 </div>
                 <div class="text-xs text-[#5C534E] mt-1">
                   Nguyên liệu thô: <b>${formatVND(cost.rawTotal)}</b> + Bao bì/công: <b>${formatVND(cost.overheadPerServing)}</b>
-                  → Food Cost mức ${Math.round(pr.group34 / 1000)}k: <b class="${Number(fc53) > 72 ? 'text-[#D9261C]' : 'text-[#15803D]'}">${fc53}%</b> (mức ${Math.round(pr.group2 / 1000)}k: <b>${fc59}%</b>)
+                  → Food Cost mức ${Math.round(ref64 / 1000)}k: <b class="${Number(fc64) > 72 ? 'text-[#D9261C]' : 'text-[#15803D]'}">${fc64}%</b> (mức ${Math.round(ref69 / 1000)}k: <b>${fc69}%</b>)
                 </div>
               </div>
               <div class="text-left sm:text-right">
@@ -6256,8 +6385,13 @@ Tổng tiền: ${formatVND(order.total)}`;
           : 0;
       }
 
-      const pr = (state.siteConfig && state.siteConfig.pricing) || { solo2: 69000, solo34: 62000, group2: 59000, group34: 53000 };
+      const pr = normalizePrepPricing(state.siteConfig && state.siteConfig.pricing);
       const bagPerTrip = Number(fc.insulatedBagPerTrip) || 0;
+      const isFirstOrdSim = (document.getElementById('marginCustomerType')?.value === 'first_order');
+      const isMeat200Sim = (document.getElementById('marginMeatMode')?.value === '200');
+      const extraMeatSurcharge = isMeat200Sim ? (Number(pr.extraMeatPerServing) || 15000) : 0;
+      const extraMeatBomCostPerServing = isMeat200Sim ? 6500 : 0;
+      const effectiveUnitCost = unitCost + extraMeatBomCostPerServing;
       const alerts = [];
 
       const renderZoneTable = (zoneNum, title, realShipPerTrip) => {
@@ -6266,11 +6400,13 @@ Tổng tiền: ${formatVND(order.total)}`;
           [2, 3, 4].forEach(meals => {
             const servings = people * meals;
             const trips = meals === 4 ? 2 : 1;
-            const unitPrice = people === 1 ? (meals === 2 ? pr.solo2 : pr.solo34) : (meals === 2 ? pr.group2 : pr.group34);
+            const pRow = (pr.matrix && pr.matrix['p' + people]) || pr.matrix.p2;
+            const baseUnitPrice = pRow['m' + meals] || pRow.m2;
+            const unitPrice = baseUnitPrice + extraMeatSurcharge;
             const subtotal = unitPrice * servings;
-            const custShip = calcPrepShippingForPlan(subtotal, meals, zoneNum);
+            const custShip = calcPrepShippingForPlan(subtotal, meals, zoneNum, isFirstOrdSim);
             const grossRev = subtotal + custShip;
-            const totalFoodPackCost = unitCost * servings;
+            const totalFoodPackCost = effectiveUnitCost * servings;
             const totalBagCost = bagPerTrip * trips;
             const totalRealShipCost = realShipPerTrip * trips;
             const netProfit = grossRev - totalFoodPackCost - totalBagCost - totalRealShipCost;
@@ -6286,9 +6422,9 @@ Tổng tiền: ${formatVND(order.total)}`;
 
             rows.push(`
               <tr class="border-t border-[#F1EAE2]">
-                <td class="py-2.5 pr-3 font-bold text-[#1F1A17] whitespace-nowrap">${people}N · ${meals} bữa <span class="text-[11px] font-normal text-[#827872]">(${servings} suất · ${trips} chuyến)</span></td>
+                <td class="py-2.5 pr-3 font-bold text-[#1F1A17] whitespace-nowrap">${people}N · ${meals} bữa <span class="text-[11px] font-normal text-[#827872]">(${servings} suất · ${trips} lần · ${formatVND(unitPrice)})</span></td>
                 <td class="py-2.5 pr-3 font-mono">${formatVND(subtotal)}</td>
-                <td class="py-2.5 pr-3 font-mono">${custShip === 0 ? '<span class="text-[#15803D] font-bold">0đ (Freeship)</span>' : formatVND(custShip)}</td>
+                <td class="py-2.5 pr-3 font-mono">${custShip === 0 ? '<span class="text-[#15803D] font-bold">0đ (Quà đơn đầu)</span>' : formatVND(custShip)}</td>
                 <td class="py-2.5 pr-3 font-mono font-bold">${formatVND(grossRev)}</td>
                 <td class="py-2.5 pr-3 font-mono text-[#5C534E]">${formatVND(totalFoodPackCost + totalBagCost + totalRealShipCost)}</td>
                 <td class="py-2.5 pr-3 font-mono font-extrabold ${netProfit < 0 ? 'text-[#D9261C]' : 'text-[#1F1A17]'}">${netProfit >= 0 ? '+' : ''}${formatVND(netProfit)}</td>
@@ -6302,13 +6438,13 @@ Tổng tiền: ${formatVND(order.total)}`;
           <div class="bg-white rounded-2xl border border-[#EAE0D5] shadow-sm overflow-hidden">
             <div class="p-4 bg-[#FAF6F0] border-b border-[#EAE0D5] flex items-center justify-between flex-wrap gap-2">
               <h3 class="font-extrabold text-sm sm:text-base text-[#1F1A17]">${escapeHtml(title)}</h3>
-              <span class="text-xs font-bold text-[#5C534E]">Giá vốn suất: <b>${formatVND(unitCost)}</b> · Ship thực: <b>${formatVND(realShipPerTrip)}/chuyến</b> · Túi giữ nhiệt: <b>${formatVND(bagPerTrip)}/chuyến</b></span>
+              <span class="text-xs font-bold text-[#5C534E]">Giá vốn suất (${isMeat200Sim ? '200g' : '150g'}): <b>${formatVND(effectiveUnitCost)}</b> · Ship thực: <b>${formatVND(realShipPerTrip)}/chuyến</b> · Túi nhiệt: <b>${formatVND(bagPerTrip)}/chuyến</b></span>
             </div>
             <div class="p-3 sm:p-4 overflow-x-auto">
               <table class="w-full min-w-[640px] text-left text-xs">
                 <thead class="text-[11px] font-bold text-[#827872] uppercase whitespace-nowrap">
                   <tr>
-                    <th class="pb-2">Gói (12 gói)</th>
+                    <th class="pb-2">Gói (12 gói · Phương án A)</th>
                     <th class="pb-2">Tiền hàng</th>
                     <th class="pb-2">Khách trả ship</th>
                     <th class="pb-2">Tổng thu</th>
@@ -6324,8 +6460,8 @@ Tổng tiền: ${formatVND(order.total)}`;
         `;
       };
 
-      const matricesHtml = renderZoneTable(1, '📍 Vùng 1 — Nội thành gần bếp (Freeship từ 300k · Đợt 2: 20k nếu < 600k)', assumed.zone1)
-        + renderZoneTable(2, '📍 Vùng 2 — Các quận xa (Trợ ship 25k–30k · Freeship toàn HN từ 600k)', assumed.zone2);
+      const matricesHtml = renderZoneTable(1, '📍 Vùng 1 — Nội thành gần bếp (Đồng giá 20.000đ/lần · Khách mới Free lần đầu)', assumed.zone1)
+        + renderZoneTable(2, '📍 Vùng 2 — Các quận xa hơn (Đồng giá 30.000đ/lần · Khách mới Free lần đầu)', assumed.zone2);
 
       const box = document.getElementById('marginMatricesContainer');
       if (box) box.innerHTML = matricesHtml;
@@ -6348,22 +6484,66 @@ Tổng tiền: ${formatVND(order.total)}`;
       }
     }
 
+    function renderPrepSheetsBanner() {
+      const el = document.getElementById('prepSheetsBanner');
+      if (!el || !state.bomData) return;
+      const savedUrl = String(state.bomData.googleSheetsUrl || '').trim();
+      const confirmedOrders = (state.allOrders || []).filter(o => o.status === 'confirmed' || o.status === 'prepping' || o.status === 'completed');
+      const syncedCount = confirmedOrders.filter(o => !!o.sheets_synced_at).length;
+      const statusBadge = syncedCount > 0
+        ? `<span class="px-2 py-0.5 rounded-full bg-[#ECFDF3] border border-[#BBF7D0] text-[#15803D] text-[11px] font-bold">✓ ${syncedCount}/${confirmedOrders.length} đơn đã ghi Sheets</span>`
+        : `<span class="px-2 py-0.5 rounded-full bg-[#FAF6F0] border border-[#EAE0D5] text-[#5C534E] text-[11px] font-bold">Tự đồng bộ đơn PAID khi gắn GOOGLE_SHEETS_WEBHOOK_URL</span>`;
+      el.innerHTML = `
+        <div class="space-y-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs sm:text-sm font-extrabold text-[#1F1A17]">📊 Sổ Tài Chính &amp; P&amp;L Google Sheets (Bot Tài Chính)</span>
+            ${statusBadge}
+          </div>
+          <p class="text-[11px] text-[#5C534E]">Đơn thanh toán xong tự đẩy vào tab <b>Don_Hang</b>. Gắn link Google Sheets của bạn bên phải để mở nhanh từ bếp.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <input type="url" id="prepGoogleSheetsUrlInp" value="${escapeHtml(savedUrl)}" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-48 sm:w-56 px-2.5 py-1.5 rounded-xl border border-[#DDD2C6] bg-[#FAF6F0] text-xs font-medium" />
+          <button type="button" onclick="savePrepGoogleSheetsUrl()" class="px-3 py-1.5 rounded-xl bg-[#261F1B] text-white font-bold text-xs whitespace-nowrap active:scale-95">Lưu link</button>
+          ${savedUrl && /^https:\/\/docs\.google\.com\/spreadsheets\//i.test(savedUrl) ? `<a href="${escapeHtml(savedUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#15803D] text-white font-bold text-xs whitespace-nowrap hover:opacity-95">Mở Sheets ↗</a>` : ''}
+        </div>
+      `;
+    }
+
+    async function savePrepGoogleSheetsUrl() {
+      const inp = document.getElementById('prepGoogleSheetsUrlInp');
+      const val = inp ? inp.value.trim() : '';
+      if (val && !/^https:\/\/(docs|script)\.google\.com\//i.test(val)) {
+        showPrepToast('⚠️ Vui lòng dán link https://docs.google.com/spreadsheets/... hợp lệ!');
+        return;
+      }
+      if (!state.bomData) ensureBomDataInitialized(null);
+      state.bomData.googleSheetsUrl = val;
+      await saveBomConfigToServer();
+      renderPrepSheetsBanner();
+    }
+
     function renderDailyFinanceAndMarketView() {
       if (!state.bomData) ensureBomDataInitialized(null);
+      renderPrepSheetsBanner();
       const bom = state.bomData;
       const fc = bom.fixedCosts || DEFAULT_BOM_SEED.fixedCosts;
       const assumed = bom.assumedShipCosts || { zone1: 28000, zone2: 55000 };
       const checkedMap = bom.checkedMarket || {};
       const { targetYMD, entries } = getOrdersAndBatchesForDailyFilter();
 
-      // 1. Build Raw Yield-Adjusted Buying List across active delivery batches
+      // 1. Build Raw Yield-Adjusted Buying List across active delivery batches (supports [200g THỊT] +50g/serving)
       const marketAgg = {};
       entries.forEach(entry => {
         (entry.items || []).forEach(it => {
           const bomDish = findBomForDishName(it.dishName);
+          const isExtra = Boolean(it.isExtraMeat || hasExtraMeatTag(it.dishName));
           if (bomDish && Array.isArray(bomDish.ingredients) && bomDish.ingredients.length > 0) {
-            bomDish.ingredients.forEach(ing => {
-              const calc = calcIngredientRawAndCost(ing);
+            const pMeatIdx = isExtra ? findPrimaryMeatIngIdx(bomDish.ingredients) : -1;
+            bomDish.ingredients.forEach((ing, iIdx) => {
+              const adjIng = (isExtra && iIdx === pMeatIdx)
+                ? Object.assign({}, ing, { finishedQty: (Number(ing.finishedQty) || 0) + 50 })
+                : ing;
+              const calc = calcIngredientRawAndCost(adjIng);
               const k = `${stripPrepDiacritics(ing.name)}|${String(ing.unit || 'g').toLowerCase()}`;
               if (!marketAgg[k]) {
                 marketAgg[k] = {
@@ -6407,9 +6587,26 @@ Tổng tiền: ${formatVND(order.total)}`;
         const rev = rec.batches.reduce((s, b) => s + b.proRatedRevenue, 0);
         const custShip = rec.batches.reduce((s, b) => s + b.proRatedShipCollected, 0);
         let dishPackCost = 0;
+        let extraMeatMealsOrd = 0;
         rec.items.forEach(it => {
           const b = findBomForDishName(it.dishName);
-          const uCost = b ? calcDishUnitCost(b, fc).totalPerServing : 36000;
+          const isExtra = Boolean(it.isExtraMeat || hasExtraMeatTag(it.dishName));
+          if (isExtra) extraMeatMealsOrd++;
+          let uCost = b ? calcDishUnitCost(b, fc).totalPerServing : 36000;
+          if (isExtra) {
+            if (b && Array.isArray(b.ingredients)) {
+              const pIdx = findPrimaryMeatIngIdx(b.ingredients);
+              if (pIdx >= 0) {
+                const baseMeat = calcIngredientRawAndCost(b.ingredients[pIdx]).cost;
+                const upgMeat = calcIngredientRawAndCost(Object.assign({}, b.ingredients[pIdx], { finishedQty: (Number(b.ingredients[pIdx].finishedQty) || 0) + 50 })).cost;
+                uCost += Math.max(0, upgMeat - baseMeat);
+              } else {
+                uCost += 6500;
+              }
+            } else {
+              uCost += 6500;
+            }
+          }
           dishPackCost += uCost * (it.servings || 1);
         });
         dishPackCost += (Number(fc.insulatedBagPerTrip) || 0) * rec.batches.length;
@@ -6435,7 +6632,9 @@ Tổng tiền: ${formatVND(order.total)}`;
                 <span class="px-2 py-0.5 rounded-md bg-[#261F1B] text-white font-mono text-xs font-bold">#${safeId}</span>
                 <span class="font-bold text-xs text-[#1F1A17]">${escapeHtml(o.customer_phone || o.customer_name || 'Khách')}</span>
                 <span class="px-2 py-0.5 rounded-full bg-white border border-[#DDD2C6] text-[11px] font-bold text-[#5C534E]">${zoneTag}</span>
-                ${o.traffic_source ? `<span class="px-2 py-0.5 rounded-full bg-[#ECFDF3] text-[#15803D] text-[10.5px] font-bold">${escapeHtml(o.traffic_source)}</span>` : ''}
+                ${o.is_first_order ? `<span class="px-2 py-0.5 rounded-full bg-[#ECFDF3] text-[#15803D] border border-[#BBF7D0] text-[10.5px] font-bold">🆕 Khách mới</span>` : ''}
+                ${extraMeatMealsOrd > 0 ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10.5px] font-black">🥩 ${extraMeatMealsOrd} bữa 200g THỊT</span>` : ''}
+                ${o.traffic_source ? `<span class="px-2 py-0.5 rounded-full bg-[#F4EDE4] text-[#5C534E] text-[10.5px] font-bold">${escapeHtml(o.traffic_source)}</span>` : ''}
               </div>
               <div class="text-xs text-[#5C534E]">🕒 ${escapeHtml(batchLbl)}</div>
               <div class="text-xs text-[#5C534E]">

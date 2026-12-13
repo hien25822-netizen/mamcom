@@ -5,10 +5,19 @@ export const DEFAULT_SUPABASE_URL = "https://sdlpldhldyyytkbpujdk.supabase.co";
 export const DEFAULT_SUPABASE_KEY = "sb_publishable_9-Z47h5jf1Dtj2ZJ-RslwA_RjL1rz9_";
 
 export const DEFAULT_PRICING = {
-  solo2: 69000,
-  solo34: 62000,
-  group2: 59000,
-  group34: 53000
+  matrix: {
+    p1: { m2: 79000, m3: 72000, m4: 69000 },
+    p2: { m2: 69000, m3: 64000, m4: 62000 },
+    p3: { m2: 66000, m3: 62000, m4: 59000 },
+    p4: { m2: 66000, m3: 62000, m4: 59000 }
+  },
+  standardMeatGrams: 150,
+  upgradeMeatGrams: 200,
+  extraMeatPerServing: 15000,
+  solo2: 79000,
+  solo34: 72000,
+  group2: 69000,
+  group34: 64000
 };
 
 export const DEFAULT_DELIVERY_SCHEDULE = {
@@ -20,13 +29,13 @@ export const DEFAULT_DELIVERY_SCHEDULE = {
 };
 
 export const DEFAULT_SHIPPING_CONFIG = {
-  freeNearThreshold: 300000,
-  freeAllThreshold: 600000,
-  nearTripFee: 20000,
-  farTripFeeUnder: 30000,
-  farTripFeeOver: 25000,
-  nearAnchorFee: 30000,
-  farAnchorFee: 55000,
+  mode: "flat_per_trip",
+  zone1TripFee: 20000,
+  zone2TripFee: 30000,
+  zone1AnchorFee: 30000,
+  zone2AnchorFee: 55000,
+  firstOrderPromoEnabled: true,
+  firstOrderMaxDiscount: 30000,
   zone1Districts: ["Hai Bà Trưng", "Hoàn Kiếm", "Đống Đa", "Hoàng Mai", "Ba Đình"],
   zone2Districts: ["Thanh Xuân", "Cầu Giấy", "Tây Hồ", "Long Biên", "Hà Đông", "Nam Từ Liêm", "Bắc Từ Liêm", "Gia Lâm", "Thanh Trì"]
 };
@@ -240,15 +249,75 @@ export async function verifyAdminPinServer(pin, req) {
   }
 }
 
+function cloneDefaultMatrix() {
+  return {
+    p1: { ...DEFAULT_PRICING.matrix.p1 },
+    p2: { ...DEFAULT_PRICING.matrix.p2 },
+    p3: { ...DEFAULT_PRICING.matrix.p3 },
+    p4: { ...DEFAULT_PRICING.matrix.p4 }
+  };
+}
+
 export function normalizePricingServer(rawPricing) {
-  const out = { ...DEFAULT_PRICING };
+  const matrix = cloneDefaultMatrix();
+  const out = {
+    matrix,
+    standardMeatGrams: DEFAULT_PRICING.standardMeatGrams,
+    upgradeMeatGrams: DEFAULT_PRICING.upgradeMeatGrams,
+    extraMeatPerServing: DEFAULT_PRICING.extraMeatPerServing,
+    solo2: matrix.p1.m2,
+    solo34: matrix.p1.m3,
+    group2: matrix.p2.m2,
+    group34: matrix.p2.m3
+  };
   if (!rawPricing || typeof rawPricing !== "object") return out;
-  for (const k of ["solo2", "solo34", "group2", "group34"]) {
-    const v = parseInt(rawPricing[k], 10);
-    if (Number.isFinite(v) && v >= 10000 && v <= 5000000) {
-      out[k] = v;
+
+  const parsePriceNum = (val) => {
+    const n = parseInt(val, 10);
+    return (Number.isFinite(n) && n >= 10000 && n <= 5000000) ? n : null;
+  };
+
+  if (rawPricing.matrix && typeof rawPricing.matrix === "object") {
+    const srcM = rawPricing.matrix;
+    for (const pk of ["p1", "p2", "p3", "p4"]) {
+      const rowSrc = srcM[pk] || (pk === "p4" ? srcM.p3 : (pk === "p3" ? srcM.p4 : null));
+      if (!rowSrc || typeof rowSrc !== "object") continue;
+      for (const mk of ["m2", "m3", "m4"]) {
+        const v = parsePriceNum(rowSrc[mk]);
+        if (v !== null) out.matrix[pk][mk] = v;
+      }
+    }
+  } else {
+    const ls2 = parsePriceNum(rawPricing.solo2);
+    const ls34 = parsePriceNum(rawPricing.solo34);
+    const lg2 = parsePriceNum(rawPricing.group2);
+    const lg34 = parsePriceNum(rawPricing.group34);
+    const isLegacyUntouched =
+      (ls2 === 69000 && ls34 === 62000 && lg2 === 59000 && lg34 === 53000) ||
+      (ls2 === 69000 && ls34 === 62000 && lg2 === 60000 && lg34 === 54000);
+    if (!isLegacyUntouched && (ls2 || ls34 || lg2 || lg34)) {
+      if (ls2) out.matrix.p1.m2 = ls2;
+      if (ls34) { out.matrix.p1.m3 = ls34; out.matrix.p1.m4 = ls34; }
+      if (lg2) { out.matrix.p2.m2 = lg2; out.matrix.p3.m2 = lg2; out.matrix.p4.m2 = lg2; }
+      if (lg34) {
+        out.matrix.p2.m3 = lg34; out.matrix.p2.m4 = lg34;
+        out.matrix.p3.m3 = lg34; out.matrix.p3.m4 = lg34;
+        out.matrix.p4.m3 = lg34; out.matrix.p4.m4 = lg34;
+      }
     }
   }
+
+  const stdG = parseInt(rawPricing.standardMeatGrams, 10);
+  if (Number.isFinite(stdG) && stdG >= 50 && stdG <= 1000) out.standardMeatGrams = stdG;
+  const upgG = parseInt(rawPricing.upgradeMeatGrams, 10);
+  if (Number.isFinite(upgG) && upgG >= out.standardMeatGrams && upgG <= 1500) out.upgradeMeatGrams = upgG;
+  const extS = parseInt(rawPricing.extraMeatPerServing, 10);
+  if (Number.isFinite(extS) && extS >= 0 && extS <= 500000) out.extraMeatPerServing = extS;
+
+  out.solo2 = out.matrix.p1.m2;
+  out.solo34 = out.matrix.p1.m3;
+  out.group2 = out.matrix.p2.m2;
+  out.group34 = out.matrix.p2.m3;
   return out;
 }
 
@@ -290,19 +359,25 @@ export function normalizeShippingConfigServer(rawShip) {
     zone2Districts: [...DEFAULT_SHIPPING_CONFIG.zone2Districts]
   };
   if (!rawShip || typeof rawShip !== "object") return out;
-  for (const k of [
-    "freeNearThreshold",
-    "freeAllThreshold",
-    "nearTripFee",
-    "farTripFeeUnder",
-    "farTripFeeOver",
-    "nearAnchorFee",
-    "farAnchorFee"
-  ]) {
-    const v = parseInt(rawShip[k], 10);
-    if (Number.isFinite(v) && v >= 0 && v <= 10000000) {
-      out[k] = v;
-    }
+
+  const parseFee = (v) => {
+    const n = parseInt(v, 10);
+    return (Number.isFinite(n) && n >= 0 && n <= 10000000) ? n : null;
+  };
+
+  const z1Fee = parseFee(rawShip.zone1TripFee !== undefined ? rawShip.zone1TripFee : rawShip.nearTripFee);
+  if (z1Fee !== null) out.zone1TripFee = z1Fee;
+  const z2Fee = parseFee(rawShip.zone2TripFee !== undefined ? rawShip.zone2TripFee : rawShip.farTripFeeUnder);
+  if (z2Fee !== null) out.zone2TripFee = z2Fee;
+  const z1Anchor = parseFee(rawShip.zone1AnchorFee !== undefined ? rawShip.zone1AnchorFee : rawShip.nearAnchorFee);
+  if (z1Anchor !== null) out.zone1AnchorFee = z1Anchor;
+  const z2Anchor = parseFee(rawShip.zone2AnchorFee !== undefined ? rawShip.zone2AnchorFee : rawShip.farAnchorFee);
+  if (z2Anchor !== null) out.zone2AnchorFee = z2Anchor;
+  const maxDisc = parseFee(rawShip.firstOrderMaxDiscount);
+  if (maxDisc !== null) out.firstOrderMaxDiscount = maxDisc;
+
+  if (typeof rawShip.firstOrderPromoEnabled === "boolean") {
+    out.firstOrderPromoEnabled = rawShip.firstOrderPromoEnabled;
   }
   if (Array.isArray(rawShip.zone1Districts)) {
     const z1 = rawShip.zone1Districts.map((s) => String(s || "").trim()).filter(Boolean);
@@ -368,8 +443,81 @@ export function resolveDistrictZoneServer(rawDistrict, shippingCfg) {
   return { district: "", zone: 0 };
 }
 
-export function calcShippingMetricsServer(subtotal, meals, rawDistrict, shippingCfg) {
-  const sCfg = normalizeShippingConfigServer(shippingCfg);
+export function normalizeVNPhoneServer(rawPhone) {
+  let clean = String(rawPhone || "").replace(/\D/g, "");
+  if (clean.startsWith("84") && clean.length >= 11) {
+    clean = "0" + clean.slice(2);
+  }
+  return clean;
+}
+
+export function isValidVNPhoneServer(rawPhone) {
+  const clean = normalizeVNPhoneServer(rawPhone);
+  return /^0[35789]\d{8}$/.test(clean);
+}
+
+const CONFIRMED_PAID_STATUSES = new Set([
+  "confirmed",
+  "preparing",
+  "prepping",
+  "done",
+  "completed",
+  "paid"
+]);
+
+export async function countCustomerPaidOrdersServer(sb, rawPhone) {
+  const cleanPhone = normalizeVNPhoneServer(rawPhone);
+  if (!cleanPhone || cleanPhone.length < 9 || cleanPhone.length > 12) {
+    return { count: 0, isFirstOrder: true, valid: false, cleanPhone };
+  }
+
+  try {
+    const rpcRes = await fetch(`${sb.url}/rest/v1/rpc/check_customer_paid_order_count`, {
+      method: "POST",
+      headers: sbHeaders(sb.serviceKey || sb.key),
+      body: JSON.stringify({ p_phone: cleanPhone })
+    });
+    if (rpcRes.ok) {
+      const data = await rpcRes.json().catch(() => null);
+      if (data && typeof data === "object") {
+        const count = Number(data.count) || 0;
+        return {
+          count,
+          isFirstOrder: typeof data.is_first_order === "boolean" ? data.is_first_order : count === 0,
+          valid: data.valid !== false,
+          cleanPhone
+        };
+      }
+    }
+
+    if (sb && sb.hasServiceKey) {
+      const res = await fetch(
+        `${sb.url}/rest/v1/orders?select=id,phone,status&status=in.(confirmed,preparing,prepping,done,completed,paid)&limit=5000`,
+        { headers: sbHeaders(sb.serviceKey) }
+      );
+      if (res.ok) {
+        const rows = await res.json().catch(() => []);
+        let cnt = 0;
+        if (Array.isArray(rows)) {
+          for (const r of rows) {
+            if (!r) continue;
+            if (!CONFIRMED_PAID_STATUSES.has(String(r.status || "").toLowerCase())) continue;
+            if (normalizeVNPhoneServer(r.phone) === cleanPhone) cnt++;
+          }
+        }
+        return { count: cnt, isFirstOrder: cnt === 0, valid: true, cleanPhone };
+      }
+    }
+  } catch (err) {
+    console.warn("[countCustomerPaidOrdersServer] Non-fatal lookup failure:", err?.message || err);
+  }
+  return { count: 0, isFirstOrder: true, valid: true, cleanPhone };
+}
+
+export function calcShippingMetricsServer(subtotal, meals, rawDistrict, isFirstOrderOrCfg = false, maybeCfg = null) {
+  const isFirstOrder = typeof isFirstOrderOrCfg === "boolean" ? isFirstOrderOrCfg : false;
+  const rawCfg = (typeof isFirstOrderOrCfg === "object" && isFirstOrderOrCfg !== null) ? isFirstOrderOrCfg : maybeCfg;
+  const sCfg = normalizeShippingConfigServer(rawCfg);
   const sub = Math.max(0, Math.round(Number(subtotal) || 0));
   const m = parseInt(meals, 10);
   const trips = m === 4 ? 2 : 1;
@@ -380,40 +528,46 @@ export function calcShippingMetricsServer(subtotal, meals, rawDistrict, shipping
       district: "",
       zone: 0,
       trips,
+      tripFee: 0,
+      rawShipFee: 0,
+      firstOrderDiscount: 0,
+      finalShipFee: 0,
       shipFee: 0,
+      anchorPerTrip: 0,
       anchorTotal: 0,
+      totalSubsidy: 0,
       subsidy: 0,
+      isFirstOrder,
       grandTotal: sub
     };
   }
   const zone = resolved.zone;
-  const anchorPerTrip = zone === 1 ? sCfg.nearAnchorFee : sCfg.farAnchorFee;
+  const tripFee = zone === 1 ? sCfg.zone1TripFee : sCfg.zone2TripFee;
+  const rawShipFee = tripFee * trips;
+  const anchorPerTrip = zone === 1 ? sCfg.zone1AnchorFee : sCfg.zone2AnchorFee;
   const anchorTotal = anchorPerTrip * trips;
-  let shipFee = 0;
+  const firstOrderDiscount = (sCfg.firstOrderPromoEnabled && isFirstOrder)
+    ? Math.min(tripFee, sCfg.firstOrderMaxDiscount)
+    : 0;
+  const finalShipFee = Math.max(0, rawShipFee - firstOrderDiscount);
+  const totalSubsidy = Math.max(0, anchorTotal - finalShipFee);
 
-  if (sub >= sCfg.freeAllThreshold) {
-    shipFee = 0;
-  } else if (zone === 1) {
-    if (sub >= sCfg.freeNearThreshold) {
-      shipFee = trips === 1 ? 0 : sCfg.nearTripFee;
-    } else {
-      shipFee = sCfg.nearTripFee * trips;
-    }
-  } else {
-    const perTrip = sub >= sCfg.freeNearThreshold ? sCfg.farTripFeeOver : sCfg.farTripFeeUnder;
-    shipFee = perTrip * trips;
-  }
-
-  const subsidy = Math.max(0, anchorTotal - shipFee);
   return {
     valid: true,
     district: resolved.district,
     zone,
     trips,
-    shipFee,
+    tripFee,
+    rawShipFee,
+    firstOrderDiscount,
+    finalShipFee,
+    shipFee: finalShipFee,
+    anchorPerTrip,
     anchorTotal,
-    subsidy,
-    grandTotal: sub + shipFee
+    totalSubsidy,
+    subsidy: totalSubsidy,
+    isFirstOrder,
+    grandTotal: sub + finalShipFee
   };
 }
 
@@ -435,9 +589,91 @@ export function formatTrafficSourceLabel(src) {
   return "Direct";
 }
 
+function parsePeopleCountFromRow(rawPeople) {
+  if (typeof rawPeople === "number" && Number.isFinite(rawPeople)) return Math.max(1, Math.min(4, rawPeople));
+  const m = String(rawPeople || "").match(/(\d+)/);
+  const n = m ? parseInt(m[1], 10) : 1;
+  return (Number.isFinite(n) && n >= 1 && n <= 4) ? n : 1;
+}
+
+function parseJsonArrayLike(val) {
+  if (Array.isArray(val)) return val;
+  if (typeof val === "string") {
+    const s = val.trim();
+    if (s.startsWith("[")) {
+      try {
+        const p = JSON.parse(s);
+        if (Array.isArray(p)) return p;
+      } catch {}
+    }
+  }
+  return null;
+}
+
+function flattenDishesFromOrderRow(ord) {
+  const dishes = [];
+  const rawProducts = parseJsonArrayLike(ord?.products) || parseJsonArrayLike(ord?.schedule) || [];
+  let batch1Date = String(ord?.date || "").trim();
+  let batch1Time = String(ord?.time || "").trim();
+  let batch2Date = "";
+  let batch2Time = "";
+
+  for (let i = 0; i < rawProducts.length; i++) {
+    const item = rawProducts[i];
+    if (typeof item === "string" && item.trim()) {
+      dishes.push(item.trim());
+    } else if (item && typeof item === "object") {
+      if (i === 0) {
+        if (item.day && !batch1Date) batch1Date = String(item.day).trim();
+        if (item.time && !batch1Time) batch1Time = String(item.time).trim();
+      } else if (i === 1) {
+        if (item.day) batch2Date = String(item.day).trim();
+        if (item.time) batch2Time = String(item.time).trim();
+      }
+      if (Array.isArray(item.dishes)) {
+        for (const d of item.dishes) {
+          const s = typeof d === "string" ? d.trim() : (d && d.name ? String(d.name).trim() : "");
+          if (s) dishes.push(s);
+        }
+      } else if (item.name || item.dish) {
+        dishes.push(String(item.name || item.dish).trim());
+      }
+    }
+  }
+  return { dishes, batch1Date, batch1Time, batch2Date, batch2Time };
+}
+
 export function extractOrderMetaFromRow(ord) {
   if (!ord || typeof ord !== "object") {
-    return { customerName: "", phone: "", address: "", district: "", shipZone: 0, shipFee: 0, trafficSource: "direct" };
+    return {
+      orderId: "",
+      customerName: "",
+      phone: "",
+      address: "",
+      district: "",
+      shipZone: 0,
+      shipFee: 0,
+      trafficSource: "direct",
+      people: 1,
+      meals: 3,
+      servings: 3,
+      trips: 1,
+      extraMeatMeals: 0,
+      extraMeatServings: 0,
+      extraMeatTotal: 0,
+      firstOrderDiscount: 0,
+      isFirstOrder: false,
+      customerOrderNumber: 1,
+      totalAmount: 0,
+      subtotal: 0,
+      rawShipFee: 0,
+      deliveryDate: "",
+      deliveryTime: "",
+      batch2Date: "",
+      batch2Time: "",
+      dishes: [],
+      dishesSummary: ""
+    };
   }
   const noteStr = String(ord.note || "");
   let customerName = "";
@@ -445,45 +681,193 @@ export function extractOrderMetaFromRow(ord) {
   if (nmMatch && nmMatch[1]) {
     customerName = nmMatch[1].trim();
   }
+  const people = parsePeopleCountFromRow(ord.people);
+  const { dishes, batch1Date, batch1Time, batch2Date, batch2Time } = flattenDishesFromOrderRow(ord);
+  const countedDishesMeals = dishes.length >= 2 && dishes.length <= 6 ? dishes.length : 0;
+  const noteMealsMatch = noteStr.match(/(\d+)\s*(?:bữa|meals?)/i);
+  const meals = countedDishesMeals || (noteMealsMatch ? parseInt(noteMealsMatch[1], 10) : 3) || 3;
+  const servings = people * meals;
+  const trips = meals === 4 ? 2 : 1;
+
+  const extraMeatFromDishes = dishes.filter((d) => /\[200g\s*th[ịi]t\]/i.test(d)).length;
+  const extraMeatMeals = Math.max(0, parseInt(ord.extra_meat_meals, 10) || extraMeatFromDishes || 0);
+  const extraMeatTotal = Math.max(0, Math.round(Number(ord.extra_meat_total) || 0));
+  const shipFee = Math.max(0, Math.round(Number(ord.ship_fee) || 0));
+  const firstOrderDiscount = Math.max(0, Math.round(Number(ord.first_order_discount) || 0));
+  const totalAmount = Math.max(0, Math.round(Number(ord.total) || 0));
+  const subtotal = Math.max(0, totalAmount - extraMeatTotal - shipFee);
+  const rawShipFee = shipFee + firstOrderDiscount;
+
   return {
+    orderId: String(ord.id || "").trim(),
     customerName,
     phone: String(ord.phone || "").trim(),
     address: String(ord.address || "").trim(),
     district: String(ord.district || "").trim(),
     shipZone: Number(ord.ship_zone || 0) || 0,
-    shipFee: Number(ord.ship_fee || 0) || 0,
-    trafficSource: String(ord.traffic_source || "direct").trim().toLowerCase()
+    shipFee,
+    trafficSource: String(ord.traffic_source || "direct").trim().toLowerCase(),
+    people,
+    meals,
+    servings,
+    trips,
+    extraMeatMeals,
+    extraMeatServings: extraMeatMeals * people,
+    extraMeatTotal,
+    firstOrderDiscount,
+    isFirstOrder: ord.is_first_order === true,
+    customerOrderNumber: Math.max(1, parseInt(ord.customer_order_number, 10) || 1),
+    totalAmount,
+    subtotal,
+    rawShipFee,
+    deliveryDate: batch1Date,
+    deliveryTime: batch1Time,
+    batch2Date,
+    batch2Time,
+    dishes,
+    dishesSummary: dishes.join("; ")
   };
 }
 
-export function buildPaidTelegramText({ orderId, transferAmount, orderRow, gatewayLabel, subNote }) {
+export async function syncPaidOrderToGoogleSheets(orderRow) {
+  const webhookUrl = String(process.env.GOOGLE_SHEETS_WEBHOOK_URL || "").trim();
+  const webhookSecret = String(process.env.GOOGLE_SHEETS_WEBHOOK_SECRET || "").trim();
+  if (!webhookUrl) {
+    return { skipped: true, configured: false, reason: "no_webhook_url" };
+  }
+  if (!orderRow || !orderRow.id) {
+    return { skipped: true, configured: true, reason: "missing_order" };
+  }
+  if (orderRow.sheets_synced_at) {
+    return { skipped: true, configured: true, synced: true, reason: "already_synced" };
+  }
+
+  try {
+    const meta = extractOrderMetaFromRow(orderRow);
+    const vnNowIso = new Date(Date.now() + 7 * 3600 * 1000).toISOString().replace("Z", "+07:00");
+    const payload = {
+      source: "mamcom_web_order",
+      secret: webhookSecret,
+      order: {
+        order_id: meta.orderId || String(orderRow.id),
+        paid_at: vnNowIso,
+        customer_name: meta.customerName || "",
+        phone: meta.phone || "",
+        district: meta.district || "",
+        ship_zone: meta.shipZone || 0,
+        people: meta.people,
+        meals: meta.meals,
+        servings: meta.servings,
+        trips: meta.trips,
+        extra_meat_meals: meta.extraMeatMeals,
+        extra_meat_servings: meta.extraMeatServings,
+        subtotal: meta.subtotal,
+        extra_meat_total: meta.extraMeatTotal,
+        raw_ship_fee: meta.rawShipFee,
+        first_order_discount: meta.firstOrderDiscount,
+        customer_ship_fee: meta.shipFee,
+        total_amount: meta.totalAmount,
+        is_first_order: meta.isFirstOrder,
+        customer_order_number: meta.customerOrderNumber,
+        traffic_source: meta.trafficSource || "direct",
+        delivery_date: meta.deliveryDate || "",
+        delivery_time: meta.deliveryTime || "",
+        batch2_date: meta.batch2Date || "",
+        batch2_time: meta.batch2Time || "",
+        dishes_summary: meta.dishesSummary || ""
+      }
+    };
+
+    const res = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(4000)
+    });
+
+    if (!res.ok) {
+      return { synced: false, configured: true, status: res.status };
+    }
+
+    // Stamp sheets_synced_at idempotently inside Supabase (never throw)
+    try {
+      const sb = getSupabaseConfig();
+      if (sb.hasServiceKey) {
+        await fetch(
+          `${sb.url}/rest/v1/orders?id=eq.${encodeURIComponent(orderRow.id)}`,
+          {
+            method: "PATCH",
+            headers: sbHeaders(sb.serviceKey, { Prefer: "return=minimal" }),
+            body: JSON.stringify({ sheets_synced_at: new Date().toISOString() }),
+            signal: AbortSignal.timeout(2500)
+          }
+        );
+      } else {
+        await fetch(`${sb.url}/rest/v1/rpc/mark_order_sheets_synced`, {
+          method: "POST",
+          headers: sbHeaders(sb.key),
+          body: JSON.stringify({ p_order_id: orderRow.id }),
+          signal: AbortSignal.timeout(2500)
+        });
+      }
+    } catch {}
+
+    return { synced: true, configured: true };
+  } catch (err) {
+    console.warn("[syncPaidOrderToGoogleSheets] Non-fatal error:", err?.message || err);
+    return { synced: false, configured: true, error: err?.message || "timeout" };
+  }
+}
+
+export function buildPaidTelegramText({ orderId, transferAmount, orderRow, gatewayLabel, subNote, sheetsSyncResult }) {
   const meta = extractOrderMetaFromRow(orderRow);
   const amountNum = Number(transferAmount || (orderRow && orderRow.total) || 0) || 0;
   const amountText = amountNum > 0 ? `${amountNum.toLocaleString("vi-VN")} ₫` : "Đã đối soát khớp";
   const srcLabel = formatTrafficSourceLabel(meta.trafficSource);
+  const custBadge = meta.isFirstOrder
+    ? "🆕 Khách mới (Đơn đầu tiên)"
+    : `🔁 Khách quen (Đơn thứ ${meta.customerOrderNumber})`;
+  const meatLine = meta.extraMeatMeals > 0
+    ? `🥩 <b>Nâng 200g thịt:</b> ${meta.extraMeatMeals} bữa (${meta.extraMeatServings} suất) · +${meta.extraMeatTotal.toLocaleString("vi-VN")}đ`
+    : `🥩 <b>Định lượng thịt:</b> Chuẩn 150g/người`;
+  const sheetsLine = (sheetsSyncResult && sheetsSyncResult.synced)
+    ? "📊 <b>Google Sheets:</b> Đã ghi nhận"
+    : (sheetsSyncResult && sheetsSyncResult.configured)
+      ? "📊 <b>Google Sheets:</b> Chưa đồng bộ (lỗi kết nối)"
+      : "📊 <b>Google Sheets:</b> Chưa cấu hình";
+  const dishLinesHtml = meta.dishes.length
+    ? meta.dishes.map((d) => escapeTelegramHtml(d)).join(" · ")
+    : "";
 
   const lines = [
     `🎉 <b>KHÁCH HÀNG ĐÃ THANH TOÁN THÀNH CÔNG!</b>`,
     `━━━━━━━━━━━━━━━━━━━━━`,
     `🆔 <b>Mã đơn:</b> <code>${escapeTelegramHtml(orderId)}</code>`,
-    `💰 <b>Tổng thanh toán:</b> <b>${amountText}</b>`,
-    `📣 <b>Nguồn khách:</b> ${escapeTelegramHtml(srcLabel)}`
+    `💰 <b>Số tiền đã nhận:</b> <b>${amountText}</b>`,
+    `📦 <b>Gói:</b> ${meta.meals} bữa × ${meta.people} người · Tiền gói: ${meta.subtotal.toLocaleString("vi-VN")}đ (chuẩn 150g thịt)`,
+    `🏷️ <b>Phân loại:</b> ${custBadge}`,
+    meatLine,
+    `📣 <b>Nguồn kênh:</b> ${escapeTelegramHtml(srcLabel)}`
   ];
 
   if (meta.customerName) {
     lines.push(`👤 <b>Khách hàng:</b> <code>${escapeTelegramHtml(meta.customerName)}</code>`);
   }
   if (meta.phone) {
-    lines.push(`📞 <b>Điện thoại:</b> <code>${escapeTelegramHtml(meta.phone)}</code>`);
+    lines.push(`📞 <b>SĐT:</b> <code>${escapeTelegramHtml(meta.phone)}</code>`);
   }
   if (meta.address) {
     lines.push(`🏠 <b>Địa chỉ:</b> <code>${escapeTelegramHtml(meta.address)}</code>`);
   }
   if (meta.district) {
     const zLabel = meta.shipZone === 1 ? "Vùng 1 - Gần" : (meta.shipZone === 2 ? "Vùng 2 - Xa" : "");
-    const shipStr = meta.shipFee === 0 ? "0đ (Freeship)" : `${meta.shipFee.toLocaleString("vi-VN")}đ`;
-    lines.push(`📍 <b>Quận/Huyện:</b> ${escapeTelegramHtml(meta.district)}${zLabel ? ` (${zLabel})` : ""} · Ship: ${shipStr}`);
+    const shipStr = meta.shipFee === 0 ? "0đ (Quà đơn đầu)" : `${meta.shipFee.toLocaleString("vi-VN")}đ`;
+    lines.push(`📍 <b>Khu vực:</b> ${escapeTelegramHtml(meta.district)}${zLabel ? ` (${zLabel})` : ""} · Ship: ${shipStr}`);
   }
+  if (dishLinesHtml) {
+    lines.push(`🍽️ <b>Món:</b> ${dishLinesHtml}`);
+  }
+  lines.push(sheetsLine);
   if (gatewayLabel) {
     lines.push(`🏦 <b>Kênh nhận:</b> ${gatewayLabel}`);
   }
@@ -518,26 +902,29 @@ export function calcPackageMetrics(people, meals, pricing) {
     return null;
   }
   const pr = normalizePricingServer(pricing);
-  if (p === 1) {
-    const baseUnitPrice = pr.solo2;
-    const unitPrice = m === 2 ? pr.solo2 : pr.solo34;
-    const servings = m;
-    const totalPrice = unitPrice * servings;
-    const savings = m === 2 ? 0 : Math.max(0, (baseUnitPrice - unitPrice) * servings);
-    const discountPct = (m === 2 || baseUnitPrice <= unitPrice)
-      ? 0
-      : Math.round(((baseUnitPrice - unitPrice) / baseUnitPrice) * 100);
-    return { people: p, meals: m, servings, unitPrice, baseUnitPrice, totalPrice, savings, discountPct };
-  }
-  const baseUnitPrice = pr.group2;
-  const unitPrice = m === 2 ? pr.group2 : pr.group34;
+  const row = pr.matrix[`p${p}`] || pr.matrix.p2;
+  const baseUnitPrice = row.m2;
+  const unitPrice = row[`m${m}`] || row.m2;
   const servings = p * m;
-  const totalPrice = unitPrice * servings;
+  const subtotal = unitPrice * servings;
   const savings = m === 2 ? 0 : Math.max(0, (baseUnitPrice - unitPrice) * servings);
   const discountPct = (m === 2 || baseUnitPrice <= unitPrice)
     ? 0
     : Math.round(((baseUnitPrice - unitPrice) / baseUnitPrice) * 100);
-  return { people: p, meals: m, servings, unitPrice, baseUnitPrice, totalPrice, savings, discountPct };
+  return {
+    people: p,
+    meals: m,
+    servings,
+    unitPrice,
+    baseUnitPrice,
+    subtotal,
+    totalPrice: subtotal,
+    savings,
+    discountPct,
+    standardMeatGrams: pr.standardMeatGrams,
+    upgradeMeatGrams: pr.upgradeMeatGrams,
+    extraMeatPerServing: pr.extraMeatPerServing
+  };
 }
 
 export function isValidISODate(isoStr) {
