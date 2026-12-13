@@ -11303,8 +11303,7 @@
       // Tầng 2: Social Proof đồng nhất chiều cao & bấm được mở thẳng Đánh giá
       html += '      <div class="dish-proof-row">';
       if (revStat.count > 0) {
-        var leftRev = '<span class="dish-rating-chip__star" aria-hidden="true">★</span> <strong>' + escHtml(revStat.avg) + '</strong> (' + revStat.count + ')' +
-          (ordStat.total > 0 ? ('<span class="dish-proof-ord-extra"> · ' + escHtml(t("revOrdersStat", { n: ordStat.total })) + '</span>') : '');
+        var leftRev = '<span class="dish-rating-chip__star" aria-hidden="true">★</span> <strong>' + escHtml(revStat.avg) + '</strong> (' + revStat.count + ')';
         html += '        <button type="button" class="dish-proof-btn has-reviews" data-dish-open-reviews="' + i + '">';
         html += '          <span class="dish-proof-left">' + leftRev + '</span>';
         html += '          <span class="dish-proof-link">' + escHtml(t("dishViewReviewsLink")) + '</span>';
