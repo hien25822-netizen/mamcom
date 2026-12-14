@@ -2247,20 +2247,16 @@
     font-weight: 700;
     color: #1F1A17;
   }
-  .cutoff-reassurance {
+  .slot-window-hint,
+  .holiday-inline-hint {
     margin-top: 6px;
-    padding: 2px 0;
-    border-radius: 0;
-    background: transparent;
-    border: none;
+    padding: 0;
     color: #78716C;
     font-size: 12px;
     line-height: 1.45;
     font-weight: 500;
   }
-  .cutoff-reassurance.is-past {
-    background: transparent;
-    border: none;
+  .holiday-inline-hint {
     color: #B45309;
     font-weight: 600;
   }
@@ -6545,7 +6541,7 @@
                 </span>
               </div>
             </div>
-            <div class="cutoff-reassurance" id="cutoffReassuranceBox" hidden></div>
+            <p class="holiday-inline-hint" id="holidayNoticeHint" hidden></p>
           </div>
 
           <div class="form-group">
@@ -6558,6 +6554,7 @@
               <button type="button" class="time-pill" data-time-slot="18:30 – 19:30">18:30 – 19:30</button>
               <button type="button" class="time-pill" data-time-slot="19:30 – 20:30">19:30 – 20:30</button>
             </div>
+            <p class="slot-window-hint" id="slotWindowHint" hidden></p>
             <input type="hidden" id="cTime" />
           </div>
 
@@ -8261,26 +8258,85 @@
     return enabledSlots;
   }
 
-  function applySiteConfigToCustomerUI() {
+  function parseSlotStartMinutes(slotLabel) {
+    var m = String(slotLabel || "").match(/(\d{1,2})[:h](\d{2})/);
+    if (!m) return -1;
+    return (parseInt(m[1], 10) * 60) + parseInt(m[2], 10);
+  }
+
+  function getDeliveryWindowRuleClient() {
+    var vn = getVietnamNowParts();
+    var isTodayAfternoonWindow = vn.hour < 6;
+    var isLateEveningWindow = vn.hour >= 22;
+    return {
+      vn: vn,
+      baseEarliestISO: isTodayAfternoonWindow ? vn.ymd : addDaysISO(vn.ymd, 1),
+      isTodayAfternoonWindow: isTodayAfternoonWindow,
+      isLateEveningWindow: isLateEveningWindow,
+      eveningOnlyOnBaseDate: isTodayAfternoonWindow || isLateEveningWindow,
+      eveningCutoffMinutes: 17 * 60 + 30
+    };
+  }
+
+  function isDateEveningOnlyClient(isoDate) {
+    if (!isIsoDateFormat(isoDate)) return false;
+    var rule = getDeliveryWindowRuleClient();
+    return Boolean(rule.eveningOnlyOnBaseDate && isoDate === rule.baseEarliestISO);
+  }
+
+  function getAllowedDeliveryTimeSlotsForDate(isoDate) {
     var enabledSlots = getEnabledDeliveryTimeSlots();
+    if (!isDateEveningOnlyClient(isoDate)) return enabledSlots;
+    var filtered = enabledSlots.filter(function(s) {
+      var st = parseSlotStartMinutes(s.label);
+      return st >= (17 * 60 + 30);
+    });
+    return filtered.length ? filtered : enabledSlots;
+  }
+
+  function renderStep3TimeSlots() {
+    var enabledSlots = getEnabledDeliveryTimeSlots();
+    var targetDate1 = (typeof appState !== "undefined" && appState.date) ? appState.date : getEarliestAvailableDate();
+    var allowedBatch1 = getAllowedDeliveryTimeSlotsForDate(targetDate1);
     var grid = document.getElementById("timePillsGrid");
-    if (grid) {
-      if (appState && appState.time && !enabledSlots.some(function(s) { return s.label === appState.time; })) {
-        appState.time = "";
-        appState.timeSlot = "";
-        var tInp = document.getElementById("cTime");
-        if (tInp) tInp.value = "";
+    var changedDraft = false;
+
+    if (appState && appState.time && !allowedBatch1.some(function(s) { return s.label === appState.time; })) {
+      var fallbackSlot = allowedBatch1.length ? allowedBatch1[0].label : "";
+      appState.time = fallbackSlot;
+      appState.timeSlot = fallbackSlot;
+      if (!appState.batch2TimeCustom) {
+        appState.batch2Time = fallbackSlot;
       }
-      grid.innerHTML = enabledSlots.map(function(s) {
+      var tInpFix = document.getElementById("cTime");
+      if (tInpFix) tInpFix.value = fallbackSlot;
+      changedDraft = true;
+    }
+
+    if (grid) {
+      grid.innerHTML = allowedBatch1.map(function(s) {
         var active = (typeof appState !== "undefined" && appState.time === s.label) ? " is-active" : "";
         return '<button type="button" class="time-pill' + active + '" data-time-slot="' + escAttr(s.label) + '">' + escHtml(s.label) + '</button>';
       }).join("");
     }
+
+    var hintEl = document.getElementById("slotWindowHint");
+    if (hintEl) {
+      if (isDateEveningOnlyClient(targetDate1)) {
+        hintEl.textContent = t("eveningWindowHint");
+        hintEl.hidden = false;
+      } else {
+        hintEl.textContent = "";
+        hintEl.hidden = true;
+      }
+    }
+
     var b2Grid = document.getElementById("batch2TimeGrid");
     if (b2Grid) {
       if (appState && appState.batch2Time && !enabledSlots.some(function(s) { return s.label === appState.batch2Time; })) {
         appState.batch2Time = appState.time || "";
         appState.batch2TimeCustom = false;
+        changedDraft = true;
       }
       var effB2 = (appState && (appState.batch2Time || appState.time)) || "";
       b2Grid.innerHTML = enabledSlots.map(function(s) {
@@ -8288,6 +8344,14 @@
         return '<button type="button" class="batch2-time-pill' + active + '" data-batch2-time="' + escAttr(s.label) + '">' + escHtml(s.label) + '</button>';
       }).join("");
     }
+
+    if (changedDraft && typeof saveDraft === "function") {
+      try { saveDraft(); } catch (e) {}
+    }
+  }
+
+  function applySiteConfigToCustomerUI() {
+    renderStep3TimeSlots();
     if (typeof populateDistrictSelectOptions === "function") {
       populateDistrictSelectOptions();
     }
@@ -9464,10 +9528,10 @@
       lblDate: "Ngày nhận hàng *",
       lblDateBatch1: "Ngày nhận hàng (Đợt 1) *",
       tomorrowWord: "Ngày mai",
+      todayAfternoonWord: "Chiều nay",
       earliestWord: "Sớm nhất",
-      cutoffBefore: "🕒 Đặt trước {hour}:00 hôm nay (còn {h}g {m}p) để bếp kịp chọn nguyên liệu tươi giao ngày mai.",
-      cutoffAfter: "🕒 Đã qua {hour}:00 chốt đồ tươi cho ngày mai — đơn mới sẽ được sơ chế tươi giao từ {date}.",
-      toastDateBlocked: "Ngày này bếp nghỉ hoặc đã qua giờ chốt, đã chuyển sang ngày giao hợp lệ sớm nhất!",
+      eveningWindowHint: "Đơn đặt từ 22:00 – 06:00 giao sớm nhất từ 17:30; chọn ngày sau để mở khung sáng 10:30.",
+      toastDateBlocked: "Ngày này bếp nghỉ hoặc chưa mở giao, đã chuyển sang ngày giao hợp lệ sớm nhất!",
       toastPriceMismatchReload: "Giá đơn hàng hoặc lịch giao vừa được cập nhật, vui lòng kiểm tra lại nhé!",
       btnDateCustom: "Chọn ngày khác",
       trip2TitleText: "Giao tươi đợt 2 (2 bữa sau)",
@@ -9622,8 +9686,8 @@
       toastFullRemoveFirst: "Bạn đã chọn đủ {meals} mâm rồi. Hãy bỏ 1 món khác trước nhé!",
       toastErrName: "Vui lòng nhập họ tên của bạn!",
       toastErrPhone: "Số điện thoại chưa đúng (10 số, bắt đầu bằng 0 hoặc +84)!",
-      toastErrDate: "Vui lòng chọn ngày nhận hàng (từ ngày mai trở đi)!",
-      toastDateMin: "Ngày giao sớm nhất là ngày mai nhé!",
+      toastErrDate: "Vui lòng chọn ngày nhận hàng hợp lệ!",
+      toastDateMin: "Đã chuyển sang ngày giao hợp lệ sớm nhất!",
       toastErrTime: "Vui lòng chọn khung giờ nhận hàng!",
       toastErrAddr: "Vui lòng nhập địa chỉ nhận hàng tại Hà Nội!",
       toastQrSaved: "✓ Đã lưu ảnh mã QR! Mở app ngân hàng để quét nhé.",
@@ -9772,10 +9836,10 @@
       lblDate: "Delivery date *",
       lblDateBatch1: "Delivery date (Batch 1) *",
       tomorrowWord: "Tomorrow",
+      todayAfternoonWord: "Today afternoon",
       earliestWord: "Earliest",
-      cutoffBefore: "🕒 Order before {hour}:00 today ({h}h {m}m left) for fresh delivery tomorrow.",
-      cutoffAfter: "🕒 Past {hour}:00 cutoff for tomorrow — new orders are prepped fresh starting {date}.",
-      toastDateBlocked: "This date is blocked or past cutoff — switched to the earliest available delivery date!",
+      eveningWindowHint: "Orders placed 22:00–06:00 deliver from 17:30; pick a later date for 10:30 morning slots.",
+      toastDateBlocked: "This date is unavailable — switched to the earliest available delivery date!",
       toastPriceMismatchReload: "Pricing or delivery availability was just updated — please review before paying!",
       btnDateCustom: "Pick another date",
       trip2TitleText: "Batch 2 · Next 2 fresh meals",
@@ -9930,8 +9994,8 @@
       toastFullRemoveFirst: "You've already picked {meals} meals. Remove one first to add another!",
       toastErrName: "Please enter your full name!",
       toastErrPhone: "Invalid phone number (10 digits starting with 0 or +84)!",
-      toastErrDate: "Please choose a delivery date (from tomorrow onward)!",
-      toastDateMin: "Earliest delivery date is tomorrow!",
+      toastErrDate: "Please choose a valid delivery date!",
+      toastDateMin: "Switched to the earliest available delivery date!",
       toastErrTime: "Please select a delivery time slot!",
       toastErrAddr: "Please enter your Hanoi delivery address!",
       toastQrSaved: "✓ QR image saved! Open your banking app to scan it.",
@@ -10973,10 +11037,9 @@
   }
 
   function getEarliestAvailableDate() {
-    var vn = getVietnamNowParts();
     var sched = getDeliveryScheduleConfig();
-    var offsetDays = (sched.cutoffEnabled && vn.hour >= sched.cutoffHour) ? 2 : 1;
-    var candidate = addDaysISO(vn.ymd, offsetDays);
+    var rule = getDeliveryWindowRuleClient();
+    var candidate = rule.baseEarliestISO;
     if (sched.minDeliveryDate && isIsoDateFormat(sched.minDeliveryDate) && sched.minDeliveryDate > candidate) {
       candidate = sched.minDeliveryDate;
     }
@@ -11845,16 +11908,19 @@
       if (shouldPopPriceThisRender) triggerPopAnim(btnSubmitPrice, "is-price-pop");
     }
 
-    // Quick Date Pills & Cutoff / Blocked Dates Sync
+    // Quick Date Pills & 22:00–06:00 Schedule Sync
     if (appState.dateMode !== "tomorrow" && appState.dateMode !== "custom") {
       appState.dateMode = "tomorrow";
     }
+    var vnNow = getVietnamNowParts();
     var tomorrowISO = getTomorrowISO();
     var earliestISO = getEarliestAvailableDate();
     var btnTomorrow = document.getElementById("btnDateTomorrow");
     var btnCustom = document.getElementById("btnDateCustom");
     if (btnTomorrow) {
-      var pillWord = (earliestISO === tomorrowISO) ? t("tomorrowWord") : t("earliestWord");
+      var pillWord = (earliestISO === vnNow.ymd)
+        ? t("todayAfternoonWord")
+        : ((earliestISO === tomorrowISO) ? t("tomorrowWord") : t("earliestWord"));
       btnTomorrow.innerHTML = escHtml(pillWord) + ' <span style="white-space:nowrap;">(' + escHtml(formatDateLocalized(earliestISO, currentLang, "short")) + ')</span>';
       btnTomorrow.classList.toggle("is-active", appState.dateMode === "tomorrow");
     }
@@ -11883,39 +11949,25 @@
       }
     }
 
-    var cutoffBox = document.getElementById("cutoffReassuranceBox");
-    if (cutoffBox) {
+    var holidayBox = document.getElementById("holidayNoticeHint");
+    if (holidayBox) {
       var schedCfg = getDeliveryScheduleConfig();
-      var vnNow = getVietnamNowParts();
+      var baseDateRef = getDeliveryWindowRuleClient().baseEarliestISO;
       var hasHolidayBlock = Boolean(
         schedCfg.holidayNotice &&
-        ((schedCfg.minDeliveryDate && schedCfg.minDeliveryDate > tomorrowISO) || schedCfg.blockedDates.indexOf(tomorrowISO) !== -1)
+        ((schedCfg.minDeliveryDate && schedCfg.minDeliveryDate > baseDateRef) || schedCfg.blockedDates.indexOf(baseDateRef) !== -1)
       );
       if (hasHolidayBlock) {
-        cutoffBox.className = "cutoff-reassurance is-past";
-        cutoffBox.textContent = "📅 " + schedCfg.holidayNotice;
-        cutoffBox.hidden = false;
-      } else if (schedCfg.cutoffEnabled) {
-        if (vnNow.hour < schedCfg.cutoffHour && earliestISO === tomorrowISO) {
-          var minsLeft = Math.max(1, (schedCfg.cutoffHour * 60) - (vnNow.hour * 60 + vnNow.minute));
-          var hrsLeft = Math.floor(minsLeft / 60);
-          var remMins = minsLeft % 60;
-          cutoffBox.className = "cutoff-reassurance";
-          cutoffBox.textContent = t("cutoffBefore", { hour: schedCfg.cutoffHour, h: hrsLeft, m: remMins });
-          cutoffBox.hidden = false;
-        } else if (vnNow.hour >= schedCfg.cutoffHour) {
-          cutoffBox.className = "cutoff-reassurance is-past";
-          cutoffBox.textContent = t("cutoffAfter", {
-            hour: schedCfg.cutoffHour,
-            date: formatDateLocalized(earliestISO, currentLang, "short")
-          });
-          cutoffBox.hidden = false;
-        } else {
-          cutoffBox.hidden = true;
-        }
+        holidayBox.textContent = schedCfg.holidayNotice;
+        holidayBox.hidden = false;
       } else {
-        cutoffBox.hidden = true;
+        holidayBox.textContent = "";
+        holidayBox.hidden = true;
       }
+    }
+
+    if (typeof renderStep3TimeSlots === "function") {
+      renderStep3TimeSlots();
     }
 
     var isSplit4Plan = (appState.meals === 4);
@@ -12023,9 +12075,11 @@
             '<span>' + escHtml(l2) + '</span>' +
           '</span>';
       } else {
-        var date1Str = appState.date
-          ? (appState.date === tomorrowISO ? (t("tomorrowWord") + " (" + formatDateLocalized(appState.date, currentLang, "short") + ")") : formatDateLocalized(appState.date, currentLang, "short"))
-          : t("tomorrowWord");
+        var vnTodayISO = getVietnamNowParts().ymd;
+        var d1Prefix = (appState.date === vnTodayISO)
+          ? (t("todayAfternoonWord") + " (" + formatDateLocalized(appState.date, currentLang, "short") + ")")
+          : (appState.date === tomorrowISO ? (t("tomorrowWord") + " (" + formatDateLocalized(appState.date, currentLang, "short") + ")") : formatDateLocalized(appState.date, currentLang, "short"));
+        var date1Str = appState.date ? d1Prefix : t("tomorrowWord");
         var schedTxt = date1Str + (appState.time ? (" (" + appState.time + ")") : "");
         sumSchedVal.textContent = schedTxt;
       }
@@ -12906,11 +12960,13 @@
     if (!isoStr || String(isoStr).indexOf("-") === -1) {
       return String(isoStr || t("tomorrowWord")) + (currentLang === "en" ? (", " + slot) : (", " + t("slotPrefixText") + slot));
     }
-    if (!forceWeekday && isoStr === getTomorrowISO()) {
+    var vnTodayYmd = getVietnamNowParts().ymd;
+    if (!forceWeekday && (isoStr === vnTodayYmd || isoStr === getTomorrowISO())) {
       var compactDate = formatDateLocalized(isoStr, currentLang, "compact");
+      var relLabel = (isoStr === vnTodayYmd) ? t("todayAfternoonWord") : t("tomorrowWord");
       return currentLang === "en"
-        ? (t("tomorrowWord") + " (" + compactDate + "), " + slot)
-        : (t("tomorrowWord") + " (" + compactDate + "), " + t("slotPrefixText") + slot);
+        ? (relLabel + " (" + compactDate + "), " + slot)
+        : (relLabel + " (" + compactDate + "), " + t("slotPrefixText") + slot);
     }
     if (currentLang === "en") {
       return formatDateLocalized(isoStr, "en", "short") + ", " + slot;
@@ -13568,7 +13624,8 @@
           amount: exactTotalAmount,
           description: initialOrderCode,
           deliveryDate: appState.date,
-          deliveryDate2: d2ISO || undefined
+          deliveryDate2: d2ISO || undefined,
+          deliveryTime: timeVal || undefined
         })
       }).then(function(res) {
         if (res.status === 400) {
@@ -16041,15 +16098,6 @@
     }
 
     trackWizardFunnel("page_view");
-
-    // Cập nhật bộ đếm giờ chốt đơn tươi mỗi 60 giây khi đang ở Bước 3
-    if (!window.__mamcomCutoffInterval) {
-      window.__mamcomCutoffInterval = setInterval(function() {
-        if (typeof appState !== "undefined" && appState.currentStep === 3 && typeof renderStep3Summary === "function") {
-          renderStep3Summary();
-        }
-      }, 60000);
-    }
 
     // Luôn mặc định ẩn thanh Quản trị viên với khách mới vào trang (chỉ mở sau khi nhập PIN)
   }

@@ -681,6 +681,14 @@ export function extractOrderMetaFromRow(ord) {
   if (nmMatch && nmMatch[1]) {
     customerName = nmMatch[1].trim();
   }
+  let kitchenNote = "";
+  if (nmMatch) {
+    const afterName = noteStr.slice(nmMatch.index + nmMatch[0].length).replace(/^[\s·|]+/, "").replace(/\[EN\]/gi, "").trim();
+    if (afterName) kitchenNote = afterName;
+  } else {
+    const cleanedNote = noteStr.replace(/\[EN\]/gi, "").trim();
+    if (cleanedNote) kitchenNote = cleanedNote;
+  }
   const people = parsePeopleCountFromRow(ord.people);
   const { dishes, batch1Date, batch1Time, batch2Date, batch2Time } = flattenDishesFromOrderRow(ord);
   const countedDishesMeals = dishes.length >= 2 && dishes.length <= 6 ? dishes.length : 0;
@@ -701,6 +709,7 @@ export function extractOrderMetaFromRow(ord) {
   return {
     orderId: String(ord.id || "").trim(),
     customerName,
+    kitchenNote,
     phone: String(ord.phone || "").trim(),
     address: String(ord.address || "").trim(),
     district: String(ord.district || "").trim(),
@@ -752,6 +761,7 @@ export async function syncPaidOrderToGoogleSheets(orderRow) {
         order_id: meta.orderId || String(orderRow.id),
         paid_at: vnNowIso,
         customer_name: meta.customerName || "",
+        kitchen_note: meta.kitchenNote || "",
         phone: meta.phone || "",
         district: meta.district || "",
         ship_zone: meta.shipZone || 0,
@@ -961,11 +971,37 @@ export function getVietnamNowParts(nowMs = Date.now()) {
   };
 }
 
+export function parseSlotStartMinutesServer(slotLabel) {
+  const m = String(slotLabel || "").match(/(\d{1,2})[:h](\d{2})/);
+  if (!m) return -1;
+  return (parseInt(m[1], 10) * 60) + parseInt(m[2], 10);
+}
+
+/**
+ * Luật giờ giao 24/7 theo giờ Việt Nam (UTC+7):
+ * - 06:00 – 21:59 ngày D: sớm nhất D+1, mở đủ 6 khung (từ 10:30)
+ * - 22:00 – 23:59 ngày D: sớm nhất D+1, nhưng D+1 chỉ mở khung >= 17:30 (D+2+ mở đủ 6 khung)
+ * - 00:00 – 05:59 ngày D: sớm nhất chiều hôm nay D, chỉ mở khung >= 17:30 (D+1+ mở đủ 6 khung)
+ */
+export function getDeliveryWindowRuleServer(nowMs = Date.now()) {
+  const vn = getVietnamNowParts(nowMs);
+  const isTodayAfternoonWindow = vn.hour < 6;
+  const isLateEveningWindow = vn.hour >= 22;
+  const baseEarliestISO = isTodayAfternoonWindow ? vn.ymd : addDaysISO(vn.ymd, 1);
+  return {
+    vn,
+    baseEarliestISO,
+    isTodayAfternoonWindow,
+    isLateEveningWindow,
+    eveningOnlyOnBaseDate: isTodayAfternoonWindow || isLateEveningWindow,
+    eveningCutoffMinutes: 17 * 60 + 30
+  };
+}
+
 export function getEarliestAvailableDateServer(scheduleCfg, nowMs = Date.now()) {
   const sched = normalizeDeliveryScheduleServer(scheduleCfg);
-  const vn = getVietnamNowParts(nowMs);
-  const offsetDays = (sched.cutoffEnabled && vn.hour >= sched.cutoffHour) ? 2 : 1;
-  let candidate = addDaysISO(vn.ymd, offsetDays);
+  const rule = getDeliveryWindowRuleServer(nowMs);
+  let candidate = rule.baseEarliestISO;
   if (sched.minDeliveryDate && sched.minDeliveryDate > candidate) {
     candidate = sched.minDeliveryDate;
   }
@@ -975,6 +1011,19 @@ export function getEarliestAvailableDateServer(scheduleCfg, nowMs = Date.now()) 
     candidate = addDaysISO(candidate, 1);
   }
   return candidate;
+}
+
+export function isEveningOnlyDateServer(isoDate, nowMs = Date.now()) {
+  if (!isValidISODate(isoDate)) return false;
+  const rule = getDeliveryWindowRuleServer(nowMs);
+  return Boolean(rule.eveningOnlyOnBaseDate && isoDate === rule.baseEarliestISO);
+}
+
+export function isTimeSlotAllowedForDateServer(slotLabel, isoDate, nowMs = Date.now()) {
+  if (!isEveningOnlyDateServer(isoDate, nowMs)) return true;
+  const startMin = parseSlotStartMinutesServer(slotLabel);
+  if (startMin < 0) return false;
+  return startMin >= (17 * 60 + 30);
 }
 
 export function isDateBlockedServer(isoDate, scheduleCfg, nowMs = Date.now()) {

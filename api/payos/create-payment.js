@@ -9,6 +9,7 @@ import {
   isValidVNPhoneServer,
   normalizeVNPhoneServer,
   isDateBlockedServer,
+  isTimeSlotAllowedForDateServer,
   parseJsonBody
 } from "../_shared.js";
 
@@ -43,6 +44,7 @@ export default async function handler(req, res) {
       description,
       deliveryDate,
       deliveryDate2,
+      deliveryTime,
       district,
       phone,
       selectedSlots
@@ -132,12 +134,18 @@ export default async function handler(req, res) {
       });
     }
 
-    // 3. Xác thực ngày giao hợp lệ (!isDateBlocked & qua cutoff 22:00 UTC+7)
+    // 3. Xác thực ngày giao & khung giờ hợp lệ theo luật 22:00–06:00 (UTC+7)
     const cleanDate1 = String(deliveryDate || "").trim();
     if (!cleanDate1 || isDateBlockedServer(cleanDate1, activeCfg.deliverySchedule)) {
       return res.status(400).json({
         code: "DATE_BLOCKED",
-        error: "Ngày giao hàng đã qua giờ chốt đơn hoặc nằm trong ngày nghỉ, vui lòng chọn ngày khác."
+        error: "Ngày giao hàng chưa mở hoặc nằm trong ngày nghỉ, vui lòng chọn ngày khác."
+      });
+    }
+    if (deliveryTime && !isTimeSlotAllowedForDateServer(String(deliveryTime).trim(), cleanDate1)) {
+      return res.status(400).json({
+        code: "TIME_SLOT_RESTRICTED",
+        error: "Đơn đặt từ 22:00 – 06:00 giao sớm nhất từ khung 17:30; chọn ngày sau nếu muốn nhận buổi sáng."
       });
     }
     if (metrics.meals === 4 && deliveryDate2) {

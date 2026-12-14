@@ -575,14 +575,14 @@ function setupDonCogsSheet_(ss) {
       "Số người", "Số bữa", "Tổng suất", "Số chuyến", "Bữa 200g", "Suất 200g",
       "Tiền gói", "Tiền 200g", "Ship khách trả", "Quà đơn đầu", "Tổng thu",
       "Ship thực trả", "COGS NL thật", "Vật tư & Đá gel", "Lãi đóng góp CM",
-      "Ngày Đợt 1", "Giờ Đợt 1", "Ngày Đợt 2", "Giờ Đợt 2", "Thực đơn"
+      "Ngày Đợt 1", "Giờ Đợt 1", "Ngày Đợt 2", "Giờ Đợt 2", "Thực đơn", "Khách & Ghi chú"
     ];
     styleHeaderRow_(sh, headers, [
       110, 125, 86, 86, 115, 92,
       72, 70, 74, 78, 72, 74,
       100, 95, 100, 95, 108,
       105, 110, 105, 118,
-      96, 105, 96, 105, 290
+      96, 105, 96, 105, 290, 210
     ]);
     sh.getRange("M2:U2000").setNumberFormat('#,##0"đ"');
   }
@@ -973,7 +973,12 @@ function handleWebOrderSync_(payload) {
   var d1Ymd = normalizeDateStrYmd_(o.delivery_date || "") || formatDateVN_(new Date());
   var d2Ymd = normalizeDateStrYmd_(o.batch2_date || "");
 
-  sh.getRange(newRow, 1, 1, 26).setValues([[
+  var custSummaryParts = [];
+  if (o.customer_name) custSummaryParts.push(String(o.customer_name).trim());
+  if (o.kitchen_note) custSummaryParts.push("Ghi chú: " + String(o.kitchen_note).trim());
+  var custNoteCol = custSummaryParts.join(" · ");
+
+  sh.getRange(newRow, 1, 1, 27).setValues([[
     orderId,
     formatPaidAtVN_(o.paid_at),
     o.is_first_order ? "Khách mới" : "Khách quen",
@@ -999,7 +1004,8 @@ function handleWebOrderSync_(payload) {
     String(o.delivery_time || ""),
     d2Ymd,
     String(o.batch2_time || ""),
-    String(o.dishes_summary || "")
+    String(o.dishes_summary || ""),
+    custNoteCol
   ]]);
   sh.getRange(newRow, 13, 1, 9).setNumberFormat('#,##0"đ"');
   ensureDailyTrackingSummaryDate_(ss, d1Ymd);
@@ -1031,19 +1037,38 @@ function handleTelegramOpsUpdate_(update) {
   }
 
   var msg = update.message;
-  if (!msg || !msg.chat || !msg.text) return;
+  if (!msg || !msg.chat) return;
   var chatId = String(msg.chat.id);
   if (chatId !== allowedChatId) {
     sendTelegram_(botToken, chatId, "⛔ Bot Mâm Cơm chỉ phục vụ tài khoản Chủ Bếp đã cấp phép.");
     return;
   }
 
+  // Hỗ trợ Voice Note hoặc Ảnh hóa đơn chợ trực tiếp qua AI
+  if (msg.voice || (msg.photo && msg.photo.length)) {
+    return handleNaturalInputWithAI_(botToken, chatId, msg);
+  }
+  if (!msg.text) return;
+
   var text = String(msg.text || "").trim();
-  var lower = stripDiacritics_(text).toLowerCase();
+  var lower = stripDiacritics_(text).toLowerCase().replace(/^[^\w\/]+/, "").trim();
 
   if (lower === "/start" || lower === "/help" || lower === "help") {
     return sendTelegram_(botToken, chatId, buildHelpMessage_());
   }
+  if (lower === "chuan bi hom nay" || lower === "chuanbihomnay") {
+    return handleAiPrepPlanCommand_(botToken, chatId, formatDateVN_(new Date()));
+  }
+  if (lower === "chuan bi mai" || lower === "chuanbi mai" || lower === "chuanbimai") {
+    return handleAiPrepPlanCommand_(botToken, chatId, formatDateVN_(new Date(Date.now() + 86400000)));
+  }
+  if (lower === "tien cho tuan nay" || lower === "cho tuan nay") {
+    return handleWeeklyMarketSummary_(botToken, chatId);
+  }
+  if (lower === "lai lo thang nay" || lower === "lai thang nay") {
+    return handleMonthlyPnlSummary_(botToken, chatId);
+  }
+
   if (lower.indexOf("/chuanbi") === 0 || lower.indexOf("chuanbi") === 0) {
     return handleChuanBiCommand_(botToken, chatId, text);
   }
@@ -1059,17 +1084,18 @@ function handleTelegramOpsUpdate_(update) {
   if (lower === "ton" || lower === "/ton") {
     return sendTelegram_(botToken, chatId, buildStockListMessage_());
   }
-  if (lower.indexOf("mua ") === 0) {
+  // Lệnh mua đơn lẻ đúng cú pháp ngắn -> regex cực nhanh; câu dài / nhiều món / có ship -> đẩy sang AI bóc tách
+  if (lower.indexOf("mua ") === 0 && !/[,;|\n]|\bship\b|\bhuy\b|\bva\b/i.test(lower)) {
     return handleMuaCommand_(botToken, chatId, text);
   }
-  if (lower.indexOf("ship ") === 0) {
+  if (lower.indexOf("ship ") === 0 && !/[,;|\n]|\bmua\b|\bhuy\b/i.test(lower)) {
     return handleShipCommand_(botToken, chatId, text);
   }
-  if (lower.indexOf("huy ") === 0) {
+  if (lower.indexOf("huy ") === 0 && !/[,;|\n]|\bmua\b|\bship\b/i.test(lower)) {
     return handleHuyCommand_(botToken, chatId, text);
   }
 
-  sendTelegram_(botToken, chatId, "❓ Chưa nhận diện được lệnh. Nhắn <code>/help</code> để xem cú pháp.");
+  return handleNaturalInputWithAI_(botToken, chatId, msg);
 }
 
 function handleCallbackQuery_(botToken, chatId, cb) {
@@ -1089,12 +1115,21 @@ function handleCallbackQuery_(botToken, chatId, cb) {
   }
 
   if (!rawDraft) {
-    answerCallback_(botToken, cb.id, "Phiếu xác nhận đã hết hạn (>10 phút), vui lòng nhắn lại.");
+    answerCallback_(botToken, cb.id, "Phiếu xác nhận đã hết hạn (>30 phút), vui lòng nhắn lại.");
     return;
   }
 
   var draft = JSON.parse(rawDraft);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  if (act === "save_batch") {
+    var batchRes = commitAiBatchDraftToSheets_(ss, draft);
+    SpreadsheetApp.flush();
+    cache.remove(token);
+    answerCallback_(botToken, cb.id, "✓ Đã lưu " + batchRes.savedCount + " dòng vào Sheets!");
+    if (msgId) editTelegram_(botToken, chatId, msgId, batchRes.summaryHtml);
+    return;
+  }
 
   if (act === "save_mua") {
     var sh = ss.getSheetByName(SHEET_NAMES.TRACKING);
@@ -1260,6 +1295,8 @@ function collectScheduledBatchesForDate_(ss, targetYmd) {
   var batches = [];
   if (!sh || sh.getLastRow() < 2) return batches;
   var vals = sh.getRange(2, 1, sh.getLastRow() - 1, 26).getValues();
+  var col27 = [];
+  try { col27 = sh.getRange(2, 27, sh.getLastRow() - 1, 1).getValues(); } catch (e) {}
 
   for (var i = 0; i < vals.length; i++) {
     var row = vals[i];
@@ -1274,6 +1311,7 @@ function collectScheduledBatchesForDate_(ss, targetYmd) {
     var d2Ymd = normalizeDateStrYmd_(row[23]);
     var t2 = String(row[24] || t1);
     var dishesRaw = String(row[25] || "").split(/\s*;\s*|\n+/).filter(Boolean);
+    var custNote = String((col27[i] && col27[i][0]) || "").trim();
     var isSplit = Boolean(d2Ymd);
 
     var pushBatch = function(batchNum, bDate, bTime, dishSlice) {
@@ -1288,6 +1326,7 @@ function collectScheduledBatchesForDate_(ss, targetYmd) {
         people: ppl,
         district: district,
         route: route,
+        customerSummary: custNote,
         proRatedRev: Math.round(totalRev / (isSplit ? 2 : 1)),
         dishes: dishSlice
       });
@@ -1653,13 +1692,958 @@ function buildCfoReportMessage_(forGemini) {
 
 function buildHelpMessage_() {
   return [
-    "🧾 <b>BOT VẬN HÀNH &amp; TÀI CHÍNH MÂM CƠM</b>",
-    "• <code>/chuanbi</code> <i>(hoặc /chuanbi ngaymai)</i> — In 3 tin: Gia vị tối · Đi chợ sáng · Sơ chế &amp; Đóng đơn",
-    "• <code>/dicho</code> <i>(hoặc /dicho ngaymai)</i> — Xem tổng chi chợ theo ngày &amp; biến động giá",
-    "• <code>mua rau den 10k 300g</code> — Nhập tiền chợ (+ <code>ngaymai</code> / <code>loc ...</code>)",
-    "• <code>ship 2412 55k</code> — Điền ship thực đơn 2412",
-    "• <code>huy rau muong 200g heo</code> · <code>ton</code> · <code>/baocao</code> · <code>/gemini</code>"
+    "🧾 <b>TRỢ LÝ BẾP &amp; TÀI CHÍNH MÂM CƠM (AI + SHEETS)</b>",
+    "• Bấm nhanh nút bên dưới: <b>📋 Chuẩn bị hôm nay / mai</b> · <b>🛒 Tiền chợ tuần này</b> · <b>📊 Lãi lỗ tháng này</b>",
+    "• <b>Nhắn / Ghi âm / Chụp ảnh hóa đơn tự nhiên:</b>",
+    "  <i>\"Sáng mua ba chỉ 56k 410g, rau dền 10k 300g, ship đơn chị Lan 45k\"</i>",
+    "• <b>Hỏi đáp số liệu thật:</b> <i>\"Tuần này đi chợ hết bao nhiêu?\", \"Món nào chưa có giá?\", \"Hôm nay mấy đơn?\"</i>",
+    "• Lệnh cũ vẫn giữ: <code>/chuanbi</code> · <code>/dicho</code> · <code>/baocao</code> · <code>ton</code>"
   ].join("\n");
+}
+
+/* ============================================================================
+ * 4B. AI OPS CHIEF, MORNING TRIGGER (06:05) & NATURAL VOICE/PHOTO FINANCE LOGGING
+ * ============================================================================ */
+
+function getMainReplyKeyboard_() {
+  return {
+    keyboard: [
+      [{ text: "📋 Chuẩn bị hôm nay" }, { text: "📋 Chuẩn bị mai" }],
+      [{ text: "🛒 Tiền chợ tuần này" }, { text: "📊 Lãi lỗ tháng này" }]
+    ],
+    resize_keyboard: true,
+    is_persistent: true
+  };
+}
+
+function sendTelegramChatAction_(token, chatId, action) {
+  try {
+    UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendChatAction", {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify({ chat_id: chatId, action: action || "typing" }),
+      muteHttpExceptions: true
+    });
+  } catch (e) {}
+}
+
+/**
+ * Chạy tay 1 lần để đặt lịch tự động gửi Kế hoạch Bếp mỗi sáng 06:05 (giờ Việt Nam UTC+7).
+ * Ngày không có đơn -> Bot im lặng (0 spam).
+ */
+function setupDailyMorningTrigger() {
+  var existing = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < existing.length; i++) {
+    if (existing[i].getHandlerFunction() === "sendMorningKitchenBrief_") {
+      ScriptApp.deleteTrigger(existing[i]);
+    }
+  }
+  ScriptApp.newTrigger("sendMorningKitchenBrief_")
+    .timeBased()
+    .everyDays(1)
+    .atHour(6)
+    .nearMinute(5)
+    .inTimezone("Asia/Ho_Chi_Minh")
+    .create();
+  Logger.log("✓ Đã cài lịch gửi Kế hoạch Bếp hàng ngày lúc 06:05 (Asia/Ho_Chi_Minh).");
+}
+
+function sendMorningKitchenBrief_() {
+  var props = PropertiesService.getScriptProperties();
+  var botToken = props.getProperty("TELEGRAM_BOT_TOKEN");
+  var allowedChatId = String(props.getProperty("ALLOWED_CHAT_ID") || "").trim();
+  if (!botToken || !allowedChatId) return;
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var todayYmd = formatDateVN_(new Date());
+  var ctx = buildDailyPrepContext_(ss, todayYmd);
+  if (!ctx.batchCount) {
+    Logger.log("06:05 AM: Không có đơn giao hôm nay (" + todayYmd + ") -> Im lặng.");
+    return;
+  }
+  var msgs = generateFastPrepGuideWithAI_(ctx);
+  for (var i = 0; i < msgs.length; i++) {
+    sendTelegram_(botToken, allowedChatId, msgs[i]);
+  }
+}
+
+function handleAiPrepPlanCommand_(botToken, chatId, targetYmd) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ctx = buildDailyPrepContext_(ss, targetYmd);
+  var msgs = generateFastPrepGuideWithAI_(ctx);
+  for (var i = 0; i < msgs.length; i++) {
+    sendTelegram_(botToken, chatId, msgs[i]);
+  }
+}
+
+/**
+ * Code tính cứng 100% ngữ cảnh chuẩn bị bếp (KHÔNG để AI tự cộng số liệu).
+ */
+function buildDailyPrepContext_(ss, targetDateStr) {
+  var targetYmd = resolveTargetDateArg_(targetDateStr || formatDateVN_(new Date()));
+  var recipes = readRecipesFromSheet_(ss);
+  var catalog = readCatalogMapFromSheet_(ss);
+  var batches = collectScheduledBatchesForDate_(ss, targetYmd);
+
+  var bagCounts = { tp: 0, ckTo: 0, ckNho: 0, bao: 0 };
+  var marketMap = {};
+  var eveningMap = {};
+  var freshPrepMap = {};
+  var meatVariantMap = {};
+  var extraMeatOrders = [];
+  var kitchenNotes = [];
+  var shipGroupBuckets = {};
+  var morningBatches = [];
+  var eveningBatches = [];
+  var totalOrderRev = 0;
+  var totalRealCogs = 0;
+
+  for (var b = 0; b < batches.length; b++) {
+    var batch = batches[b];
+    totalOrderRev += batch.proRatedRev;
+    var isMorningShift = batch.sortMin < 14 * 60;
+    if (isMorningShift) morningBatches.push(batch);
+    else eveningBatches.push(batch);
+
+    var sgKey = batch.deliveryTime + " · " + batch.route;
+    if (!shipGroupBuckets[sgKey]) shipGroupBuckets[sgKey] = [];
+    shipGroupBuckets[sgKey].push("#" + batch.orderId + (batch.district ? (" (" + batch.district + ")") : ""));
+
+    if (batch.customerSummary) {
+      kitchenNotes.push("#" + batch.orderId + " (" + batch.deliveryTime + "): " + batch.customerSummary);
+    }
+
+    batch._resolvedDishes = [];
+    for (var d = 0; d < batch.dishes.length; d++) {
+      var rawDish = batch.dishes[d];
+      var isExtra = /\[200g\s*th[ịi]t\]/i.test(rawDish);
+      var rec = matchRecipeByDishName_(rawDish, recipes);
+      var ppl = batch.people;
+      var pIdx = Math.min(4, Math.max(1, ppl)) - 1;
+      var extraScale = ppl > 4 ? (ppl / 4) : 1;
+      var cogs = calcRealDishCogsFromCatalog_(rawDish, ppl, isExtra, recipes, catalog);
+      totalRealCogs += cogs.nlCost + cogs.packCost;
+
+      if (isExtra) {
+        extraMeatOrders.push("#" + batch.orderId + " · " + (rec ? rec.name : rawDish) + " (" + ppl + "N)");
+      }
+      batch._resolvedDishes.push({ name: rec ? rec.name : rawDish, isExtra: isExtra });
+      if (!rec) continue;
+
+      var seenBagPerDish = {};
+      for (var r = 0; r < rec.rows.length; r++) {
+        var row = rec.rows[r];
+        var qty = (Number(row.q[pIdx]) || 0) * extraScale + (isExtra && row.isMainMeat ? 50 * ppl : 0);
+        var catItem = catalog[row.item];
+
+        var bUid = row.bagType + "|" + row.bagCode;
+        if (!seenBagPerDish[bUid]) {
+          seenBagPerDish[bUid] = true;
+          var lowBt = stripDiacritics_(row.bagType).toLowerCase();
+          if (lowBt.indexOf("thuc pham") !== -1) bagCounts.tp++;
+          else if (lowBt.indexOf("to") !== -1) bagCounts.ckTo++;
+          else if (lowBt.indexOf("nho") !== -1 || lowBt.indexOf("chan khong") !== -1) bagCounts.ckNho++;
+          else if (lowBt.indexOf("giay") !== -1) bagCounts.bao++;
+        }
+
+        if (row.step === "Tối") {
+          var evKey = rec.code + "|" + ppl + "N|" + row.bagCode + "|" + row.bagType;
+          if (!eveningMap[evKey]) {
+            eveningMap[evKey] = {
+              dishName: rec.name,
+              people: ppl,
+              bagType: row.bagType,
+              bagCode: row.bagCode,
+              count: 0,
+              lines: [],
+              _seen: {}
+            };
+          }
+          if (!eveningMap[evKey]._seen[row.item]) {
+            eveningMap[evKey]._seen[row.item] = true;
+            var mlVal = (row.unit === "thìa") ? (qty * SPOON_TO_ML) : qty;
+            eveningMap[evKey].lines.push(row.item + ": " + qty + " thìa (" + mlVal + "ml)");
+          }
+        } else {
+          var yPct = (catItem && catItem.yieldPct > 0 && catItem.yieldPct <= 1) ? catItem.yieldPct : 1;
+          var rawMarketQty = qty / yPct;
+          var mKey = row.item + "|" + row.unit;
+          if (!marketMap[mKey]) {
+            marketMap[mKey] = {
+              item: row.item,
+              category: (catItem && catItem.category) || "Khác",
+              unit: row.unit,
+              netQty: 0,
+              rawQty: 0,
+              yieldPct: yPct,
+              hasRealPrice: Boolean(catItem && catItem.hasRealPrice),
+              unitPriceRecipe: (catItem && catItem.unitPriceRecipe) || 0
+            };
+          }
+          marketMap[mKey].netQty += qty;
+          marketMap[mKey].rawQty += rawMarketQty;
+
+          if (row.isMainMeat) {
+            var mvKey = row.item + "|" + (isExtra ? "200g" : "150g");
+            if (!meatVariantMap[mvKey]) {
+              meatVariantMap[mvKey] = { item: row.item, tier: isExtra ? "200g THỊT" : "150g chuẩn", bags: 0, netQty: 0, unit: row.unit };
+            }
+            meatVariantMap[mvKey].bags++;
+            meatVariantMap[mvKey].netQty += qty;
+          } else {
+            if (!freshPrepMap[mKey]) {
+              freshPrepMap[mKey] = { item: row.item, unit: row.unit, totalNetQty: 0, dishCount: 0, _dishes: {} };
+            }
+            freshPrepMap[mKey].totalNetQty += qty;
+            if (!freshPrepMap[mKey]._dishes[rec.code + "|" + d + "|" + b]) {
+              freshPrepMap[mKey]._dishes[rec.code + "|" + d + "|" + b] = true;
+              freshPrepMap[mKey].dishCount++;
+            }
+          }
+        }
+      }
+
+      var evDishSeen = {};
+      for (var er = 0; er < rec.rows.length; er++) {
+        if (rec.rows[er].step !== "Tối") continue;
+        var ek = rec.code + "|" + ppl + "N|" + rec.rows[er].bagCode + "|" + rec.rows[er].bagType;
+        if (!evDishSeen[ek]) {
+          evDishSeen[ek] = true;
+          eveningMap[ek].count++;
+        }
+      }
+    }
+  }
+
+  var marketMeat = [];
+  var marketProduce = [];
+  var estMarketCost = 0;
+  var missingCostItems = [];
+  Object.keys(marketMap).sort().forEach(function(k) {
+    var mk = marketMap[k];
+    var lineCost = mk.hasRealPrice ? Math.round(mk.netQty * mk.unitPriceRecipe) : 0;
+    estMarketCost += lineCost;
+    if (!mk.hasRealPrice) missingCostItems.push(mk.item);
+    var entry = {
+      item: mk.item,
+      category: mk.category,
+      qtyText: formatSmartMarketQty_(mk.rawQty, mk.unit),
+      netQty: Math.round(mk.netQty * 10) / 10,
+      unit: mk.unit,
+      estCost: lineCost,
+      hasRealPrice: mk.hasRealPrice
+    };
+    if (mk.category === "Thịt") marketMeat.push(entry);
+    else marketProduce.push(entry);
+  });
+
+  var sharedProduceBatching = [];
+  Object.keys(freshPrepMap).forEach(function(k) {
+    var fp = freshPrepMap[k];
+    if (fp.dishCount >= 2) {
+      sharedProduceBatching.push({ item: fp.item, totalNet: fp.totalNetQty + (fp.unit === "g" ? "g" : " " + fp.unit), appearsInDishes: fp.dishCount });
+    }
+  });
+
+  var packetGroups = [];
+  Object.keys(eveningMap).forEach(function(k) {
+    var ev = eveningMap[k];
+    packetGroups.push({
+      bagCode: ev.bagCode,
+      bagType: ev.bagType,
+      dishName: ev.dishName,
+      people: ev.people,
+      count: ev.count,
+      lines: ev.lines
+    });
+  });
+
+  var shipGroups = [];
+  Object.keys(shipGroupBuckets).forEach(function(sgk) {
+    if (shipGroupBuckets[sgk].length >= 2) {
+      shipGroups.push({ slotAndRoute: sgk, orders: shipGroupBuckets[sgk] });
+    }
+  });
+
+  var meatPrepSummary = Object.keys(meatVariantMap).map(function(k) { return meatVariantMap[k]; });
+
+  return {
+    dateYmd: targetYmd,
+    batchCount: batches.length,
+    morningCount: morningBatches.length,
+    eveningCount: eveningBatches.length,
+    batches: batches,
+    morningBatches: morningBatches,
+    eveningBatches: eveningBatches,
+    bagCounts: bagCounts,
+    marketMeat: marketMeat,
+    marketProduce: marketProduce,
+    estMarketCost: estMarketCost,
+    missingCostItems: missingCostItems,
+    packetGroups: packetGroups,
+    sharedProduceBatching: sharedProduceBatching,
+    meatPrepSummary: meatPrepSummary,
+    extraMeatOrders: extraMeatOrders,
+    kitchenNotes: kitchenNotes,
+    shipGroups: shipGroups,
+    totalOrderRev: totalOrderRev,
+    totalRealCogs: totalRealCogs
+  };
+}
+
+function formatPrepOrderListLines_(ctx) {
+  var formatSection = function(title, arr) {
+    if (!arr.length) return "";
+    var out = ["<b>" + title + "</b>"];
+    for (var i = 0; i < arr.length; i++) {
+      var b = arr[i];
+      var dStr = b._resolvedDishes.map(function(d) {
+        return escapeHtml_(d.name) + (d.isExtra ? " 🔴<b>[200g]</b>" : "");
+      }).join(" + ");
+      out.push(
+        "• <code>" + escapeHtml_(b.deliveryTime) + "</code> · [" + escapeHtml_(b.route) + "] · <code>#" + escapeHtml_(b.orderId) + "</code> (" + b.people + "N" +
+        (b.batchCount >= 2 ? (" · Đ" + b.batchNum + "/" + b.batchCount) : "") + "): " + dStr +
+        (b.customerSummary ? ("\n  ↳ <i>" + escapeHtml_(b.customerSummary) + "</i>") : "")
+      );
+    }
+    return out.join("\n");
+  };
+  var parts = [];
+  var sMorning = formatSection("☀️ CA SÁNG (10:30–12:30 — xong túi trước 10:10):", ctx.morningBatches);
+  var sEvening = formatSection("🌆 CA CHIỀU (16:30–20:30 — xong túi trước 15:30):", ctx.eveningBatches);
+  if (sMorning) parts.push(sMorning);
+  if (sEvening) parts.push(sEvening);
+  return parts.join("\n\n");
+}
+
+function buildHardFallbackPrepChecklist_(ctx) {
+  var steps = ["⚡ <b>LỘ TRÌNH ĐỨNG BẾP NHANH NHẤT (" + escapeHtml_(ctx.dateYmd) + ")</b>"];
+  steps.push("<b>1. Gia vị:</b> Xếp <b>" + ctx.bagCounts.ckTo + " CK To + " + ctx.bagCounts.ckNho + " CK Nhỏ</b> ra bàn, múc một lèo theo từng loại gia vị (ưu tiên xong Ca sáng trước).");
+
+  if (ctx.sharedProduceBatching.length) {
+    var sp = ctx.sharedProduceBatching.map(function(x) { return escapeHtml_(x.item) + " (" + escapeHtml_(x.totalNet) + " cho " + x.appearsInDishes + " món)"; });
+    steps.push("<b>2. Rau &amp; hành tỏi (Sạch trước):</b> Rửa/bóc gộp 1 lèo: " + sp.join(", ") + ".");
+  } else {
+    steps.push("<b>2. Rau &amp; gia vị tươi:</b> Rửa sạch, để ráo và chia hết vào Túi TP2 / CK To trước khi động vào thịt sống.");
+  }
+
+  if (ctx.meatPrepSummary.length) {
+    var ms = ctx.meatPrepSummary.map(function(m) {
+      return escapeHtml_(m.item) + " <b>" + m.netQty + m.unit + "</b> (" + m.bags + " túi " + escapeHtml_(m.tier) + ")";
+    });
+    steps.push("<b>3. Cân thịt (Sống sau):</b> " + ms.join(" · ") + " — chia hết túi 150g trước, dồn túi 🔴 200g THỊT sau cùng.");
+  }
+
+  var alerts = [];
+  if (ctx.extraMeatOrders.length) alerts.push("🔴 <b>200g THỊT:</b> " + escapeHtml_(ctx.extraMeatOrders.join(" | ")));
+  if (ctx.kitchenNotes.length) alerts.push("📝 <b>Ghi chú khách:</b> " + escapeHtml_(ctx.kitchenNotes.join(" | ")));
+  if (ctx.shipGroups.length) {
+    var sgTxt = ctx.shipGroups.map(function(g) { return g.slotAndRoute + " → " + g.orders.join(", "); });
+    alerts.push("🚚 <b>Ghép chuyến ship:</b> " + escapeHtml_(sgTxt.join(" ; ")));
+  }
+  if (alerts.length) steps.push("<b>4. Cảnh báo &amp; Ship:</b>\n" + alerts.join("\n"));
+
+  return steps.join("\n");
+}
+
+function generateFastPrepGuideWithAI_(ctx) {
+  if (!ctx || !ctx.batchCount) {
+    return ["📋 <b>KẾ HOẠCH BẾP (" + escapeHtml_(ctx ? ctx.dateYmd : "") + ")</b>\nChưa có đơn thanh toán nào giao vào ngày này."];
+  }
+
+  // TIN 1: Số liệu cứng 100% Đi chợ + Túi + Gia vị
+  var msg1 = [
+    "🛒 <b>ĐI CHỢ &amp; GIA VỊ NGÀY " + escapeHtml_(ctx.dateYmd) + " (" + ctx.batchCount + " đơn" +
+    (ctx.morningCount ? (" · " + ctx.morningCount + " Ca sáng") : "") +
+    (ctx.eveningCount ? (" · " + ctx.eveningCount + " Ca chiều") : "") + ")</b>"
+  ];
+  if (ctx.marketMeat.length) {
+    msg1.push("🥩 <b>Thịt &amp; Trứng:</b> " + ctx.marketMeat.map(function(m) {
+      return "<b>" + escapeHtml_(m.item) + " " + escapeHtml_(m.qtyText) + "</b>" + (m.hasRealPrice ? (" (~" + fmtVnd_(m.estCost) + ")") : " (⏳)");
+    }).join(" · "));
+  }
+  if (ctx.marketProduce.length) {
+    msg1.push("🥬 <b>Rau củ &amp; GV tươi:</b> " + ctx.marketProduce.map(function(p) {
+      return escapeHtml_(p.item) + " <b>" + escapeHtml_(p.qtyText) + "</b>" + (p.hasRealPrice ? (" (~" + fmtVnd_(p.estCost) + ")") : "");
+    }).join(" · "));
+  }
+  msg1.push("💵 Dự chi chợ thật: <b>" + fmtVnd_(ctx.estMarketCost) + "</b>" +
+    (ctx.missingCostItems.length ? (" · ⏳ Chưa có hóa đơn: <i>" + escapeHtml_(ctx.missingCostItems.join(", ")) + "</i>") : ""));
+  msg1.push(
+    "👜 <b>Rút sẵn túi:</b> <b>" + ctx.bagCounts.tp + " Túi TP</b> · <b>" + ctx.bagCounts.ckTo + " CK To</b> · <b>" +
+    ctx.bagCounts.ckNho + " CK Nhỏ</b>" + (ctx.bagCounts.bao > 0 ? (" · <b>" + ctx.bagCounts.bao + " Giấy báo</b>") : "")
+  );
+  if (ctx.packetGroups.length) {
+    msg1.push("🌙 <b>Đóng túi gia vị:</b>");
+    for (var i = 0; i < ctx.packetGroups.length; i++) {
+      var pg = ctx.packetGroups[i];
+      msg1.push("• <b>" + escapeHtml_(pg.bagCode) + "</b> (" + escapeHtml_(pg.bagType) + " · " + pg.people + "N ×" + pg.count + "): " + escapeHtml_(pg.lines.join(" | ")));
+    }
+  }
+
+  // TIN 2: Kịch bản AI gom mẻ tối đa ~20 dòng + danh sách đơn theo ca
+  var aiInput = {
+    dateYmd: ctx.dateYmd,
+    morningCount: ctx.morningCount,
+    eveningCount: ctx.eveningCount,
+    bagCounts: ctx.bagCounts,
+    sharedProduceBatching: ctx.sharedProduceBatching,
+    meatPrepSummary: ctx.meatPrepSummary,
+    packetGroups: ctx.packetGroups,
+    extraMeatOrders: ctx.extraMeatOrders,
+    kitchenNotes: ctx.kitchenNotes,
+    shipGroups: ctx.shipGroups
+  };
+
+  var prompt = [
+    "Bạn là Bếp Trưởng Mâm Cơm. Dựa CHÍNH XÁC vào JSON số liệu cứng bên dưới, hãy viết kịch bản đứng bếp siêu gọn (tối đa 16 dòng) bằng tiếng Việt dùng Telegram HTML (<b>, <i>, <code>).",
+    "TUYỆT ĐỐI KHÔNG tự bịa hay sửa bất kỳ con số gram/thìa/đơn nào. Không dùng markdown **.",
+    "Trình bày đúng 4 mục ngắn:",
+    "1) Đóng gia vị gom mẻ (gom chai sốt/hạt nêm dùng chung).",
+    "2) Sơ chế rau & hành tỏi sạch trước (gom các nguyên liệu trùng).",
+    "3) Cân & chia thịt sống sau (chia hết túi 150g trước -> đánh dấu đỏ 🔴 200g THỊT sau).",
+    "4) Cảnh báo 🔴 200g THỊT, Ghi chú khách, ưu tiên xong Ca sáng trước 10:10 nếu có, và gợi ý ghép chuyến ship nếu shipGroups có.",
+    "JSON:",
+    JSON.stringify(aiInput)
+  ].join("\n");
+
+  var aiGuide = callGeminiApi_(prompt, null, false);
+  var routeText = aiGuide
+    ? sanitizeTelegramHtml_(aiGuide)
+    : buildHardFallbackPrepChecklist_(ctx);
+
+  var msg2 = [
+    "⚡ <b>KỊCH BẢN SƠ CHẾ NHANH (" + escapeHtml_(ctx.dateYmd) + ")</b>",
+    routeText,
+    "───────────────",
+    formatPrepOrderListLines_(ctx),
+    "───────────────\n💰 Thu ngày: <b>" + fmtVnd_(ctx.totalOrderRev) + "</b> · COGS thật: <b>" + fmtVnd_(ctx.totalRealCogs) + "</b>"
+  ].join("\n");
+
+  return [msg1.join("\n"), msg2];
+}
+
+/* ============================================================================
+ * 4C. GEMINI MULTIMODAL CLIENT & NATURAL LOGGING / QA ROUTER
+ * ============================================================================ */
+
+function getGeminiApiKey_() {
+  return String(PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY") || "").trim();
+}
+
+function callGeminiApi_(promptText, mediaPart, expectJson) {
+  var apiKey = getGeminiApiKey_();
+  if (!apiKey) return null;
+
+  var parts = [{ text: promptText }];
+  if (mediaPart && mediaPart.data && mediaPart.mimeType) {
+    parts.push({ inline_data: { mime_type: mediaPart.mimeType, data: mediaPart.data } });
+  }
+
+  var payload = {
+    contents: [{ parts: parts }],
+    generationConfig: {
+      temperature: expectJson ? 0.1 : 0.2,
+      maxOutputTokens: expectJson ? 1000 : 700
+    }
+  };
+  if (expectJson) payload.generationConfig.responseMimeType = "application/json";
+
+  try {
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent";
+    var res = UrlFetchApp.fetch(url, {
+      method: "post",
+      contentType: "application/json",
+      headers: { "x-goog-api-key": apiKey },
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    });
+    if (res.getResponseCode() < 200 || res.getResponseCode() >= 300) return null;
+    var json = JSON.parse(res.getContentText() || "{}");
+    var txt = json && json.candidates && json.candidates[0] && json.candidates[0].content &&
+      json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
+    return txt ? String(txt).trim() : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function fetchTelegramMediaInlineData_(botToken, fileId, defaultMime) {
+  if (!botToken || !fileId) return null;
+  try {
+    var metaRes = UrlFetchApp.fetch("https://api.telegram.org/bot" + botToken + "/getFile?file_id=" + encodeURIComponent(fileId), {
+      muteHttpExceptions: true
+    });
+    var meta = JSON.parse(metaRes.getContentText() || "{}");
+    var fPath = meta && meta.result && meta.result.file_path;
+    var fSize = Number(meta && meta.result && meta.result.file_size) || 0;
+    if (!fPath || fSize > 4 * 1024 * 1024) return null;
+
+    var dlRes = UrlFetchApp.fetch("https://api.telegram.org/file/bot" + botToken + "/" + fPath, {
+      muteHttpExceptions: true
+    });
+    if (dlRes.getResponseCode() !== 200) return null;
+    var blob = dlRes.getBlob();
+    var mime = defaultMime || blob.getContentType() || "application/octet-stream";
+    if (/\.oga$|\.ogg$/i.test(fPath)) mime = "audio/ogg";
+    else if (/\.mp3$/i.test(fPath)) mime = "audio/mp3";
+    else if (/\.png$/i.test(fPath)) mime = "image/png";
+    else if (/\.jpe?g$/i.test(fPath)) mime = "image/jpeg";
+    return { mimeType: mime, data: Utilities.base64Encode(blob.getBytes()) };
+  } catch (e) {
+    return null;
+  }
+}
+
+function collectFinanceAnalyticsContext_(ss) {
+  var todayYmd = formatDateVN_(new Date());
+  var weekStartYmd = formatDateVN_(new Date(Date.now() - 6 * 86400000));
+  var monthPrefix = todayYmd.slice(0, 7);
+
+  var catalog = readCatalogMapFromSheet_(ss);
+  var recipes = readRecipesFromSheet_(ss);
+  var missing = [];
+  var surges = [];
+  var stockItems = [];
+  Object.keys(catalog).forEach(function(k) {
+    var c = catalog[k];
+    if (c.category === "Nước uống/Lọc") return;
+    if (!c.hasRealPrice) missing.push(c.name);
+    else if (Math.abs(c.priceChangePct) >= 0.05) {
+      surges.push(c.name + " (" + (c.priceChangePct > 0 ? "+" : "") + Math.round(c.priceChangePct * 100) + "%)");
+    }
+    if (c.stock > 0) stockItems.push(c.name + ": " + Math.round(c.stock) + c.stockUnit);
+  });
+
+  var weekMarketSpend = 0;
+  var monthMarketSpend = 0;
+  var monthWaste = 0;
+  var shT = ss.getSheetByName(SHEET_NAMES.TRACKING);
+  if (shT && shT.getLastRow() >= 2) {
+    var tVals = shT.getRange(2, 1, shT.getLastRow() - 1, 13).getValues();
+    for (var i = 0; i < tVals.length; i++) {
+      var dStr = normalizeDateStrYmd_(tVals[i][1]) || normalizeDateStrYmd_(tVals[i][2]) || String(tVals[i][0] || "").slice(0, 10);
+      var kind = String(tVals[i][3] || "");
+      var cost = Number(tVals[i][6]) || 0;
+      if (kind === "Mua") {
+        if (dStr >= weekStartYmd && dStr <= todayYmd) weekMarketSpend += cost;
+        if (dStr.indexOf(monthPrefix) === 0) monthMarketSpend += cost;
+      } else if (kind === "Hủy" && dStr.indexOf(monthPrefix) === 0) {
+        monthWaste += cost;
+      }
+    }
+  }
+
+  var recentOrders = [];
+  var monthRevenue = 0;
+  var monthRealShip = 0;
+  var monthRealCogs = 0;
+  var monthPackCost = 0;
+  var monthOrderCount = 0;
+  var shO = ss.getSheetByName(SHEET_NAMES.ORDERS);
+  if (shO && shO.getLastRow() >= 2) {
+    var oVals = shO.getRange(2, 1, shO.getLastRow() - 1, 26).getValues();
+    var col27 = [];
+    try { col27 = shO.getRange(2, 27, shO.getLastRow() - 1, 1).getValues(); } catch (e) {}
+    for (var j = 0; j < oVals.length; j++) {
+      var o = oVals[j];
+      var oId = String(o[0] || "").trim();
+      if (!oId) continue;
+      var d1 = normalizeDateStrYmd_(o[21]);
+      var rev = Number(o[16]) || 0;
+      if (d1.indexOf(monthPrefix) === 0 || normalizeDateStrYmd_(o[1]).indexOf(monthPrefix) === 0) {
+        monthOrderCount++;
+        monthRevenue += rev;
+        monthRealShip += Number(o[17]) || 0;
+        monthRealCogs += Number(o[18]) || 0;
+        monthPackCost += Number(o[19]) || 0;
+      }
+      if (j >= Math.max(0, oVals.length - 15)) {
+        recentOrders.push({
+          rowNum: j + 2,
+          orderId: oId,
+          district: String(o[4] || ""),
+          deliveryDate: d1,
+          total: rev,
+          customer: String((col27[j] && col27[j][0]) || "")
+        });
+      }
+    }
+  }
+
+  var dishCogs2N = recipes.map(function(rec) {
+    var c2 = calcRealDishCogsFromCatalog_(rec.name, 2, false, recipes, catalog);
+    return { dish: rec.name, cogs2N: c2.nlCost + c2.packCost, incomplete: c2.hasMissing };
+  });
+
+  return {
+    todayYmd: todayYmd,
+    weekStartYmd: weekStartYmd,
+    monthPrefix: monthPrefix,
+    weekMarketSpend: weekMarketSpend,
+    monthOrderCount: monthOrderCount,
+    monthRevenue: monthRevenue,
+    monthMarketSpend: monthMarketSpend,
+    monthRealCogs: monthRealCogs,
+    monthRealShip: monthRealShip,
+    monthPackCost: monthPackCost,
+    monthWaste: monthWaste,
+    monthGrossProfitByMarket: monthRevenue - monthMarketSpend,
+    monthCmProfit: monthRevenue - monthMarketSpend - monthRealShip - monthPackCost - monthWaste,
+    missingPriceCount: missing.length,
+    missingPriceItems: missing,
+    priceSurges: surges,
+    stockItems: stockItems,
+    dishCogs2N: dishCogs2N,
+    recentOrders: recentOrders
+  };
+}
+
+function handleWeeklyMarketSummary_(botToken, chatId) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ctx = collectFinanceAnalyticsContext_(ss);
+  var lines = [
+    "🛒 <b>TIỀN CHỢ 7 NGÀY (" + escapeHtml_(ctx.weekStartYmd) + " → " + escapeHtml_(ctx.todayYmd) + ")</b>",
+    "• Tổng tiền đi chợ thực đã ghi: <b>" + fmtVnd_(ctx.weekMarketSpend) + "</b>",
+    ctx.priceSurges.length ? ("⚠️ <b>Biến động giá:</b> " + escapeHtml_(ctx.priceSurges.join(", "))) : "✅ Giá chợ không biến động mạnh.",
+    ctx.missingPriceCount ? ("⏳ <b>Còn thiếu hóa đơn (" + ctx.missingPriceCount + "):</b> <i>" + escapeHtml_(ctx.missingPriceItems.join(", ")) + "</i>") : "✅ Đủ 100% hóa đơn thật!"
+  ];
+  sendTelegram_(botToken, chatId, lines.join("\n"));
+}
+
+function handleMonthlyPnlSummary_(botToken, chatId) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ctx = collectFinanceAnalyticsContext_(ss);
+  var cmPct = ctx.monthRevenue > 0 ? Math.round((ctx.monthCmProfit / ctx.monthRevenue) * 1000) / 10 : 0;
+  var lines = [
+    "📊 <b>LÃI LỖ THẬT THÁNG " + escapeHtml_(ctx.monthPrefix) + "</b>",
+    "• Số đơn: <b>" + ctx.monthOrderCount + " đơn</b> · Doanh thu: <b>" + fmtVnd_(ctx.monthRevenue) + "</b>",
+    "• Chi đi chợ thật: <b>" + fmtVnd_(ctx.monthMarketSpend) + "</b> (COGS hóa đơn: " + fmtVnd_(ctx.monthRealCogs) + ")",
+    "• Ship thực: <b>" + fmtVnd_(ctx.monthRealShip) + "</b> · Bao bì: " + fmtVnd_(ctx.monthPackCost) + " · Hủy: " + fmtVnd_(ctx.monthWaste),
+    "💵 <b>Lãi CM tháng này:</b> <b>" + (ctx.monthCmProfit >= 0 ? "+" : "") + fmtVnd_(ctx.monthCmProfit) + " (" + cmPct + "%)</b>",
+    ctx.missingPriceCount ? ("⏳ Còn " + ctx.missingPriceCount + " NL chưa có hóa đơn thật.") : "✅ Đủ 100% hóa đơn."
+  ];
+  sendTelegram_(botToken, chatId, lines.join("\n"));
+}
+
+function matchOrderRowForShip_(ss, queryStr, ordersList) {
+  var qRaw = String(queryStr || "").trim();
+  if (!qRaw) return null;
+  var qNorm = stripDiacritics_(qRaw).toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  qNorm = qNorm.replace(/^(don hang|don|ma don|ma|khach hang|khach)\s+/g, "").trim();
+  var digits = qRaw.replace(/\D/g, "");
+
+  var list = ordersList;
+  if (!list) {
+    var sh = ss.getSheetByName(SHEET_NAMES.ORDERS);
+    if (!sh || sh.getLastRow() < 2) return null;
+    var vals = sh.getRange(2, 1, sh.getLastRow() - 1, 22).getValues();
+    var col27 = [];
+    try { col27 = sh.getRange(2, 27, sh.getLastRow() - 1, 1).getValues(); } catch (e) {}
+    list = [];
+    for (var i = 0; i < vals.length; i++) {
+      list.push({
+        rowNum: i + 2,
+        orderId: String(vals[i][0] || "").trim().toUpperCase(),
+        district: String(vals[i][4] || "").trim(),
+        deliveryDate: normalizeDateStrYmd_(vals[i][21]),
+        total: Number(vals[i][16]) || 0,
+        customer: String((col27[i] && col27[i][0]) || "").trim()
+      });
+    }
+  }
+
+  for (var j = list.length - 1; j >= 0; j--) {
+    var o = list[j];
+    if (digits.length >= 3 && o.orderId.indexOf(digits) !== -1) return o;
+  }
+  for (var k = list.length - 1; k >= 0; k--) {
+    var o2 = list[k];
+    var hay = stripDiacritics_(o2.orderId + " " + o2.customer + " " + o2.district).toLowerCase();
+    if (qNorm && hay.indexOf(qNorm) !== -1) return o2;
+  }
+  var qWords = qNorm.split(/\s+/).filter(function(w) { return w.length >= 2 && w !== "chi" && w !== "anh" && w !== "em"; });
+  if (qWords.length) {
+    for (var m = list.length - 1; m >= 0; m--) {
+      var o3 = list[m];
+      var hay3 = stripDiacritics_(o3.orderId + " " + o3.customer + " " + o3.district).toLowerCase();
+      var allHit = true;
+      for (var w = 0; w < qWords.length; w++) {
+        if (hay3.indexOf(qWords[w]) === -1) { allHit = false; break; }
+      }
+      if (allHit) return o3;
+    }
+  }
+  return null;
+}
+
+function buildNormalizedAiBatchDraft_(ss, rawItems, recentOrders) {
+  var entries = [];
+  var previewLines = [];
+  var todayYmd = formatDateVN_(new Date());
+
+  for (var i = 0; i < rawItems.length; i++) {
+    var it = rawItems[i] || {};
+    var type = String(it.type || "").toLowerCase().trim();
+
+    if (type === "mua") {
+      var matched = matchCatalogItem_(ss, it.itemQuery || "");
+      var stdName = matched ? matched.name : capitalizeWords_(it.itemQuery || "Mặt hàng");
+      var cat = matched ? matched.category : "Khác";
+      var cost = Math.round(Number(it.cost) || 0);
+      var qObj = normalizeQtyUnit_(it.buyQty || it.actualQty || 1, it.unit || (matched ? matched.stockUnit : "g"));
+      var actObj = it.actualQty ? normalizeQtyUnit_(it.actualQty, it.unit || qObj.unit) : qObj;
+      var forDate = it.forDate ? resolveTargetDateArg_(it.forDate) : todayYmd;
+      var yieldPct = qObj.qty > 0 ? Math.round((actObj.qty / qObj.qty) * 1000) / 10 : 100;
+      var uPrice = actObj.qty > 0 ? (cost / actObj.qty) : 0;
+      if (cost <= 0 || qObj.qty <= 0) continue;
+
+      entries.push({
+        type: "mua",
+        standardName: stdName,
+        category: cat,
+        cost: cost,
+        buyQty: qObj.qty,
+        actualQty: actObj.qty,
+        unit: qObj.unit,
+        forDate: forDate,
+        note: String(it.note || (matched ? "" : "AI ghi nhận"))
+      });
+      previewLines.push(
+        "• 🛒 <b>Mua " + escapeHtml_(stdName) + "</b> (" + escapeHtml_(forDate) + "): <b>" + fmtVnd_(cost) + "</b> · " +
+        qObj.qty + qObj.unit + (actObj.qty !== qObj.qty ? (" → lọc <b>" + actObj.qty + qObj.unit + "</b> (" + yieldPct.toFixed(1) + "%)") : "") +
+        " (" + fmtVndPerUnit_(uPrice) + "/" + escapeHtml_(qObj.unit) + ")"
+      );
+    } else if (type === "ship") {
+      var fee = Math.round(Number(it.cost) || 0);
+      var ord = matchOrderRowForShip_(ss, it.orderQuery || it.note || "", recentOrders);
+      if (fee < 0 || !ord) {
+        previewLines.push("• ⚠️ <i>Không khớp được đơn ship cho \"" + escapeHtml_(String(it.orderQuery || "")) + "\" — bỏ qua</i>");
+        continue;
+      }
+      entries.push({
+        type: "ship",
+        orderId: ord.orderId,
+        rowNum: ord.rowNum,
+        cost: fee,
+        customer: ord.customer || ord.district
+      });
+      previewLines.push(
+        "• 🚚 <b>Ship đơn #" + escapeHtml_(ord.orderId) + "</b>" +
+        (ord.customer ? (" (" + escapeHtml_(ord.customer) + ")") : "") + ": <b>" + fmtVnd_(fee) + "</b>"
+      );
+    } else if (type === "huy") {
+      var mHuy = matchCatalogItem_(ss, it.itemQuery || "");
+      var stdHuy = mHuy ? mHuy.name : capitalizeWords_(it.itemQuery || "Đồ hỏng");
+      var qH = normalizeQtyUnit_(it.buyQty || it.actualQty || 1, it.unit || (mHuy ? mHuy.stockUnit : "g"));
+      var unitVal = (mHuy && mHuy.hasRealPrice) ? (mHuy.unitPriceRecipe / (mHuy.convFactor || 1)) : 0;
+      var estLoss = Math.round(Number(it.cost) || (unitVal * qH.qty));
+      entries.push({
+        type: "huy",
+        standardName: stdHuy,
+        category: (mHuy && mHuy.category) || "Khác",
+        cost: estLoss,
+        qty: qH.qty,
+        unit: qH.unit,
+        reason: String(it.note || "Hỏng/hủy")
+      });
+      previewLines.push("• 🗑️ <b>Hủy " + escapeHtml_(stdHuy) + "</b>: " + qH.qty + qH.unit + " (~" + fmtVnd_(estLoss) + ")");
+    } else if (type === "gio") {
+      var mins = Math.round(Number(it.minutes) || Number(it.buyQty) || 0);
+      if (mins <= 0) continue;
+      entries.push({ type: "gio", minutes: mins, note: String(it.note || "Giờ làm bếp") });
+      previewLines.push("• ⏱️ <b>Giờ bếp:</b> " + mins + " phút" + (it.note ? (" (" + escapeHtml_(it.note) + ")") : ""));
+    }
+  }
+  return { entries: entries, previewLines: previewLines };
+}
+
+function commitAiBatchDraftToSheets_(ss, draft) {
+  var entries = (draft && Array.isArray(draft.entries)) ? draft.entries : [];
+  var shT = ss.getSheetByName(SHEET_NAMES.TRACKING);
+  var shO = ss.getSheetByName(SHEET_NAMES.ORDERS);
+  var nowTime = Utilities.formatDate(new Date(), "Asia/Ho_Chi_Minh", "yyyy-MM-dd HH:mm");
+  var todayYmd = formatDateVN_(new Date());
+  var savedLines = [];
+  var savedCount = 0;
+
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    if (e.type === "mua" || e.type === "huy" || e.type === "gio") {
+      if (!shT) { setupTrackingDiChoSheet_(ss); shT = ss.getSheetByName(SHEET_NAMES.TRACKING); }
+      var rNum = Math.max(2, shT.getLastRow() + 1);
+      if (e.type === "mua") {
+        var forYmd = e.forDate || todayYmd;
+        shT.getRange(rNum, 1, 1, 13).setValues([[
+          nowTime, todayYmd, forYmd, "Mua",
+          e.category || "Khác", e.standardName,
+          e.cost, e.buyQty, e.actualQty, e.unit,
+          "=IF(H" + rNum + ">0, I" + rNum + "/H" + rNum + ", 0)",
+          "=IF(I" + rNum + ">0, G" + rNum + "/I" + rNum + ", 0)",
+          e.note || ""
+        ]]);
+        shT.getRange(rNum, 7).setNumberFormat('#,##0"đ"');
+        shT.getRange(rNum, 8, 1, 2).setNumberFormat("#,##0.##");
+        shT.getRange(rNum, 11).setNumberFormat("0.0%");
+        shT.getRange(rNum, 12).setNumberFormat('#,##0.##"đ"');
+        ensureDailyTrackingSummaryDate_(ss, forYmd);
+        savedLines.push("• 🛒 Đã lưu mua <b>" + escapeHtml_(e.standardName) + "</b>: " + fmtVnd_(e.cost) + " (" + e.actualQty + e.unit + ")");
+        savedCount++;
+      } else if (e.type === "huy") {
+        shT.getRange(rNum, 1, 1, 13).setValues([[
+          nowTime, todayYmd, todayYmd, "Hủy",
+          e.category || "Khác", e.standardName,
+          e.cost, e.qty, e.qty, e.unit,
+          1, (e.qty > 0 ? e.cost / e.qty : 0), e.reason || "Hỏng/hủy"
+        ]]);
+        savedLines.push("• 🗑️ Đã lưu hủy <b>" + escapeHtml_(e.standardName) + "</b>: " + e.qty + e.unit);
+        savedCount++;
+      } else if (e.type === "gio") {
+        shT.getRange(rNum, 1, 1, 13).setValues([[
+          nowTime, todayYmd, todayYmd, "Giờ bếp",
+          "Nhân công", "Công sơ chế bếp",
+          0, e.minutes, e.minutes, "phút",
+          1, 0, e.note || "Giờ làm bếp"
+        ]]);
+        savedLines.push("• ⏱️ Đã lưu <b>" + e.minutes + " phút</b> làm bếp");
+        savedCount++;
+      }
+    } else if (e.type === "ship" && shO && e.rowNum) {
+      shO.getRange(e.rowNum, 18).setValue(e.cost).setNumberFormat('#,##0"đ"');
+      savedLines.push("• 🚚 Đã lưu ship <b>#" + escapeHtml_(e.orderId) + "</b>: " + fmtVnd_(e.cost));
+      savedCount++;
+    }
+  }
+
+  return {
+    savedCount: savedCount,
+    summaryHtml: "✅ <b>ĐÃ GHI SỔ (" + savedCount + " DÒNG)</b>\n" + savedLines.join("\n")
+  };
+}
+
+function handleNaturalInputWithAI_(botToken, chatId, msg) {
+  sendTelegramChatAction_(botToken, chatId, "typing");
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var text = String(msg.text || msg.caption || "").trim();
+
+  var mediaPart = null;
+  if (msg.voice && msg.voice.file_id) {
+    mediaPart = fetchTelegramMediaInlineData_(botToken, msg.voice.file_id, msg.voice.mime_type || "audio/ogg");
+    if (!mediaPart) {
+      return sendTelegram_(botToken, chatId, "⚠️ Không tải được file ghi âm (hoặc file > 4MB), bạn nói ngắn hơn hoặc nhắn chữ giúp tôi nhé.");
+    }
+  } else if (msg.photo && msg.photo.length) {
+    var bestPhoto = msg.photo[msg.photo.length - 1];
+    mediaPart = fetchTelegramMediaInlineData_(botToken, bestPhoto.file_id, "image/jpeg");
+    if (!mediaPart) {
+      return sendTelegram_(botToken, chatId, "⚠️ Không tải được ảnh hóa đơn (> 4MB), vui lòng gửi lại ảnh rõ hơn.");
+    }
+  }
+
+  if (!getGeminiApiKey_()) {
+    return sendNoGeminiFallbackAnswer_(botToken, chatId, ss, text);
+  }
+
+  var catalog = readCatalogMapFromSheet_(ss);
+  var catalogHints = Object.keys(catalog).map(function(k) {
+    return catalog[k].name + " (" + catalog[k].stockUnit + (catalog[k].aliases ? (": " + catalog[k].aliases) : "") + ")";
+  });
+  var finCtx = collectFinanceAnalyticsContext_(ss);
+
+  var sysPrompt = [
+    "Bạn là Trợ lý AI Bếp & Kế toán Mâm Cơm. Phân tích tin nhắn (chữ / giọng nói / ảnh hóa đơn đi chợ) và trả về DUY NHẤT JSON chuẩn schema sau:",
+    '{ "intent": "LOG_ENTRIES|PREP_PLAN|QA_ANALYTICS|UNKNOWN", "prepDateArg": "homnay|ngaymai|YYYY-MM-DD", "items": [{ "type": "mua|ship|huy|gio", "itemQuery": "...", "cost": 56000, "buyQty": 410, "actualQty": 410, "unit": "g|kg|ml|l|cái|Quả|chai|gói", "forDate": "homnay|ngaymai|YYYY-MM-DD", "orderQuery": "mã đơn hoặc tên khách", "minutes": 0, "note": "" }], "answerHtml": "Telegram HTML ngắn gọn nếu là QA_ANALYTICS" }',
+    "QUY TẮC QUAN TRỌNG:",
+    "1) Nếu có ghi tiền đi chợ ('mua'), phí ship ('ship đơn chị Lan 45k'), hủy đồ ('huy'), hoặc giờ làm bếp ('hôm nay làm 45 phút') -> intent='LOG_ENTRIES', điền ĐẦY ĐỦ tất cả món vào items[]. VD '56k' -> 56000, '3 lạng' -> 300g, 'nửa cân' -> 500g.",
+    "2) itemQuery phải khớp sát nhất với DANH MỤC CHUẨN: " + catalogHints.join("; "),
+    "3) Với 'ship', đối chiếu ĐƠN GẦN NHẤT để điền orderQuery chính xác nhất: " + JSON.stringify(finCtx.recentOrders),
+    "4) Nếu hỏi kế hoạch chuẩn bị / hôm nay làm gì / mai mấy đơn -> intent='PREP_PLAN', đặt prepDateArg ('homnay'|'ngaymai'|'YYYY-MM-DD').",
+    "5) Nếu hỏi tiền chợ tuần, lãi lỗ tháng, COGS món, thiếu hóa đơn, giá biến động -> intent='QA_ANALYTICS'. Dùng DUY NHẤT số liệu thật sau (TUYỆT ĐỐI KHÔNG BỊA SỐ) để viết answerHtml dùng thẻ <b>, <i>, <code> (không dùng markdown **):",
+    JSON.stringify({
+      todayYmd: finCtx.todayYmd,
+      weekMarketSpend: finCtx.weekMarketSpend,
+      monthOrderCount: finCtx.monthOrderCount,
+      monthRevenue: finCtx.monthRevenue,
+      monthMarketSpend: finCtx.monthMarketSpend,
+      monthRealCogs: finCtx.monthRealCogs,
+      monthRealShip: finCtx.monthRealShip,
+      monthPackCost: finCtx.monthPackCost,
+      monthWaste: finCtx.monthWaste,
+      monthCmProfit: finCtx.monthCmProfit,
+      missingPriceCount: finCtx.missingPriceCount,
+      missingPriceItems: finCtx.missingPriceItems,
+      priceSurges: finCtx.priceSurges,
+      stockItems: finCtx.stockItems,
+      dishCogs2N: finCtx.dishCogs2N
+    }),
+    text ? ("Nội dung Chủ Bếp gửi: " + text) : "Phân tích nội dung file giọng nói hoặc ảnh hóa đơn đính kèm."
+  ].join("\n");
+
+  var rawOut = callGeminiApi_(sysPrompt, mediaPart, true);
+  if (!rawOut) {
+    return sendNoGeminiFallbackAnswer_(botToken, chatId, ss, text);
+  }
+
+  var parsed = null;
+  try {
+    parsed = JSON.parse(rawOut.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+  } catch (e) {
+    parsed = null;
+  }
+  if (!parsed || !parsed.intent) {
+    return sendNoGeminiFallbackAnswer_(botToken, chatId, ss, text);
+  }
+
+  if (parsed.intent === "PREP_PLAN") {
+    var targetYmd = resolveTargetDateArg_(parsed.prepDateArg || "homnay");
+    return handleAiPrepPlanCommand_(botToken, chatId, targetYmd);
+  }
+
+  if (parsed.intent === "QA_ANALYTICS") {
+    var htmlAns = parsed.answerHtml ? sanitizeTelegramHtml_(parsed.answerHtml) : buildCfoReportMessage_(false);
+    return sendTelegram_(botToken, chatId, htmlAns);
+  }
+
+  if (parsed.intent === "LOG_ENTRIES" && Array.isArray(parsed.items) && parsed.items.length) {
+    var built = buildNormalizedAiBatchDraft_(ss, parsed.items, finCtx.recentOrders);
+    if (!built.entries.length) {
+      return sendTelegram_(botToken, chatId, "⚠️ Chưa tách được dòng hợp lệ:\n" + built.previewLines.join("\n"));
+    }
+    var batchToken = "b_" + Utilities.getUuid().slice(0, 12);
+    CacheService.getScriptCache().put(batchToken, JSON.stringify({ entries: built.entries }), 1800);
+    var cardHtml =
+      "🧾 <b>XÁC NHẬN GHI SỔ (" + built.entries.length + " DÒNG)</b>\n" +
+      built.previewLines.join("\n");
+    return sendTelegram_(botToken, chatId, cardHtml, {
+      inline_keyboard: [[
+        { text: "✅ Lưu hết (" + built.entries.length + " dòng)", callback_data: "save_batch:" + batchToken },
+        { text: "❌ Hủy", callback_data: "cancel:" + batchToken }
+      ]]
+    });
+  }
+
+  sendTelegram_(botToken, chatId, "❓ Mình chưa rõ ý bạn. Bạn có thể bấm các nút bên dưới, gửi ảnh hóa đơn/ghi âm đi chợ, hoặc nhắn VD: <i>\"Sáng mua ba chỉ 56k 410g, ship đơn chị Lan 45k\"</i>.");
+}
+
+function sendNoGeminiFallbackAnswer_(botToken, chatId, ss, text) {
+  var low = stripDiacritics_(String(text || "")).toLowerCase();
+  if (/tuan|7 ngay/.test(low) && /cho|chi|mua/.test(low)) return handleWeeklyMarketSummary_(botToken, chatId);
+  if (/thang|lai|lo|doanh thu/.test(low)) return handleMonthlyPnlSummary_(botToken, chatId);
+  if (/chuan bi|hom nay|ngay mai|don/.test(low)) {
+    return handleAiPrepPlanCommand_(botToken, chatId, /mai/.test(low) ? formatDateVN_(new Date(Date.now() + 86400000)) : formatDateVN_(new Date()));
+  }
+  if (/thieu|hoa don|chua co gia/.test(low)) return sendTelegram_(botToken, chatId, buildDiChoReportMessage_(ss, "homnay"));
+  return sendTelegram_(botToken, chatId,
+    "⚠️ Chưa gắn <code>GEMINI_API_KEY</code> trong Script Properties (hoặc Gemini đang bận) nên tính năng đọc câu tự do / ghi âm / ảnh hóa đơn chưa chạy.\n" +
+    "Bạn vẫn dùng bình thường 4 nút tắt bên dưới hoặc cú pháp <code>mua ...</code>, <code>ship ...</code>, <code>/chuanbi</code>, <code>/dicho</code>."
+  );
+}
+
+function sanitizeTelegramHtml_(s) {
+  return String(s || "")
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/^#+\s*/gm, "")
+    .trim();
 }
 
 /* ============================================================================
@@ -1822,8 +2806,12 @@ function jsonOutput_(obj) {
 }
 
 function sendTelegram_(token, chatId, text, replyMarkup) {
-  var body = { chat_id: chatId, text: text, parse_mode: "HTML" };
-  if (replyMarkup) body.reply_markup = replyMarkup;
+  var body = {
+    chat_id: chatId,
+    text: text,
+    parse_mode: "HTML",
+    reply_markup: replyMarkup || getMainReplyKeyboard_()
+  };
   UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
     method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true
   });
