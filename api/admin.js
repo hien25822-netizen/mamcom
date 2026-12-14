@@ -4,7 +4,7 @@ import siteConfigHandler from "./_lib/site-config.js";
 import ordersStatusHandler from "./_lib/orders-status.js";
 import verifyPinHandler from "./_lib/verify-pin.js";
 import changePinHandler from "./_lib/change-pin.js";
-import { handlePrepBom, handlePrepShipCost, handlePrepOrders, handleSyncSheetsRecipes, handleTgOpsWebhook } from "./_lib/prep-finance.js";
+import { handlePrepBom, handlePrepShipCost, handlePrepOrders, handleSyncSheetsRecipes, handleTgOpsWebhook, handleOpsGeminiProxy } from "./_lib/prep-finance.js";
 import { handleAdminReviewAction, handleAdminUploadImage } from "./_lib/reviews-admin.js";
 
 function resolveAction(req) {
@@ -35,6 +35,7 @@ export default async function handler(req, res) {
   if (action === "prep-orders") return handlePrepOrders(req, res);
   if (action === "sync_sheets_recipes" || action === "sync-sheets-recipes") return handleSyncSheetsRecipes(req, res);
   if (action === "tg_ops_webhook") return handleTgOpsWebhook(req, res);
+  if (action === "ops_gemini") return handleOpsGeminiProxy(req, res);
   if (action === "verify-pin") return verifyPinHandler(req, res);
   if (action === "change-pin") return changePinHandler(req, res);
   if (action === "review-action") return handleAdminReviewAction(req, res);

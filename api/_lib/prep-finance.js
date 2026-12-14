@@ -453,3 +453,68 @@ export async function handleTgOpsWebhook(req, res) {
 
   return res.status(200).send("OK");
 }
+
+/**
+ * Authenticated Gemini Proxy cho Google Apps Script (bảo mật qua WEBHOOK_SECRET)
+ * Giúp Chủ Bếp KHÔNG cần dán thêm GEMINI_API_KEY vào Script Properties mà vẫn chạy full AI.
+ */
+export async function handleOpsGeminiProxy(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ ok: false, error: "Method not allowed" });
+  }
+
+  const expectedSecret = String(process.env.GOOGLE_SHEETS_WEBHOOK_SECRET || "").trim();
+  const gotSecret = String(req.headers?.["x-mamcom-webhook-secret"] || "").trim();
+  if (!expectedSecret || !gotSecret || !timingSafeCompare(gotSecret, expectedSecret)) {
+    return res.status(403).json({ ok: false, error: "Forbidden" });
+  }
+
+  const geminiKey = String(process.env.GEMINI_API_KEY || "").trim();
+  if (!geminiKey) {
+    return res.status(503).json({ ok: false, error: "GEMINI_API_KEY not configured on Vercel" });
+  }
+
+  const body = parseJsonBody(req);
+  const promptText = String(body?.promptText || "").trim();
+  if (!promptText) {
+    return res.status(400).json({ ok: false, error: "Missing promptText" });
+  }
+
+  const parts = [{ text: promptText }];
+  if (body?.mediaPart && body.mediaPart.data && body.mediaPart.mimeType) {
+    parts.push({ inline_data: { mime_type: String(body.mediaPart.mimeType), data: String(body.mediaPart.data) } });
+  }
+
+  const expectJson = Boolean(body?.expectJson);
+  const payload = {
+    contents: [{ parts }],
+    generationConfig: {
+      temperature: expectJson ? 0.1 : 0.2,
+      maxOutputTokens: expectJson ? 1000 : 700
+    }
+  };
+  if (expectJson) payload.generationConfig.responseMimeType = "application/json";
+
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": geminiKey
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(7000)
+    });
+    if (!r.ok) {
+      return res.status(502).json({ ok: false, error: `Gemini HTTP ${r.status}` });
+    }
+    const j = await r.json().catch(() => null);
+    const text = j?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    if (!text) {
+      return res.status(502).json({ ok: false, error: "Empty Gemini response" });
+    }
+    return res.status(200).json({ ok: true, text: String(text).trim() });
+  } catch (err) {
+    return res.status(502).json({ ok: false, error: err?.message || "Gemini request failed" });
+  }
+}

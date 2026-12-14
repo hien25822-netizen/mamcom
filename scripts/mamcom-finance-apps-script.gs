@@ -2131,10 +2131,13 @@ function getGeminiApiKey_() {
   return String(PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY") || "").trim();
 }
 
+function hasGeminiAccess_() {
+  if (getGeminiApiKey_()) return true;
+  return Boolean(String(PropertiesService.getScriptProperties().getProperty("WEBHOOK_SECRET") || "").trim());
+}
+
 function callGeminiApi_(promptText, mediaPart, expectJson) {
   var apiKey = getGeminiApiKey_();
-  if (!apiKey) return null;
-
   var parts = [{ text: promptText }];
   if (mediaPart && mediaPart.data && mediaPart.mimeType) {
     parts.push({ inline_data: { mime_type: mediaPart.mimeType, data: mediaPart.data } });
@@ -2149,20 +2152,44 @@ function callGeminiApi_(promptText, mediaPart, expectJson) {
   };
   if (expectJson) payload.generationConfig.responseMimeType = "application/json";
 
+  if (apiKey) {
+    try {
+      var directUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+      var res = UrlFetchApp.fetch(directUrl, {
+        method: "post",
+        contentType: "application/json",
+        headers: { "x-goog-api-key": apiKey },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+      if (res.getResponseCode() >= 200 && res.getResponseCode() < 300) {
+        var json = JSON.parse(res.getContentText() || "{}");
+        var txt = json && json.candidates && json.candidates[0] && json.candidates[0].content &&
+          json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
+        if (txt) return String(txt).trim();
+      }
+    } catch (e) {}
+  }
+
+  // Fallback tự động qua Vercel ops_gemini relay (đọc GEMINI_API_KEY trên Vercel, bảo mật qua WEBHOOK_SECRET)
+  var webhookSecret = String(PropertiesService.getScriptProperties().getProperty("WEBHOOK_SECRET") || "").trim();
+  if (!webhookSecret) return null;
+  var proxyUrl = String(PropertiesService.getScriptProperties().getProperty("GEMINI_PROXY_URL") || "https://mamcomvn.vercel.app/api/admin?action=ops_gemini").trim();
   try {
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent";
-    var res = UrlFetchApp.fetch(url, {
+    var pRes = UrlFetchApp.fetch(proxyUrl, {
       method: "post",
       contentType: "application/json",
-      headers: { "x-goog-api-key": apiKey },
-      payload: JSON.stringify(payload),
+      headers: { "x-mamcom-webhook-secret": webhookSecret },
+      payload: JSON.stringify({
+        promptText: promptText,
+        mediaPart: mediaPart || null,
+        expectJson: Boolean(expectJson)
+      }),
       muteHttpExceptions: true
     });
-    if (res.getResponseCode() < 200 || res.getResponseCode() >= 300) return null;
-    var json = JSON.parse(res.getContentText() || "{}");
-    var txt = json && json.candidates && json.candidates[0] && json.candidates[0].content &&
-      json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
-    return txt ? String(txt).trim() : null;
+    if (pRes.getResponseCode() < 200 || pRes.getResponseCode() >= 300) return null;
+    var pJson = JSON.parse(pRes.getContentText() || "{}");
+    return (pJson && pJson.ok && pJson.text) ? String(pJson.text).trim() : null;
   } catch (e) {
     return null;
   }
@@ -2177,7 +2204,7 @@ function fetchTelegramMediaInlineData_(botToken, fileId, defaultMime) {
     var meta = JSON.parse(metaRes.getContentText() || "{}");
     var fPath = meta && meta.result && meta.result.file_path;
     var fSize = Number(meta && meta.result && meta.result.file_size) || 0;
-    if (!fPath || fSize > 4 * 1024 * 1024) return null;
+    if (!fPath || fSize > 3 * 1024 * 1024) return null;
 
     var dlRes = UrlFetchApp.fetch("https://api.telegram.org/file/bot" + botToken + "/" + fPath, {
       muteHttpExceptions: true
@@ -2540,7 +2567,7 @@ function handleNaturalInputWithAI_(botToken, chatId, msg) {
     }
   }
 
-  if (!getGeminiApiKey_()) {
+  if (!hasGeminiAccess_()) {
     return sendNoGeminiFallbackAnswer_(botToken, chatId, ss, text);
   }
 
