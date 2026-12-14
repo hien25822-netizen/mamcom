@@ -1,4 +1,5 @@
 // Vercel Serverless Function: PIN-authenticated Prep BOM, Market Checklist & Actual Ship Cost
+import crypto from "node:crypto";
 import {
   getSupabaseConfig,
   sbHeaders,
@@ -405,4 +406,50 @@ export async function handleSyncSheetsRecipes(req, res) {
   } catch (err) {
     return res.status(502).json({ ok: false, error: err?.message || "Không kết nối được Apps Script" });
   }
+}
+
+function timingSafeCompare(a, b) {
+  const ha = crypto.createHash("sha256").update(String(a || "")).digest();
+  const hb = crypto.createHash("sha256").update(String(b || "")).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+/**
+ * Telegram 200-OK Webhook Relay -> Google Apps Script doPost
+ * Giải quyết triệt để lỗi Google Apps Script luôn trả HTTP 302 Found khiến Telegram retry lặp tin nhắn.
+ */
+export async function handleTgOpsWebhook(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ ok: false, error: "Method not allowed" });
+  }
+
+  const expectedSecret = String(process.env.GOOGLE_SHEETS_WEBHOOK_SECRET || "").trim();
+  const gotToken = String(req.headers?.["x-telegram-bot-api-secret-token"] || "").trim();
+  if (!expectedSecret || !gotToken || !timingSafeCompare(gotToken, expectedSecret)) {
+    return res.status(403).json({ ok: false, error: "Forbidden" });
+  }
+
+  const webhookUrl = String(process.env.GOOGLE_SHEETS_WEBHOOK_URL || "").trim();
+  if (!webhookUrl || !/^https:\/\/script\.google\.com\/macros\//i.test(webhookUrl)) {
+    return res.status(200).send("OK");
+  }
+
+  const body = parseJsonBody(req);
+  if (!body || typeof body !== "object" || (!body.message && !body.callback_query && body.update_id === undefined)) {
+    return res.status(200).send("OK");
+  }
+
+  try {
+    await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      redirect: "follow",
+      signal: AbortSignal.timeout(8500)
+    });
+  } catch (err) {
+    console.warn("tg_ops_webhook relay notice:", err?.message || err);
+  }
+
+  return res.status(200).send("OK");
 }

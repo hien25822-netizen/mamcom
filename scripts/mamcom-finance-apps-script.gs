@@ -232,17 +232,21 @@ function initMamComFinanceSheets() {
 function setTelegramWebhook() {
   var props = PropertiesService.getScriptProperties();
   var token = props.getProperty("TELEGRAM_BOT_TOKEN");
-  var webAppUrl = props.getProperty("WEB_APP_URL");
+  var webAppUrl = props.getProperty("WEBHOOK_RELAY_URL") || props.getProperty("WEB_APP_URL");
+  var secretToken = String(props.getProperty("WEBHOOK_SECRET") || "").trim();
   if (!token || !webAppUrl) {
     throw new Error("Thiếu TELEGRAM_BOT_TOKEN hoặc WEB_APP_URL trong Script Properties!");
   }
+  var reqPayload = {
+    url: webAppUrl,
+    allowed_updates: ["message", "callback_query"],
+    drop_pending_updates: true
+  };
+  if (secretToken) reqPayload.secret_token = secretToken;
   var res = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/setWebhook", {
     method: "post",
     contentType: "application/json",
-    payload: JSON.stringify({
-      url: webAppUrl,
-      allowed_updates: ["message", "callback_query"]
-    }),
+    payload: JSON.stringify(reqPayload),
     muteHttpExceptions: true
   });
   return res.getContentText();
@@ -268,28 +272,81 @@ function doGet(e) {
   }
 }
 
+function handleTelegramFastHelp_(msg) {
+  var props = PropertiesService.getScriptProperties();
+  var botToken = props.getProperty("TELEGRAM_BOT_TOKEN");
+  var allowedChatId = String(props.getProperty("ALLOWED_CHAT_ID") || "").trim();
+  if (!botToken || !allowedChatId || !msg || !msg.chat) return;
+  var chatId = String(msg.chat.id);
+  if (chatId !== allowedChatId) {
+    sendTelegram_(botToken, chatId, "⛔ Bot Mâm Cơm chỉ phục vụ tài khoản Chủ Bếp đã cấp phép.");
+    return;
+  }
+  sendTelegram_(botToken, chatId, buildHelpMessage_());
+}
+
 /**
  * ENDPOINT WRITE: Đồng bộ đơn thanh toán từ Web (PayOS) & Telegram Operations/Finance Bot
+ * - Chống lặp update_id qua CacheService (TTL 6 tiếng) trước khi gửi tin nhắn
+ * - Luôn trả ContentService.createTextOutput("OK") cho Telegram, chỉ releaseLock() khi lockAcquired === true
  */
 function doPost(e) {
   var lock = LockService.getScriptLock();
+  var lockAcquired = false;
+  var isWebOrder = false;
   try {
-    lock.waitLock(25000);
     var rawBody = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
     var payload = JSON.parse(rawBody);
 
     if (payload && payload.source === "mamcom_web_order") {
+      isWebOrder = true;
+      lockAcquired = lock.tryLock(25000);
+      if (!lockAcquired) {
+        return jsonOutput_({ ok: false, error: "Lock timeout" });
+      }
       return jsonOutput_(handleWebOrderSync_(payload));
     }
-    if (payload && (payload.message || payload.callback_query)) {
-      handleTelegramOpsUpdate_(payload);
-      return jsonOutput_({ ok: true });
+
+    if (payload && (payload.message || payload.callback_query || payload.update_id !== undefined)) {
+      if (payload.update_id !== undefined && payload.update_id !== null) {
+        var cache = CacheService.getScriptCache();
+        var dedupeKey = "tg_upd_" + String(payload.update_id);
+        if (cache.get(dedupeKey)) {
+          return ContentService.createTextOutput("OK");
+        }
+        cache.put(dedupeKey, "1", 21600);
+      }
+
+      if (payload.message && payload.message.text) {
+        var fastLower = stripDiacritics_(String(payload.message.text || "").trim()).toLowerCase();
+        if (fastLower === "/start" || fastLower === "/help" || fastLower === "help") {
+          handleTelegramFastHelp_(payload.message);
+          return ContentService.createTextOutput("OK");
+        }
+      }
+
+      if (payload.message || payload.callback_query) {
+        lockAcquired = lock.tryLock(25000);
+        if (!lockAcquired) {
+          console.error("doPost lock busy for update_id:", payload.update_id);
+          return ContentService.createTextOutput("OK");
+        }
+        handleTelegramOpsUpdate_(payload);
+      }
+      return ContentService.createTextOutput("OK");
     }
-    return jsonOutput_({ ok: false, error: "Unsupported payload" });
+
+    return ContentService.createTextOutput("OK");
   } catch (err) {
-    return jsonOutput_({ ok: false, error: String(err && err.message ? err.message : err) });
+    console.error("doPost error:", err && err.stack ? err.stack : err);
+    if (isWebOrder) {
+      return jsonOutput_({ ok: false, error: String(err && err.message ? err.message : err) });
+    }
+    return ContentService.createTextOutput("OK");
   } finally {
-    try { lock.releaseLock(); } catch (ignore) {}
+    if (lockAcquired) {
+      try { lock.releaseLock(); } catch (ignore) {}
+    }
   }
 }
 
